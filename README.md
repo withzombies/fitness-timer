@@ -57,4 +57,4 @@ Generate and open the project, select the FitnessTimer scheme with Debug configu
 
 Previews run the real timer engine and session with silent audio and a screen-awake adapter that performs no device changes. Fixed-window previews exercise layout sizes; use the actual Duo simulator for hinge behavior.
 
-See [AGENTS.md](AGENTS.md), [the approved contract](plans/active/initialize-fitness-timer/plan.md), and [timer research](docs/research/timers.md) for development requirements and source references.
+See [AGENTS.md](AGENTS.md), [the approved contract](plans/archive/initialize-fitness-timer/plan.md), and [timer research](docs/research/timers.md) for development requirements and source references.

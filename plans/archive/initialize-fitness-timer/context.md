@@ -49,6 +49,8 @@ Primary engineering references:
 - Earlier clean iPad mini run: 31 native unit tests and five UI tests passed. Log: `/tmp/fitnesstimer-ipad-retry.log`; result: `.build/validation/ipad-tests.xcresult`.
 - Inspected all four running modes on iPhone, small phone and iPad mini using XCTest screenshots in `.build/validation/{iphone,small,ipad}-screens/`. Inspected large iPad accessibility text in `.build/validation/ipad-accessibility.png`; restored the simulator's text-size preference afterward.
 - Current full gate on iPhone 17 Pro passed: Debug/Release, format check (27 files), strict lint (zero violations in 26 files), 34 portable tests, 35 native unit tests and six UI tests. No compiler warnings. Log: `/tmp/fitnesstimer-interval-verification.log`; result: `.build/Results/CB0F7A01-7FE4-45C5-9225-46470692CE6C-20261030T152005Z.xcresult`.
+- The current countdown UI regression also passed separately on the small iPhone and iPad mini. Logs: `/tmp/fitnesstimer-small-countdown.log`, `/tmp/fitnesstimer-ipad-countdown.log`; results: `.build/validation/{small,ipad}-countdown-tests.xcresult`.
+- Initial implementation committed as `93e0d8a` after the complete quality gate. Final archive changes only documentation; production and test sources remain identical to the verified build.
 
 ## Explicit remaining hardware validation
 

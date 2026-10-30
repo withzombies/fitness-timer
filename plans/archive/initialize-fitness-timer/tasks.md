@@ -2,7 +2,7 @@
 
 ## Now
 
-- [ ] Finish countdown UI verification on small phone and iPad; archive the reviewed contract and make the initial commit.
+None. The approved MVP is implemented and verified within the recorded device-validation limits.
 
 ## Next
 
@@ -31,3 +31,6 @@ None. Updating Xcode resolved simulator test execution. Unavailable hardware val
 - [x] Configure one scene and compile native ArrangementView handling for active Duo divisions.
 - [x] Show 3, 2, 1 before each interval, with beeps and a next-phase prompt; verify both work/rest and EMOM boundaries using controllable time.
 - [x] Pass the complete iPhone quality gate: Debug/Release, strict concurrency, formatting, zero lint/compiler warnings, 35 native unit tests and six UI tests.
+- [x] Pass the new countdown UI flow separately on small iPhone and iPad mini.
+- [x] Review acceptance checks and anti-goals, record validation limits, and commit the initialized app (`93e0d8a`).
+- [x] Archive the completed task directory with its research, contract and verification evidence.
