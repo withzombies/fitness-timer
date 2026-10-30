@@ -29,13 +29,17 @@ struct WatchRunningView: View {
     }
 
     private var time: String {
-        snapshot.phase == .preparing ? String(snapshot.remainingSeconds) : readout.time
+        snapshot.phase == .preparing ? String(snapshot.remainingSeconds ?? 0) : readout.time
+    }
+
+    private var timeLabel: String {
+        mode == .rest && snapshot.phase == .work ? "Work elapsed" : "Time remaining"
     }
 
     var body: some View {
         VStack(spacing: 8) {
             ZStack {
-                if !isInterval {
+                if !isInterval, !(mode == .rest && snapshot.phase == .work) {
                     Circle().stroke(TimerTheme.raised, lineWidth: 6)
                     Circle().trim(from: 0, to: snapshot.progress)
                         .stroke(TimerTheme.orange, style: StrokeStyle(lineWidth: 6, lineCap: .round))
@@ -51,7 +55,7 @@ struct WatchRunningView: View {
                     Text(time)
                         .font(TimerTheme.digits(displayHeight * 0.42, bold: true))
                         .lineLimit(1).minimumScaleFactor(0.5)
-                        .accessibilityLabel("Time remaining")
+                        .accessibilityLabel(timeLabel)
                         .accessibilityValue(time)
                         .accessibilityIdentifier("timer.remaining")
                         .accessibilityAddTraits(.updatesFrequently)
@@ -72,6 +76,12 @@ struct WatchRunningView: View {
                         .accessibilityLabel("Add round").accessibilityValue(String(session.countedRounds))
                         .accessibilityIdentifier("round.add")
                 }
+            }
+            if mode == .rest, snapshot.phase == .work {
+                Button("Start Rest", action: session.startRest)
+                    .buttonStyle(.borderedProminent)
+                    .disabled(session.status != .running)
+                    .accessibilityIdentifier("timer.startRest")
             }
             HStack {
                 Button { session.isSoundEnabled.toggle() } label: {

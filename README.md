@@ -36,7 +36,7 @@ Test result bundles, including screenshots of all running modes, are preserved u
 
 - **EMOM:** choose an interval and rounds. The default is 60 seconds × 10.
 - **AMRAP:** choose a duration and count completed rounds manually. The default is 10 minutes.
-- **Rest:** start a recovery countdown between lifting sets. The default is 2 minutes.
+- **Rest:** repeat untimed work and timed recovery. Work counts up until you tap Start Rest; recovery counts down and automatically starts the next set. Default rest is 90 seconds. Reset ends the session.
 - **Intervals:** repeat work/rest phases, ending after the final work phase. The default is 30 seconds work / 30 seconds rest × 5.
 
 Start/restart adds a separate three-second lead-in. Every interval change shows a large **3, 2, 1** with a beep each second and a distinct start tone. These later warnings fall inside outgoing intervals, preserving workout duration. Resume continues immediately. Reset returns to the selected configuration. Sound is enabled initially and can be muted in the app; system output volume still applies. Sounds mix with music.

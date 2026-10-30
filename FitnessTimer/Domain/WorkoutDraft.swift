@@ -15,8 +15,8 @@ struct WorkoutDraft: Sendable {
     }
 
     func configuration() throws -> WorkoutConfiguration {
-        let work = try value(for: .work)
-        let rest = mode == .intervals ? try value(for: .rest) : 0
+        let work = mode == .rest ? 0 : try value(for: .work)
+        let rest = mode == .intervals || mode == .rest ? try value(for: .rest) : 0
         let rounds = mode.hasRounds ? try value(for: .rounds) : 1
         return try WorkoutConfiguration(mode: mode, workSeconds: work, restSeconds: rest, rounds: rounds)
     }
@@ -24,7 +24,8 @@ struct WorkoutDraft: Sendable {
     var fields: [WorkoutField] {
         switch mode {
         case .emom: [.work, .rounds]
-        case .amrap, .rest: [.work]
+        case .amrap: [.work]
+        case .rest: [.rest]
         case .intervals: [.work, .rest, .rounds]
         }
     }
@@ -34,7 +35,8 @@ struct WorkoutDraft: Sendable {
         let work = ClockText.compact(seconds: configuration.workSeconds)
         switch mode {
         case .emom: return "\(configuration.rounds) × \(work)"
-        case .amrap, .rest: return work
+        case .amrap: return work
+        case .rest: return ClockText.compact(seconds: configuration.restSeconds)
         case .intervals: return "\(work) / \(ClockText.compact(seconds: configuration.restSeconds))"
         }
     }
@@ -141,6 +143,9 @@ enum WorkoutField: String, Identifiable, Sendable {
         if self == .rounds {
             return 1
         }
+        if mode == .rest {
+            return 15
+        }
         if self == .rest || mode == .intervals {
             return 5
         }
@@ -150,6 +155,9 @@ enum WorkoutField: String, Identifiable, Sendable {
     func range(for mode: WorkoutMode) -> ClosedRange<Int> {
         if self == .rounds {
             return 1 ... 99
+        }
+        if mode == .rest {
+            return 15 ... 900
         }
         if self == .rest || mode == .intervals {
             return 5 ... 600

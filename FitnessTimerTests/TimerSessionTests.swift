@@ -4,6 +4,64 @@ import Testing
 
 @MainActor
 struct TimerSessionTests {
+    @Test func restRepeatsManualWorkAndTimedRecovery() {
+        let fixture = SessionFixture()
+        fixture.session.start(.defaults(for: .rest))
+        fixture.clock.now = .seconds(3)
+        fixture.session.refresh()
+        #expect(fixture.session.snapshot.phase == .work)
+        fixture.clock.now = .seconds(23)
+        fixture.session.startRest()
+        #expect(fixture.session.snapshot.phase == .rest)
+        #expect(fixture.session.snapshot.remainingSeconds == 90)
+        fixture.session.startRest()
+        fixture.clock.now = .seconds(150)
+        fixture.session.refresh()
+        #expect(fixture.session.snapshot.phase == .work)
+        #expect(fixture.session.snapshot.phaseElapsed == .seconds(37))
+        #expect(fixture.session.status == .running)
+        fixture.session.reset()
+    }
+
+    @Test func restCuesPauseAndInvalidActions() {
+        let fixture = SessionFixture()
+        fixture.session.start(.defaults(for: .rest))
+        fixture.session.startRest()
+        #expect(fixture.session.snapshot.phase == .preparing)
+        fixture.clock.now = .seconds(3)
+        fixture.session.refresh()
+        #expect(fixture.session.snapshot.countdown == nil)
+        fixture.session.pause()
+        fixture.session.startRest()
+        #expect(fixture.session.snapshot.phase == .work)
+        fixture.clock.now = .seconds(103)
+        fixture.session.resume()
+        fixture.session.startRest()
+        fixture.clock.now = .seconds(190)
+        fixture.session.refresh()
+        #expect(fixture.audio.played.last == .countdown(3))
+        fixture.session.refresh()
+        #expect(fixture.audio.played.filter { $0 == .countdown(3) }.count == 2)
+        for second in 191 ... 192 {
+            fixture.clock.now = .seconds(second)
+            fixture.session.refresh()
+            #expect(fixture.audio.played.last == .countdown(193 - second))
+        }
+        fixture.clock.now = .seconds(193)
+        fixture.session.refresh()
+        #expect(fixture.audio.played.last == .transition)
+        fixture.session.startRest()
+        fixture.session.setForeground(false)
+        let count = fixture.audio.played.count
+        fixture.clock.now = .seconds(300)
+        fixture.session.setForeground(true)
+        #expect(fixture.session.snapshot.phaseElapsed == .seconds(17))
+        #expect(fixture.audio.played.count == count)
+        fixture.session.reset()
+        fixture.session.startRest()
+        #expect(fixture.session.status == .ready)
+    }
+
     @Test func startsPreparationAndKeepsForegroundScreenAwake() {
         let fixture = SessionFixture()
         fixture.session.start(.defaults(for: .emom))
@@ -73,7 +131,7 @@ struct TimerSessionTests {
 
     @Test func workoutCompletedInBackgroundReturnsSilently() {
         let fixture = SessionFixture()
-        fixture.session.start(.defaults(for: .rest))
+        fixture.session.start(.defaults(for: .amrap))
         fixture.session.setForeground(false)
         fixture.clock.now = .seconds(1000)
         fixture.session.setForeground(true)
@@ -111,7 +169,7 @@ struct TimerSessionTests {
         #expect(fixture.session.snapshot.remainingSeconds == 3)
         fixture.clock.now = .seconds(503)
         fixture.session.refresh()
-        #expect(fixture.session.snapshot.remainingSeconds == 120)
+        #expect(fixture.session.snapshot.remainingSeconds == nil)
         fixture.session.reset()
     }
 
@@ -122,8 +180,8 @@ struct TimerSessionTests {
         #expect(fixture.session.audioError != nil)
         fixture.clock.now = .seconds(3)
         fixture.session.refresh()
-        #expect(fixture.session.snapshot.phase == .rest)
-        #expect(fixture.session.snapshot.remainingSeconds == 120)
+        #expect(fixture.session.snapshot.phase == .work)
+        #expect(fixture.session.snapshot.remainingSeconds == nil)
         fixture.session.reset()
     }
 
@@ -146,8 +204,8 @@ struct TimerSessionTests {
 
     @Test func foregroundCompletionStopsKeepingScreenAwake() {
         let fixture = SessionFixture()
-        fixture.session.start(.defaults(for: .rest))
-        fixture.clock.now = .seconds(123)
+        fixture.session.start(.defaults(for: .amrap))
+        fixture.clock.now = .seconds(603)
         fixture.session.refresh()
         #expect(fixture.session.status == .completed)
         #expect(fixture.audio.played.last == .completion)

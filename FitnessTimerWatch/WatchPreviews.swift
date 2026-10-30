@@ -15,6 +15,9 @@ private struct WatchPreviewScene: View {
             session.start(.defaults(for: mode))
             clock.offset = elapsed
             session.refresh()
+            if mode == .rest {
+                session.startRest()
+            }
             if paused {
                 session.pause()
             }

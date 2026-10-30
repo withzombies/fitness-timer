@@ -10,15 +10,31 @@ final class WatchWorkoutTests: XCTestCase {
                 app.swipeUp()
             }
             modeButton.tap()
+            if mode == "rest" {
+                for _ in 0 ..< 5 {
+                    app.buttons["rest.decrease"].tap()
+                }
+            }
             let start = app.buttons["timer.start"]
             if !start.isHittable {
                 app.swipeUp()
             }
             start.tap()
             let phase = app.staticTexts["timer.phase"]
-            expectation(for: NSPredicate(format: "value == %@", mode == "rest" ? "Rest" : "Work"),
+            expectation(for: NSPredicate(format: "value == %@", "Work"),
                         evaluatedWith: phase)
             waitForExpectations(timeout: 8)
+            if mode == "rest" {
+                let rest = app.buttons["timer.startRest"]
+                if !rest.isHittable {
+                    app.swipeUp()
+                }
+                rest.tap()
+                XCTAssertEqual(phase.value as? String, "Rest")
+                expectation(for: NSPredicate(format: "value == %@", "Work"), evaluatedWith: phase)
+                waitForExpectations(timeout: 20)
+                XCTAssertTrue(app.buttons["timer.startRest"].exists)
+            }
             let screenshot = XCTAttachment(screenshot: app.screenshot())
             screenshot.name = "watch-\(mode)"
             screenshot.lifetime = .keepAlways

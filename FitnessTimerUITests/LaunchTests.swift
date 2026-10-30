@@ -54,12 +54,13 @@ final class LaunchTests: XCTestCase {
         app.launch()
         for mode in ["emom", "amrap", "rest", "intervals"] {
             app.buttons["mode.\(mode)"].tap()
-            app.buttons["edit.work"].tap()
-            let duration = app.textFields["setup.workSeconds"]
+            app.buttons[mode == "rest" ? "edit.rest" : "edit.work"].tap()
+            let duration = app.textFields[mode == "rest" ? "setup.restSeconds" : "setup.workSeconds"]
             XCTAssertTrue(duration.waitForExistence(timeout: 3))
             duration.tap()
             let current = duration.value as? String ?? ""
-            duration.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: current.count) + "60")
+            let seconds = mode == "rest" ? "15" : "60"
+            duration.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: current.count) + seconds)
             app.buttons["setup.done"].tap()
             let start = app.buttons["timer.start"]
             if !start.isHittable {
@@ -69,9 +70,20 @@ final class LaunchTests: XCTestCase {
             let pause = app.buttons["timer.pause"]
             XCTAssertTrue(pause.waitForExistence(timeout: 3))
             let phase = app.staticTexts["timer.phase"]
-            let expectedPhase = mode == "rest" ? "Rest" : "Work"
+            let expectedPhase = "Work"
             expectation(for: NSPredicate(format: "value == %@", expectedPhase), evaluatedWith: phase)
             waitForExpectations(timeout: 7)
+            if mode == "rest" {
+                let rest = app.buttons["timer.startRest"]
+                if !rest.isHittable {
+                    app.swipeUp()
+                }
+                rest.tap()
+                XCTAssertEqual(phase.value as? String, "Rest")
+                expectation(for: NSPredicate(format: "value == %@", "Work"), evaluatedWith: phase)
+                waitForExpectations(timeout: 20)
+                XCTAssertTrue(app.buttons["timer.startRest"].exists)
+            }
             let screenshot = XCTAttachment(screenshot: app.screenshot())
             screenshot.name = "\(mode)-running"
             screenshot.lifetime = .keepAlways

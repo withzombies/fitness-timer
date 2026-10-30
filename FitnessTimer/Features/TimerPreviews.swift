@@ -16,6 +16,9 @@ private struct TimerPreviewScene: View {
             session.start(.defaults(for: mode))
             clock.advance(by: elapsed)
             session.refresh()
+            if mode == .rest {
+                session.startRest()
+            }
             for _ in 0 ..< rounds {
                 session.addRound()
             }

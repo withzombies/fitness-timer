@@ -33,7 +33,7 @@ struct TimerEngineTests {
         #expect(engine.snapshot(at: .seconds(17)).phase == .completed)
     }
 
-    @Test(arguments: [WorkoutMode.amrap, .rest])
+    @Test(arguments: [WorkoutMode.amrap])
     func singleCountdownFinishesAtZero(mode: WorkoutMode) throws {
         let engine = try TimerEngine(configuration: WorkoutConfiguration(mode: mode, workSeconds: 5))
         #expect(engine.snapshot(at: .seconds(7)).remainingSeconds == 1)
@@ -41,9 +41,9 @@ struct TimerEngineTests {
         #expect(engine.snapshot(at: .seconds(100)).remainingSeconds == 0)
     }
 
-    @Test func restModeUsesRecoveryLabel() {
+    @Test func restModeStartsWithUnlimitedWork() {
         let engine = TimerEngine(configuration: .defaults(for: .rest))
-        #expect(engine.snapshot(at: .seconds(3)).phase == .rest)
+        #expect(engine.snapshot(at: .seconds(3)).phase == .work)
     }
 
     @Test func countdownAndTransitionsEmitOnce() {

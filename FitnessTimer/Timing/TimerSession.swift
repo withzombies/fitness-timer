@@ -32,6 +32,7 @@ final class TimerSession {
     private var anchor: Duration?
     private var accumulated: Duration = .zero
     private var previousElapsed: Duration?
+    private var restStartedAt: Duration?
 
     var isLocked: Bool {
         status == .running || status == .paused
@@ -49,6 +50,7 @@ final class TimerSession {
         self.configuration = configuration
         accumulated = .zero
         previousElapsed = nil
+        restStartedAt = nil
         countedRounds = 0
         audioError = nil
         anchor = clock.now
@@ -82,6 +84,7 @@ final class TimerSession {
         anchor = nil
         accumulated = .zero
         previousElapsed = nil
+        restStartedAt = nil
         countedRounds = 0
         audioError = nil
         snapshot = .ready(configuration: configuration)
@@ -115,6 +118,14 @@ final class TimerSession {
         countedRounds = max(0, countedRounds - 1)
     }
 
+    func startRest() {
+        guard configuration.mode == .rest, status == .running else { return }
+        reconcile(emitCues: isForeground)
+        guard snapshot.phase == .work else { return }
+        restStartedAt = elapsed
+        reconcile(emitCues: isForeground)
+    }
+
     func stopAudio() {
         cues.stop()
     }
@@ -125,9 +136,10 @@ final class TimerSession {
 
     private func reconcile(emitCues: Bool) {
         let currentElapsed = elapsed
-        let engine = TimerEngine(configuration: configuration)
-        let cue = engine.cue(from: previousElapsed, to: currentElapsed)
-        snapshot = engine.snapshot(at: currentElapsed)
+        let engine = TimerEngine(configuration: configuration, restStartedAt: restStartedAt)
+        let next = engine.snapshot(at: currentElapsed)
+        let cue = engine.cue(from: previousElapsed == nil ? nil : snapshot, to: next)
+        snapshot = next
         previousElapsed = currentElapsed
         if emitCues, isSoundEnabled, let cue {
             do {

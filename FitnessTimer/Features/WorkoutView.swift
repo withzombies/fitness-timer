@@ -88,18 +88,19 @@ struct WorkoutView: View {
                 .tracking(4)
                 .accessibilityIdentifier("timer.phase")
                 .accessibilityValue(session.status == .paused ? "Paused" : "Get ready")
-            Text(String(session.snapshot.remainingSeconds))
+            Text(String(session.snapshot.remainingSeconds ?? 0))
                 .font(TimerTheme.digits(300, bold: true))
                 .foregroundStyle(TimerTheme.orange)
                 .lineLimit(1)
                 .minimumScaleFactor(0.4)
                 .accessibilityLabel("Time remaining")
-                .accessibilityValue(ClockText.compact(seconds: session.snapshot.remainingSeconds))
+                .accessibilityValue(ClockText.compact(seconds: session.snapshot.remainingSeconds ?? 0))
                 .accessibilityIdentifier("timer.remaining")
             HStack(spacing: 10) {
                 ForEach(0 ..< 3) { index in
                     Circle()
-                        .fill(3 - session.snapshot.remainingSeconds == index ? TimerTheme.orange : TimerTheme.outline)
+                        .fill(3 - (session.snapshot.remainingSeconds ?? 0) == index
+                            ? TimerTheme.orange : TimerTheme.outline)
                         .frame(width: 14, height: 14)
                 }
             }
@@ -145,7 +146,7 @@ struct WorkoutView: View {
     }
 
     private var totalTime: String {
-        ClockText.compact(seconds: session.configuration.totalSeconds)
+        ClockText.compact(seconds: session.configuration.totalSeconds ?? 0)
     }
 
     private func caption(_ text: String) -> some View {

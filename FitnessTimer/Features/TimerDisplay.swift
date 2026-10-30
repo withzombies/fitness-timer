@@ -19,7 +19,7 @@ struct TimerDisplay: View {
     }
 
     private var elapsed: Int {
-        max(0, configuration.totalSeconds - snapshot.workoutRemainingSeconds)
+        max(0, (configuration.totalSeconds ?? 0) - (snapshot.workoutRemainingSeconds ?? 0))
     }
 
     private var readout: TimerReadout {
@@ -36,9 +36,13 @@ struct TimerDisplay: View {
         return configuration.mode == .rest ? TimerTheme.blue : TimerTheme.chalk
     }
 
+    private var timeLabel: String {
+        configuration.mode == .rest && snapshot.phase == .work ? "Work elapsed" : "Time remaining"
+    }
+
     var body: some View {
         VStack(spacing: 16) {
-            if isIntervals {
+            if isIntervals || configuration.mode == .rest {
                 Text(phaseTitle.uppercased())
                     .font(TimerTheme.digits(44, bold: true))
                     .tracking(4)
@@ -58,18 +62,21 @@ struct TimerDisplay: View {
                 .foregroundStyle(clockColor)
                 .opacity(status == .paused ? 0.45 : 1)
                 .accessibilityIdentifier("timer.remaining")
-                .accessibilityLabel("Time remaining")
+                .accessibilityLabel(timeLabel)
                 .accessibilityValue(readout.time)
                 .accessibilityAddTraits(.updatesFrequently)
-            GeometryReader { geometry in
-                Capsule().fill(ink.opacity(isIntervals ? 0.2 : 0.12))
-                Capsule().fill(isIntervals ? ink : configuration.mode == .rest ? TimerTheme.blue : TimerTheme.orange)
-                    .frame(width: max(0, geometry.size.width * snapshot.progress))
+            if !(configuration.mode == .rest && snapshot.phase == .work) {
+                GeometryReader { geometry in
+                    Capsule().fill(ink.opacity(isIntervals ? 0.2 : 0.12))
+                    Capsule()
+                        .fill(isIntervals ? ink : configuration.mode == .rest ? TimerTheme.blue : TimerTheme.orange)
+                        .frame(width: max(0, geometry.size.width * snapshot.progress))
+                }
+                .frame(height: 10)
+                .accessibilityElement()
+                .accessibilityLabel("Interval progress")
+                .accessibilityValue(snapshot.progress.formatted(.percent.precision(.fractionLength(0))))
             }
-            .frame(height: 10)
-            .accessibilityElement()
-            .accessibilityLabel("Interval progress")
-            .accessibilityValue(snapshot.progress.formatted(.percent.precision(.fractionLength(0))))
             ViewThatFits(in: .horizontal) {
                 HStack { Text(leftCaption); Spacer(); Text(rightCaption) }
                 VStack(alignment: .leading) { Text(leftCaption); Text(rightCaption) }
@@ -82,6 +89,9 @@ struct TimerDisplay: View {
     }
 
     private var leftCaption: String {
+        if configuration.mode == .rest {
+            return snapshot.phase == .work ? "Tap Start Rest when done" : "Next: Work"
+        }
         if isIntervals {
             if snapshot.phase == .rest {
                 return "Next: Work \(ClockText.compact(seconds: configuration.workSeconds))"
@@ -98,10 +108,13 @@ struct TimerDisplay: View {
     }
 
     private var rightCaption: String {
-        let total = ClockText.compact(seconds: configuration.totalSeconds)
+        if configuration.mode == .rest {
+            return "\(ClockText.compact(seconds: configuration.restSeconds)) rest"
+        }
+        let total = ClockText.compact(seconds: configuration.totalSeconds ?? 0)
         if isIntervals {
             return "\(ClockText.compact(seconds: elapsed)) / \(total)"
         }
-        return "\(total) \(configuration.mode == .rest ? "rest" : "total")"
+        return "\(total) total"
     }
 }

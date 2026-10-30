@@ -2,6 +2,19 @@
 import Testing
 
 struct TimerReadoutTests {
+    @Test func restWorkCountsUpAndRecoveryAnnouncesWork() {
+        let config = WorkoutConfiguration.defaults(for: .rest)
+        let work = TimerEngine(configuration: config).snapshot(at: .seconds(5))
+        let workReadout = TimerReadout(snapshot: work, configuration: config, status: .running)
+        #expect(workReadout.time == "0:02")
+        #expect(workReadout.countdownPrompt == nil)
+        let recovery = TimerEngine(configuration: config, restStartedAt: .seconds(5))
+            .snapshot(at: .seconds(92))
+        let readout = TimerReadout(snapshot: recovery, configuration: config, status: .running)
+        #expect(readout.time == "3")
+        #expect(readout.countdownPrompt == "Work starts in")
+    }
+
     @Test(arguments: [3, 2, 1])
     func emomShowsAndBeepsEachSecondBeforeNextRound(seconds: Int) throws {
         let configuration = try WorkoutConfiguration(mode: .emom, workSeconds: 60, rounds: 2)

@@ -50,7 +50,7 @@ struct WatchWorkoutView: View {
                     } else {
                         WatchRunningView(session: session,
                                          displayHeight: max(80, min(146, geometry.size.height
-                                                 - (mode == .amrap ? 116 : 68))))
+                                                 - (mode == .amrap || mode == .rest ? 116 : 68))))
                     }
                 }
                 .padding(.horizontal, 4)
@@ -79,7 +79,7 @@ struct WatchWorkoutView: View {
                     }
                 }
             }
-            Text("\(draft.summary) · \(total) total")
+            Text(mode == .rest ? "Untimed work · timed rest · repeat" : "\(draft.summary) · \(total) total")
                 .font(TimerTheme.body(13)).foregroundStyle(TimerTheme.secondary)
             Button("Start") {
                 guard let configuration = try? draft.configuration() else { return }
@@ -93,7 +93,7 @@ struct WatchWorkoutView: View {
 
     private var total: String {
         guard let configuration = try? draft.configuration() else { return "—" }
-        return ClockText.compact(seconds: configuration.totalSeconds)
+        return ClockText.compact(seconds: configuration.totalSeconds ?? 0)
     }
 
     private func value(_ field: WorkoutField) -> String {

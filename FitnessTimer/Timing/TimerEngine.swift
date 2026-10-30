@@ -26,22 +26,24 @@ enum TimerCue: Equatable, Sendable {
 
 struct TimerSnapshot: Equatable, Sendable {
     let phase: TimerPhase
-    let remainingSeconds: Int
+    let remainingSeconds: Int?
     let round: Int
     let totalRounds: Int
-    let workoutRemainingSeconds: Int
+    let workoutRemainingSeconds: Int?
     let progress: Double
     let phaseIndex: Int
     let phaseElapsed: Duration
 
     var countdown: Int? {
-        guard phase != .ready, phase != .completed, remainingSeconds <= 3 else { return nil }
+        guard
+            phase != .ready, phase != .completed, let remainingSeconds,
+            (1 ... 3).contains(remainingSeconds) else { return nil }
         return remainingSeconds
     }
 
     static func ready(configuration: WorkoutConfiguration) -> Self {
         Self(
-            phase: .ready, remainingSeconds: configuration.workSeconds,
+            phase: .ready, remainingSeconds: configuration.mode == .rest ? nil : configuration.workSeconds,
             round: 1, totalRounds: configuration.rounds,
             workoutRemainingSeconds: configuration.totalSeconds, progress: 0,
             phaseIndex: -1, phaseElapsed: .zero)
@@ -50,6 +52,8 @@ struct TimerSnapshot: Equatable, Sendable {
 
 struct TimerEngine: Sendable {
     let configuration: WorkoutConfiguration
+
+    var restStartedAt: Duration?
 
     func snapshot(at elapsed: Duration) -> TimerSnapshot {
         let elapsed = max(.zero, elapsed)
@@ -60,8 +64,11 @@ struct TimerEngine: Sendable {
                 workoutRemainingSeconds: configuration.totalSeconds,
                 progress: seconds(elapsed) / 3, phaseIndex: -1, phaseElapsed: elapsed)
         }
+        if configuration.mode == .rest {
+            return restSnapshot(at: elapsed)
+        }
         let active = elapsed - .seconds(3)
-        if active >= .seconds(configuration.totalSeconds) {
+        if active >= .seconds(configuration.totalSeconds ?? 0) {
             return TimerSnapshot(
                 phase: .completed, remainingSeconds: 0,
                 round: configuration.rounds, totalRounds: configuration.rounds,
@@ -72,8 +79,10 @@ struct TimerEngine: Sendable {
     }
 
     func cue(from previous: Duration?, to elapsed: Duration) -> TimerCue? {
-        let current = snapshot(at: elapsed)
-        let previousSnapshot = previous.map { snapshot(at: $0) }
+        cue(from: previous.map { snapshot(at: $0) }, to: snapshot(at: elapsed))
+    }
+
+    func cue(from previousSnapshot: TimerSnapshot?, to current: TimerSnapshot) -> TimerCue? {
         if current.phase == .completed {
             return previousSnapshot?.phase == .completed ? nil : .completion
         }
@@ -84,6 +93,19 @@ struct TimerEngine: Sendable {
         guard let countdown = current.countdown else { return nil }
         let changedCountdown = previousSnapshot?.countdown != countdown
         return changedPhase || changedCountdown ? .countdown(countdown) : nil
+    }
+
+    private func restSnapshot(at elapsed: Duration) -> TimerSnapshot {
+        let restEnd = restStartedAt.map { $0 + .seconds(configuration.restSeconds) }
+        let isRest = restEnd.map { elapsed < $0 } ?? false
+        let start = isRest ? (restStartedAt ?? .seconds(3)) : (restEnd ?? .seconds(3))
+        let phaseElapsed = elapsed - start
+        let remaining = isRest ? configuration.restSeconds - Int(phaseElapsed.components.seconds) : nil
+        return TimerSnapshot(
+            phase: isRest ? .rest : .work, remainingSeconds: remaining,
+            round: 1, totalRounds: 1, workoutRemainingSeconds: nil,
+            progress: isRest ? seconds(phaseElapsed) / Double(configuration.restSeconds) : 0,
+            phaseIndex: isRest ? 1 : 0, phaseElapsed: phaseElapsed)
     }
 
     private func activeSnapshot(at active: Duration) -> TimerSnapshot {
@@ -101,7 +123,7 @@ struct TimerEngine: Sendable {
             phase: isRest ? .rest : .work,
             remainingSeconds: length - Int(phaseElapsed.components.seconds),
             round: roundIndex + 1, totalRounds: configuration.rounds,
-            workoutRemainingSeconds: configuration.totalSeconds - wholeSeconds,
+            workoutRemainingSeconds: (configuration.totalSeconds ?? 0) - wholeSeconds,
             progress: min(1, seconds(phaseElapsed) / Double(length)),
             phaseIndex: index, phaseElapsed: phaseElapsed)
     }

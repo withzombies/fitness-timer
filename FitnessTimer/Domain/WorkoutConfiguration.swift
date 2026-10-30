@@ -63,19 +63,23 @@ struct WorkoutConfiguration: Equatable, Sendable {
     let workSeconds: Int
     let restSeconds: Int
     let rounds: Int
-    let totalSeconds: Int
+    let totalSeconds: Int?
 
     init(mode: WorkoutMode, workSeconds: Int, restSeconds: Int = 0, rounds: Int = 1) throws {
-        guard workSeconds > 0, restSeconds >= 0, mode != .intervals || restSeconds > 0 else {
+        guard
+            mode == .rest || workSeconds > 0, restSeconds >= 0,
+            mode != .rest || restSeconds > 0, mode != .intervals || restSeconds > 0
+        else {
             throw ConfigurationError.invalidDuration
         }
         guard rounds > 0 else { throw ConfigurationError.invalidRounds }
         let effectiveRounds = mode.hasRounds ? rounds : 1
-        let effectiveRest = mode == .intervals ? restSeconds : 0
-        let work = workSeconds.multipliedReportingOverflow(by: effectiveRounds)
+        let effectiveRest = mode == .intervals || mode == .rest ? restSeconds : 0
+        let effectiveWork = mode == .rest ? 0 : workSeconds
+        let work = effectiveWork.multipliedReportingOverflow(by: effectiveRounds)
         let rest = effectiveRest.multipliedReportingOverflow(by: effectiveRounds - 1)
         let total = work.partialValue.addingReportingOverflow(rest.partialValue)
-        let cycle = workSeconds.addingReportingOverflow(effectiveRest)
+        let cycle = effectiveWork.addingReportingOverflow(effectiveRest)
         guard
             !work.overflow, !rest.overflow, !total.overflow, !cycle.overflow,
             total.partialValue <= Int.max - 3
@@ -83,13 +87,13 @@ struct WorkoutConfiguration: Equatable, Sendable {
             throw ConfigurationError.durationOverflow
         }
         self.mode = mode
-        self.workSeconds = workSeconds
+        self.workSeconds = effectiveWork
         self.restSeconds = effectiveRest
         self.rounds = effectiveRounds
-        totalSeconds = total.partialValue
+        totalSeconds = mode == .rest ? nil : total.partialValue
     }
 
-    private init(mode: WorkoutMode, work: Int, rest: Int, rounds: Int, total: Int) {
+    private init(mode: WorkoutMode, work: Int, rest: Int, rounds: Int, total: Int?) {
         self.mode = mode
         workSeconds = work
         restSeconds = rest
@@ -101,7 +105,7 @@ struct WorkoutConfiguration: Equatable, Sendable {
         switch mode {
         case .emom: Self(mode: mode, work: 60, rest: 0, rounds: 10, total: 600)
         case .amrap: Self(mode: mode, work: 600, rest: 0, rounds: 1, total: 600)
-        case .rest: Self(mode: mode, work: 120, rest: 0, rounds: 1, total: 120)
+        case .rest: Self(mode: mode, work: 0, rest: 90, rounds: 1, total: nil)
         case .intervals: Self(mode: mode, work: 30, rest: 30, rounds: 5, total: 270)
         }
     }

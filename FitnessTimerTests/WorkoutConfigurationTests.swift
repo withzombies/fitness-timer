@@ -8,7 +8,7 @@ struct WorkoutConfigurationTests {
         #expect(emom.rounds == 10)
         #expect(emom.totalSeconds == 600)
         #expect(WorkoutConfiguration.defaults(for: .amrap).totalSeconds == 600)
-        #expect(WorkoutConfiguration.defaults(for: .rest).totalSeconds == 120)
+        #expect(WorkoutConfiguration.defaults(for: .rest).totalSeconds == nil)
         #expect(WorkoutConfiguration.defaults(for: .intervals).totalSeconds == 270)
     }
 

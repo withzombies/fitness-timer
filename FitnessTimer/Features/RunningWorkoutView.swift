@@ -25,10 +25,6 @@ struct RunningWorkoutView: View {
         session.status == .paused ? "Paused" : snapshot.phase.title
     }
 
-    private var elapsed: Int {
-        max(0, configuration.totalSeconds - snapshot.workoutRemainingSeconds)
-    }
-
     var body: some View {
         Group {
             if isWide, mode != .rest {
@@ -95,7 +91,8 @@ struct RunningWorkoutView: View {
                     .foregroundStyle(ink.opacity(0.7))
                 Text(headerSubtitle)
                     .font(TimerTheme.body(24, strong: true))
-                    .accessibilityIdentifier(mode == .intervals ? "timer.round" : "timer.phase")
+                    .accessibilityIdentifier(
+                        mode == .rest ? "timer.header" : mode == .intervals ? "timer.round" : "timer.phase")
                     .accessibilityValue(phaseTitle)
             }
             Spacer(minLength: 0)
@@ -104,7 +101,7 @@ struct RunningWorkoutView: View {
     }
 
     private var headerCaption: String {
-        mode == .amrap ? "AMRAP · \(ClockText.compact(seconds: configuration.totalSeconds)) cap" : mode.title
+        mode == .amrap ? "AMRAP · \(ClockText.compact(seconds: configuration.totalSeconds ?? 0)) cap" : mode.title
     }
 
     private var headerSubtitle: String {
@@ -113,8 +110,10 @@ struct RunningWorkoutView: View {
         }
         switch mode {
         case .emom, .intervals: return "Round \(snapshot.round) of \(configuration.rounds)"
-        case .amrap: return "\(ClockText.compact(seconds: elapsed)) elapsed"
-        case .rest: return "Recover"
+        case .amrap:
+            let elapsed = max(0, (configuration.totalSeconds ?? 0) - (snapshot.workoutRemainingSeconds ?? 0))
+            return "\(ClockText.compact(seconds: elapsed)) elapsed"
+        case .rest: return phaseTitle
         }
     }
 
@@ -131,30 +130,38 @@ struct RunningWorkoutView: View {
     }
 
     private func controls(width: CGFloat) -> some View {
-        HStack(spacing: 12) {
-            Button(action: session.reset) {
-                Image(systemName: "arrow.counterclockwise").font(.title2.weight(.semibold))
+        VStack(spacing: 12) {
+            if mode == .rest, snapshot.phase == .work {
+                Button("START REST", action: session.startRest)
+                    .buttonStyle(WorkoutButtonStyle(fill: TimerTheme.orange))
+                    .disabled(session.status != .running)
+                    .accessibilityIdentifier("timer.startRest")
             }
-            .buttonStyle(WorkoutButtonStyle(ink: ink, outlined: true))
-            .frame(width: max(64, width * 0.28))
-            .accessibilityLabel("Reset")
-            .accessibilityIdentifier("timer.reset")
-            Button {
-                if session.status == .paused {
-                    session.resume()
-                } else {
-                    session.pause()
+            HStack(spacing: 12) {
+                Button(action: session.reset) {
+                    Image(systemName: "arrow.counterclockwise").font(.title2.weight(.semibold))
                 }
-            } label: {
-                Label(session.status == .paused ? "RESUME" : "PAUSE",
-                      systemImage: session.status == .paused ? "play.fill" : "pause.fill")
-                    .tracking(2)
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.6)
+                .buttonStyle(WorkoutButtonStyle(ink: ink, outlined: true))
+                .frame(width: max(64, width * 0.28))
+                .accessibilityLabel("Reset")
+                .accessibilityIdentifier("timer.reset")
+                Button {
+                    if session.status == .paused {
+                        session.resume()
+                    } else {
+                        session.pause()
+                    }
+                } label: {
+                    Label(session.status == .paused ? "RESUME" : "PAUSE",
+                          systemImage: session.status == .paused ? "play.fill" : "pause.fill")
+                        .tracking(2)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.6)
+                }
+                .buttonStyle(WorkoutButtonStyle(fill: ink,
+                                                ink: mode == .intervals ? TimerTheme.chalk : TimerTheme.background))
+                .accessibilityIdentifier(session.status == .paused ? "timer.resume" : "timer.pause")
             }
-            .buttonStyle(WorkoutButtonStyle(fill: ink,
-                                            ink: mode == .intervals ? TimerTheme.chalk : TimerTheme.background))
-            .accessibilityIdentifier(session.status == .paused ? "timer.resume" : "timer.pause")
         }
     }
 
@@ -252,7 +259,7 @@ struct RunningWorkoutView: View {
         if round < snapshot.round {
             return "Done"
         }
-        let seconds = round == snapshot.round ? snapshot.remainingSeconds : configuration.workSeconds
+        let seconds = round == snapshot.round ? (snapshot.remainingSeconds ?? 0) : configuration.workSeconds
         return ClockText.compact(seconds: seconds)
     }
 

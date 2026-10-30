@@ -29,7 +29,7 @@ struct WorkoutPresentationTests {
     @Test(arguments: ["", "abc", "3.5", "0", "-1", "999999999999999999999999999999"])
     func invalidTextCannotReusePreviousDuration(text: String) {
         var draft = WorkoutDraft(mode: .rest)
-        draft.workSecondsText = text
+        draft.restSecondsText = text
         #expect(draft.validationMessage != nil)
         #expect(throws: ConfigurationError.self) { try draft.configuration() }
     }

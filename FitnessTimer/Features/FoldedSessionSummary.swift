@@ -26,10 +26,16 @@ struct FoldedSessionSummary: View {
                     } else if mode.hasRounds {
                         LabeledContent("Round", value: "\(session.snapshot.round) of \(configuration.rounds)")
                     }
-                    LabeledContent("Remaining",
-                                   value: ClockText.compact(seconds: session.snapshot.workoutRemainingSeconds))
+                    if mode != .rest {
+                        LabeledContent("Remaining",
+                                       value: ClockText.compact(seconds: session.snapshot.workoutRemainingSeconds ?? 0))
+                    }
                 }
-                LabeledContent("Workout time", value: ClockText.compact(seconds: configuration.totalSeconds))
+                if mode == .rest {
+                    LabeledContent("Rest duration", value: ClockText.compact(seconds: configuration.restSeconds))
+                } else {
+                    LabeledContent("Workout time", value: ClockText.compact(seconds: configuration.totalSeconds ?? 0))
+                }
             }
             .padding(24)
             .frame(maxWidth: .infinity, alignment: .leading)
