@@ -49,6 +49,8 @@ The final watch redesign passes Scripts/verify.sh on iPad mini and Apple Watch S
 
 The earlier Aquilon development-signed local archive is at .build/Archives/FitnessTimer.xcarchive. An App Store submission or export is separate from a successful archive; this verification workflow performs no distribution.
 
+App icons, the accent color and the dark launch screen live in the asset catalogs, and the App Store screenshots plus listing copy are committed under `Marketing/AppStore/` (see its README). The `FitnessTimerStore` and `FitnessTimerWatchStore` schemes exist only for `Scripts/store_screenshots.sh`; no Cloud workflow uses them. Uploading the assets to App Store Connect is a manual step that must be verified separately.
+
 ## Local equivalent
 
 Install iOS and watchOS simulator runtimes in Xcode Settings → Components, then run:

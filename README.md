@@ -28,7 +28,7 @@ SIMULATOR_NAME='iPad mini (A17 Pro)' Scripts/verify.sh
 
 Verification regenerates the project, checks formatting and strict lint, runs portable unit tests, builds Debug and Release, and runs iOS and watchOS Swift Testing and XCTest UI tests. Build products live in ignored `.build/`. Set `SIMULATOR_ID` and `WATCH_SIMULATOR_ID` to select exact simulators; otherwise the script selects the newest available runtime for `SIMULATOR_NAME`. To format intentional changes, run `swiftformat .`; never edit the generated Xcode project.
 
-Test result bundles, including screenshots of all running modes, are preserved under `.build/Results/`. Run device destinations separately to avoid Xcode's result-finalization issues with a combined simulator matrix.
+Test result bundles, including screenshots of all running modes, are preserved under `.build/Results/`. App Store screenshots and icons are generated separately; see `Marketing/AppStore/README.md`. Run device destinations separately to avoid Xcode's result-finalization issues with a combined simulator matrix.
 
 `swift test -Xswiftc -warnings-as-errors` also runs the domain/session tests directly on macOS. The portable harness compiles the same sources and resources; it adds no runtime dependency to the app. Python 3 bounds simulator startup and test execution during verification (180 seconds by default; override `XCODE_TEST_TIMEOUT_SECONDS`). A timeout fails verification rather than skipping tests.
 
