@@ -1,0 +1,68 @@
+name: FitnessTimer
+options:
+  minimumXcodeGenVersion: 2.46.0
+  deploymentTarget:
+    iOS: '26.0'
+settings:
+  base:
+    SWIFT_VERSION: '6.0'
+    SWIFT_STRICT_CONCURRENCY: complete
+    SWIFT_TREAT_WARNINGS_AS_ERRORS: YES
+    GCC_TREAT_WARNINGS_AS_ERRORS: YES
+    TARGETED_DEVICE_FAMILY: '1,2'
+    CODE_SIGN_STYLE: Automatic
+    GENERATE_INFOPLIST_FILE: YES
+    # No App Intents are defined; omit their optional metadata extraction task.
+    LM_SKIP_METADATA_EXTRACTION: YES
+targets:
+  FitnessTimer:
+    type: application
+    platform: iOS
+    info:
+      path: .build/Generated/FitnessTimer-Info.plist
+      properties:
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+          UISceneConfigurations: {}
+        UIAppFonts:
+          - Barlow-Regular.ttf
+          - Barlow-SemiBold.ttf
+          - BarlowCondensed-SemiBold.ttf
+          - BarlowCondensed-Bold.ttf
+    sources:
+      - path: FitnessTimer
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.FitnessTimer
+        INFOPLIST_KEY_CFBundleDisplayName: Fitness Timer
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad: UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight
+  FitnessTimerTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [FitnessTimerTests]
+    dependencies:
+      - target: FitnessTimer
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.FitnessTimerTests
+  FitnessTimerUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [FitnessTimerUITests]
+    dependencies:
+      - target: FitnessTimer
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.FitnessTimerUITests
+schemes:
+  FitnessTimer:
+    build:
+      targets:
+        FitnessTimer: all
+    test:
+      gatherCoverageData: true
+      targets:
+        - FitnessTimerTests
+        - FitnessTimerUITests

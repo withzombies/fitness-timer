@@ -1,0 +1,174 @@
+import Foundation
+import Observation
+
+enum SessionStatus: Sendable {
+    case ready
+    case running
+    case paused
+    case completed
+}
+
+@MainActor
+@Observable
+final class TimerSession {
+    private(set) var configuration = WorkoutConfiguration.defaults(for: .emom)
+    private(set) var snapshot = TimerSnapshot.ready(configuration: .defaults(for: .emom))
+    private(set) var status = SessionStatus.ready
+    private(set) var countedRounds = 0
+    private(set) var audioError: String?
+    var isSoundEnabled = true {
+        didSet {
+            if !isSoundEnabled {
+                cues.stop()
+            }
+        }
+    }
+
+    @ObservationIgnored private let clock: any TimerClock
+    @ObservationIgnored private let cues: any CuePlaying
+    @ObservationIgnored private let screen: any ScreenAwakeControlling
+    @ObservationIgnored private var updateTask: Task<Void, Never>?
+    private var isForeground = true
+    private var anchor: Duration?
+    private var accumulated: Duration = .zero
+    private var previousElapsed: Duration?
+
+    var isLocked: Bool {
+        status == .running || status == .paused
+    }
+
+    init(clock: any TimerClock, cues: any CuePlaying, screen: any ScreenAwakeControlling) {
+        self.clock = clock
+        self.cues = cues
+        self.screen = screen
+    }
+
+    func start(_ configuration: WorkoutConfiguration) {
+        guard !isLocked else { return }
+        cancelUpdates()
+        self.configuration = configuration
+        accumulated = .zero
+        previousElapsed = nil
+        countedRounds = 0
+        audioError = nil
+        anchor = clock.now
+        status = .running
+        reconcile(emitCues: isForeground)
+        beginUpdates()
+    }
+
+    func pause() {
+        guard status == .running else { return }
+        reconcile(emitCues: isForeground)
+        guard status == .running else { return }
+        accumulated = elapsed
+        anchor = nil
+        status = .paused
+        cancelUpdates()
+        updateScreenAwake()
+    }
+
+    func resume() {
+        guard status == .paused else { return }
+        anchor = clock.now
+        status = .running
+        updateScreenAwake()
+        beginUpdates()
+    }
+
+    func reset() {
+        cancelUpdates()
+        status = .ready
+        anchor = nil
+        accumulated = .zero
+        previousElapsed = nil
+        countedRounds = 0
+        audioError = nil
+        snapshot = .ready(configuration: configuration)
+        updateScreenAwake()
+    }
+
+    func refresh() {
+        guard status == .running, isForeground else { return }
+        reconcile(emitCues: true)
+    }
+
+    func setForeground(_ foreground: Bool) {
+        isForeground = foreground
+        cancelUpdates()
+        if foreground, status == .running {
+            reconcile(emitCues: false)
+            beginUpdates()
+        }
+        updateScreenAwake()
+    }
+
+    func addRound() {
+        guard
+            configuration.mode == .amrap, isLocked, snapshot.phase != .preparing,
+            countedRounds < Int.max else { return }
+        countedRounds += 1
+    }
+
+    func removeRound() {
+        guard configuration.mode == .amrap, isLocked else { return }
+        countedRounds = max(0, countedRounds - 1)
+    }
+
+    func stopAudio() {
+        cues.stop()
+    }
+
+    private var elapsed: Duration {
+        accumulated + (anchor.map { max(.zero, clock.now - $0) } ?? .zero)
+    }
+
+    private func reconcile(emitCues: Bool) {
+        let currentElapsed = elapsed
+        let engine = TimerEngine(configuration: configuration)
+        let cue = engine.cue(from: previousElapsed, to: currentElapsed)
+        snapshot = engine.snapshot(at: currentElapsed)
+        previousElapsed = currentElapsed
+        if emitCues, isSoundEnabled, let cue {
+            do {
+                try cues.play(cue)
+                audioError = nil
+            } catch {
+                audioError = "Sound unavailable. The visual timer is still running."
+            }
+        }
+        if snapshot.phase == .completed {
+            status = .completed
+            anchor = nil
+            updateTask?.cancel()
+            updateTask = nil
+        }
+        updateScreenAwake()
+    }
+
+    private func beginUpdates() {
+        guard status == .running, isForeground else { return }
+        let clock = clock
+        updateTask = Task { [weak self] in
+            while !Task.isCancelled {
+                do {
+                    try await clock.waitForNextUpdate()
+                } catch {
+                    return
+                }
+                guard !Task.isCancelled, let self else { return }
+                refresh()
+            }
+        }
+    }
+
+    private func cancelUpdates() {
+        updateTask?.cancel()
+        updateTask = nil
+        cues.stop()
+    }
+
+    private func updateScreenAwake() {
+        screen.setKeepAwake(isForeground && status == .running)
+    }
+}

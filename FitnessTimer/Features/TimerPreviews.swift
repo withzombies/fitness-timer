@@ -1,0 +1,140 @@
+#if DEBUG
+import SwiftUI
+
+/// Canvas fixtures use the real engine/session and silent, side-effect-free adapters.
+@MainActor
+private struct TimerPreviewScene: View {
+    @State private var session: TimerSession
+    private let mode: WorkoutMode
+
+    init(mode: WorkoutMode = .emom, elapsed: Duration? = nil, paused: Bool = false, rounds: Int = 0) {
+        self.mode = mode
+        let clock = PreviewClock()
+        let services = PreviewServices()
+        let session = TimerSession(clock: clock, cues: services, screen: services)
+        if let elapsed {
+            session.start(.defaults(for: mode))
+            clock.advance(by: elapsed)
+            session.refresh()
+            for _ in 0 ..< rounds {
+                session.addRound()
+            }
+            if paused {
+                session.pause()
+            }
+        }
+        _session = State(initialValue: session)
+    }
+
+    var body: some View {
+        TimerRootView(session: session, initialMode: mode)
+    }
+}
+
+@MainActor
+private final class PreviewClock: TimerClock {
+    private let clock = ContinuousClock()
+    private let origin = ContinuousClock.now
+    private var offset = Duration.zero
+
+    var now: Duration {
+        offset + origin.duration(to: clock.now)
+    }
+
+    func advance(by duration: Duration) {
+        offset += duration
+    }
+
+    func waitForNextUpdate() async throws {
+        try await clock.sleep(for: .milliseconds(50))
+    }
+}
+
+@MainActor
+private final class PreviewServices: CuePlaying, ScreenAwakeControlling {
+    func play(_: TimerCue) {}
+    func stop() {}
+    func setKeepAwake(_: Bool) {}
+}
+
+#Preview("Setup") {
+    TimerPreviewScene()
+}
+
+#Preview("Three-second lead-in") {
+    TimerPreviewScene(elapsed: .zero)
+}
+
+#Preview("EMOM running") {
+    TimerPreviewScene(elapsed: .seconds(201))
+}
+
+#Preview("EMOM · next round countdown") {
+    TimerDisplay(snapshot: TimerEngine(configuration: .defaults(for: .emom)).snapshot(at: .seconds(60)),
+                 configuration: .defaults(for: .emom), status: .running, width: 340)
+        .padding(24)
+        .background(TimerTheme.background)
+}
+
+#Preview("Intervals · rest starts in 3") {
+    TimerDisplay(snapshot: TimerEngine(configuration: .defaults(for: .intervals)).snapshot(at: .seconds(30)),
+                 configuration: .defaults(for: .intervals), status: .running, width: 340)
+        .padding(24)
+        .background(TimerTheme.orange)
+}
+
+#Preview("Intervals · work starts in 3") {
+    TimerDisplay(snapshot: TimerEngine(configuration: .defaults(for: .intervals)).snapshot(at: .seconds(60)),
+                 configuration: .defaults(for: .intervals), status: .running, width: 340)
+        .padding(24)
+        .background(TimerTheme.blue)
+}
+
+#Preview("AMRAP rounds") {
+    TimerPreviewScene(mode: .amrap, elapsed: .seconds(159), rounds: 3)
+}
+
+#Preview("Rest countdown") {
+    TimerPreviewScene(mode: .rest, elapsed: .seconds(29))
+}
+
+#Preview("Intervals · work") {
+    TimerPreviewScene(mode: .intervals, elapsed: .seconds(135))
+}
+
+#Preview("Intervals · recovery") {
+    TimerPreviewScene(mode: .intervals, elapsed: .seconds(156))
+}
+
+#Preview("Paused") {
+    TimerPreviewScene(elapsed: .seconds(201), paused: true)
+}
+
+#Preview("Complete") {
+    TimerPreviewScene(elapsed: .seconds(603))
+}
+
+#Preview("iPad landscape window", traits: .fixedLayout(width: 1194, height: 834)) {
+    TimerPreviewScene(elapsed: .seconds(420))
+}
+
+#Preview("Duo wide window · AMRAP", traits: .fixedLayout(width: 848, height: 736)) {
+    TimerPreviewScene(mode: .amrap, elapsed: .seconds(343), rounds: 6)
+}
+
+#Preview("Small phone window", traits: .fixedLayout(width: 320, height: 568)) {
+    TimerPreviewScene()
+}
+
+#Preview("Phone landscape window", traits: .fixedLayout(width: 844, height: 390)) {
+    TimerPreviewScene(elapsed: .seconds(201))
+}
+
+#Preview("iPad portrait window", traits: .fixedLayout(width: 834, height: 1194)) {
+    TimerPreviewScene(mode: .amrap, elapsed: .seconds(159), rounds: 3)
+}
+
+#Preview("Accessibility text") {
+    TimerPreviewScene().environment(\.dynamicTypeSize, .accessibility3)
+}
+#endif

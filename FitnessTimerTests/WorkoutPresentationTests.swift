@@ -1,0 +1,67 @@
+@testable import FitnessTimer
+import Testing
+
+struct WorkoutPresentationTests {
+    @Test(arguments: WorkoutMode.allCases)
+    func editableDraftStartsWithModeDefaults(mode: WorkoutMode) throws {
+        let draft = WorkoutDraft(mode: mode)
+        #expect(try draft.configuration() == .defaults(for: mode))
+    }
+
+    @Test func invalidDraftExplainsWhyItCannotStart() {
+        var draft = WorkoutDraft(mode: .intervals)
+        draft.restSecondsText = "0"
+        #expect(draft.validationMessage != nil)
+        #expect(throws: ConfigurationError.self) { try draft.configuration() }
+        draft.restSecondsText = "10"
+        #expect(draft.validationMessage == nil)
+    }
+
+    @Test func clockTextHandlesSecondsMinutesAndHours() {
+        #expect(ClockText.format(seconds: -1) == "00:00")
+        #expect(ClockText.format(seconds: 59) == "00:59")
+        #expect(ClockText.format(seconds: 60) == "01:00")
+        #expect(ClockText.format(seconds: 3599) == "59:59")
+        #expect(ClockText.format(seconds: 3600) == "1:00:00")
+        #expect(ClockText.format(seconds: 86399) == "23:59:59")
+    }
+
+    @Test(arguments: ["", "abc", "3.5", "0", "-1", "999999999999999999999999999999"])
+    func invalidTextCannotReusePreviousDuration(text: String) {
+        var draft = WorkoutDraft(mode: .rest)
+        draft.workSecondsText = text
+        #expect(draft.validationMessage != nil)
+        #expect(throws: ConfigurationError.self) { try draft.configuration() }
+    }
+
+    @Test func stepperUsesModeSpecificStepsAndBounds() {
+        var draft = WorkoutDraft(mode: .emom)
+        draft.adjust(.work, direction: 1)
+        #expect(draft.workSecondsText == "75")
+        draft.workSecondsText = "15"
+        draft.adjust(.work, direction: -1)
+        #expect(draft.workSecondsText == "15")
+        draft.roundsText = "99"
+        draft.adjust(.rounds, direction: 1)
+        #expect(draft.roundsText == "99")
+        var intervals = WorkoutDraft(mode: .intervals)
+        intervals.adjust(.rest, direction: -1)
+        #expect(intervals.restSecondsText == "25")
+    }
+
+    @Test func summariesAndCompactClockMatchDesign() {
+        #expect(WorkoutDraft(mode: .emom).summary == "10 × 1:00")
+        #expect(WorkoutDraft(mode: .amrap).summary == "10:00")
+        #expect(WorkoutDraft(mode: .intervals).summary == "0:30 / 0:30")
+        #expect(ClockText.compact(seconds: 42) == "0:42")
+        #expect(ClockText.compact(seconds: 3600) == "1:00:00")
+    }
+
+    @Test func editorEnforcesStepperBounds() {
+        var draft = WorkoutDraft(mode: .amrap)
+        draft.workSecondsText = "59"
+        #expect(draft.validationMessage != nil)
+        draft.workSecondsText = "3600"
+        #expect(draft.validationMessage == nil)
+    }
+}

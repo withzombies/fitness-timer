@@ -1,0 +1,7 @@
+--swiftversion 6.0
+--indent 4
+--self remove
+--ifdef no-indent
+--wrapconditions before-first
+--closingparen same-line
+--exclude .build,DerivedData,*.xcodeproj

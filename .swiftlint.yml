@@ -1,0 +1,5 @@
+included:
+  - FitnessTimer
+  - FitnessTimerTests
+  - FitnessTimerUITests
+reporter: xcode

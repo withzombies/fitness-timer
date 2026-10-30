@@ -1,0 +1,49 @@
+@testable import FitnessTimer
+import Testing
+
+struct TimerReadoutTests {
+    @Test(arguments: [3, 2, 1])
+    func emomShowsAndBeepsEachSecondBeforeNextRound(seconds: Int) throws {
+        let configuration = try WorkoutConfiguration(mode: .emom, workSeconds: 60, rounds: 2)
+        let engine = TimerEngine(configuration: configuration)
+        let elapsed = Duration.seconds(63 - seconds)
+        let readout = TimerReadout(snapshot: engine.snapshot(at: elapsed),
+                                   configuration: configuration, status: .running)
+        #expect(readout.time == String(seconds))
+        #expect(readout.countdownPrompt == "Next round in")
+        #expect(engine.cue(from: elapsed - .seconds(1), to: elapsed) == .countdown(seconds))
+        #expect(engine.snapshot(at: .seconds(63)).round == 2)
+        #expect(engine.cue(from: .seconds(62), to: .seconds(63)) == .transition)
+    }
+
+    @Test(arguments: [8, 13])
+    func workAndRestBothHaveAudibleLeadIns(boundary: Int) throws {
+        let configuration = try WorkoutConfiguration(mode: .intervals, workSeconds: 5, restSeconds: 5, rounds: 2)
+        let engine = TimerEngine(configuration: configuration)
+        for seconds in [3, 2, 1] {
+            let elapsed = Duration.seconds(boundary - seconds)
+            let readout = TimerReadout(snapshot: engine.snapshot(at: elapsed),
+                                       configuration: configuration, status: .running)
+            #expect(readout.time == String(seconds))
+            #expect(readout.countdownPrompt == (boundary == 8 ? "Rest starts in" : "Work starts in"))
+            #expect(engine.cue(from: elapsed - .seconds(1), to: elapsed) == .countdown(seconds))
+        }
+        #expect(engine.cue(from: .seconds(boundary - 1), to: .seconds(boundary)) == .transition)
+    }
+
+    @Test func pausedWarningDoesNotAnnounceANewInterval() {
+        let configuration = WorkoutConfiguration.defaults(for: .emom)
+        let snapshot = TimerEngine(configuration: configuration).snapshot(at: .seconds(60))
+        let readout = TimerReadout(snapshot: snapshot, configuration: configuration, status: .paused)
+        #expect(readout.time == "0:03")
+        #expect(readout.countdownPrompt == nil)
+    }
+
+    @Test func lastIntervalAnnouncesCompletionInsteadOfAnotherRound() throws {
+        let configuration = try WorkoutConfiguration(mode: .intervals, workSeconds: 5, restSeconds: 5, rounds: 2)
+        let snapshot = TimerEngine(configuration: configuration).snapshot(at: .seconds(15))
+        let readout = TimerReadout(snapshot: snapshot, configuration: configuration, status: .running)
+        #expect(readout.time == "3")
+        #expect(readout.countdownPrompt == "Finishing in")
+    }
+}
