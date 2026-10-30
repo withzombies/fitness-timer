@@ -108,12 +108,16 @@ def shot_id(file_name: str) -> Optional[str]:
 
 
 def select_captures(manifest: Sequence[dict]) -> Dict[str, str]:
-    """Map capture ids to exported file names; the newest attachment wins when a test ran twice."""
+    """Map capture ids to exported file names; the newest attachment wins when a test ran twice.
+
+    xcresulttool exports files under opaque names and keeps the attachment's own name in
+    `suggestedHumanReadableName`, so the id is read from that first.
+    """
     chosen: Dict[str, Tuple[float, str]] = {}
     for entry in manifest:
         for attachment in entry.get("attachments", []):
             name = attachment.get("exportedFileName", "")
-            capture = shot_id(name)
+            capture = shot_id(attachment.get("suggestedHumanReadableName") or name) or shot_id(name)
             if capture is None:
                 continue
             stamp = float(attachment.get("timestamp", 0))
@@ -266,15 +270,19 @@ def compose(raw: Path, out: Path, chrome: str, repo: Path) -> None:
     missing = sorted(set(CAPTURE_SIZES) - set(images))
     if missing:
         raise SystemExit(f"captures missing from {raw}: {', '.join(missing)}")
-    for capture, path in images.items():
-        actual = png_size(path.read_bytes())
-        if actual != CAPTURE_SIZES[capture]:
-            raise SystemExit(f"{path.name} is {actual[0]}x{actual[1]}; expected {CAPTURE_SIZES[capture]} for {capture}")
     work = repo / ".build" / "store"
-    html_dir, render_dir, profile = work / "html", work / "render", work / "chrome-profile"
-    for folder in (html_dir, render_dir, profile):
+    captures_dir, html_dir, render_dir, profile = work / "captures", work / "html", work / "render", work / "chrome-profile"
+    for folder in (captures_dir, html_dir, render_dir, profile):
         shutil.rmtree(folder, ignore_errors=True)
         folder.mkdir(parents=True)
+    for capture, path in list(images.items()):
+        # Landscape iPad captures store portrait pixels plus an orientation tag; bake it into the pixels.
+        upright = captures_dir / f"{capture}.png"
+        subprocess.run(["magick", str(path), "-auto-orient", "-strip", str(upright)], check=True)
+        images[capture] = upright
+        actual = png_size(upright.read_bytes())
+        if actual != CAPTURE_SIZES[capture]:
+            raise SystemExit(f"{path.name} is {actual[0]}x{actual[1]}; expected {CAPTURE_SIZES[capture]} for {capture}")
     for key, shot in SHOTS.items():
         html = html_dir / f"{key}.html"
         html.write_text(render_html(key, {name: str(images[name]) for name in shot.captures}, repo))

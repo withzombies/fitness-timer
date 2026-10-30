@@ -230,11 +230,4 @@ final class WatchWorkoutTests: XCTestCase {
         }
         XCTAssertTrue(app.buttons["timer.reset"].isHittable)
     }
-
-    @MainActor private func capture(_ app: XCUIApplication, name: String) {
-        let attachment = XCTAttachment(screenshot: app.screenshot())
-        attachment.name = name
-        attachment.lifetime = .keepAlways
-        add(attachment)
-    }
 }

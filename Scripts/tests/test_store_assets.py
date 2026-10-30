@@ -27,16 +27,15 @@ class AttachmentSelectionTests(unittest.TestCase):
             {
                 "testIdentifier": "StoreScreenshotTests/testEmom()",
                 "attachments": [
-                    {"exportedFileName": "store-emom_0_A.png", "timestamp": 10.0},
-                    {"exportedFileName": "store-emom_1_B.png", "timestamp": 20.0},
-                    {"exportedFileName": "emom-running_0_C.png", "timestamp": 30.0},
+                    {"exportedFileName": "A.png", "suggestedHumanReadableName": "store-emom_0_A.png", "timestamp": 10.0},
+                    {"exportedFileName": "B.png", "suggestedHumanReadableName": "store-emom_1_B.png", "timestamp": 20.0},
+                    {"exportedFileName": "C.png", "suggestedHumanReadableName": "emom-running_0_C.png", "timestamp": 30.0},
                 ],
             },
             {"testIdentifier": "StoreScreenshotTests/testModes()",
              "attachments": [{"exportedFileName": "store-modes_0_D.png", "timestamp": 5.0}]},
         ]
-        self.assertEqual(store_assets.select_captures(manifest),
-                         {"emom": "store-emom_1_B.png", "modes": "store-modes_0_D.png"})
+        self.assertEqual(store_assets.select_captures(manifest), {"emom": "B.png", "modes": "store-modes_0_D.png"})
 
 
 class GeometryTests(unittest.TestCase):
