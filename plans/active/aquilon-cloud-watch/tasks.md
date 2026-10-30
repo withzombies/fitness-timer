@@ -29,3 +29,4 @@
 - [x] Pass full iOS/watch Debug/Release builds, formatting/lint, 36 unit tests on each platform, six iOS UI tests and three watch UI tests.
 - [x] Produce and verify an Aquilon-signed iOS archive with the embedded watch app after the user signed into Xcode.
 - [x] Document exact Cloud test/archive actions, onboarding and remaining hardware/distribution checks.
+- [x] Commit and push the verified implementation to origin/main (`1d11355`); request one-time Cloud onboarding and the first build link.
