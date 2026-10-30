@@ -50,42 +50,60 @@ struct WatchRunningView: View {
 
     private var timer: some View {
         GeometryReader { geometry in
-            ScrollView {
-                VStack(spacing: 4) {
-                    Text(phase.uppercased()).font(TimerTheme.body(12, strong: true))
-                        .accessibilityIdentifier("timer.phase").accessibilityValue(phase)
-                    let readout = TimerReadout(snapshot: snapshot, configuration: session.configuration,
-                                               status: session.status)
-                    if let prompt = readout.countdownPrompt {
-                        Text(prompt).font(TimerTheme.body(12, strong: true))
-                            .accessibilityIdentifier("timer.countdown")
-                    }
-                    Text(snapshot.phase == .preparing ? String(snapshot.remainingSeconds ?? 0) : readout.time)
-                        .font(TimerTheme.digits(
-                            min(80, geometry.size.width * 0.42, geometry.size.height * 0.48), bold: true))
-                        .lineLimit(1).minimumScaleFactor(0.5)
-                        .opacity(session.status == .paused ? 0.5 : 1)
-                        .accessibilityLabel(mode == .rest && snapshot.phase == .work
-                            ? "Work elapsed" : "Time remaining")
-                        .accessibilityIdentifier("timer.remaining")
-                        .accessibilityValue(snapshot.phase == .preparing
-                            ? String(snapshot.remainingSeconds ?? 0) : readout.time)
-                        .accessibilityAddTraits(.updatesFrequently)
-                    if mode.hasRounds {
-                        Text("Round \(snapshot.round) / \(session.configuration.rounds)")
-                            .font(TimerTheme.body(12, strong: true))
-                    }
-                    if !(mode == .rest && snapshot.phase == .work) {
-                        ProgressView(value: snapshot.progress)
-                            .tint(colored ? ink : TimerTheme.orange)
-                            .accessibilityLabel("Interval progress")
-                    }
-                }
-                .frame(maxWidth: .infinity, minHeight: geometry.size.height)
+            ViewThatFits(in: .vertical) {
+                readout(size: geometry.size)
+                ScrollView { readout(size: geometry.size) }
             }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
         .scenePadding(.horizontal)
-        .accessibilityIdentifier("page.timer")
+    }
+
+    private func readout(size: CGSize) -> some View {
+        let readout = TimerReadout(snapshot: snapshot, configuration: session.configuration, status: session.status)
+        let preparing = snapshot.phase == .preparing
+        let time = preparing ? String(snapshot.remainingSeconds ?? 0) : readout.time
+        return VStack(spacing: 3) {
+            Text(phase.uppercased()).font(TimerTheme.body(12, strong: true))
+                .accessibilityIdentifier("timer.phase").accessibilityValue(phase)
+            Text(time)
+                .font(TimerTheme.digits(min(80, size.width * 0.42,
+                                            size.height * (preparing ? 0.6 : 0.32)), bold: true))
+                .lineLimit(1).minimumScaleFactor(0.5)
+                .foregroundStyle(preparing ? TimerTheme.orange : mode == .rest ? TimerTheme.blue : ink)
+                .opacity(session.status == .paused ? 0.5 : 1)
+                .accessibilityLabel(mode == .rest && snapshot.phase == .work
+                    ? "Work elapsed" : "Time remaining")
+                .accessibilityIdentifier("timer.remaining")
+                .accessibilityValue(time)
+                .accessibilityAddTraits(.updatesFrequently)
+            if let prompt = readout.countdownPrompt {
+                Text(prompt).font(TimerTheme.body(12, strong: true))
+                    .accessibilityIdentifier("timer.countdown")
+            } else if mode.hasRounds, !preparing {
+                Text("Round \(snapshot.round) / \(session.configuration.rounds)")
+                    .font(TimerTheme.body(12, strong: true))
+            }
+            if !preparing, !(mode == .rest && snapshot.phase == .work) {
+                progress
+            }
+        }
+        .frame(maxWidth: .infinity)
+    }
+
+    private var progress: some View {
+        GeometryReader { track in
+            ZStack(alignment: .leading) {
+                Capsule().fill(ink.opacity(0.15))
+                Capsule().fill(colored ? ink : TimerTheme.orange)
+                    .frame(width: track.size.width * snapshot.progress)
+            }
+        }
+        .frame(height: 4)
+        .accessibilityElement()
+        .accessibilityIdentifier("timer.progress")
+        .accessibilityLabel("Interval progress")
+        .accessibilityValue(snapshot.progress.formatted(.percent.precision(.fractionLength(0))))
     }
 
     private var actions: some View {

@@ -5,7 +5,7 @@ final class WatchWorkoutTests: XCTestCase {
         let app = XCUIApplication()
         app.launch()
         capture(app, name: "watch-selection")
-        app.buttons["mode.amrap"].tap()
+        app.buttons["mode.emom"].tap()
         capture(app, name: "watch-setup")
         app.buttons["timer.start"].tap()
         expectation(for: NSPredicate(format: "value == %@", "Work"),
@@ -13,6 +13,9 @@ final class WatchWorkoutTests: XCTestCase {
         waitForExpectations(timeout: 8)
         XCTAssertLessThanOrEqual(app.staticTexts["timer.remaining"].frame.maxY,
                                  app.buttons["timer.pause"].frame.minY)
+        let progress = app.descendants(matching: .any).matching(identifier: "timer.progress").firstMatch
+        XCTAssertGreaterThan(progress.frame.height, 0)
+        XCTAssertLessThanOrEqual(progress.frame.maxY, app.buttons["timer.pause"].frame.minY)
         capture(app, name: "watch-timer-layout")
     }
 
@@ -24,10 +27,10 @@ final class WatchWorkoutTests: XCTestCase {
         app.buttons["edit.work"].tap()
         XCTAssertTrue(app.buttons["work.increase"].waitForExistence(timeout: 3))
         for expected in ["0:35", "0:40", "0:45"] {
-            app.buttons["work.increase"].tap()
+            app.buttons["work.increase"].coordinate(withNormalizedOffset: CGVector(dx: 0.15, dy: 0.5)).tap()
             XCTAssertEqual(app.staticTexts["setup.work"].label, expected)
         }
-        app.buttons["work.decrease"].tap()
+        app.buttons["work.decrease"].coordinate(withNormalizedOffset: CGVector(dx: 0.85, dy: 0.5)).tap()
         XCTAssertEqual(app.staticTexts["setup.work"].label, "0:40")
         XCTAssertGreaterThanOrEqual(app.buttons["work.increase"].frame.height, 44)
         app.buttons["setup.done"].tap()
