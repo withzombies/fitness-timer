@@ -30,3 +30,34 @@ protocol CuePlaying {
 protocol ScreenAwakeControlling {
     func setKeepAwake(_ enabled: Bool)
 }
+
+/// Holds a running workout at one designed moment so App Store screenshots show exact digits.
+/// `now` stays at zero until the first update tick, then jumps to `elapsed` and never moves again.
+@MainActor
+final class FrozenTimerClock: TimerClock {
+    static let launchArgument = "-storeScreenshotElapsedSeconds"
+
+    private let target: Duration
+    private var ticked = false
+
+    init(elapsed: Duration) {
+        target = elapsed
+    }
+
+    static func fromArguments(_ arguments: [String]) -> FrozenTimerClock? {
+        guard
+            let index = arguments.firstIndex(of: launchArgument),
+            arguments.indices.contains(index + 1),
+            let seconds = Int(arguments[index + 1]), seconds >= 0 else { return nil }
+        return FrozenTimerClock(elapsed: .seconds(seconds))
+    }
+
+    var now: Duration {
+        ticked ? target : .zero
+    }
+
+    func waitForNextUpdate() async throws {
+        try await ContinuousClock().sleep(for: .milliseconds(50))
+        ticked = true
+    }
+}
