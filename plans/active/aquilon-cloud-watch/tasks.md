@@ -2,11 +2,11 @@
 
 ## Now
 
-- [ ] Verify required remote iOS/watch tests and archive on the redesigned watch commit.
+- None. Required remote tests and archive passed on a7ca65c; see watch-ui-redesign/context.md.
 
 ## Next
 
-- Record the cloud build URL/results and archive this task once remote validation passes.
+- None. Cloud proof is recorded; keep documents in place rather than archiving.
 
 ## Later
 
@@ -15,7 +15,7 @@
 
 ## Blocked
 
-- None. Xcode access and Cloud onboarding now work; remote test/archive proof is tracked with watch-ui-redesign.
+- None. Cloud access and required test/archive verification are complete.
 
 ## Done
 
@@ -30,3 +30,5 @@
 - [x] Produce and verify an Aquilon-signed iOS archive with the embedded watch app after the user signed into Xcode.
 - [x] Document exact Cloud test/archive actions, onboarding and remaining hardware/distribution checks.
 - [x] Commit and push the verified implementation to origin/main (`1d11355`); request one-time Cloud onboarding and the first build link.
+
+- [x] Verify remote iOS/iPad/watch tests and archive on a7ca65c (Default Build 5); both Cloud checks successful.

@@ -22,3 +22,16 @@ Editor regression now exercises taps near left/right button edges and exact valu
 Final corrected layout passes the entire default bounded gate with SIMULATOR_ID set to iPad mini: /tmp/watch-verified-final.log, exit 0. Debug/Release builds on both platforms, 6 Python tests, 38 portable Swift tests, 40 native unit tests per platform, 6 iPad UI tests and 8 watch UI tests. iPhone UI suite also passed in /tmp/watch-release-verify.log. Edge tap assertions and the progress/footer visibility regression are included in the final watch binary. No compiler/linter warnings or disabled tests.
 Native results: /Users/ryan/src/fitnesstimer/.build/Results/FitnessTimer-20261030T172221Z.xcresult, /Users/ryan/src/fitnesstimer/.build/Results/FitnessTimer-20261030T172221Z.xcresult, /Users/ryan/src/fitnesstimer/.build/Results/FitnessTimerWatch-20261030T172418Z.xcresult, /Users/ryan/src/fitnesstimer/.build/Results/FitnessTimerWatch-20261030T172418Z.xcresult
 The 40mm/49mm matrix and remote final-commit tests remain pending.
+
+All local verification complete on final implementation a7ca65c:
+- Full script with iPad mini and 42mm watch passed (/tmp/watch-verified-final.log).
+- All 40 native unit and 8 watch UI tests also passed on SE 3 40mm and Ultra 4 49mm. Logs /tmp/watch-verified-2F716148-C6AB-44A3-B811-39D3D8E7173D.log and /tmp/watch-verified-400F0BC6-D465-4F89-96D8-3A0C1D8B708F.log. Both commands exited 0.
+- Inspected captures in .build/validation/watch-40mm and watch-49mm: readable values, separate progress/footer, reachable editors at accessibility text. No claims about physical-device audio/haptics or wrist-down behavior.
+- Commits 7c29371 and a7ca65c pushed to origin/main.
+- Cloud FitnessTimer Default Build 5 uses a7ca65c. Native Xcode report shows Build and Archive completed, iOS tests running on eight destinations and watch tests on two.
+- Final iOS product Cloud link: https://appstoreconnect.apple.com/teams/c59896d1-d6b6-4977-9799-dbd15b80a36d/apps/6828951924/ci/builds/076d587b-4204-41c6-9c00-41bd9f5feaa1
+- Existing standalone watch product Default also triggered: https://appstoreconnect.apple.com/teams/c59896d1-d6b6-4977-9799-dbd15b80a36d/apps/6828952504/ci/builds/fde3bd89-2dac-4cdb-ad80-f7ca13ea53e8
+Remote test results remain pending; do not mark them passed based on successful build-for-testing.
+
+Remote verification COMPLETE on a7ca65c (2026-10-30 13:41 EDT). GitHub reports success for both FitnessTimer | Default and FitnessTimerWatch | Default. Xcode's Default Build 5 report verifies Build, required iOS Test (eight destinations), required watch Test (two destinations), and Archive. Watch results show 48 logical tests passed in two targets (128 parameterized runs), including all eight WatchWorkoutTests individually green on both Apple Watch Series 10 and Apple Watch Ultra 2/watchOS 27.0. iOS tests and archive succeeded. No publication/distribution was performed.
+All acceptance gates are satisfied. Task documents remain in place rather than being archived, consistent with the user's cleanup preference. Any documentation-only follow-up commit has the same verified application/test sources.

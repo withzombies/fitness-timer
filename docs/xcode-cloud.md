@@ -43,9 +43,9 @@ If the UI offers one platform/scheme per workflow, create an additional watch Te
 
 No YAML file in this repository purports to create a native Xcode Cloud workflow. Initial workflows and source authorization are created in Xcode; after onboarding, Xcode/App Store Connect manages them. No signing keys or credentials belong in the repository.
 
-## Verified local status
+## Verified status
 
-The watch redesign passes Scripts/verify.sh on iPhone 17 Pro and Apple Watch Series 12 (42mm): Debug/Release builds, formatting and strict lint, six Python tests, 38 portable Swift tests, 40 native unit tests per platform, six iOS UI tests and eight watch UI tests. The bounded native runner defaults to 600 seconds for the expanded suite and treats timeouts as failure. Additional watch-size and iPad checks and remote action results are recorded in plans/active/watch-ui-redesign/context.md.
+The final watch redesign passes Scripts/verify.sh on iPad mini and Apple Watch Series 12 (42mm); the iPhone 17 Pro suite also passes: Debug/Release builds, formatting and strict lint, six Python tests, 38 portable Swift tests, 40 native unit tests per platform, six iOS UI tests and eight watch UI tests. The bounded native runner defaults to 600 seconds for the expanded suite and treats timeouts as failure. All eight watch UI tests also pass on 40mm and 49mm simulators; captures were inspected. Detailed evidence is in plans/active/watch-ui-redesign/context.md.
 
 The earlier Aquilon development-signed local archive is at .build/Archives/FitnessTimer.xcarchive. An App Store submission or export is separate from a successful archive; this verification workflow performs no distribution.
 
@@ -68,3 +68,5 @@ Scripts/verify.sh
 The watch app can run without launching the phone app; it does not synchronize workouts. Background/wrist-down time is reconciled when active again, with missed cues suppressed. Hardware audio/haptics, wrist-down behavior, signed distribution and App Store assets/review still require their own verification before publication.
 
 References: [Apple's first-workflow guide](https://developer.apple.com/documentation/xcode/configuring-your-first-xcode-cloud-workflow), [custom build hooks](https://developer.apple.com/documentation/xcode/writing-custom-build-scripts), [adding a watch target](https://developer.apple.com/documentation/watchos-apps/setting-up-a-watchos-project).
+
+Cloud verification succeeded on implementation commit a7ca65c: [Default Build 5](https://appstoreconnect.apple.com/teams/c59896d1-d6b6-4977-9799-dbd15b80a36d/apps/6828951924/ci/builds/076d587b-4204-41c6-9c00-41bd9f5feaa1). Required iOS tests ran on eight destinations, watch tests on Apple Watch Series 10 and Ultra 2 (watchOS 27.0), and Archive succeeded. Both watch test targets passed (40 unit and eight UI tests per destination). Both repository Cloud status checks are successful. No distribution post-action ran.
