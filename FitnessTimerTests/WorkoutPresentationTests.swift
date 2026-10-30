@@ -49,6 +49,25 @@ struct WorkoutPresentationTests {
         #expect(intervals.restSecondsText == "25")
     }
 
+    @Test(arguments: WorkoutMode.allCases)
+    func everyEditableFieldUsesItsStepAndClamps(mode: WorkoutMode) {
+        var draft = WorkoutDraft(mode: mode)
+        for field in draft.fields {
+            let range = field.range(for: mode)
+            let step = field.step(for: mode)
+            draft.setText(String(range.lowerBound), for: field)
+            draft.adjust(field, direction: -1)
+            #expect(draft.text(for: field) == String(range.lowerBound))
+            draft.adjust(field, direction: 1)
+            #expect(draft.text(for: field) == String(range.lowerBound + step))
+            draft.adjust(field, direction: -1)
+            #expect(draft.text(for: field) == String(range.lowerBound))
+            draft.setText(String(range.upperBound), for: field)
+            draft.adjust(field, direction: 1)
+            #expect(draft.text(for: field) == String(range.upperBound))
+        }
+    }
+
     @Test func summariesAndCompactClockMatchDesign() {
         #expect(WorkoutDraft(mode: .emom).summary == "10 × 1:00")
         #expect(WorkoutDraft(mode: .amrap).summary == "10:00")

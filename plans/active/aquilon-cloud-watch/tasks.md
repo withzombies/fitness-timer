@@ -2,7 +2,7 @@
 
 ## Now
 
-- [ ] Complete Xcode Cloud's initial Aquilon/GitHub onboarding and verify its first remote test/archive run.
+- [ ] Verify required remote iOS/watch tests and archive on the redesigned watch commit.
 
 ## Next
 
@@ -15,14 +15,14 @@
 
 ## Blocked
 
-- Native Xcode UI startup fails and no browser is available. Initial Cloud onboarding must be completed through the user's Xcode session; no remote build is claimed yet.
+- None. Xcode access and Cloud onboarding now work; remote test/archive proof is tracked with watch-ui-redesign.
 
 ## Done
 
 - [x] Inspect signing/toolchains and current project; research three comparable source implementations and Apple guides.
 - [x] Configure Aquilon IDs, versioning, automatic signing and committed shared schemes.
 - [x] Add fail-fast Cloud post-clone generation, formatting/lint and portable/Python tests; verify on a fresh source checkout.
-- [x] Add a watch companion sharing the tested engine, audible/haptic countdowns, native controls and 12 silent previews.
+- [x] Add a watch companion sharing the tested engine, audible/haptic countdowns, native controls and silent previews.
 - [x] Verify watch UI tests fail against the scaffold before implementing modes and controls.
 - [x] Fix audio hardware activation on MainActor using actor-owned session/player operations, with cancellation and initialization regression tests.
 - [x] Test platform-aware simulator selection RED/GREEN.

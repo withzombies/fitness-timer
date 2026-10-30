@@ -1,0 +1,16 @@
+# Context
+Research read during planning: Apple Design and build apps for watchOS 10 (https://developer.apple.com/videos/play/wwdc2023/10138/), Update your app for watchOS 10 (https://developer.apple.com/videos/play/wwdc2023/10031/), Meet Apple Watch Series 7 (https://developer.apple.com/videos/play/tech-talks/10884/). Reviewed full public walkthroughs: native hierarchy/inline titles; vertical tabs and last-page scrolling; system margins/buttons. No proprietary source reviewed.
+Baseline: lint/format, 3 Python tests, 37 portable tests, 39 native unit tests per platform, 6 iOS and 3 watch UI tests pass. Existing 40mm interval smoke test passes but does not assert individual adjustments.
+Existing iOS shared scheme diff predates this work; do not overwrite.
+Cloud: user confirmed agreement accepted. Xcode Cloud access works. Existing iOS Default workflow now has required iOS/iPad and watchOS scheme Test actions. Existing Internal TestFlight Build has Archive/FitnessTimer and no distribution post-action.
+
+RED: /tmp/watch-red.log fails looking for edit.work against original UI. Replaced inline 36pt steppers with native editor buttons; removed ring and displayHeight layout. Timer/Controls vertical pagination preserves the session. Initial runs exposed unreliable touch paging around nested scroll views. Explicit Controls and Back to timer buttons now provide deterministic touch navigation; tests assert retained round counts.
+
+Final sequential verification log: /tmp/watch-release-verify.log. Early parallel iPad launch failed simulator Busy/preflight; rerunning sequentially. Back-to-timer touch gestures were unreliable in Controls List; added an explicit return button and kept native vertical pagination. Tests assert preserved AMRAP count after return.
+
+Visual verification caught footer overlap despite successful interaction tests. RED /tmp/watch-overlap-red.log asserts time.maxY 164.25 > pause.minY 141. GREEN /tmp/watch-overlap-green.log after replacing safeAreaInset with a VStack allocating real space to pager/list and actions. Screenshot .build/validation/watch-layout-corrected/8501DD81-AA42-4751-8664-D03819481684.png inspected: clock, progress and actions no longer overlap.
+Added an explicit native Controls toolbar button as well as Back to timer; native touch scrolling alone was unreliable across differently sized pager content. The toolbar exposes an outer and inner accessibility button with the same identifier; tests target firstMatch for that single wrapped control, then assert round state after returning.
+Default Cloud workflow now includes iPhone/iPad tests, corrected FitnessTimerWatch scheme for watchOS, Archive with no distribution, main and PR-to-main triggers. Configuration saved through App Store Connect after verifying actual values.
+Expanded watch UI suite exceeds 180 seconds. Changed test runner default to 600 seconds; added real subprocess success/failure/timeout regression checks (6 Python tests now).
+
+Primary full gate passed with the final layout and explicit navigation: Scripts/verify.sh exit 0, /tmp/watch-release-verify.log; 6 Python, 38 portable Swift, 40 unit tests per native platform, 6 iOS and 8 watch UI tests, Debug/Release, zero format/lint/compiler warnings. Watch result .build/Results/FitnessTimerWatch-20261030T170542Z.xcresult. The 40mm/49mm/iPad sequential matrix remains in progress.

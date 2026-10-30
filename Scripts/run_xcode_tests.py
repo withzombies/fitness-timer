@@ -5,7 +5,7 @@ import os
 import subprocess
 import sys
 
-timeout = int(os.environ.get("XCODE_TEST_TIMEOUT_SECONDS", "180"))
+timeout = int(os.environ.get("XCODE_TEST_TIMEOUT_SECONDS", "600"))
 try:
     result = subprocess.run(sys.argv[1:], check=False, timeout=timeout)
 except subprocess.TimeoutExpired:

@@ -20,17 +20,16 @@ Generated shared schemes are committed for discovery. The project file and gener
 
 The tested local tools are XcodeGen 2.46.0, SwiftFormat 0.64.0 and SwiftLint 0.64.1. Homebrew supplies missing cloud tools; their versions appear in each hook log. If tool updates change formatting or generation, update the tools/source together and re-run all gates. Select an Xcode version with the iOS 27.1+ SDK for ArrangementView; prefer Xcode 27.2 to match local verification. The deployment minimum remains iOS/watchOS 26.0.
 
-## One-time activation
+## Workflow operation
 
-Cloud activation has not been performed. The repository is [withzombies/fitness-timer](https://github.com/withzombies/fitness-timer); native Xcode and browser UI access are unavailable to the agent. The local clean-checkout bootstrap passes, but this does not establish a successful cloud build.
+Cloud access is active for [withzombies/fitness-timer](https://github.com/withzombies/fitness-timer). The Account Holder accepted the updated agreement. The iOS product's Default workflow now contains required Test actions for FitnessTimer (recommended iPhones and iPads) and FitnessTimerWatch (recommended Apple Watches), using scheme settings. Default also archives FitnessTimer with Distribution Preparation set to None and no distribution post-action. It runs for main changes and pull requests targeting main. A build-only run does not prove either Test action passed.
 
-1. Push the reviewed commits, including `ci_scripts` and shared schemes. Grant Xcode Cloud access to the GitHub repository through its source provider.
-2. Generate/open `FitnessTimer.xcodeproj`. In Xcode, choose **Product → Xcode Cloud → Create Workflow**. Select the Fitness Timer iOS product and **Aquilon Security, LLC**, rather than another developer team.
-3. Use or create the App Store Connect app record for `dev.aquilon.fitnesstimer`. Complete any account agreements locally. Apple's initial onboarding requires the team's appropriate permissions.
-4. Configure the actions below and start a build of `main`. Do not add automatic TestFlight distribution until requested.
-5. Confirm the post-clone hook succeeds, both Test actions execute all their targets, and Archive succeeds. Retain the cloud build link and result before marking this activation complete.
+1. Push validated commits, including generated shared schemes and the post-clone hook.
+2. Start Default on the intended branch for required iOS/iPad/watch tests.
+3. Inspect Default’s Archive action for the signed iOS archive containing the watch companion. This workflow has no distribution post-action.
+4. Inspect results for both Test actions and Archive; retain the commit SHA and build links. Do not infer test success from a build-only action.
 
-## Workflow to create
+## Workflow configuration
 
 Use `main` changes and pull requests targeting `main` as start conditions. Choose a supported Xcode 27.1+ image and matching simulator runtimes from the cloud UI.
 
@@ -46,7 +45,9 @@ No YAML file in this repository purports to create a native Xcode Cloud workflow
 
 ## Verified local status
 
-On 2026-10-30, the clean-checkout post-clone hook and full iOS/watch verification passed. Each native platform ran 36 unit tests; iOS ran six UI tests and watchOS ran three. Debug/Release builds, strict concurrency, formatting and lint were clean. An Aquilon development-signed Release archive containing both apps passed signature verification at `.build/Archives/FitnessTimer.xcarchive` after account sign-in. App Store export/submission and a remote Cloud run have not been performed.
+The watch redesign passes Scripts/verify.sh on iPhone 17 Pro and Apple Watch Series 12 (42mm): Debug/Release builds, formatting and strict lint, six Python tests, 38 portable Swift tests, 40 native unit tests per platform, six iOS UI tests and eight watch UI tests. The bounded native runner defaults to 600 seconds for the expanded suite and treats timeouts as failure. Additional watch-size and iPad checks and remote action results are recorded in plans/active/watch-ui-redesign/context.md.
+
+The earlier Aquilon development-signed local archive is at .build/Archives/FitnessTimer.xcarchive. An App Store submission or export is separate from a successful archive; this verification workflow performs no distribution.
 
 ## Local equivalent
 

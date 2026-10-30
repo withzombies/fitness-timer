@@ -66,6 +66,19 @@ private final class WatchPreviewServices: CuePlaying, ScreenAwakeControlling {
 #Preview("Next interval") { WatchPreviewScene(mode: .intervals, elapsed: .seconds(30)) }
 #Preview("Paused") { WatchPreviewScene(mode: .emom, elapsed: .seconds(30), paused: true) }
 #Preview("Complete") { WatchPreviewScene(mode: .emom, elapsed: .seconds(603)) }
+#Preview("Edit intervals") {
+    @Previewable @State var draft = WorkoutDraft(mode: .intervals)
+    NavigationStack { WatchFieldEditor(draft: $draft, field: .work) }
+}
+
+#Preview("Controls") {
+    NavigationStack {
+        WatchControlsView(session: TimerSession(clock: WatchPreviewClock(),
+                                                cues: WatchPreviewServices(), screen: WatchPreviewServices()),
+                          returnToTimer: {})
+    }
+}
+
 #Preview("Accessibility") {
     WatchPreviewScene(mode: .emom).environment(\.dynamicTypeSize, .accessibility3)
 }
