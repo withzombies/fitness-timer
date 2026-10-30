@@ -11,3 +11,7 @@ RED: portable build failed because TimerSession.startRest did not exist. GREEN: 
 Full initial Scripts/verify.sh passed Debug/Release and unit/UI tests for iOS and watchOS. Final Scripts/verify.sh rerun exited 0 after expanded phone cycle coverage: formatting and strict lint clean, Python tests and 37 portable tests passing, Debug/Release builds and 39 native unit tests on each platform passing, all six phone UI tests and all three watch UI tests passing. Both UI journeys cover manual work → timed recovery → automatic work, pause/resume and reset. Generic resizing test is not Duo validation; physical audio/auto-lock and manual accessibility-size checks were not performed.
 
 Verification regenerated shared schemes, replacing pre-existing uncommitted edits. Their original contents were not backed up; the user was informed.
+
+## Minimal screen copy refinement
+
+User requested minimal AMRAP and other mode screens. Removed setup helper summaries on phone/watch and timer footer captions; shortened round-button instructions to ROUNDS + / +. Timer values, phase labels, countdown warnings, controls and accessibility labels remain. This is a copy-only removal; existing functional/UI coverage verifies the screens. Scripts/verify.sh exited 0: formatting/lint clean, portable and native unit suites passing, Debug/Release builds and all phone/watch UI tests passing.

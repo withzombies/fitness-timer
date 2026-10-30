@@ -79,8 +79,6 @@ struct WatchWorkoutView: View {
                     }
                 }
             }
-            Text(mode == .rest ? "Untimed work · timed rest · repeat" : "\(draft.summary) · \(total) total")
-                .font(TimerTheme.body(13)).foregroundStyle(TimerTheme.secondary)
             Button("Start") {
                 guard let configuration = try? draft.configuration() else { return }
                 session.start(configuration)
@@ -89,11 +87,6 @@ struct WatchWorkoutView: View {
             .accessibilityIdentifier("timer.start")
             .disabled(draft.validationMessage != nil)
         }
-    }
-
-    private var total: String {
-        guard let configuration = try? draft.configuration() else { return "—" }
-        return ClockText.compact(seconds: configuration.totalSeconds ?? 0)
     }
 
     private func value(_ field: WorkoutField) -> String {

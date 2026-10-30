@@ -190,7 +190,7 @@ struct RunningWorkoutView: View {
                 Text(String(session.countedRounds))
                     .font(TimerTheme.digits(large ? 190 : 80, bold: true))
                     .accessibilityIdentifier("round.count")
-                Text(large ? "+ Tap anywhere to add" : "ROUNDS · TAP TO ADD")
+                Text(large ? "+" : "ROUNDS +")
                     .font(TimerTheme.body(14, strong: true))
                     .tracking(large ? 0 : 1)
                     .foregroundStyle(large ? TimerTheme.background : TimerTheme.secondary)

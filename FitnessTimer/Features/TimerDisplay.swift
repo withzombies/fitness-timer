@@ -18,10 +18,6 @@ struct TimerDisplay: View {
         status == .paused ? "Paused" : snapshot.phase.title
     }
 
-    private var elapsed: Int {
-        max(0, (configuration.totalSeconds ?? 0) - (snapshot.workoutRemainingSeconds ?? 0))
-    }
-
     private var readout: TimerReadout {
         TimerReadout(snapshot: snapshot, configuration: configuration, status: status)
     }
@@ -77,44 +73,7 @@ struct TimerDisplay: View {
                 .accessibilityLabel("Interval progress")
                 .accessibilityValue(snapshot.progress.formatted(.percent.precision(.fractionLength(0))))
             }
-            ViewThatFits(in: .horizontal) {
-                HStack { Text(leftCaption); Spacer(); Text(rightCaption) }
-                VStack(alignment: .leading) { Text(leftCaption); Text(rightCaption) }
-                    .frame(maxWidth: .infinity, alignment: .leading)
-            }
-            .font(TimerTheme.body(16, strong: true))
-            .foregroundStyle(isIntervals ? ink.opacity(0.8) : TimerTheme.secondary)
         }
         .foregroundStyle(ink)
-    }
-
-    private var leftCaption: String {
-        if configuration.mode == .rest {
-            return snapshot.phase == .work ? "Tap Start Rest when done" : "Next: Work"
-        }
-        if isIntervals {
-            if snapshot.phase == .rest {
-                return "Next: Work \(ClockText.compact(seconds: configuration.workSeconds))"
-            }
-            if snapshot.round == configuration.rounds {
-                return "Next: Finish"
-            }
-            return "Next: Rest \(ClockText.compact(seconds: configuration.restSeconds))"
-        }
-        if configuration.mode == .amrap {
-            return "Remaining"
-        }
-        return "\(ClockText.compact(seconds: elapsed)) elapsed"
-    }
-
-    private var rightCaption: String {
-        if configuration.mode == .rest {
-            return "\(ClockText.compact(seconds: configuration.restSeconds)) rest"
-        }
-        let total = ClockText.compact(seconds: configuration.totalSeconds ?? 0)
-        if isIntervals {
-            return "\(ClockText.compact(seconds: elapsed)) / \(total)"
-        }
-        return "\(total) total"
     }
 }

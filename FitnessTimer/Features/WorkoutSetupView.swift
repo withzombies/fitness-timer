@@ -79,23 +79,9 @@ struct WorkoutSetupView: View {
                 .font(TimerTheme.digits(82))
                 .lineLimit(1)
                 .minimumScaleFactor(0.4)
-            Text(summaryDetail)
-                .foregroundStyle(TimerTheme.secondary)
         }
         .multilineTextAlignment(.center)
         .frame(maxWidth: .infinity)
-    }
-
-    private var summaryDetail: String {
-        guard let configuration = try? draft.configuration() else { return "Check your settings" }
-        switch draft.mode {
-        case .emom: return "\(ClockText.compact(seconds: configuration.totalSeconds ?? 0)) total"
-        case .amrap: return "Count rounds as you go"
-        case .rest: return "Untimed work · timed rest · repeat"
-        case .intervals:
-            let total = ClockText.compact(seconds: configuration.totalSeconds ?? 0)
-            return "× \(configuration.rounds) · \(total) total"
-        }
     }
 
     private func stepper(_ field: WorkoutField) -> some View {
