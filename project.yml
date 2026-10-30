@@ -39,7 +39,7 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: dev.aquilon.fitnesstimer
         TARGETED_DEVICE_FAMILY: '1,2'
-        INFOPLIST_KEY_CFBundleDisplayName: Fitness Timer
+        INFOPLIST_KEY_CFBundleDisplayName: FIT TMR
         INFOPLIST_KEY_UILaunchScreen_Generation: YES
         INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight
         INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad: UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight
@@ -93,7 +93,7 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: dev.aquilon.fitnesstimer.watchkitapp
         PRODUCT_MODULE_NAME: FitnessTimer
-        INFOPLIST_KEY_CFBundleDisplayName: Fitness Timer
+        INFOPLIST_KEY_CFBundleDisplayName: FIT TMR
         TARGETED_DEVICE_FAMILY: '4'
         SKIP_INSTALL: YES
   FitnessTimerWatchTests:
