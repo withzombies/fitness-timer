@@ -2,4 +2,6 @@ included:
   - FitnessTimer
   - FitnessTimerTests
   - FitnessTimerUITests
+  - FitnessTimerWatch
+  - FitnessTimerWatchUITests
 reporter: xcode

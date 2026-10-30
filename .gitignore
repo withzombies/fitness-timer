@@ -1,4 +1,7 @@
-*.xcodeproj/
+*.xcodeproj/*
+!FitnessTimer.xcodeproj/xcshareddata/
+FitnessTimer.xcodeproj/xcshareddata/*
+!FitnessTimer.xcodeproj/xcshareddata/xcschemes/
 .build/
 DerivedData/
 *.xcresult/

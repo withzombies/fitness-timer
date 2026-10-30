@@ -13,10 +13,13 @@
 ## Architecture
 
 - `project.yml` is the project source of truth. Run `xcodegen generate`; never edit the generated `.xcodeproj` manually.
+- Shared schemes under `FitnessTimer.xcodeproj/xcshareddata/xcschemes/` are committed for Xcode Cloud discovery; other generated project contents remain ignored. Regenerate schemes from `project.yml`.
+- Distribution uses Aquilon Security, LLC (`ZHKQWG3G6W`), `dev.aquilon.fitnesstimer`, and its `.watchkitapp` companion. Keep versions and signing consistent across embedded targets.
 - Use Swift 6 language mode and complete strict concurrency in every target and configuration. Do not use `@unchecked Sendable`, `nonisolated(unsafe)`, or concurrency-warning suppressions to bypass correctness.
 - Domain and timer calculations are pure Swift value types conforming to `Sendable`. UI/session state and platform adapters are explicitly `@MainActor`.
 - Derive time from an injected monotonic clock; never decrement a counter on each callback. Unit tests advance fake time without waiting.
 - Keep audio and screen-awake side effects behind small injected interfaces. Test production behavior, not the existence of test doubles.
+- Audio-session activation/deactivation must not block MainActor. Queue and cancel playback in order; release the session even if a pending activation finishes after reset.
 - Use native SwiftUI navigation, safe areas, size classes, and available layout space. Never infer layout from device names, fixed screen bounds, or orientation alone.
 - Preserve active sessions through resizing, navigation, and display transitions. Support accessibility text, VoiceOver, and controls that remain reachable in narrow windows.
 
@@ -31,9 +34,13 @@ swiftlint lint --strict
 Scripts/verify.sh
 ```
 
-`Scripts/verify.sh` regenerates the project, checks formatting/lint, builds Debug and Release, and runs all unit/UI tests. Set `SIMULATOR_NAME` to an available simulator to repeat checks on iPad or another iPhone. No signing team is required for simulator tests.
+`Scripts/verify.sh` regenerates the project, checks formatting/lint, builds Debug and Release, and runs all iOS/watchOS unit/UI tests. Set `SIMULATOR_NAME` and `WATCH_SIMULATOR_NAME`, or their corresponding `SIMULATOR_ID` / `WATCH_SIMULATOR_ID`, to choose destinations. Both runtimes are required; never skip an unavailable test platform. Simulator checks disable signing.
 
 Follow the supplied HTML and PNG design references for presentation. Keep Barlow font license notices with bundled assets. SwiftUI previews live in `FitnessTimer/Features/TimerPreviews.swift`; preview adapters must never play audio or change idle-timer state. Active fold regions use the system ArrangementView on iOS 27.1+, outside scrolling containers; ordinary windows retain the size-driven layout.
+
+The watch app reuses domain/timing/theme/audio sources and owns an independent local session. Watch previews live in `FitnessTimerWatch/WatchPreviews.swift`. Keep the foreground-only policy explicit: no HealthKit session or extended runtime is requested, and watchOS controls display sleep. Do not imply phone/watch synchronization.
+
+Xcode Cloud bootstraps with `ci_scripts/ci_post_clone.sh`; configure native Test and Archive actions using the shared schemes as described in `docs/xcode-cloud.md`. A local bootstrap/build does not prove a cloud run. Remote access and first-time App Store Connect onboarding must be verified separately.
 
 Full-screen iPhone Duo validation requires Xcode 27.1+ and the matching simulator. Do not call generic resizing tests Duo-device validation. Physical-device audio, auto-lock, and unavailable device checks must be reported honestly.
 

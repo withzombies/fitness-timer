@@ -3,14 +3,17 @@ options:
   minimumXcodeGenVersion: 2.46.0
   deploymentTarget:
     iOS: '26.0'
+    watchOS: '26.0'
 settings:
   base:
     SWIFT_VERSION: '6.0'
     SWIFT_STRICT_CONCURRENCY: complete
     SWIFT_TREAT_WARNINGS_AS_ERRORS: YES
     GCC_TREAT_WARNINGS_AS_ERRORS: YES
-    TARGETED_DEVICE_FAMILY: '1,2'
     CODE_SIGN_STYLE: Automatic
+    DEVELOPMENT_TEAM: ZHKQWG3G6W
+    MARKETING_VERSION: '1.0.0'
+    CURRENT_PROJECT_VERSION: '1'
     GENERATE_INFOPLIST_FILE: YES
     # No App Intents are defined; omit their optional metadata extraction task.
     LM_SKIP_METADATA_EXTRACTION: YES
@@ -29,15 +32,21 @@ targets:
           - Barlow-SemiBold.ttf
           - BarlowCondensed-SemiBold.ttf
           - BarlowCondensed-Bold.ttf
+        ITSAppUsesNonExemptEncryption: false
     sources:
       - path: FitnessTimer
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.example.FitnessTimer
+        PRODUCT_BUNDLE_IDENTIFIER: dev.aquilon.fitnesstimer
+        TARGETED_DEVICE_FAMILY: '1,2'
         INFOPLIST_KEY_CFBundleDisplayName: Fitness Timer
         INFOPLIST_KEY_UILaunchScreen_Generation: YES
         INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight
         INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad: UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight
+    dependencies:
+      - target: FitnessTimerWatch
+        embed: true
+        codeSignOnCopy: true
   FitnessTimerTests:
     type: bundle.unit-test
     platform: iOS
@@ -46,7 +55,8 @@ targets:
       - target: FitnessTimer
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.example.FitnessTimerTests
+        PRODUCT_BUNDLE_IDENTIFIER: dev.aquilon.fitnesstimer.tests
+        TARGETED_DEVICE_FAMILY: '1,2'
   FitnessTimerUITests:
     type: bundle.ui-testing
     platform: iOS
@@ -55,7 +65,57 @@ targets:
       - target: FitnessTimer
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.example.FitnessTimerUITests
+        PRODUCT_BUNDLE_IDENTIFIER: dev.aquilon.fitnesstimer.uitests
+        TARGETED_DEVICE_FAMILY: '1,2'
+  FitnessTimerWatch:
+    type: application
+    platform: watchOS
+    sources:
+      - path: FitnessTimerWatch
+      - path: FitnessTimer/Domain
+      - path: FitnessTimer/Timing
+      - path: FitnessTimer/Services/AudioCuePlayer.swift
+      - path: FitnessTimer/Features/TimerTheme.swift
+      - path: FitnessTimer/Resources
+    info:
+      path: .build/Generated/FitnessTimerWatch-Info.plist
+      properties:
+        WKApplication: true
+        WKCompanionAppBundleIdentifier: dev.aquilon.fitnesstimer
+        WKRunsIndependentlyOfCompanionApp: true
+        ITSAppUsesNonExemptEncryption: false
+        UIAppFonts:
+          - Barlow-Regular.ttf
+          - Barlow-SemiBold.ttf
+          - BarlowCondensed-SemiBold.ttf
+          - BarlowCondensed-Bold.ttf
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.aquilon.fitnesstimer.watchkitapp
+        PRODUCT_MODULE_NAME: FitnessTimer
+        INFOPLIST_KEY_CFBundleDisplayName: Fitness Timer
+        TARGETED_DEVICE_FAMILY: '4'
+        SKIP_INSTALL: YES
+  FitnessTimerWatchTests:
+    type: bundle.unit-test
+    platform: watchOS
+    sources: [FitnessTimerTests]
+    dependencies:
+      - target: FitnessTimerWatch
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.aquilon.fitnesstimer.watchkitapp.tests
+        TARGETED_DEVICE_FAMILY: '4'
+  FitnessTimerWatchUITests:
+    type: bundle.ui-testing
+    platform: watchOS
+    sources: [FitnessTimerWatchUITests]
+    dependencies:
+      - target: FitnessTimerWatch
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.aquilon.fitnesstimer.watchkitapp.uitests
+        TARGETED_DEVICE_FAMILY: '4'
 schemes:
   FitnessTimer:
     build:
@@ -66,3 +126,16 @@ schemes:
       targets:
         - FitnessTimerTests
         - FitnessTimerUITests
+    archive:
+      configuration: Release
+  FitnessTimerWatch:
+    build:
+      targets:
+        FitnessTimerWatch: all
+    test:
+      gatherCoverageData: true
+      targets:
+        - FitnessTimerWatchTests
+        - FitnessTimerWatchUITests
+    archive:
+      configuration: Release

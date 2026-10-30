@@ -1,14 +1,15 @@
 #!/usr/bin/env python3
-"""Resolve a simulator name to one available device, preferring the newest iOS runtime."""
+"""Resolve a simulator name on one platform, preferring its newest available runtime."""
 
 import json
 import re
 import sys
 
 name = sys.argv[1]
+platform = sys.argv[2] if len(sys.argv) > 2 else "iOS"
 candidates = []
 for runtime, devices in json.load(sys.stdin)["devices"].items():
-    if ".iOS-" not in runtime:
+    if f".{platform}-" not in runtime:
         continue
     version = tuple(int(part) for part in re.findall(r"\d+", runtime))
     for device in devices:

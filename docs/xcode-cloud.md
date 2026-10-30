@@ -1,0 +1,69 @@
+# Aquilon signing and Xcode Cloud
+
+## Project identity
+
+| Setting | Value |
+| --- | --- |
+| Developer team | Aquilon Security, LLC — `ZHKQWG3G6W` |
+| iPhone/iPad app | `dev.aquilon.fitnesstimer` |
+| Embedded watch companion | `dev.aquilon.fitnesstimer.watchkitapp` |
+| Version / initial build | `1.0.0` / `1` |
+| Signing | Automatic, inherited by every target |
+
+These are configured in `project.yml`; regenerate rather than changing signing in the generated project. Xcode Cloud manages its build numbers. Both app targets inherit the same version and build settings. The app uses no encryption beyond the OS and declares no non-exempt encryption.
+
+## Repository support
+
+`ci_scripts/ci_post_clone.sh` installs missing XcodeGen/SwiftFormat/SwiftLint tools, logs their versions, regenerates the project, checks formatting and strict lint, runs simulator-selection tests, and runs the portable Swift tests. It stops on the first failure. Native iOS/watch unit and UI tests run through the workflow's Test actions, not through nested `xcodebuild` calls in a hook.
+
+Generated shared schemes are committed for discovery. The project file and generated Info.plists remain ignored and are recreated after checkout. `FitnessTimer` tests the iOS app; `FitnessTimerWatch` tests the independent-running companion using the same domain/session test files. Both schemes archive Release builds. The iOS archive embeds the watch app for distribution together.
+
+The tested local tools are XcodeGen 2.46.0, SwiftFormat 0.64.0 and SwiftLint 0.64.1. Homebrew supplies missing cloud tools; their versions appear in each hook log. If tool updates change formatting or generation, update the tools/source together and re-run all gates. Select an Xcode version with the iOS 27.1+ SDK for ArrangementView; prefer Xcode 27.2 to match local verification. The deployment minimum remains iOS/watchOS 26.0.
+
+## One-time activation
+
+Cloud activation has not been performed. The repository is [withzombies/fitness-timer](https://github.com/withzombies/fitness-timer); native Xcode and browser UI access are unavailable to the agent. The local clean-checkout bootstrap passes, but this does not establish a successful cloud build.
+
+1. Push the reviewed commits, including `ci_scripts` and shared schemes. Grant Xcode Cloud access to the GitHub repository through its source provider.
+2. Generate/open `FitnessTimer.xcodeproj`. In Xcode, choose **Product → Xcode Cloud → Create Workflow**. Select the Fitness Timer iOS product and **Aquilon Security, LLC**, rather than another developer team.
+3. Use or create the App Store Connect app record for `dev.aquilon.fitnesstimer`. Complete any account agreements locally. Apple's initial onboarding requires the team's appropriate permissions.
+4. Configure the actions below and start a build of `main`. Do not add automatic TestFlight distribution until requested.
+5. Confirm the post-clone hook succeeds, both Test actions execute all their targets, and Archive succeeds. Retain the cloud build link and result before marking this activation complete.
+
+## Workflow to create
+
+Use `main` changes and pull requests targeting `main` as start conditions. Choose a supported Xcode 27.1+ image and matching simulator runtimes from the cloud UI.
+
+| Action | Scheme | Configuration | Destination / purpose |
+| --- | --- | --- | --- |
+| Test | `FitnessTimer` | Debug | Available iPhone and iPad simulators; all iOS unit/UI tests |
+| Test | `FitnessTimerWatch` | Debug | Available Apple Watch simulator; shared unit and watch UI tests |
+| Archive | `FitnessTimer` | Release | iOS generic device; signed iPhone/iPad app with embedded watch app |
+
+If the UI offers one platform/scheme per workflow, create an additional watch Test workflow with the same start conditions and `FitnessTimerWatch` scheme. Do not omit its tests or replace them with a build-only action. Select actual cloud destinations; local simulator UUIDs have no meaning there.
+
+No YAML file in this repository purports to create a native Xcode Cloud workflow. Initial workflows and source authorization are created in Xcode; after onboarding, Xcode/App Store Connect manages them. No signing keys or credentials belong in the repository.
+
+## Verified local status
+
+On 2026-10-30, the clean-checkout post-clone hook and full iOS/watch verification passed. Each native platform ran 36 unit tests; iOS ran six UI tests and watchOS ran three. Debug/Release builds, strict concurrency, formatting and lint were clean. An Aquilon development-signed Release archive containing both apps passed signature verification at `.build/Archives/FitnessTimer.xcarchive` after account sign-in. App Store export/submission and a remote Cloud run have not been performed.
+
+## Local equivalent
+
+Install iOS and watchOS simulator runtimes in Xcode Settings → Components, then run:
+
+```sh
+Scripts/verify.sh
+```
+
+For an exact device pair of test destinations:
+
+```sh
+SIMULATOR_ID='<iPhone simulator UUID>' \
+WATCH_SIMULATOR_ID='<Apple Watch simulator UUID>' \
+Scripts/verify.sh
+```
+
+The watch app can run without launching the phone app; it does not synchronize workouts. Background/wrist-down time is reconciled when active again, with missed cues suppressed. Hardware audio/haptics, wrist-down behavior, signed distribution and App Store assets/review still require their own verification before publication.
+
+References: [Apple's first-workflow guide](https://developer.apple.com/documentation/xcode/configuring-your-first-xcode-cloud-workflow), [custom build hooks](https://developer.apple.com/documentation/xcode/writing-custom-build-scripts), [adding a watch target](https://developer.apple.com/documentation/watchos-apps/setting-up-a-watchos-project).

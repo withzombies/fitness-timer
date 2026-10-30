@@ -4,9 +4,9 @@ An offline SwiftUI timer for CrossFit-style workouts and lifting recovery. EMOM,
 
 ## Requirements
 
-- Xcode 27.2 RC (27B48) with Swift 6.4.2; an iOS 26+ simulator runtime
+- Xcode 27.2 RC (27B48) with Swift 6.4.2; iOS and watchOS 26+ simulator runtimes
 - XcodeGen 2.46.0, SwiftLint 0.64.1, SwiftFormat 0.64.0
-- iOS/iPadOS 26.0 or newer on devices
+- iOS/iPadOS/watchOS 26.0 or newer on devices
 
 Install command-line tools with `brew install xcodegen swiftlint swiftformat` if needed. The installed Swift compiler uses Swift 6 language mode with complete concurrency checking. Compiler warnings fail the build.
 
@@ -17,7 +17,7 @@ xcodegen generate
 open FitnessTimer.xcodeproj
 ```
 
-Select the FitnessTimer scheme and an iPhone or iPad simulator. Simulator builds do not need a development team. For physical devices, select your own signing team and a unique bundle identifier in `project.yml`, then regenerate.
+Select the FitnessTimer scheme and an iPhone or iPad simulator. Simulator builds do not need a development team. Signing is configured for Aquilon Security, LLC (`ZHKQWG3G6W`), with bundle ID `dev.aquilon.fitnesstimer` and embedded `.watchkitapp` companion. See [Xcode Cloud setup](docs/xcode-cloud.md).
 
 ## Verify
 
@@ -26,11 +26,11 @@ Scripts/verify.sh
 SIMULATOR_NAME='iPad mini (A17 Pro)' Scripts/verify.sh
 ```
 
-Verification regenerates the project, checks formatting and strict lint, runs portable unit tests, builds Debug and Release, and runs iOS Swift Testing and XCTest UI tests. Build products live in ignored `.build/`. Set `SIMULATOR_ID` to select an exact simulator; otherwise the script selects the newest available runtime for `SIMULATOR_NAME`. To format intentional changes, run `swiftformat .`; never edit the generated Xcode project.
+Verification regenerates the project, checks formatting and strict lint, runs portable unit tests, builds Debug and Release, and runs iOS and watchOS Swift Testing and XCTest UI tests. Build products live in ignored `.build/`. Set `SIMULATOR_ID` and `WATCH_SIMULATOR_ID` to select exact simulators; otherwise the script selects the newest available runtime for `SIMULATOR_NAME`. To format intentional changes, run `swiftformat .`; never edit the generated Xcode project.
 
 Test result bundles, including screenshots of all running modes, are preserved under `.build/Results/`. Run device destinations separately to avoid Xcode's result-finalization issues with a combined simulator matrix.
 
-`swift test -Xswiftc -warnings-as-errors` also runs the domain/session tests directly on macOS. The portable harness compiles the same sources and resources; it adds no runtime dependency to the app. Python 3 bounds simulator startup during verification (180 seconds by default; override `XCODE_TEST_TIMEOUT_SECONDS`). A timeout fails verification rather than skipping tests.
+`swift test -Xswiftc -warnings-as-errors` also runs the domain/session tests directly on macOS. The portable harness compiles the same sources and resources; it adds no runtime dependency to the app. Python 3 bounds simulator startup and test execution during verification (180 seconds by default; override `XCODE_TEST_TIMEOUT_SECONDS`). A timeout fails verification rather than skipping tests.
 
 ## Workout behavior
 
@@ -55,6 +55,14 @@ Full Duo validation needs the matching iOS 27.1+ runtime, including folding and 
 
 Generate and open the project, select the FitnessTimer scheme with Debug configuration, and open `FitnessTimer/Features/TimerPreviews.swift`. Show the Xcode canvas and resume previews. The 18 previews cover setup, preparation, all four timer modes, both work/rest phases, interval countdowns, pause, completion, small phone, phone landscape, iPad portrait/landscape, a Duo-sized wide window, and accessibility text.
 
+The watch target has 12 additional previews in `FitnessTimerWatch/WatchPreviews.swift`. Select the FitnessTimerWatch scheme and an Apple Watch destination to use them.
+
 Previews run the real timer engine and session with silent audio and a screen-awake adapter that performs no device changes. Fixed-window previews exercise layout sizes; use the actual Duo simulator for hinge behavior.
 
 See [AGENTS.md](AGENTS.md), [the approved contract](plans/archive/initialize-fitness-timer/plan.md), and [timer research](docs/research/timers.md) for development requirements and source references.
+
+## Apple Watch and Xcode Cloud
+
+The embedded watchOS app runs EMOM, AMRAP, Rest and Intervals independently. It shares the tested timer engine, has native setup/round controls, audible countdowns and haptic cues, and supports pause/resume/reset and muting. Its colors, fonts and progress ring follow the supplied watch references. Workouts are local to each device; there is no phone/watch session syncing. watchOS controls display sleep; background/wrist-down time is reconciled silently when active again.
+
+`Scripts/verify.sh` checks both platforms and requires both simulator runtimes. To choose a watch, set `WATCH_SIMULATOR_NAME` (default `Apple Watch Series 12 (42mm)`) or `WATCH_SIMULATOR_ID`. Xcode Cloud uses `ci_scripts/ci_post_clone.sh` to regenerate the project and run source checks; committed shared schemes expose all native tests. Follow [the exact cloud workflow configuration](docs/xcode-cloud.md) to complete account/repository onboarding and run the signed archive.
