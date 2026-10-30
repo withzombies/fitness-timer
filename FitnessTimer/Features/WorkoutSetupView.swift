@@ -4,11 +4,21 @@ struct WorkoutSetupView: View {
     @Binding var draft: WorkoutDraft
     @Bindable var session: TimerSession
     let selectMode: (WorkoutMode) -> Void
+    let availableSize: CGSize
     @State private var editingField: WorkoutField?
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
+    private var compact: Bool {
+        availableSize.height < 700
+    }
+
+    private var fieldLayout: AnyLayout {
+        availableSize.width >= 540 && availableSize.width > availableSize.height && !dynamicTypeSize.isAccessibilitySize
+            ? AnyLayout(HStackLayout(spacing: 10)) : AnyLayout(VStackLayout(spacing: 10))
+    }
+
     var body: some View {
-        VStack(spacing: 20) {
+        VStack(spacing: compact ? 8 : 20) {
             if dynamicTypeSize.isAccessibilitySize {
                 VStack(alignment: .trailing, spacing: 12) {
                     modePicker
@@ -17,10 +27,14 @@ struct WorkoutSetupView: View {
             } else {
                 HStack(spacing: 10) { modePicker; SoundButton(session: session, filled: true) }
             }
-            Spacer(minLength: 24)
+            if !compact {
+                Spacer(minLength: 24)
+            }
             summary
-            Spacer(minLength: 24)
-            VStack(spacing: 10) {
+            if !compact {
+                Spacer(minLength: 24)
+            }
+            fieldLayout {
                 ForEach(draft.fields) { field in stepper(field) }
             }
             if let message = draft.validationMessage {
@@ -34,7 +48,7 @@ struct WorkoutSetupView: View {
             } label: {
                 Label("START", systemImage: "play.fill").tracking(2)
             }
-            .buttonStyle(WorkoutButtonStyle(fill: TimerTheme.orange))
+            .buttonStyle(WorkoutButtonStyle(fill: TimerTheme.orange, compact: compact))
             .disabled(draft.validationMessage != nil)
             .accessibilityIdentifier("timer.start")
         }
@@ -76,7 +90,7 @@ struct WorkoutSetupView: View {
                 .accessibilityIdentifier("setup.title")
                 .accessibilityAddTraits(.isHeader)
             Text(draft.summary)
-                .font(TimerTheme.digits(82))
+                .font(TimerTheme.digits(compact ? 36 : 82))
                 .lineLimit(1)
                 .minimumScaleFactor(0.4)
         }
@@ -85,7 +99,7 @@ struct WorkoutSetupView: View {
     }
 
     private func stepper(_ field: WorkoutField) -> some View {
-        HStack(spacing: 12) {
+        HStack(spacing: compact ? 8 : 12) {
             adjustButton(field, direction: -1)
             Button { editingField = field } label: {
                 VStack(spacing: 2) {
@@ -93,11 +107,11 @@ struct WorkoutSetupView: View {
                         .font(TimerTheme.body(13, strong: true))
                         .tracking(2)
                         .foregroundStyle(TimerTheme.secondary)
-                    Text(fieldValue(field)).font(TimerTheme.digits(44))
+                    Text(fieldValue(field)).font(TimerTheme.digits(compact ? 32 : 44))
                         .lineLimit(1)
                         .minimumScaleFactor(0.5)
                 }
-                .frame(maxWidth: .infinity, minHeight: 64)
+                .frame(maxWidth: .infinity, minHeight: compact ? 52 : 64)
                 .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
@@ -106,7 +120,7 @@ struct WorkoutSetupView: View {
             .accessibilityIdentifier("edit.\(field.rawValue)")
             adjustButton(field, direction: 1)
         }
-        .padding(12)
+        .padding(compact ? 8 : 12)
         .background(TimerTheme.surface, in: RoundedRectangle(cornerRadius: 20))
     }
 
@@ -121,7 +135,7 @@ struct WorkoutSetupView: View {
         return Button { draft.adjust(field, direction: direction) } label: {
             Image(systemName: direction > 0 ? "plus" : "minus")
                 .font(.title2.weight(.semibold))
-                .frame(width: 56, height: 64)
+                .frame(width: compact ? 44 : 56, height: compact ? 44 : 64)
                 .background(TimerTheme.raised, in: RoundedRectangle(cornerRadius: 16))
         }
         .buttonStyle(.plain)

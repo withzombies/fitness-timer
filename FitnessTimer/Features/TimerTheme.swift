@@ -31,14 +31,15 @@ struct WorkoutButtonStyle: ButtonStyle {
     var fill = TimerTheme.chalk
     var ink = TimerTheme.background
     var outlined = false
+    var compact = false
     @Environment(\.isEnabled) private var isEnabled
 
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .font(TimerTheme.digits(30, bold: true))
+            .font(TimerTheme.digits(compact ? 24 : 30, bold: true))
             .padding(.horizontal, 20)
-            .padding(.vertical, 18)
-            .frame(maxWidth: .infinity, minHeight: 72)
+            .padding(.vertical, compact ? 10 : 18)
+            .frame(maxWidth: .infinity, minHeight: compact ? 52 : 72)
             .foregroundStyle(ink)
             .background(outlined ? .clear : fill, in: RoundedRectangle(cornerRadius: 24))
             .overlay {

@@ -5,6 +5,8 @@ struct TimerDisplay: View {
     let configuration: WorkoutConfiguration
     let status: SessionStatus
     let width: CGFloat
+    let height: CGFloat
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     private var isIntervals: Bool {
         configuration.mode == .intervals
@@ -36,23 +38,36 @@ struct TimerDisplay: View {
         configuration.mode == .rest && snapshot.phase == .work ? "Work elapsed" : "Time remaining"
     }
 
+    private var compact: Bool {
+        height < 300
+    }
+
+    private var clockSize: CGFloat {
+        let phase: CGFloat = isIntervals || configuration.mode == .rest ? (compact ? 35.0 : 55.0) : 0
+        let prompt: CGFloat = readout.countdownPrompt == nil ? 0 : (compact ? 20.0 : 26.0)
+        let progress: CGFloat = configuration.mode == .rest && snapshot.phase == .work ? 0 : (compact ? 6.0 : 10.0)
+        let gaps: CGFloat = (phase > 0 ? 1 : 0) + (prompt > 0 ? 1 : 0) + (progress > 0 ? 1 : 0)
+        let remaining = height - phase - prompt - progress - gaps * (compact ? 6 : 16)
+        return min(480, width * 0.58, max(24, remaining / 1.3))
+    }
+
     var body: some View {
-        VStack(spacing: 16) {
+        VStack(spacing: compact ? 6 : 16) {
             if isIntervals || configuration.mode == .rest {
                 Text(phaseTitle.uppercased())
-                    .font(TimerTheme.digits(44, bold: true))
+                    .font(TimerTheme.digits(compact ? 28 : 44, bold: true))
                     .tracking(4)
                     .accessibilityIdentifier("timer.phase")
                     .accessibilityValue(phaseTitle)
             }
             if let prompt = readout.countdownPrompt {
                 Text(prompt)
-                    .font(TimerTheme.body(18, strong: true))
+                    .font(TimerTheme.body(compact ? 14 : 18, strong: true))
                     .tracking(1)
                     .accessibilityIdentifier("timer.countdown")
             }
             Text(readout.time)
-                .font(TimerTheme.digits(min(480, width * 0.58)))
+                .font(TimerTheme.digits(clockSize))
                 .lineLimit(1)
                 .minimumScaleFactor(0.3)
                 .foregroundStyle(clockColor)
@@ -68,12 +83,13 @@ struct TimerDisplay: View {
                         .fill(isIntervals ? ink : configuration.mode == .rest ? TimerTheme.blue : TimerTheme.orange)
                         .frame(width: max(0, geometry.size.width * snapshot.progress))
                 }
-                .frame(height: 10)
+                .frame(height: compact ? 6 : 10)
                 .accessibilityElement()
                 .accessibilityLabel("Interval progress")
                 .accessibilityValue(snapshot.progress.formatted(.percent.precision(.fractionLength(0))))
             }
         }
+        .frame(height: dynamicTypeSize.isAccessibilitySize ? nil : height)
         .foregroundStyle(ink)
     }
 }

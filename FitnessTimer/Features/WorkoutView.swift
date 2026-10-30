@@ -49,13 +49,15 @@ struct WorkoutView: View {
 
     private var standardContent: some View {
         GeometryReader { geometry in
+            let inset: CGFloat = geometry.size.height < 600 ? 8 : 16
             ScrollView {
                 content(size: CGSize(width: max(0, geometry.size.width - 40),
-                                     height: max(480, geometry.size.height - 32)))
+                                     height: max(0, geometry.size.height - inset * 2)))
                     .padding(.horizontal, 20)
-                    .padding(.vertical, 16)
+                    .padding(.vertical, inset)
             }
             .scrollDismissesKeyboard(.interactively)
+            .scrollBounceBehavior(.basedOnSize)
             .background(background.ignoresSafeArea())
         }
     }
@@ -64,24 +66,26 @@ struct WorkoutView: View {
     private func content(size: CGSize) -> some View {
         switch session.status {
         case .ready:
-            WorkoutSetupView(draft: $draft, session: session, selectMode: selectMode)
+            WorkoutSetupView(draft: $draft, session: session, selectMode: selectMode, availableSize: size)
                 .frame(minHeight: size.height)
         case .completed:
-            completion.frame(minHeight: size.height)
+            completion(size: size).frame(minHeight: size.height)
         case .running, .paused:
             if session.snapshot.phase == .preparing {
-                preparation.frame(minHeight: size.height)
+                preparation(size: size).frame(minHeight: size.height)
             } else {
                 RunningWorkoutView(session: session, availableSize: size,
-                                   isWide: size.width >= 700 && !dynamicTypeSize.isAccessibilitySize)
+                                   isWide: size.width >= 540 && size.width > size.height
+                                       && !dynamicTypeSize.isAccessibilitySize)
             }
         }
     }
 
-    private var preparation: some View {
-        VStack(spacing: 24) {
+    private func preparation(size: CGSize) -> some View {
+        let compact = size.height < 650
+        return VStack(spacing: compact ? 8 : 24) {
             caption("\(mode.title) · \(draft.summary)")
-            Spacer(minLength: 16)
+            Spacer(minLength: compact ? 0 : 16)
             Text(session.status == .paused ? "Paused" : "Get ready")
                 .font(TimerTheme.body(22, strong: true))
                 .textCase(.uppercase)
@@ -89,7 +93,7 @@ struct WorkoutView: View {
                 .accessibilityIdentifier("timer.phase")
                 .accessibilityValue(session.status == .paused ? "Paused" : "Get ready")
             Text(String(session.snapshot.remainingSeconds ?? 0))
-                .font(TimerTheme.digits(300, bold: true))
+                .font(TimerTheme.digits(min(300, max(44, (size.height - 180) * 0.7)), bold: true))
                 .foregroundStyle(TimerTheme.orange)
                 .lineLimit(1)
                 .minimumScaleFactor(0.4)
@@ -105,7 +109,7 @@ struct WorkoutView: View {
                 }
             }
             .accessibilityHidden(true)
-            Spacer(minLength: 16)
+            Spacer(minLength: compact ? 0 : 16)
             HStack(spacing: 12) {
                 Button("Cancel", action: session.reset)
                     .accessibilityIdentifier("timer.reset")
@@ -115,17 +119,18 @@ struct WorkoutView: View {
                     Button("Pause", action: session.pause).accessibilityIdentifier("timer.pause")
                 }
             }
-            .buttonStyle(WorkoutButtonStyle(ink: TimerTheme.chalk, outlined: true))
+            .buttonStyle(WorkoutButtonStyle(ink: TimerTheme.chalk, outlined: true, compact: compact))
         }
     }
 
-    private var completion: some View {
-        VStack(spacing: 20) {
-            Spacer(minLength: 20)
+    private func completion(size: CGSize) -> some View {
+        let compact = size.height < 650
+        return VStack(spacing: compact ? 10 : 20) {
+            Spacer(minLength: compact ? 0 : 20)
             caption("\(mode.title) · \(draft.summary)")
             Text("Done")
                 .textCase(.uppercase)
-                .font(TimerTheme.digits(96, bold: true))
+                .font(TimerTheme.digits(compact ? 64 : 96, bold: true))
                 .foregroundStyle(TimerTheme.orange)
                 .accessibilityIdentifier("timer.phase")
                 .accessibilityValue("Complete")
@@ -134,12 +139,12 @@ struct WorkoutView: View {
             if let error = session.audioError {
                 Text(error).accessibilityIdentifier("sound.error")
             }
-            Spacer(minLength: 20)
+            Spacer(minLength: compact ? 0 : 20)
             Button("GO AGAIN") { session.start(session.configuration) }
-                .buttonStyle(WorkoutButtonStyle(fill: TimerTheme.orange))
+                .buttonStyle(WorkoutButtonStyle(fill: TimerTheme.orange, compact: compact))
                 .accessibilityIdentifier("timer.start")
             Button("Edit workout", action: session.reset)
-                .buttonStyle(WorkoutButtonStyle(ink: TimerTheme.chalk, outlined: true))
+                .buttonStyle(WorkoutButtonStyle(ink: TimerTheme.chalk, outlined: true, compact: compact))
                 .accessibilityIdentifier("timer.reset")
         }
         .multilineTextAlignment(.center)

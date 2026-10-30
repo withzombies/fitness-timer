@@ -1,0 +1,41 @@
+import SwiftUI
+
+struct RoundSchedule: View {
+    let configuration: WorkoutConfiguration
+    let snapshot: TimerSnapshot
+    let height: CGFloat
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 20) {
+            Text("ROUNDS").font(TimerTheme.body(14, strong: true)).tracking(2)
+                .foregroundStyle(TimerTheme.secondary)
+            ScrollView {
+                LazyVStack(spacing: 8) {
+                    ForEach(1 ... configuration.rounds, id: \.self) { round in
+                        HStack {
+                            Text("Round \(round)")
+                            Spacer()
+                            Text(scheduleValue(round))
+                        }
+                        .font(TimerTheme.body(18, strong: round == snapshot.round))
+                        .padding(12)
+                        .foregroundStyle(round == snapshot.round ? TimerTheme.background : TimerTheme.secondary)
+                        .background(round == snapshot.round ? TimerTheme.orange : .clear,
+                                    in: RoundedRectangle(cornerRadius: 12))
+                    }
+                }
+            }
+        }
+        .padding(20)
+        .frame(height: height)
+        .background(TimerTheme.surface, in: RoundedRectangle(cornerRadius: 28))
+    }
+
+    private func scheduleValue(_ round: Int) -> String {
+        if round < snapshot.round {
+            return "Done"
+        }
+        let seconds = round == snapshot.round ? (snapshot.remainingSeconds ?? 0) : configuration.workSeconds
+        return ClockText.compact(seconds: seconds)
+    }
+}

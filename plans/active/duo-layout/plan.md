@@ -1,0 +1,3 @@
+# Fit workouts to Duo and resizable windows
+Fix unwanted scrolling in every mode using actual available width and height. Fit setup, preparation, running, paused and completion at normal text sizes; keep scrolling available for accessibility/tiny windows. Keep native ArrangementView outside scrolling containers and preserve session state through all rotations and fold/display transitions. Delete replaced layout assumptions.
+RED/GREEN UI regressions on the actual iPhone Duo simulator, all four device rotations, all modes; verify readable timer and reachable controls without scrolling. Run iPhone/iPad/watch regression gates.

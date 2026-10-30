@@ -117,10 +117,12 @@ final class LaunchTests: XCTestCase {
         app.buttons["timer.start"].tap()
         app.buttons["timer.pause"].tap()
         let remaining = app.staticTexts["timer.remaining"].value as? String
-        XCUIDevice.shared.orientation = .landscapeLeft
         defer { XCUIDevice.shared.orientation = .portrait }
-        XCTAssertEqual((app.staticTexts["timer.phase"].value as? String)?.lowercased(), "paused")
-        XCTAssertEqual(app.staticTexts["timer.remaining"].value as? String, remaining)
-        XCTAssertTrue(app.buttons["timer.resume"].exists)
+        for orientation in [UIDeviceOrientation.landscapeLeft, .landscapeRight, .portraitUpsideDown, .portrait] {
+            XCUIDevice.shared.orientation = orientation
+            XCTAssertEqual((app.staticTexts["timer.phase"].value as? String)?.lowercased(), "paused")
+            XCTAssertEqual(app.staticTexts["timer.remaining"].value as? String, remaining)
+            XCTAssertTrue(app.buttons["timer.resume"].isHittable)
+        }
     }
 }

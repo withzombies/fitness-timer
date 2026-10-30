@@ -74,21 +74,21 @@ private final class PreviewServices: CuePlaying, ScreenAwakeControlling {
 
 #Preview("EMOM · next round countdown") {
     TimerDisplay(snapshot: TimerEngine(configuration: .defaults(for: .emom)).snapshot(at: .seconds(60)),
-                 configuration: .defaults(for: .emom), status: .running, width: 340)
+                 configuration: .defaults(for: .emom), status: .running, width: 340, height: 320)
         .padding(24)
         .background(TimerTheme.background)
 }
 
 #Preview("Intervals · rest starts in 3") {
     TimerDisplay(snapshot: TimerEngine(configuration: .defaults(for: .intervals)).snapshot(at: .seconds(30)),
-                 configuration: .defaults(for: .intervals), status: .running, width: 340)
+                 configuration: .defaults(for: .intervals), status: .running, width: 340, height: 320)
         .padding(24)
         .background(TimerTheme.orange)
 }
 
 #Preview("Intervals · work starts in 3") {
     TimerDisplay(snapshot: TimerEngine(configuration: .defaults(for: .intervals)).snapshot(at: .seconds(60)),
-                 configuration: .defaults(for: .intervals), status: .running, width: 340)
+                 configuration: .defaults(for: .intervals), status: .running, width: 340, height: 320)
         .padding(24)
         .background(TimerTheme.blue)
 }
