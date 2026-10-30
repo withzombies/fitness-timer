@@ -10,7 +10,7 @@ let package = Package(
         .target(
             name: "FitnessTimer",
             path: "FitnessTimer",
-            exclude: ["App", "Features", "Services", "Resources/Fonts"],
+            exclude: ["App", "Assets.xcassets", "Features", "Services", "Resources/Fonts"],
             sources: ["Domain", "Timing"],
             resources: [.process("Resources/Sounds")],
             swiftSettings: [.unsafeFlags(["-strict-concurrency=complete", "-warnings-as-errors"])]),

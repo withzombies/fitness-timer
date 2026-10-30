@@ -33,6 +33,8 @@ targets:
           - BarlowCondensed-SemiBold.ttf
           - BarlowCondensed-Bold.ttf
         ITSAppUsesNonExemptEncryption: false
+        UILaunchScreen:
+          UIColorName: LaunchBackground
     sources:
       - path: FitnessTimer
     settings:
@@ -40,7 +42,7 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: dev.aquilon.fitnesstimer
         TARGETED_DEVICE_FAMILY: '1,2'
         INFOPLIST_KEY_CFBundleDisplayName: FIT TMR
-        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
         INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight
         INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad: UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight
     dependencies:
@@ -94,6 +96,7 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: dev.aquilon.fitnesstimer.watchkitapp
         PRODUCT_MODULE_NAME: FitnessTimer
         INFOPLIST_KEY_CFBundleDisplayName: FIT TMR
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
         TARGETED_DEVICE_FAMILY: '4'
         SKIP_INSTALL: YES
   FitnessTimerWatchTests:
@@ -125,9 +128,19 @@ schemes:
       gatherCoverageData: true
       targets:
         - FitnessTimerTests
-        - FitnessTimerUITests
+        - name: FitnessTimerUITests
+          skippedTests: [StoreScreenshotTests]
     archive:
       configuration: Release
+  # Captures the App Store screenshots only; used by Scripts/store_screenshots.sh.
+  FitnessTimerStore:
+    build:
+      targets:
+        FitnessTimer: [run, test]
+    test:
+      targets:
+        - name: FitnessTimerUITests
+          selectedTests: [StoreScreenshotTests]
   FitnessTimerWatch:
     build:
       targets:
@@ -136,6 +149,15 @@ schemes:
       gatherCoverageData: true
       targets:
         - FitnessTimerWatchTests
-        - FitnessTimerWatchUITests
+        - name: FitnessTimerWatchUITests
+          skippedTests: [WatchStoreScreenshotTests]
     archive:
       configuration: Release
+  FitnessTimerWatchStore:
+    build:
+      targets:
+        FitnessTimerWatch: [run, test]
+    test:
+      targets:
+        - name: FitnessTimerWatchUITests
+          selectedTests: [WatchStoreScreenshotTests]

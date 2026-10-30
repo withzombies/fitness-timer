@@ -58,6 +58,11 @@
                BlueprintName = "FitnessTimerWatchUITests"
                ReferencedContainer = "container:FitnessTimer.xcodeproj">
             </BuildableReference>
+            <SkippedTests>
+               <Test
+                  Identifier = "WatchStoreScreenshotTests">
+               </Test>
+            </SkippedTests>
          </TestableReference>
       </Testables>
    </TestAction>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-label="FIT TMR app icon">
+  <style>
+    @font-face { font-family: "Barlow Condensed"; font-weight: 800; src: url("../Fonts/BarlowCondensed-ExtraBold.ttf") format("truetype"); }
+  </style>
+  <rect x="0" y="0" width="1024" height="1024" fill="#0B0B0C"/>
+  <text x="512" y="494" text-anchor="middle" textLength="740" lengthAdjust="spacing" font-family="'Barlow Condensed', sans-serif" font-weight="800" font-size="560" fill="#F4F2EE">FIT</text>
+  <rect x="142" y="550" width="740" height="36" rx="18" fill="#26262A"/>
+  <rect x="142" y="550" width="503" height="36" rx="18" fill="#FF6B1A"/>
+  <text x="512" y="922" text-anchor="middle" textLength="740" lengthAdjust="spacing" font-family="'Barlow Condensed', sans-serif" font-weight="800" font-size="400" fill="#FF6B1A">TMR</text>
+</svg>
