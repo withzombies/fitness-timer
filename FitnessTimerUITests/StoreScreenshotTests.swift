@@ -5,7 +5,7 @@ import XCTest
 /// Each test freezes the workout at the moment shown on the design canvas and asserts the digits,
 /// so a capture is also a regression test for the running layout. Run via the FitnessTimerStore scheme.
 final class StoreScreenshotTests: XCTestCase {
-    private var isPad: Bool {
+    @MainActor private var isPad: Bool {
         UIDevice.current.userInterfaceIdiom == .pad
     }
 
