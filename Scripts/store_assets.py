@@ -1,0 +1,315 @@
+#!/usr/bin/env python3
+"""Compose App Store screenshots from real simulator captures, following the FIT TMR design canvas.
+
+Pure functions (parsing, geometry, HTML) are unit-tested in Scripts/tests; `compose` and `check`
+are the two command-line entry points used by Scripts/store_screenshots.sh. Python 3.9, stdlib only.
+"""
+
+import argparse
+from dataclasses import dataclass, field
+import json
+from pathlib import Path
+import re
+import shutil
+import struct
+import subprocess
+import sys
+from typing import Dict, List, Optional, Sequence, Tuple
+
+Size = Tuple[int, int]
+
+COLORS = {"orange": "#FF6B1A", "blue": "#4DA3FF", "chalk": "#F4F2EE", "black": "#0B0B0C", "muted": "#A3A09A"}
+THEMES = {
+    "orange": {"bg": COLORS["orange"], "ink": COLORS["black"], "sub": COLORS["black"], "ring": "rgba(11,11,12,0.9)"},
+    "black": {"bg": COLORS["black"], "ink": COLORS["chalk"], "sub": COLORS["muted"], "ring": "#26262A"},
+}
+# Pixel sizes of the raw captures: iPhone 17 Pro Max, iPad Pro 13-inch landscape, Apple Watch Series 12 46mm.
+CAPTURE_SIZES: Dict[str, Size] = {
+    "modes": (1320, 2868), "emom": (1320, 2868), "amrap": (1320, 2868), "intervals": (1320, 2868), "rest": (1320, 2868),
+    "ipad-emom": (2752, 2064),
+    "watch-setup": (416, 496), "watch-emom": (416, 496), "watch-amrap": (416, 496), "watch-intervals": (416, 496),
+}
+WATCH_SLOT = "watch-46mm"
+WATCH_OUTPUTS = ["watch-setup", "watch-emom", "watch-amrap", "watch-intervals"]
+
+
+@dataclass(frozen=True)
+class Shot:
+    slot: str
+    output: str
+    device: str
+    theme: str
+    headline: Sequence[Sequence[Tuple[str, Optional[str]]]]
+    sub: str
+    captures: List[str]
+    canvas: Size
+    pad: str
+    footer: Optional[str] = None
+    extra: Dict[str, str] = field(default_factory=dict)
+
+
+PHONE = {"device": "phone", "canvas": (1320, 2868), "pad": "140px 100px 80px"}
+SHOTS: Dict[str, Shot] = {
+    "modes": Shot(slot="iphone-6.9", output="01-modes", theme="orange", captures=["modes"],
+                  headline=[[("Every timer.", None)], [("Zero fuss.", None)]],
+                  sub="EMOM, AMRAP, Rest and Intervals. Set it, start it, lift.", **PHONE),
+    "emom": Shot(slot="iphone-6.9", output="02-emom", theme="black", captures=["emom"],
+                 headline=[[("Read it from", None)], [("across the gym.", "orange")]],
+                 sub="Huge numbers and a beep on 3, 2, 1. Every minute, on the minute.", **PHONE),
+    "amrap": Shot(slot="iphone-6.9", output="03-amrap", theme="black", captures=["amrap"],
+                  headline=[[("Tap to count", None)], [("every round.", "orange")]],
+                  sub="One giant button. No keeping score in your head.", **PHONE),
+    "intervals": Shot(slot="iphone-6.9", output="04-intervals", theme="black", captures=["intervals"],
+                      headline=[[("Work. ", "orange"), ("Rest.", "blue")], [("Repeat.", None)]],
+                      sub="The whole screen changes color with each phase.", **PHONE),
+    "rest": Shot(slot="iphone-6.9", output="05-rest", theme="black", captures=["rest"],
+                 headline=[[("Rest between", None)], [("heavy sets.", "blue")]],
+                 sub="Cues play over your music. Mute them anytime.", **PHONE),
+    "watch": Shot(slot="iphone-6.9", output="06-watch", device="watch", theme="orange",
+                  captures=["watch-emom", "watch-amrap", "watch-setup", "watch-intervals"],
+                  headline=[[("On your", None)], [("wrist, too.", None)]],
+                  sub="EMOM, AMRAP, Rest and Intervals on Apple Watch.", footer="Works offline. No account.",
+                  canvas=(1320, 2868), pad="140px 89px 140px"),
+    "ipad": Shot(slot="ipad-13", output="01-emom", device="ipad", theme="black", captures=["ipad-emom"],
+                 headline=[[("Big screen. ", None)], [("Bigger numbers.", "orange")]],
+                 sub="Prop it up at the rack and see every round at a glance.",
+                 canvas=(2752, 2064), pad="100px 182px 100px"),
+}
+
+LISTING = {
+    "name": "FIT TMR",
+    "subtitle": "EMOM, AMRAP & Interval Timer",
+    "promotional_text": "Big, clear timers for EMOM, AMRAP, rest and intervals. "
+                        "Set it in seconds, start in one tap, and read it from across the gym.",
+    "keywords": "tabata,hiit,wod,rest,barbell,lifting,weightlifting,powerlifting,gym,stopwatch,countdown,workout",
+    "description": """FIT TMR is the workout timer for people who lift. No accounts, no feeds, no clutter. Just the timers you actually use, with numbers big enough to read from across the gym.
+
+EMOM: Pick an interval and a number of rounds. Defaults to 60 seconds × 10.
+AMRAP: Set a time cap and tap one giant button to count each round. No keeping score in your head.
+REST: A recovery countdown between heavy sets. Defaults to 90 seconds.
+INTERVALS: Work and rest phases that repeat, with the whole screen changing color so you always know where you are.
+
+Every workout starts with a 3-second get-ready count. Beeps on 3, 2, 1 land inside each interval, so your workout is exactly as long as you set it. Pause and resume instantly, or reset back to your settings.
+
+Cues play over your music, and you can mute them anytime. Your screen stays awake while a workout is running.
+
+Works fully offline on iPhone, iPad and Apple Watch. Nothing to sign up for, and no data collected.""",
+    "category": "Health & Fitness",
+    "age_rating": "4+",
+    "privacy": "Data Not Collected",
+}
+
+_SHOT_FILE = re.compile(r"^store-([a-z0-9-]+?)(?:_\d+_[0-9A-Za-z-]+)?\.png$")
+
+
+def shot_id(file_name: str) -> Optional[str]:
+    match = _SHOT_FILE.match(Path(file_name).name)
+    return match.group(1) if match else None
+
+
+def select_captures(manifest: Sequence[dict]) -> Dict[str, str]:
+    """Map capture ids to exported file names; the newest attachment wins when a test ran twice."""
+    chosen: Dict[str, Tuple[float, str]] = {}
+    for entry in manifest:
+        for attachment in entry.get("attachments", []):
+            name = attachment.get("exportedFileName", "")
+            capture = shot_id(name)
+            if capture is None:
+                continue
+            stamp = float(attachment.get("timestamp", 0))
+            if capture not in chosen or stamp >= chosen[capture][0]:
+                chosen[capture] = (stamp, name)
+    return {capture: name for capture, (_, name) in chosen.items()}
+
+
+def fit(size: Size, box: Size) -> Size:
+    """Scale `size` to fill `box` on one axis while preserving its aspect ratio."""
+    scale = min(box[0] / size[0], box[1] / size[1])
+    return (round(size[0] * scale), round(size[1] * scale))
+
+
+def png_size(data: bytes) -> Size:
+    if data[:8] != b"\x89PNG\r\n\x1a\n" or data[12:16] != b"IHDR":
+        raise ValueError("not a PNG file")
+    return struct.unpack(">II", data[16:24])
+
+
+def png_color_type(data: bytes) -> int:
+    png_size(data)
+    return data[25]
+
+
+def _uri(path) -> str:
+    return "file://" + str(path)
+
+
+def _headline(shot: Shot, ink: str) -> str:
+    lines = []
+    for line in shot.headline:
+        spans = "".join(
+            f'<span style="color: {COLORS[key] if key else ink}">{text}</span>' for text, key in line)
+        lines.append(f"<div>{spans}</div>")
+    return "".join(lines)
+
+
+def _frame(image: str, size: Size, radius: int) -> str:
+    return (f'<div class="frame" style="width: {size[0]}px; height: {size[1]}px; border-radius: {radius}px">'
+            f'<img src="{_uri(image)}" alt=""></div>')
+
+
+def render_html(shot_key: str, images: Dict[str, str], repo: Path) -> str:
+    shot = SHOTS[shot_key]
+    theme = THEMES[shot.theme]
+    copy = (f'<div class="copy{" row" if shot.device == "ipad" else ""}">'
+            f'<div class="headline">{_headline(shot, theme["ink"])}</div><div class="sub">{shot.sub}</div></div>')
+    if shot.device == "phone":
+        capture = shot.captures[0]
+        body = _frame(images[capture], fit(CAPTURE_SIZES[capture], (1014, 2210)), 114)
+    elif shot.device == "ipad":
+        capture = shot.captures[0]
+        body = _frame(images[capture], fit(CAPTURE_SIZES[capture], (2388, 1668)), 48)
+    else:
+        cells = "".join(_frame(images[name], fit(CAPTURE_SIZES[name], (541, 645)), 125) for name in shot.captures)
+        body = f'<div class="grid">{cells}</div>'
+    footer = ""
+    if shot.footer:
+        icon = repo / "FitnessTimer" / "Assets.xcassets" / "AppIcon.appiconset" / "AppIcon-1024.png"
+        footer = (f'<div class="footer"><img src="{_uri(icon)}" alt="FIT TMR app icon">'
+                  f'<div><div class="brand">FIT TMR</div><div class="tagline">{shot.footer}</div></div></div>')
+    values = {
+        "title": f"FIT TMR App Store screenshot: {shot_key}",
+        "fonts": _uri(repo / "Design" / "Fonts"),
+        "bundled_fonts": _uri(repo / "FitnessTimer" / "Resources" / "Fonts"),
+        "width": str(shot.canvas[0]), "height": str(shot.canvas[1]),
+        "bg": theme["bg"], "ink": theme["ink"], "sub_color": theme["sub"], "ring": theme["ring"],
+        "ring_width": "12" if shot.device == "watch" else "14",
+        "pad": shot.pad, "device": shot.device,
+        "content": copy + body + footer,
+    }
+    html = (repo / "Design" / "Store" / "template.html").read_text()
+    for key, value in values.items():
+        html = html.replace("{{" + key + "}}", value)
+    return html
+
+
+def chrome_command(chrome: str, html: Path, png: Path, size: Size, profile: Path) -> List[str]:
+    return [
+        chrome, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--no-first-run", "--disable-extensions",
+        f"--user-data-dir={profile}", "--force-device-scale-factor=1", "--virtual-time-budget=2000",
+        f"--window-size={size[0]},{size[1]}", f"--screenshot={png}", _uri(html),
+    ]
+
+
+def listing_markdown() -> str:
+    listing = LISTING
+    return f"""# FIT TMR App Store listing copy
+
+Category {listing["category"]} · Age rating {listing["age_rating"]} · App privacy: {listing["privacy"]}
+
+## Subtitle ({len(listing["subtitle"])} / 30)
+
+{listing["subtitle"]}
+
+## Promotional text ({len(listing["promotional_text"])} / 170)
+
+{listing["promotional_text"]}
+
+## Keywords ({len(listing["keywords"])} / 100)
+
+```
+{listing["keywords"]}
+```
+
+## Description ({len(listing["description"])} / 4000)
+
+{listing["description"]}
+"""
+
+
+def expected_outputs() -> Dict[Path, Size]:
+    outputs = {Path(shot.slot) / f"{shot.output}.png": shot.canvas for shot in SHOTS.values()}
+    for index, capture in enumerate(WATCH_OUTPUTS, start=1):
+        outputs[Path(WATCH_SLOT) / f"{index:02d}-{capture[len('watch-'):]}.png"] = CAPTURE_SIZES[capture]
+    return outputs
+
+
+def check_outputs(root: Path) -> List[str]:
+    problems = []
+    for relative, size in expected_outputs().items():
+        path = root / relative
+        if not path.exists():
+            problems.append(f"missing {relative}")
+            continue
+        data = path.read_bytes()
+        try:
+            actual = png_size(data)
+        except ValueError as error:
+            problems.append(f"{relative}: {error}")
+            continue
+        if actual != size:
+            problems.append(f"{relative}: {actual[0]}x{actual[1]}, expected {size[0]}x{size[1]}")
+        if png_color_type(data) != 2:
+            problems.append(f"{relative}: has an alpha channel")
+    return problems
+
+
+def _strip_alpha(source: Path, destination: Path) -> None:
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    subprocess.run(["magick", str(source), "-alpha", "off", f"PNG24:{destination}"], check=True)
+
+
+def compose(raw: Path, out: Path, chrome: str, repo: Path) -> None:
+    images: Dict[str, Path] = {}
+    for manifest in raw.glob("*/manifest.json"):
+        for capture, name in select_captures(json.loads(manifest.read_text())).items():
+            images[capture] = manifest.parent / name
+    missing = sorted(set(CAPTURE_SIZES) - set(images))
+    if missing:
+        raise SystemExit(f"captures missing from {raw}: {', '.join(missing)}")
+    for capture, path in images.items():
+        actual = png_size(path.read_bytes())
+        if actual != CAPTURE_SIZES[capture]:
+            raise SystemExit(f"{path.name} is {actual[0]}x{actual[1]}; expected {CAPTURE_SIZES[capture]} for {capture}")
+    work = repo / ".build" / "store"
+    html_dir, render_dir, profile = work / "html", work / "render", work / "chrome-profile"
+    for folder in (html_dir, render_dir, profile):
+        shutil.rmtree(folder, ignore_errors=True)
+        folder.mkdir(parents=True)
+    for key, shot in SHOTS.items():
+        html = html_dir / f"{key}.html"
+        html.write_text(render_html(key, {name: str(images[name]) for name in shot.captures}, repo))
+        rendered = render_dir / f"{key}.png"
+        subprocess.run(chrome_command(chrome, html, rendered, shot.canvas, profile), check=True,
+                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        _strip_alpha(rendered, out / shot.slot / f"{shot.output}.png")
+    for index, capture in enumerate(WATCH_OUTPUTS, start=1):
+        _strip_alpha(images[capture], out / WATCH_SLOT / f"{index:02d}-{capture[len('watch-'):]}.png")
+    (out / "listing.md").write_text(listing_markdown())
+    problems = check_outputs(out)
+    if problems:
+        raise SystemExit("\n".join(problems))
+    print(f"Wrote {len(expected_outputs())} screenshots and listing.md to {out}")
+
+
+def main(argv: Optional[Sequence[str]] = None) -> None:
+    repo = Path(__file__).resolve().parents[1]
+    parser = argparse.ArgumentParser(description=__doc__)
+    commands = parser.add_subparsers(dest="command", required=True)
+    build = commands.add_parser("compose", help="render store screenshots from exported captures")
+    build.add_argument("--raw", type=Path, required=True, help="folder holding one xcresulttool export per device")
+    build.add_argument("--out", type=Path, default=repo / "Marketing" / "AppStore")
+    build.add_argument("--chrome", default="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")
+    verify = commands.add_parser("check", help="validate sizes and alpha of the committed screenshots")
+    verify.add_argument("root", type=Path, nargs="?", default=repo / "Marketing" / "AppStore")
+    args = parser.parse_args(argv)
+    if args.command == "compose":
+        compose(args.raw, args.out, args.chrome, repo)
+    else:
+        problems = check_outputs(args.root)
+        if problems:
+            raise SystemExit("\n".join(problems))
+        print(f"{len(expected_outputs())} screenshots match their App Store slots")
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])
