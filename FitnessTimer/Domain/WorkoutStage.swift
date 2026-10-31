@@ -34,21 +34,22 @@ nonisolated enum PhaseTint: Equatable, Sendable {
     }
 }
 
-/// The line under the mode name: the round, the phase, or the AMRAP time so far, with a spoken form for VoiceOver.
+/// The line under the mode name: the round, "Paused", or the AMRAP time so far, with a spoken form for VoiceOver.
+/// Rest and Intervals clocks name the phase and the pause in large type, so this line never repeats them.
 nonisolated struct RoundSubtitle: Sendable {
     let text: LocalizedStringResource
     let spoken: LocalizedStringResource
 
-    init(configuration: WorkoutConfiguration, snapshot: TimerSnapshot, status: SessionStatus,
-         locale: Locale = .autoupdatingCurrent)
+    /// Nil in Rest mode, where the clock's phase label is the only line the header needs.
+    init?(configuration: WorkoutConfiguration, snapshot: TimerSnapshot, status: SessionStatus,
+          locale: Locale = .autoupdatingCurrent)
     {
-        let phase: LocalizedStringResource = status == .paused
-            ? LocalizedStringResource("Paused", bundle: .catalog, comment: "The workout is paused")
-            : snapshot.phase.title
         switch configuration.mode {
-        case _ where status == .paused, .rest:
-            text = phase
-            spoken = phase
+        case .rest:
+            return nil
+        case .emom where status == .paused, .amrap where status == .paused:
+            text = LocalizedStringResource("Paused", bundle: .catalog, comment: "The workout is paused")
+            spoken = text
         case .emom, .intervals:
             text = LocalizedStringResource("Round \(snapshot.round) of \(configuration.rounds)", bundle: .catalog,
                                            comment: "The current round and the number of rounds")

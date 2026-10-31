@@ -12,7 +12,7 @@
 ## In progress
 - [x] Remove the AirPlay picker and the Screen Mirroring hint (device: the picker moved only the sound; the hint
       crowded START). This also closes the hint-overflow issue.
-- [ ] Show each phase name once: no repeated REST or PAUSED line on the phone or the TV.
+- [x] Show each phase name once: no repeated REST or PAUSED line on the phone or the TV.
 - [ ] Scale the TV phase label and countdown prompt with the screen; larger TV caption and round line.
 - [ ] Larger setup subtitle on the phone.
 - [ ] TestFlight "What to Test" note for TV mode (drafted in `TestFlight/WhatToTest.en-US.txt`, not committed).

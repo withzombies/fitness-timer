@@ -10,6 +10,10 @@ struct ExternalTimerView: View {
         PhaseTint(mode: session.configuration.mode, status: session.status, phase: session.snapshot.phase)
     }
 
+    private var subtitle: RoundSubtitle? {
+        RoundSubtitle(configuration: session.configuration, snapshot: session.snapshot, status: session.status)
+    }
+
     var body: some View {
         GeometryReader { geometry in
             let size = CGSize(width: geometry.size.width * 0.9, height: geometry.size.height * 0.9)
@@ -69,9 +73,10 @@ struct ExternalTimerView: View {
         let amrap = session.configuration.mode == .amrap
         return VStack(spacing: 12 * scale) {
             caption(scale: scale)
-            Text(RoundSubtitle(configuration: session.configuration, snapshot: session.snapshot,
-                               status: session.status).text)
-                .font(TimerTheme.body(64 * scale, strong: true))
+            if let line = subtitle {
+                Text(line.text)
+                    .font(TimerTheme.body(64 * scale, strong: true))
+            }
             TimerDisplay(snapshot: session.snapshot, configuration: session.configuration,
                          status: session.status, width: size.width,
                          height: size.height - (amrap ? 370 : 220) * scale, maxClock: .infinity)

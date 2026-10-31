@@ -48,8 +48,8 @@ struct WorkoutStageTests {
         fixture.session.start(.defaults(for: .emom))
         fixture.clock.now = .seconds(201)
         fixture.session.refresh()
-        #expect(subtitle(fixture).text.resolved(english) == "Round 4 of 10")
-        #expect(subtitle(fixture).spoken.resolved(english) == "Round 4 of 10")
+        #expect(subtitle(fixture)?.text.resolved(english) == "Round 4 of 10")
+        #expect(subtitle(fixture)?.spoken.resolved(english) == "Round 4 of 10")
     }
 
     @Test func amrapSubtitleShowsElapsedTimeAndSpeaksItInWords() {
@@ -59,18 +59,41 @@ struct WorkoutStageTests {
         fixture.session.refresh()
         let line = RoundSubtitle(configuration: fixture.session.configuration, snapshot: fixture.session.snapshot,
                                  status: fixture.session.status, locale: english)
-        #expect(line.text.resolved(english) == "2:36 elapsed")
-        #expect(line.spoken.resolved(english) == "2 minutes, 36 seconds elapsed")
+        #expect(line?.text.resolved(english) == "2:36 elapsed")
+        #expect(line?.spoken.resolved(english) == "2 minutes, 36 seconds elapsed")
     }
 
-    @Test func pausedAndRestSubtitlesNameThePhase() {
+    /// The clock already names the Rest-mode phase in large type, so a second line would repeat it.
+    @Test func restModeHasNoSubtitle() {
         let fixture = SessionFixture()
         fixture.session.start(.defaults(for: .rest))
         fixture.clock.now = .seconds(4)
         fixture.session.refresh()
-        #expect(subtitle(fixture).text.resolved(english) == "Work")
+        #expect(subtitle(fixture) == nil)
         fixture.session.pause()
-        #expect(subtitle(fixture).text.resolved(english) == "Paused")
+        #expect(subtitle(fixture) == nil)
+    }
+
+    /// The Intervals clock already says PAUSED, so the line keeps the round.
+    @Test func pausedIntervalsKeepTheRound() {
+        let fixture = SessionFixture()
+        fixture.session.start(.defaults(for: .intervals))
+        fixture.clock.now = .seconds(4)
+        fixture.session.refresh()
+        fixture.session.pause()
+        #expect(subtitle(fixture)?.text.resolved(english) == "Round 1 of 5")
+    }
+
+    /// EMOM and AMRAP clocks show no phase, so the line says the workout is paused.
+    @Test func pausedEmomAndAmrapSayPaused() {
+        for mode in [WorkoutMode.emom, .amrap] {
+            let fixture = SessionFixture()
+            fixture.session.start(.defaults(for: mode))
+            fixture.clock.now = .seconds(10)
+            fixture.session.refresh()
+            fixture.session.pause()
+            #expect(subtitle(fixture)?.text.resolved(english) == "Paused")
+        }
     }
 
     @Test func completedStageFollowsTheFinalRound() {
@@ -90,7 +113,7 @@ struct WorkoutStageTests {
         PhaseTint(mode: mode, status: fixture.session.status, phase: fixture.session.snapshot.phase)
     }
 
-    private func subtitle(_ fixture: SessionFixture) -> RoundSubtitle {
+    private func subtitle(_ fixture: SessionFixture) -> RoundSubtitle? {
         RoundSubtitle(configuration: fixture.session.configuration, snapshot: fixture.session.snapshot,
                       status: fixture.session.status, locale: english)
     }

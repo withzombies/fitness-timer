@@ -115,11 +115,13 @@ struct RunningWorkoutView: View {
                     .font(TimerTheme.body(14, strong: true))
                     .tracking(2)
                     .foregroundStyle(ink.opacity(0.7))
-                headerSubtitle
-                    .font(TimerTheme.body(24, strong: true))
-                    .accessibilityIdentifier(
-                        mode == .rest ? "timer.header" : mode == .intervals ? "timer.round" : "timer.phase")
-                    .accessibilityValue(String(localized: phaseTitle))
+                if let line = RoundSubtitle(configuration: configuration, snapshot: snapshot, status: session.status) {
+                    Text(line.text)
+                        .font(TimerTheme.body(24, strong: true))
+                        .accessibilityLabel(Text(line.spoken))
+                        .accessibilityIdentifier(mode == .intervals ? "timer.round" : "timer.phase")
+                        .accessibilityValue(String(localized: phaseTitle))
+                }
             }
             Spacer(minLength: 0)
             CueButtons(session: session, ink: ink)
@@ -132,11 +134,6 @@ struct RunningWorkoutView: View {
         let cap = configuration.totalSeconds ?? 0
         return Text("AMRAP · \(ClockText.compact(seconds: cap)) cap", comment: "AMRAP header with the time cap")
             .accessibilityLabel(Text("AMRAP · \(ClockText.spoken(seconds: cap)) cap", comment: "AMRAP header"))
-    }
-
-    private var headerSubtitle: some View {
-        let line = RoundSubtitle(configuration: configuration, snapshot: snapshot, status: session.status)
-        return Text(line.text).accessibilityLabel(Text(line.spoken))
     }
 
     private func display(width: CGFloat) -> some View {
