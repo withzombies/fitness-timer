@@ -20,7 +20,7 @@ final class WatchLanguageLayoutTests: XCTestCase {
     }
 
     @MainActor func testRussianFitsTheWatch() {
-        exercise(Language(code: "ru", locale: "ru_RU", rest: "ОТДЫХ", work: "Работа"))
+        exercise(Language(code: "ru", locale: "ru_RU", rest: "ОТДЫХ", work: "Нагрузка"))
     }
 
     @MainActor func testJapaneseFitsTheWatch() {
@@ -32,7 +32,10 @@ final class WatchLanguageLayoutTests: XCTestCase {
             let app = XCUIApplication.withCleanStore(language: language.code, locale: language.locale)
             app.launch()
             let modeButton = app.buttons["mode.\(mode)"]
-            XCTAssertTrue(app.buttons["mode.emom"].waitForExistence(timeout: 5))
+            // The list can exist while the launch animation still covers the screen; taps then do nothing.
+            let ready = NSPredicate(format: "isHittable == true")
+            expectation(for: ready, evaluatedWith: app.buttons["mode.emom"])
+            waitForExpectations(timeout: 10)
             // A watch list creates rows only near the screen, so scroll before looking for a lower row.
             for _ in 0 ..< 3 where !modeButton.exists {
                 app.swipeUp()
