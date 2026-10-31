@@ -117,13 +117,28 @@ private struct PresetNameForm: View {
     var body: some View {
         Form {
             Section {
-                TextField("Name", text: $name)
-                    .font(TimerTheme.body(18))
-                    .textInputAutocapitalization(.words)
-                    .submitLabel(.done)
-                    .focused($focused)
-                    .onSubmit(submit)
-                    .accessibilityIdentifier("preset.name")
+                HStack(spacing: 8) {
+                    TextField("Name", text: $name)
+                        .font(TimerTheme.body(18))
+                        .textInputAutocapitalization(.words)
+                        .submitLabel(.done)
+                        .focused($focused)
+                        .onSubmit(submit)
+                        .accessibilityIdentifier("preset.name")
+                    if !name.isEmpty {
+                        Button {
+                            name = ""
+                            focused = true
+                        } label: {
+                            Image(systemName: "xmark.circle.fill")
+                                .foregroundStyle(TimerTheme.secondary)
+                                .frame(minWidth: 44, minHeight: 44)
+                        }
+                        .buttonStyle(.borderless)
+                        .accessibilityLabel("Clear name")
+                        .accessibilityIdentifier("preset.clearName")
+                    }
+                }
             } footer: {
                 Group {
                     if let problem {

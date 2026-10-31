@@ -107,10 +107,11 @@ final class PresetTests: XCTestCase {
     @MainActor private func enterName(_ app: XCUIApplication, _ name: String) {
         let field = app.textFields["preset.name"]
         XCTAssertTrue(field.waitForExistence(timeout: 3))
-        // Tapping the trailing edge puts the cursor after the text, so the deletes clear all of it.
-        field.coordinate(withNormalizedOffset: CGVector(dx: 0.98, dy: 0.5)).tap()
-        let current = field.value as? String ?? ""
-        field.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: current.count) + name)
+        // The clear button empties the field wherever the cursor is; deleting from a tapped position does not
+        // when large text scrolls the field.
+        app.buttons["preset.clearName"].tap()
+        field.tap()
+        field.typeText(name)
         XCTAssertEqual(field.value as? String, name)
     }
 

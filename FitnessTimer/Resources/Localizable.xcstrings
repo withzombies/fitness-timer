@@ -237,6 +237,17 @@
         }
       }
     },
+    "Clear name" : {
+      "comment" : "Button that empties the preset name field",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Borrar nombre"
+          }
+        }
+      }
+    },
     "Complete" : {
       "localizations" : {
         "es" : {

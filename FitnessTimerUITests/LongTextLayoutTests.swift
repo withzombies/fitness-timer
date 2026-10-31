@@ -38,9 +38,10 @@ final class LongTextLayoutTests: XCTestCase {
         app.buttons["presets.save"].tap()
         let field = app.textFields["preset.name"]
         XCTAssertTrue(field.waitForExistence(timeout: 3))
-        field.coordinate(withNormalizedOffset: CGVector(dx: 0.98, dy: 0.5)).tap()
-        let current = field.value as? String ?? ""
-        field.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: current.count) + presetName)
+        app.buttons["preset.clearName"].tap()
+        field.tap()
+        field.typeText(presetName)
+        XCTAssertEqual(field.value as? String, presetName)
         app.buttons["preset.saveName"].tap()
         let start = app.buttons["preset.start.\(presetName)"]
         XCTAssertTrue(start.waitForExistence(timeout: 3), app.debugDescription)
