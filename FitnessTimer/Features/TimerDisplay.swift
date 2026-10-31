@@ -8,6 +8,10 @@ struct TimerDisplay: View {
     let height: CGFloat
     /// The largest clock size. A phone keeps 480; an external display lets the clock fill the screen.
     var maxClock: CGFloat = 480
+    /// Scales the phase label, prompt, progress bar and gaps. A phone keeps 1; a TV grows them with its height.
+    var textScale: CGFloat = 1
+    /// Scales the countdown prompt. Nil follows `textScale`; a TV makes the prompt as large as its round line.
+    var promptScale: CGFloat?
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     private var isIntervals: Bool {
@@ -40,37 +44,39 @@ struct TimerDisplay: View {
         configuration.mode == .rest && snapshot.phase == .work ? Text("Work elapsed") : Text("Time remaining")
     }
 
-    private var compact: Bool {
-        height < 300
+    private var showsPhase: Bool {
+        isIntervals || configuration.mode == .rest
     }
 
-    private var clockSize: CGFloat {
-        let phase: CGFloat = isIntervals || configuration.mode == .rest ? (compact ? 35.0 : 55.0) : 0
-        let prompt: CGFloat = readout.countdownPrompt == nil ? 0 : (compact ? 20.0 : 26.0)
-        let progress: CGFloat = configuration.mode == .rest && snapshot.phase == .work ? 0 : (compact ? 6.0 : 10.0)
-        let gaps: CGFloat = (phase > 0 ? 1 : 0) + (prompt > 0 ? 1 : 0) + (progress > 0 ? 1 : 0)
-        let remaining = height - phase - prompt - progress - gaps * (compact ? 6 : 16)
-        return min(maxClock, width * 0.58, max(24, remaining / 1.3))
+    private var showsProgress: Bool {
+        !(configuration.mode == .rest && snapshot.phase == .work)
+    }
+
+    private var metrics: TimerDisplayMetrics {
+        TimerDisplayMetrics(width: width, height: height, hasPhase: showsPhase,
+                            hasPrompt: readout.countdownPrompt != nil, hasProgress: showsProgress,
+                            maxClock: maxClock, textScale: textScale, promptScale: promptScale)
     }
 
     var body: some View {
-        VStack(spacing: compact ? 6 : 16) {
-            if isIntervals || configuration.mode == .rest {
+        let metrics = metrics
+        return VStack(spacing: metrics.spacing) {
+            if showsPhase {
                 Text(phaseTitle)
                     .textCase(.uppercase)
-                    .font(TimerTheme.digits(compact ? 28 : 44, bold: true))
-                    .tracking(4)
+                    .font(TimerTheme.digits(metrics.phaseFont, bold: true))
+                    .tracking(4 * textScale)
                     .accessibilityIdentifier("timer.phase")
                     .accessibilityValue(String(localized: phaseTitle))
             }
             if let prompt = readout.countdownPrompt {
                 Text(prompt)
-                    .font(TimerTheme.body(compact ? 14 : 18, strong: true))
-                    .tracking(1)
+                    .font(TimerTheme.body(metrics.promptFont, strong: true))
+                    .tracking(promptScale ?? textScale)
                     .accessibilityIdentifier("timer.countdown")
             }
             Text(readout.time)
-                .font(TimerTheme.digits(clockSize))
+                .font(TimerTheme.digits(metrics.clockSize))
                 .lineLimit(1)
                 .minimumScaleFactor(0.3)
                 .foregroundStyle(clockColor)
@@ -79,14 +85,14 @@ struct TimerDisplay: View {
                 .accessibilityLabel(timeLabel)
                 .accessibilityValue(readout.spokenTime)
                 .accessibilityAddTraits(.updatesFrequently)
-            if !(configuration.mode == .rest && snapshot.phase == .work) {
+            if showsProgress {
                 GeometryReader { geometry in
                     Capsule().fill(ink.opacity(isIntervals ? 0.2 : 0.12))
                     Capsule()
                         .fill(isIntervals ? ink : configuration.mode == .rest ? TimerTheme.blue : TimerTheme.orange)
                         .frame(width: max(0, geometry.size.width * snapshot.progress))
                 }
-                .frame(height: compact ? 6 : 10)
+                .frame(height: metrics.progressHeight)
                 .accessibilityElement()
                 .accessibilityLabel("Interval progress")
                 .accessibilityValue(snapshot.progress.formatted(.percent.precision(.fractionLength(0))))
@@ -94,5 +100,33 @@ struct TimerDisplay: View {
         }
         .frame(height: dynamicTypeSize.isAccessibilitySize ? nil : height)
         .foregroundStyle(ink)
+    }
+}
+
+/// The sizes inside `TimerDisplay`. The phase label, prompt and progress bar take their height first; the clock gets
+/// what is left. `textScale` and `promptScale` grow the labels for a TV, where phone-sized labels are unreadable
+/// across a room.
+nonisolated struct TimerDisplayMetrics: Equatable, Sendable {
+    let phaseFont: CGFloat
+    let promptFont: CGFloat
+    let progressHeight: CGFloat
+    let spacing: CGFloat
+    let clockSize: CGFloat
+
+    init(width: CGFloat, height: CGFloat, hasPhase: Bool, hasPrompt: Bool, hasProgress: Bool, maxClock: CGFloat,
+         textScale: CGFloat = 1, promptScale: CGFloat? = nil)
+    {
+        let compact = height / textScale < 300
+        let promptScale = promptScale ?? textScale
+        phaseFont = (compact ? 28 : 44) * textScale
+        promptFont = (compact ? 14 : 18) * promptScale
+        progressHeight = (compact ? 6 : 10) * textScale
+        spacing = (compact ? 6 : 16) * textScale
+        let phase = hasPhase ? (compact ? 35 : 55) * textScale : 0
+        let prompt = hasPrompt ? (compact ? 20 : 26) * promptScale : 0
+        let progress = hasProgress ? progressHeight : 0
+        let gaps = CGFloat([hasPhase, hasPrompt, hasProgress].filter(\.self).count)
+        let remaining = height - phase - prompt - progress - gaps * spacing
+        clockSize = min(maxClock, width * 0.58, max(24, remaining / 1.3))
     }
 }

@@ -75,11 +75,12 @@ struct ExternalTimerView: View {
             caption(scale: scale)
             if let line = subtitle {
                 Text(line.text)
-                    .font(TimerTheme.body(64 * scale, strong: true))
+                    .font(TimerTheme.body(80 * scale, strong: true))
             }
             TimerDisplay(snapshot: session.snapshot, configuration: session.configuration,
                          status: session.status, width: size.width,
-                         height: size.height - (amrap ? 370 : 220) * scale, maxClock: .infinity)
+                         height: size.height - (amrap ? 410 : 260) * scale, maxClock: .infinity,
+                         textScale: 2.5 * scale, promptScale: 4 * scale)
             if amrap {
                 Text("\(session.countedRounds) rounds", comment: "A number of workout rounds")
                     .font(TimerTheme.digits(120 * scale, bold: true))
@@ -111,7 +112,7 @@ struct ExternalTimerView: View {
         let configuration = session.configuration
         return Text(verbatim: "\(String(localized: configuration.mode.title)) · \(configuration.summary())"
             .uppercased())
-            .font(TimerTheme.body(36 * scale, strong: true))
+            .font(TimerTheme.body(48 * scale, strong: true))
             .tracking(4 * scale)
             .opacity(0.7)
     }
