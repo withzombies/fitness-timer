@@ -12,6 +12,7 @@
       }
     },
     "%@ elapsed" : {
+      "comment" : "AMRAP time\nAMRAP time since the start",
       "localizations" : {
         "es" : {
           "stringUnit" : {
@@ -22,6 +23,7 @@
       }
     },
     "%@ in %@" : {
+      "comment" : "AMRAP result: rounds, then the time cap",
       "localizations" : {
         "es" : {
           "stringUnit" : {
@@ -32,6 +34,7 @@
       }
     },
     "%@ must be between %@ and %@." : {
+      "comment" : "Field name, then the shortest and longest duration",
       "localizations" : {
         "es" : {
           "stringUnit" : {
@@ -42,6 +45,7 @@
       }
     },
     "%@ must be between %lld and %lld." : {
+      "comment" : "Field name, then the lowest and highest count",
       "localizations" : {
         "es" : {
           "stringUnit" : {
@@ -52,6 +56,7 @@
       }
     },
     "%@ of %@ work and %@ rest" : {
+      "comment" : "Intervals summary for VoiceOver: rounds, work time, rest time",
       "localizations" : {
         "es" : {
           "stringUnit" : {
@@ -62,6 +67,7 @@
       }
     },
     "%@ rest" : {
+      "comment" : "Rest mode summary for VoiceOver",
       "localizations" : {
         "es" : {
           "stringUnit" : {
@@ -72,6 +78,7 @@
       }
     },
     "%lld of %lld" : {
+      "comment" : "Current round of all rounds",
       "localizations" : {
         "es" : {
           "stringUnit" : {
@@ -82,6 +89,7 @@
       }
     },
     "%lld rounds" : {
+      "comment" : "A number of workout rounds",
       "localizations" : {
         "en" : {
           "variations" : {
@@ -165,6 +173,7 @@
       "shouldTranslate" : false
     },
     "A preset with this name already exists." : {
+      "comment" : "Preset name problem",
       "localizations" : {
         "es" : {
           "stringUnit" : {
@@ -175,9 +184,11 @@
       }
     },
     "AMRAP" : {
+      "comment" : "Mode acronym; do not translate",
       "shouldTranslate" : false
     },
     "AMRAP · %@ cap" : {
+      "comment" : "AMRAP header\nAMRAP header with the time cap",
       "localizations" : {
         "es" : {
           "stringUnit" : {
@@ -249,6 +260,7 @@
       }
     },
     "Complete" : {
+      "comment" : "Timer phase: workout finished",
       "localizations" : {
         "es" : {
           "stringUnit" : {
@@ -299,6 +311,7 @@
       }
     },
     "Done" : {
+      "comment" : "A finished round in the round list",
       "localizations" : {
         "es" : {
           "stringUnit" : {
@@ -309,6 +322,7 @@
       }
     },
     "EMOM" : {
+      "comment" : "Mode acronym; do not translate",
       "shouldTranslate" : false
     },
     "Edit %@" : {
@@ -342,6 +356,7 @@
       }
     },
     "Enter a name." : {
+      "comment" : "Preset name problem",
       "localizations" : {
         "es" : {
           "stringUnit" : {
@@ -372,6 +387,7 @@
       }
     },
     "Every" : {
+      "comment" : "EMOM setup field: interval length",
       "localizations" : {
         "es" : {
           "stringUnit" : {
@@ -382,6 +398,7 @@
       }
     },
     "Every %@ for %@" : {
+      "comment" : "EMOM summary for VoiceOver: interval length, then rounds",
       "localizations" : {
         "es" : {
           "stringUnit" : {
@@ -392,6 +409,7 @@
       }
     },
     "Finishing in" : {
+      "comment" : "Shown above a 3-2-1 countdown",
       "localizations" : {
         "es" : {
           "stringUnit" : {
@@ -432,6 +450,7 @@
       }
     },
     "Get ready" : {
+      "comment" : "Timer phase: the lead-in before work",
       "localizations" : {
         "es" : {
           "stringUnit" : {
@@ -462,6 +481,7 @@
       }
     },
     "INTERVALS" : {
+      "comment" : "Mode name, upper case",
       "localizations" : {
         "es" : {
           "stringUnit" : {
@@ -532,6 +552,7 @@
       }
     },
     "Next round in" : {
+      "comment" : "Shown above a 3-2-1 countdown",
       "localizations" : {
         "es" : {
           "stringUnit" : {
@@ -612,6 +633,7 @@
       }
     },
     "REST" : {
+      "comment" : "Mode name, upper case",
       "localizations" : {
         "es" : {
           "stringUnit" : {
@@ -652,6 +674,7 @@
       }
     },
     "Ready" : {
+      "comment" : "Timer phase before a workout",
       "localizations" : {
         "es" : {
           "stringUnit" : {
@@ -712,6 +735,7 @@
       }
     },
     "Rest" : {
+      "comment" : "Rest phase or rest duration",
       "localizations" : {
         "es" : {
           "stringUnit" : {
@@ -732,6 +756,7 @@
       }
     },
     "Rest starts in" : {
+      "comment" : "Shown above a 3-2-1 countdown",
       "localizations" : {
         "es" : {
           "stringUnit" : {
@@ -792,6 +817,7 @@
       }
     },
     "Rounds" : {
+      "comment" : "Setup field: number of rounds",
       "localizations" : {
         "es" : {
           "stringUnit" : {
@@ -952,6 +978,7 @@
       }
     },
     "Time cap" : {
+      "comment" : "AMRAP setup field: total time",
       "localizations" : {
         "es" : {
           "stringUnit" : {
@@ -962,6 +989,7 @@
       }
     },
     "Time cap of %@" : {
+      "comment" : "AMRAP summary for VoiceOver",
       "localizations" : {
         "es" : {
           "stringUnit" : {
@@ -1042,6 +1070,7 @@
       }
     },
     "Use %lld characters or fewer." : {
+      "comment" : "Preset name problem",
       "localizations" : {
         "en" : {
           "variations" : {
@@ -1082,6 +1111,7 @@
       }
     },
     "Work" : {
+      "comment" : "Work phase or work duration",
       "localizations" : {
         "es" : {
           "stringUnit" : {
@@ -1102,6 +1132,7 @@
       }
     },
     "Work starts in" : {
+      "comment" : "Shown above a 3-2-1 countdown",
       "localizations" : {
         "es" : {
           "stringUnit" : {
