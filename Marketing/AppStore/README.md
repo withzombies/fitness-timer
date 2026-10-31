@@ -10,6 +10,8 @@ app itself, then regenerate.
 | `ipad-13/` | iPad 13" landscape (2752 × 2064) | iPad Pro 13-inch (M5) capture |
 | `watch-46mm/` | Apple Watch Series 12/11/10 (416 × 496) | Apple Watch Series 12 (46mm) captures, unframed as Apple requires |
 | `listing.md` | Subtitle, promotional text, keywords, description | `LISTING` in `Scripts/store_assets.py` |
+| `privacy-policy.md` | Privacy Policy URL (required) | Hand-written; host it, then enter the URL |
+| `support.md` | Support URL (required) | Hand-written; host it, then enter the URL |
 
 Every PNG is opaque RGB; `Scripts/tests/test_store_outputs.py` fails if a file is missing, has the wrong size
 or carries an alpha channel.
@@ -32,3 +34,14 @@ Requirements: Xcode with the iOS and watchOS simulators named in the script (ove
 (`CHROME` overrides the path) and ImageMagick (`magick`). Intermediate files land in `.build/store/`.
 
 App icons are rendered separately by `Scripts/render_icons.sh` from `Design/Icons/*.svg`.
+
+## Submission checklist
+
+App Store Connect does not accept a submission without a Privacy Policy URL and a Support URL. The repository
+holds the page text only.
+
+1. Replace `CONTACT_EMAIL_REQUIRED` in `support.md` with a monitored address.
+2. Publish `privacy-policy.md` and `support.md` on a public web page, then enter both URLs in App Store Connect.
+3. App Privacy: answer "Data Not Collected". Stored settings and presets stay on the device, which Apple does not
+   count as collection. Both apps declare their UserDefaults use in `FitnessTimer/Resources/PrivacyInfo.xcprivacy`.
+4. Update the privacy policy when the app starts to use a new kind of data (for example HealthKit).

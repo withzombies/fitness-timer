@@ -106,6 +106,16 @@ class CompositionTests(unittest.TestCase):
         self.assertLessEqual(len(store_assets.LISTING["subtitle"]), 30)
         self.assertLessEqual(len(store_assets.LISTING["promotional_text"]), 170)
         self.assertLessEqual(len(store_assets.LISTING["keywords"]), 100)
+        self.assertLessEqual(len(store_assets.LISTING["description"]), 4000)
+
+    def test_listing_copy_describes_stored_presets_and_haptics(self):
+        description = store_assets.LISTING["description"]
+        self.assertIn("presets", description)
+        self.assertIn("haptic", description)
+        # Presets live only on iPhone and iPad; the copy must not imply watch presets or sync.
+        self.assertNotIn("sync", description.lower())
+        # Settings are stored on the device; "no data collected" must stay true and visible.
+        self.assertIn("no data collected", description)
 
 
 if __name__ == "__main__":
