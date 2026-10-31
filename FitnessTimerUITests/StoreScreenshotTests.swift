@@ -79,8 +79,13 @@ final class StoreScreenshotTests: XCTestCase {
         if let elapsed {
             app.launchArguments += ["-storeScreenshotElapsedSeconds", "\(elapsed)"]
         }
+        // Simulators report no haptic hardware; real iPhones show the haptics button, iPads do not.
+        if !isPad {
+            app.launchArguments.append("-assumeHapticHardware")
+        }
         app.launch()
         XCTAssertTrue(app.staticTexts["setup.title"].waitForExistence(timeout: 5))
+        XCTAssertEqual(app.buttons["haptics.toggle"].exists, !isPad)
         return app
     }
 
