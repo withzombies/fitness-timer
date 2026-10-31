@@ -1,5 +1,7 @@
 # Simulator console lines
 
+Status: complete on 2026-10-31. Merged into `main`. The watch UI tests were left to Xcode Cloud.
+
 Goal: explain each console line from a FIT TMR run on the iOS 27.2 simulator (user log), fix the lines that the app causes without need, and record the result in `docs/troubleshooting/simulator-console.md` so that nobody investigates them again.
 
 Approach:
