@@ -143,6 +143,14 @@ private final class PreviewServices: CuePlaying, HapticPlaying, ScreenAwakeContr
     TimerPreviewScene(mode: .amrap, elapsed: .seconds(159), rounds: 3)
 }
 
+#Preview("Presets") {
+    let library = WorkoutLibrary(store: InMemoryWorkoutStore())
+    _ = try? library.savePreset("Tabata", .defaults(for: .intervals))
+    _ = try? library.savePreset("Heavy rest", .defaults(for: .rest))
+    return PresetsView(library: library, current: .defaults(for: .emom), load: { _ in }, start: { _ in })
+        .preferredColorScheme(.dark)
+}
+
 #Preview("Accessibility text") {
     TimerPreviewScene().environment(\.dynamicTypeSize, .accessibility3)
 }

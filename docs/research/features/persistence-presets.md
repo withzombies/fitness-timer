@@ -2,6 +2,18 @@
 
 FIT TMR keeps every setting in memory today. This document proposes a shared, injected `WorkoutStore` that remembers the last configuration and the sound setting first, then named presets, then session history. The store lives in an App Group container, `group.dev.aquilon.fitnesstimer` (new), so that future App Intents, controls and widgets can read the same data from their own processes. Recommendation: **Do first**. Presets and history change the product promise in the README, so they are also a product decision.
 
+## Implemented
+
+Phase A and Phase B shipped with these deviations:
+
+- Storage is `UserDefaults.standard` with Codable JSON values (`FitnessTimer/Persistence/WorkoutStore.swift`), not an App Group suite and not SwiftData. No extension reads shared data yet, and an App Group adds signing work for no current benefit. To share data later, pass `UserDefaults(suiteName:)` to `UserDefaultsWorkoutStore(defaults:)`, add the entitlement, and add reason `1C8F.1`.
+- Presets are a Codable array in the same store (`WorkoutPresets`), not a SwiftData model. Decoding drops a damaged entry and keeps the others.
+- Decoding of `WorkoutConfiguration` also checks the stepper ranges of `WorkoutField`, not only the throwing initializer.
+- Each mode's configuration is saved whenever the setup is valid, not only on Start. `TimerSession` stores only the sound setting; `WorkoutLibrary` stores the mode, the configurations and the presets.
+- UI tests select an in-memory store with `-inMemoryWorkoutStore` instead of removing a persistent domain with `-resetWorkoutStore`.
+- Apple Watch restores the open mode, each mode's setup and the sound setting. It has no preset screen and no sync.
+- `PrivacyInfo.xcprivacy` declares only `CA92.1`. Phase C (history) is not implemented.
+
 ## What
 
 - Phase A: remember the last `WorkoutConfiguration` per `WorkoutMode` and the `isSoundEnabled` flag across launches. Use `UserDefaults(suiteName:)` for the App Group.

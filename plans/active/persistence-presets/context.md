@@ -26,3 +26,13 @@
   mode change.
 
 ## Evidence
+- RED confirmed for: Codable configuration tests (compile failure), lossy preset decode (a duplicate entry
+  consumed the next entry; fixed), store/library/session tests (compile failure), `PersistenceTests`
+  (failed "EMOM is not equal to INTERVALS" with the store forced to in-memory), `PresetTests`
+  (`presets.open` not found).
+- `PrivacyInfo.xcprivacy` is present in Debug and Release `FitnessTimer.app`, `FitnessTimerWatch.app`, and in
+  `FitnessTimer.app/Watch/FitnessTimerWatch.app`; `plutil -p` shows `CA92.1`, tracking false.
+- Screenshots of the presets sheet (portrait, accessibility XXXL, landscape, duplicate name) were reviewed
+  from the `PresetTests` result bundle.
+- Not validated: Duo hardware or Duo simulator, physical devices. `LayoutTests` and `PoseLayoutTests` cover
+  the setup header in generic rotations only.

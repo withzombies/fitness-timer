@@ -40,11 +40,28 @@ Test result bundles, including screenshots of all running modes, are preserved u
 - **Rest:** repeat untimed work and timed recovery. Work counts up until you tap Start Rest; recovery counts down and automatically starts the next set. Default rest is 90 seconds. Reset ends the session.
 - **Intervals:** repeat work/rest phases, ending after the final work phase. The default is 30 seconds work / 30 seconds rest × 5.
 
-Start/restart adds a separate three-second lead-in. Every interval change shows a large **3, 2, 1** with a beep each second and a distinct start tone. These later warnings fall inside outgoing intervals, preserving workout duration. Resume continues immediately. Reset returns to the selected configuration. Sound is enabled initially and can be muted in the app; system output volume still applies. Sounds mix with music.
+Start/restart adds a separate three-second lead-in. Every interval change shows a large **3, 2, 1** with a beep each second and a distinct start tone. These later warnings fall inside outgoing intervals, preserving workout duration. Resume continues immediately. Reset returns to the selected configuration. Sound is enabled on first launch and can be muted in the app; system output volume still applies. Sounds mix with music.
 
 On iPhone, each cue also plays a haptic: a light tap for each countdown second, a heavy tap when the phase changes and the system success pattern at the end. Haptics are on initially. The haptics button next to the sound button turns them off; sound and haptics are independent, so muting sound keeps haptics. The haptics button is not shown on hardware that cannot play haptics, such as most iPads. Haptics play only while a workout runs in the foreground.
 
-The display stays awake only while a workout runs in the foreground. Switching apps or locking the screen suppresses cues, but elapsed time remains correct when you return. This version has no background alerts, account, history, or saved presets. Settings and sessions are kept in memory and are lost when the process ends.
+The display stays awake only while a workout runs in the foreground. Switching apps or locking the screen suppresses cues, but elapsed time remains correct when you return. This version has no background alerts, account, or workout history.
+
+## Saved settings and presets
+
+The app stores these values on the device in its own `UserDefaults` and restores them at launch:
+
+- the selected mode (on Apple Watch, the mode that was open);
+- the last valid setup of each mode, so switching modes keeps each mode's values;
+- the sound setting;
+- on iPhone and iPad, the named presets.
+
+A running or paused workout is never stored. A relaunch always starts at setup. Stored values that are damaged or outside the setup ranges are ignored, and the built-in defaults are used. Nothing leaves the device: there is no account, no network access, no iCloud sync and no tracking. The privacy manifest (`FitnessTimer/Resources/PrivacyInfo.xcprivacy`, in both apps) declares UserDefaults use with reason `CA92.1`.
+
+On iPhone and iPad, tap the bookmark button next to START to open **Presets**. With large text or in a very narrow window, it sits next to the sound button instead. **Save current setup** saves the setup under a name of 1 to 30 characters; names must be unique without regard to case. Tap a preset to load it into setup, or tap **Start** to start it at once. Swipe a preset, or use its **…** menu, to rename or delete it. Presets are available only on the setup screen, not during a workout.
+
+Apple Watch keeps its own settings. It has no preset screen, and the phone and the watch do not share settings or presets.
+
+UI tests and App Store screenshot tests launch with `-inMemoryWorkoutStore`, so they start from the defaults and leave no stored values. `PersistenceTests` and `WatchPersistenceTests` use the real store on purpose to check a relaunch.
 
 ## Layout and device validation
 
@@ -56,7 +73,7 @@ Full Duo validation needs the matching iOS 27.1+ runtime, including folding and 
 
 ## SwiftUI previews
 
-Generate and open the project, select the FitnessTimer scheme with Debug configuration, and open `FitnessTimer/Features/TimerPreviews.swift`. Show the Xcode canvas and resume previews. The 18 previews cover setup, preparation, all four timer modes, both work/rest phases, interval countdowns, pause, completion, small phone, phone landscape, iPad portrait/landscape, a Duo-sized wide window, and accessibility text.
+Generate and open the project, select the FitnessTimer scheme with Debug configuration, and open `FitnessTimer/Features/TimerPreviews.swift`. Show the Xcode canvas and resume previews. The 19 previews cover setup, presets, preparation, all four timer modes, both work/rest phases, interval countdowns, pause, completion, small phone, phone landscape, iPad portrait/landscape, a Duo-sized wide window, and accessibility text.
 
 The watch target has 12 additional previews in `FitnessTimerWatch/WatchPreviews.swift`. Select the FitnessTimerWatch scheme and an Apple Watch destination to use them.
 
@@ -66,6 +83,6 @@ See [AGENTS.md](AGENTS.md), [the approved contract](plans/archive/initialize-fit
 
 ## Apple Watch and Xcode Cloud
 
-The embedded watchOS app runs EMOM, AMRAP, Rest and Intervals independently. It shares the tested timer engine, has native setup/round controls, audible countdowns and haptic cues, and supports pause/resume/reset. Sound and haptics have separate on/off controls. Its colors, fonts and progress ring follow the supplied watch references. Workouts are local to each device; there is no phone/watch session syncing. watchOS controls display sleep; background/wrist-down time is reconciled silently when active again.
+The embedded watchOS app runs EMOM, AMRAP, Rest and Intervals independently. It shares the tested timer engine, has native setup/round controls, audible countdowns and haptic cues, and supports pause/resume/reset. Sound and haptics have separate on/off controls. Its colors, fonts and progress ring follow the supplied watch references. Workouts and saved settings are local to each device; there is no phone/watch syncing of sessions, settings or presets. watchOS controls display sleep; background/wrist-down time is reconciled silently when active again.
 
 `Scripts/verify.sh` checks both platforms and requires both simulator runtimes. To choose a watch, set `WATCH_SIMULATOR_NAME` (default `Apple Watch Series 12 (42mm)`) or `WATCH_SIMULATOR_ID`. Xcode Cloud uses `ci_scripts/ci_post_clone.sh` to run source checks; committed shared schemes expose all native tests. Follow [the exact cloud workflow configuration](docs/xcode-cloud.md) to complete account/repository onboarding and run the signed archive.
