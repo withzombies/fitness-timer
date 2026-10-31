@@ -1,0 +1,15 @@
+# Context
+
+Based on44445aa, isolated branch perf/parallel-verification in ignored .build/worktrees/parallel-verification. Existing verify.sh runs both platforms sequentially using shared .build/DerivedData. Source checks already precede native work; run_xcode_tests.py enforces a1800-second platform timeout and preserves process status.
+
+Primary studies before coding (2026-10-31):
+- GNU Bash Lists of Commands, complete short reference: https://www.gnu.org/software/bash/manual/html_node/Lists.html. Background lists run asynchronously in subshells; starting one returns success, not the eventual child status.
+- GNU Bash Job Control Builtins, complete reference: https://www.gnu.org/software/bash/manual/html_node/Job-Control-Builtins.html. wait without explicit IDs returns0; explicitly wait each saved PID to retain each result. macOS Bash3.2 requires avoiding wait-n.
+- Apple Running your app on simulated or physical devices, complete markdown: https://developer.apple.com/documentation/xcode/running-your-app-on-simulated-or-physical-devices. Scheme selects the platform-specific destination; unavailable platform support is an error, not a skip.
+- Apple Get your test results faster, WWDC20 transcript: https://developer.apple.com/videos/play/wwdc2020/10221/. Parallel distributed tests allocate classes nondeterministically to devices; time allowances bound hangs. Preserve serial UI execution within each fixed platform destination and existing plan limits rather than enabling indiscriminate test parallelization.
+
+Tests exercise the real shell orchestration with fake external command executables in a temporary checkout. A bounded two-party barrier proves actual process overlap without timing guesses. Fake native commands record stage arguments/status and preserve separate output; real run_xcode_tests.py still wraps the fake xcodebuild process. These are orchestration boundary tests, not fake app behavior.
+
+Verification: RED against the sequential implementation produced three expected failures (the overlap barrier timed out, and iOS failure prevented watch completion/both-status reporting). GREEN: six process-boundary orchestration tests pass, including both failures, either platform failure, early build failure and source-gate short circuit. Full Python suite89/89 passes. SwiftFormat0 files require formatting; strict SwiftLint0 violations; bash -n, Python byte compilation and git diff --check pass. Test commands use temporary fake processes and do not start simulators. No real parallel native run or measured speedup is claimed. The parent's completed sequential native verification is separate evidence for unchanged app code.
+
+Each platform keeps one serial destination/test plan and its1800-second outer runner. Different derived-data paths avoid shared build database writes, at the expense of duplicate compilation for overlapping watch dependencies. iOS remains the long pole, so savings are limited to overlapping watch work; no iOS sharding is added. Per-run unique result directories prevent log/result overwrites. Both PID statuses are explicitly collected and reported.

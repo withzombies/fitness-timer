@@ -1,0 +1,153 @@
+"""Exercise the real verification shell with external tools replaced at the process boundary."""
+
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+
+
+TOOL = r'''import json, os
+from pathlib import Path
+import sys, time
+name = Path(sys.argv[0]).name
+args = sys.argv[1:]
+root = Path(os.environ["FAKE_STATE"])
+def record(event):
+    descriptor = os.open(root / "events.jsonl", os.O_WRONLY | os.O_CREAT | os.O_APPEND, 0o600)
+    os.write(descriptor, (json.dumps(event) + "\n").encode())
+    os.close(descriptor)
+record({"tool": name, "args": args})
+if name == "python3" and args[0] == "Scripts/run_xcode_tests.py":
+    os.execv(os.environ["REAL_PYTHON"], [os.environ["REAL_PYTHON"], *args])
+if name != "xcodebuild":
+    raise SystemExit(3 if name == os.environ.get("FAIL_TOOL") else 0)
+scheme = args[args.index("-scheme") + 1]
+other = "FitnessTimerWatch" if scheme == "FitnessTimer" else "FitnessTimer"
+if args[-1] == "build" and args[args.index("-configuration") + 1] == "Debug":
+    (root / scheme).touch()
+    deadline = time.monotonic() + 3
+    while os.environ.get("REQUIRE_OVERLAP") and not (root / other).exists():
+        if time.monotonic() >= deadline:
+            print("The other platform never started concurrently", flush=True)
+            raise SystemExit(90)
+        time.sleep(0.01)
+print(scheme + " " + args[-1], flush=True)
+if scheme == os.environ.get("FAIL_BUILD_SCHEME") and args[-1] == "build":
+    raise SystemExit(67)
+if args[-1] == "test-without-building":
+    result = Path(args[args.index("-resultBundlePath") + 1])
+    result.mkdir()
+    if scheme in os.environ.get("FAIL_SCHEMES", "").split(","):
+        print(scheme + " failed test gate", flush=True)
+        raise SystemExit(65 if scheme == "FitnessTimer" else 66)
+'''
+
+
+class VerificationOrchestrationTests(unittest.TestCase):
+    def setUp(self):
+        self.temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temporary.cleanup)
+        self.root = Path(self.temporary.name)
+        scripts = self.root / "Scripts"
+        scripts.mkdir()
+        original = Path(__file__).parents[1]
+        for name in ["verify.sh", "run_xcode_tests.py"]:
+            shutil.copyfile(original / name, scripts / name)
+        commands = self.root / "commands"
+        commands.mkdir()
+        for name in ["swiftformat", "swiftlint", "swift", "python3", "xcodebuild"]:
+            path = commands / name
+            path.write_text("#!" + sys.executable + "\n" + TOOL)
+            path.chmod(0o755)
+        self.environment = dict(os.environ, PATH=str(commands) + os.pathsep + os.environ["PATH"],
+                                FAKE_STATE=str(self.root), REAL_PYTHON=sys.executable,
+                                SIMULATOR_ID="phone-destination", WATCH_SIMULATOR_ID="watch-destination")
+
+    def run_verify(self, **environment):
+        result = subprocess.run(["bash", "Scripts/verify.sh"], cwd=self.root,
+                                env=dict(self.environment, **environment), capture_output=True,
+                                text=True, timeout=15)
+        events = [json.loads(line) for line in (self.root / "events.jsonl").read_text().splitlines()]
+        return result, events
+
+    def test_platforms_overlap_with_isolated_builds_and_all_existing_gates(self):
+        result, events = self.run_verify(REQUIRE_OVERLAP="1")
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertEqual([event["tool"] for event in events[:4]],
+                         ["swiftformat", "swiftlint", "python3", "swift"])
+        self.assertEqual(events[0]["args"], ["--lint", ".", "--config", ".swiftformat", "--unexclude", "."])
+        self.assertEqual(events[1]["args"], ["lint", "--strict"])
+        self.assertEqual(events[2]["args"], ["-m", "unittest", "discover", "-s", "Scripts/tests"])
+        self.assertEqual(events[3]["args"], ["test", "-Xswiftc", "-warnings-as-errors"])
+        jobs = {}
+        for scheme, destination in [("FitnessTimer", "iOS Simulator,id=phone-destination"),
+                                    ("FitnessTimerWatch", "watchOS Simulator,id=watch-destination")]:
+            calls = [event["args"] for event in events if event["tool"] == "xcodebuild"
+                     and event["args"][event["args"].index("-scheme") + 1] == scheme]
+            self.assertEqual([call[-1] for call in calls],
+                             ["build", "build", "build-for-testing", "test-without-building"])
+            self.assertEqual([call[call.index("-configuration") + 1] for call in calls],
+                             ["Debug", "Release", "Debug", "Debug"])
+            for call in calls:
+                self.assertEqual(call[call.index("-destination") + 1], "platform=" + destination)
+                self.assertIn("CODE_SIGNING_ALLOWED=NO", call)
+            for call in calls[2:]:
+                self.assertEqual(call[call.index("-testPlan") + 1], scheme)
+            self.assertEqual(calls[-1][calls[-1].index("-parallel-testing-enabled") + 1], "NO")
+            self.assertEqual(len([event for event in events if event["tool"] == "python3"
+                                 and event["args"][0] == "Scripts/run_xcode_tests.py"
+                                 and scheme in event["args"]]), 1)
+            self.assertEqual(len({call[call.index("-derivedDataPath") + 1] for call in calls}), 1)
+            jobs[scheme] = calls
+        self.assertNotEqual(jobs["FitnessTimer"][0][jobs["FitnessTimer"][0].index("-derivedDataPath") + 1],
+                            jobs["FitnessTimerWatch"][0][jobs["FitnessTimerWatch"][0].index("-derivedDataPath") + 1])
+        self.assertEqual(len(list((self.root / ".build/Results").rglob("*.xcresult"))), 2)
+        logs = list((self.root / ".build/Results").rglob("*.log"))
+        self.assertEqual(len(logs), 2)
+        for scheme in jobs:
+            self.assertTrue(any(scheme + " test-without-building" in path.read_text() for path in logs))
+
+    def test_both_platform_failures_are_reported_after_both_jobs_finish(self):
+        result, events = self.run_verify(FAIL_SCHEMES="FitnessTimer,FitnessTimerWatch")
+        self.assertNotEqual(result.returncode, 0)
+        for scheme, status in [("FitnessTimer", 65), ("FitnessTimerWatch", 66)]:
+            self.assertIn(f"{scheme} failed (exit {status})", result.stdout + result.stderr)
+            self.assertTrue(any(event["tool"] == "xcodebuild" and scheme in event["args"]
+                                and event["args"][-1] == "test-without-building" for event in events))
+        self.assertEqual(len(list((self.root / ".build/Results").rglob("*.xcresult"))), 2)
+
+    def test_ios_failure_does_not_prevent_watch_completion(self):
+        result, events = self.run_verify(FAIL_SCHEMES="FitnessTimer")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("FitnessTimer failed (exit 65)", result.stdout + result.stderr)
+        self.assertIn("FitnessTimerWatch passed", result.stdout)
+        self.assertTrue(any(event["tool"] == "xcodebuild" and "FitnessTimerWatch" in event["args"]
+                            and event["args"][-1] == "test-without-building" for event in events))
+
+    def test_watch_failure_is_not_hidden_by_successful_ios_job(self):
+        result, _ = self.run_verify(FAIL_SCHEMES="FitnessTimerWatch")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("FitnessTimerWatch failed (exit 66)", result.stdout + result.stderr)
+        self.assertIn("FitnessTimer passed", result.stdout)
+
+    def test_failed_build_stops_that_job_but_waits_for_the_other_platform(self):
+        result, events = self.run_verify(FAIL_BUILD_SCHEME="FitnessTimer")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("FitnessTimer failed (exit 67)", result.stdout + result.stderr)
+        self.assertIn("FitnessTimerWatch passed", result.stdout)
+        ios = [event for event in events if event["tool"] == "xcodebuild" and "FitnessTimer" in event["args"]]
+        self.assertEqual(len(ios), 1)
+        self.assertEqual(ios[0]["args"][-1], "build")
+
+    def test_source_gate_failure_prevents_native_jobs(self):
+        result, events = self.run_verify(FAIL_TOOL="swiftlint")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertEqual([event["tool"] for event in events], ["swiftformat", "swiftlint"])
+
+
+if __name__ == "__main__":
+    unittest.main()

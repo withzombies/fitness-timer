@@ -19,7 +19,7 @@ python3 Scripts/distribute.py build
 python3 Scripts/distribute.py upload --manifest .build/distribution/<commit>-<build>/manifest.json
 ```
 
-`build` snapshots the committed revision, runs the full verification suite (including both native platforms), archives the phone app with its watch companion, exports the signed IPA and checks the exported bundle. Use `SIMULATOR_ID` and `WATCH_SIMULATOR_ID` to select the verification destinations, just as with `Scripts/verify.sh`.
+`build` snapshots the committed revision, runs the full verification suite (including both native platforms), archives the phone app with its watch companion, exports the signed IPA and checks the exported bundle. Use `SIMULATOR_ID` and `WATCH_SIMULATOR_ID` to select the verification destinations, just as with `Scripts/verify.sh`. After shared source checks, iOS and watchOS verification overlap using separate derived data and simulator destinations. Both results must pass; their logs and `.xcresult` bundles remain under the snapshot’s `.build/Results/Verification-*/` directory. The longer serial iOS UI matrix still determines most of the elapsed time; parallel platform work does not make that matrix itself faster.
 
 The command prints the actual manifest path. Keep the entire directory: it contains the source archive, verification evidence, `.xcarchive`, dSYMs, IPA, hashes and delivery logs. Upload verifies those artifacts again, validates the IPA with Apple's uploader, uploads it, waits for the exact app/version/build to process, enables automatic tester notification, saves tester notes and confirms Internal Testers membership. Open TestFlight with the invited Apple ID on your phone to install it. An API group-membership check does not prove installation on your physical device.
 
