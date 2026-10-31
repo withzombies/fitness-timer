@@ -91,4 +91,14 @@ struct WorkoutPresentationTests {
         draft.workSecondsText = "3600"
         #expect(draft.validationMessage == nil)
     }
+
+    @Test func draftFromConfigurationShowsItsValues() throws {
+        let configuration = try WorkoutConfiguration(mode: .intervals, workSeconds: 45, restSeconds: 15, rounds: 8)
+        let draft = WorkoutDraft(configuration: configuration)
+        #expect(draft.mode == .intervals)
+        #expect(draft.workSecondsText == "45")
+        #expect(draft.restSecondsText == "15")
+        #expect(draft.roundsText == "8")
+        #expect(try draft.configuration() == configuration)
+    }
 }

@@ -1,17 +1,20 @@
 import Foundation
 
-nonisolated struct WorkoutDraft: Sendable {
+nonisolated struct WorkoutDraft: Equatable, Sendable {
     let mode: WorkoutMode
     var workSecondsText: String
     var restSecondsText: String
     var roundsText: String
 
     init(mode: WorkoutMode) {
-        let defaults = WorkoutConfiguration.defaults(for: mode)
-        self.mode = mode
-        workSecondsText = String(defaults.workSeconds)
-        restSecondsText = String(defaults.restSeconds)
-        roundsText = String(defaults.rounds)
+        self.init(configuration: .defaults(for: mode))
+    }
+
+    init(configuration: WorkoutConfiguration) {
+        mode = configuration.mode
+        workSecondsText = String(configuration.workSeconds)
+        restSecondsText = String(configuration.restSeconds)
+        roundsText = String(configuration.rounds)
     }
 
     func configuration() throws -> WorkoutConfiguration {
@@ -22,12 +25,7 @@ nonisolated struct WorkoutDraft: Sendable {
     }
 
     var fields: [WorkoutField] {
-        switch mode {
-        case .emom: [.work, .rounds]
-        case .amrap: [.work]
-        case .rest: [.rest]
-        case .intervals: [.work, .rest, .rounds]
-        }
+        mode.fields
     }
 
     var summary: String {

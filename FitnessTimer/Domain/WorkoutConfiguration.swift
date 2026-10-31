@@ -1,6 +1,6 @@
 import Foundation
 
-nonisolated enum WorkoutMode: String, CaseIterable, Identifiable, Sendable {
+nonisolated enum WorkoutMode: String, CaseIterable, Codable, Identifiable, Sendable {
     case emom
     case amrap
     case rest
@@ -39,6 +39,16 @@ nonisolated enum WorkoutMode: String, CaseIterable, Identifiable, Sendable {
 
     var hasRounds: Bool {
         self == .emom || self == .intervals
+    }
+
+    /// The setup fields this mode uses, in display order.
+    var fields: [WorkoutField] {
+        switch self {
+        case .emom: [.work, .rounds]
+        case .amrap: [.work]
+        case .rest: [.rest]
+        case .intervals: [.work, .rest, .rounds]
+        }
     }
 }
 
@@ -108,5 +118,36 @@ nonisolated struct WorkoutConfiguration: Equatable, Sendable {
         case .rest: Self(mode: mode, work: 0, rest: 90, rounds: 1, total: nil)
         case .intervals: Self(mode: mode, work: 30, rest: 30, rounds: 5, total: 270)
         }
+    }
+}
+
+/// Stored configurations decode through the same checks as the setup screen, so stored data can never
+/// produce a workout that the steppers and the throwing initializer would reject.
+nonisolated extension WorkoutConfiguration: Codable {
+    private enum CodingKeys: String, CodingKey {
+        case mode, workSeconds, restSeconds, rounds
+    }
+
+    init(from decoder: any Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        let mode = try container.decode(WorkoutMode.self, forKey: .mode)
+        let work = try container.decode(Int.self, forKey: .workSeconds)
+        let rest = try container.decode(Int.self, forKey: .restSeconds)
+        let rounds = try container.decode(Int.self, forKey: .rounds)
+        let values: [WorkoutField: Int] = [.work: work, .rest: rest, .rounds: rounds]
+        for field in mode.fields where !field.range(for: mode).contains(values[field] ?? 0) {
+            throw ConfigurationError.outOfRange(label: field.title(for: mode),
+                                                lower: field.range(for: mode).lowerBound,
+                                                upper: field.range(for: mode).upperBound)
+        }
+        try self.init(mode: mode, workSeconds: work, restSeconds: rest, rounds: rounds)
+    }
+
+    func encode(to encoder: any Encoder) throws {
+        var container = encoder.container(keyedBy: CodingKeys.self)
+        try container.encode(mode, forKey: .mode)
+        try container.encode(workSeconds, forKey: .workSeconds)
+        try container.encode(restSeconds, forKey: .restSeconds)
+        try container.encode(rounds, forKey: .rounds)
     }
 }

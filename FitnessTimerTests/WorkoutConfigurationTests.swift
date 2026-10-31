@@ -1,4 +1,5 @@
 @testable import FitnessTimer
+import Foundation
 import Testing
 
 struct WorkoutConfigurationTests {
@@ -30,5 +31,34 @@ struct WorkoutConfigurationTests {
     @Test func intervalsOmitFinalRest() throws {
         let configuration = try WorkoutConfiguration(mode: .intervals, workSeconds: 20, restSeconds: 10, rounds: 3)
         #expect(configuration.totalSeconds == 80)
+    }
+
+    @Test(arguments: WorkoutMode.allCases)
+    func encodingThenDecodingKeepsTheConfiguration(mode: WorkoutMode) throws {
+        let configuration = WorkoutConfiguration.defaults(for: mode)
+        let data = try JSONEncoder().encode(configuration)
+        #expect(try JSONDecoder().decode(WorkoutConfiguration.self, from: data) == configuration)
+    }
+
+    static let unreachableConfigurations = [#"{"mode":"emom","workSeconds":0,"restSeconds":0,"rounds":10}"#,
+                                            #"{"mode":"emom","workSeconds":5,"restSeconds":0,"rounds":10}"#,
+                                            #"{"mode":"emom","workSeconds":60,"restSeconds":0,"rounds":100}"#,
+                                            #"{"mode":"amrap","workSeconds":7200,"restSeconds":0,"rounds":1}"#,
+                                            #"{"mode":"intervals","workSeconds":30,"restSeconds":0,"rounds":5}"#,
+                                            #"{"mode":"rest","workSeconds":0,"restSeconds":5,"rounds":1}"#,
+                                            #"{"mode":"sprint","workSeconds":30,"restSeconds":0,"rounds":1}"#,
+                                            #"{"mode":"emom","workSeconds":60}"#]
+
+    @Test(arguments: unreachableConfigurations)
+    func decodingRejectsValuesTheSetupCannotProduce(json: String) {
+        #expect(throws: (any Error).self) {
+            try JSONDecoder().decode(WorkoutConfiguration.self, from: Data(json.utf8))
+        }
+    }
+
+    @Test func decodingIgnoresFieldsTheModeDoesNotUse() throws {
+        let json = #"{"mode":"amrap","workSeconds":120,"restSeconds":0,"rounds":1}"#
+        let configuration = try JSONDecoder().decode(WorkoutConfiguration.self, from: Data(json.utf8))
+        #expect(try configuration == WorkoutConfiguration(mode: .amrap, workSeconds: 120))
     }
 }
