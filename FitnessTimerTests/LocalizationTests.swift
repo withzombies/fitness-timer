@@ -71,6 +71,14 @@ struct LocalizationTests {
         #expect(WorkoutMode.rest.title.resolved(italian) == "RECUPERO")
     }
 
+    @Test func brazilianPortugueseUsesPluralRoundsAndFoundationDurations() throws {
+        let one = try WorkoutConfiguration(mode: .emom, workSeconds: 15, rounds: 1)
+        #expect(one.spokenSummary.resolved(brazilianPortuguese) == "A cada 15 segundos por 1 rodada")
+        #expect(WorkoutConfiguration.defaults(for: .emom).spokenSummary.resolved(brazilianPortuguese)
+            == "A cada 1 minuto por 10 rodadas")
+        #expect(TimerPhase.preparing.title.resolved(brazilianPortuguese) == "Prepare-se")
+    }
+
     @Test func phaseTitlesTranslate() {
         #expect(TimerPhase.preparing.title.resolved(spanish) == "Prepárate")
         #expect(TimerPhase.work.title.resolved(spanish) == "Trabajo")
