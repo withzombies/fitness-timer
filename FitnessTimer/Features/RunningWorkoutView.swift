@@ -132,16 +132,9 @@ struct RunningWorkoutView: View {
             .accessibilityLabel(Text("AMRAP · \(ClockText.spoken(seconds: cap)) cap", comment: "AMRAP header"))
     }
 
-    private var headerSubtitle: Text {
-        guard session.status != .paused else { return Text(phaseTitle) }
-        switch mode {
-        case .emom, .intervals: return Text("Round \(snapshot.round) of \(configuration.rounds)")
-        case .rest: return Text(phaseTitle)
-        case .amrap:
-            let elapsed = max(0, (configuration.totalSeconds ?? 0) - (snapshot.workoutRemainingSeconds ?? 0))
-            return Text("\(ClockText.compact(seconds: elapsed)) elapsed", comment: "AMRAP time since the start")
-                .accessibilityLabel(Text("\(ClockText.spoken(seconds: elapsed)) elapsed", comment: "AMRAP time"))
-        }
+    private var headerSubtitle: some View {
+        let line = RoundSubtitle(configuration: configuration, snapshot: snapshot, status: session.status)
+        return Text(line.text).accessibilityLabel(Text(line.spoken))
     }
 
     private func display(width: CGFloat) -> some View {

@@ -10,6 +10,19 @@ enum TimerTheme {
     static let orange = Color(rgb: 0xFF6B1A)
     static let blue = Color(rgb: 0x4DA3FF)
 
+    /// The screen colour for a phase tint, and the ink that reads on it.
+    static func background(_ tint: PhaseTint) -> Color {
+        switch tint {
+        case .neutral: background
+        case .work: orange
+        case .rest: blue
+        }
+    }
+
+    static func ink(_ tint: PhaseTint) -> Color {
+        tint == .neutral ? chalk : background
+    }
+
     static func body(_ size: CGFloat = 17, strong: Bool = false) -> Font {
         .custom(strong ? "Barlow-SemiBold" : "Barlow-Regular", size: size, relativeTo: .body)
     }

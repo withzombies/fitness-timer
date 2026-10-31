@@ -18,10 +18,7 @@ struct WorkoutView: View {
     }
 
     private var background: Color {
-        guard mode == .intervals, session.isLocked, session.snapshot.phase != .preparing else {
-            return TimerTheme.background
-        }
-        return session.snapshot.phase == .rest ? TimerTheme.blue : TimerTheme.orange
+        TimerTheme.background(PhaseTint(mode: mode, status: session.status, phase: session.snapshot.phase))
     }
 
     var body: some View {
@@ -71,21 +68,19 @@ struct WorkoutView: View {
 
     @ViewBuilder
     private func content(size: CGSize) -> some View {
-        switch session.status {
+        switch WorkoutStage(status: session.status, snapshot: session.snapshot) {
         case .ready:
             WorkoutSetupView(draft: $draft, session: session, library: library, selectMode: selectMode,
                              availableSize: size)
                 .frame(minHeight: size.height)
         case .completed:
             completion(size: size).frame(minHeight: size.height)
-        case .running, .paused:
-            if session.snapshot.phase == .preparing {
-                preparation(size: size).frame(minHeight: size.height)
-            } else {
-                RunningWorkoutView(session: session, availableSize: size,
-                                   isWide: size.width >= 540 && size.width > size.height
-                                       && !dynamicTypeSize.isAccessibilitySize)
-            }
+        case .preparing:
+            preparation(size: size).frame(minHeight: size.height)
+        case .active:
+            RunningWorkoutView(session: session, availableSize: size,
+                               isWide: size.width >= 540 && size.width > size.height
+                                   && !dynamicTypeSize.isAccessibilitySize)
         }
     }
 
