@@ -5,6 +5,9 @@ import SwiftUI
 struct FitnessTimerApp: App {
     @State private var session: TimerSession
     @State private var library: WorkoutLibrary
+    /// The phase of all the app's scenes together. Only this drives the session, so a second scene, such as the
+    /// external display, cannot pause the timer while the phone is still in use.
+    @Environment(\.scenePhase) private var scenePhase
 
     init() {
         let arguments = ProcessInfo.processInfo.arguments
@@ -21,6 +24,9 @@ struct FitnessTimerApp: App {
     var body: some Scene {
         WindowGroup {
             TimerRootView(session: session, library: library)
+        }
+        .onChange(of: scenePhase, initial: true) { _, phase in
+            session.setForeground(phase == .active)
         }
     }
 }
