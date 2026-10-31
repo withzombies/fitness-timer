@@ -10,8 +10,9 @@ app itself, then regenerate.
 | `ipad-13/` | iPad 13" landscape (2752 × 2064) | iPad Pro 13-inch (M5) capture |
 | `watch-46mm/` | Apple Watch Series 12/11/10 (416 × 496) | Apple Watch Series 12 (46mm) captures, unframed as Apple requires |
 | `listing.md` | Subtitle, promotional text, keywords, description | `LISTING` in `Scripts/store_assets.py` |
-| `privacy-policy.md` | Privacy Policy URL (required) | Hand-written; host it, then enter the URL |
-| `support.md` | Support URL (required) | Hand-written; host it, then enter the URL |
+| `support.md` | Support URL (required): `https://aquilon.dev/fittmr/` | Hand-written; host it |
+| `privacy-policy.md` | Privacy Policy URL (required): `https://aquilon.dev/fittmr/privacy/` | Hand-written; host it |
+| `terms-of-use.md` | License agreement link: `https://aquilon.dev/fittmr/terms/` | Hand-written; host it |
 
 Every PNG is opaque RGB; `Scripts/tests/test_store_outputs.py` fails if a file is missing, has the wrong size
 or carries an alpha channel.
@@ -38,10 +39,13 @@ App icons are rendered separately by `Scripts/render_icons.sh` from `Design/Icon
 ## Submission checklist
 
 App Store Connect does not accept a submission without a Privacy Policy URL and a Support URL. The repository
-holds the page text only.
+holds the page text; the pages are hosted under `https://aquilon.dev/fittmr/`. Support email: ryan@aquilon.dev.
 
-1. Replace `CONTACT_EMAIL_REQUIRED` in `support.md` with a monitored address.
-2. Publish `privacy-policy.md` and `support.md` on a public web page, then enter both URLs in App Store Connect.
+1. Publish `support.md` at `https://aquilon.dev/fittmr/`, `privacy-policy.md` at
+   `https://aquilon.dev/fittmr/privacy/` and `terms-of-use.md` at `https://aquilon.dev/fittmr/terms/`.
+2. In App Store Connect, enter the Support URL and the Privacy Policy URL. Keep Apple's standard license
+   agreement, and link the terms of use at the end of the App Store description if you want them visible.
 3. App Privacy: answer "Data Not Collected". Stored settings and presets stay on the device, which Apple does not
    count as collection. Both apps declare their UserDefaults use in `FitnessTimer/Resources/PrivacyInfo.xcprivacy`.
-4. Update the privacy policy when the app starts to use a new kind of data (for example HealthKit).
+4. Update the privacy policy and terms when the app starts to use a new kind of data (for example HealthKit).
+5. Have a lawyer review the terms of use before release; they are a plain-language starting point.

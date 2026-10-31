@@ -16,10 +16,10 @@ FIT TMR is a workout timer for iPhone, iPad and Apple Watch with EMOM, AMRAP, Re
 
 ## Contact
 
-Email: CONTACT_EMAIL_REQUIRED
+Email: ryan@aquilon.dev
 
 Include your device model, its iOS or watchOS version and the app version from the App Store page.
 
 ## Privacy
 
-Read the FIT TMR privacy policy. The app collects no data.
+The app collects no data. Read the privacy policy at https://aquilon.dev/fittmr/privacy/ and the terms of use at https://aquilon.dev/fittmr/terms/.

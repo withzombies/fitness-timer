@@ -38,4 +38,4 @@ We will update this page if the app's data use changes, and we will change the e
 
 ## Contact
 
-Use the contact address on the FIT TMR support page.
+Email ryan@aquilon.dev. Support page: https://aquilon.dev/fittmr/
