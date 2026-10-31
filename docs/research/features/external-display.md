@@ -2,6 +2,11 @@
 
 This feature shows a large clock on a gym TV through AirPlay or a wired display. The iPhone keeps the controls; the TV shows the digits, the phase colour and the round. iOS gives apps a dedicated non-interactive scene for this. The work is UIKit scene plumbing plus one new SwiftUI view that reads the same `TimerSession`. Recommendation: **Do later; good fit for CrossFit boxes**.
 
+Status (2026-10-31): built for iOS 27+ with the SwiftUI `sceneAccessory` API; device checks on an Apple TV are open.
+See `plans/active/external-display/`. Correction to the notes below: iOS 27 has a SwiftUI-only path
+(`View.sceneAccessory` with `ExternalNonInteractiveAccessory`), so no `UIViewControllerRepresentable` host or scene
+delegate is needed there, but `UIApplicationSupportsMultipleScenes` must be YES.
+
 ## What
 
 - A second window on the connected display with the role `UIWindowSceneSessionRoleExternalDisplayNonInteractive` (`UISceneSession.Role.windowExternalDisplayNonInteractive`).

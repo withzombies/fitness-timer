@@ -46,6 +46,8 @@ Start/restart adds a separate three-second lead-in. Every interval change shows 
 
 On iPhone, each cue also plays a haptic: a light tap for each countdown second, a heavy tap when the phase changes and the system success pattern at the end. Haptics are on at first launch. The haptics button next to the sound button turns them off; sound and haptics are independent, so muting sound keeps haptics. The haptics button is not shown on hardware that cannot play haptics, such as most iPads. When the mode labels leave no room beside them, as on narrower phones, the haptics and sound buttons sit next to START. Haptics play only while a workout runs in the foreground.
 
+On iOS 27 and later the timer can fill a TV. Open Control Center, choose Screen Mirroring and pick an Apple TV or AirPlay TV, or connect a display by cable: the TV shows a full-screen timer with no controls, and the phone stays the remote. The cue sounds play on the TV. The AirPlay button next to the sound button picks a TV or speaker for the sound; the setup screen says how to start the picture, because an app cannot start Screen Mirroring itself. Keep the phone unlocked during the workout; the screen stays awake while a workout runs.
+
 The display stays awake only while a workout runs in the foreground. Switching apps or locking the screen suppresses cues, but elapsed time remains correct when you return. This version has no background alerts, account, or workout history.
 
 ## Saved settings and presets
@@ -104,7 +106,7 @@ Full Duo validation needs the matching iOS 27.1+ runtime, including folding and 
 
 ## SwiftUI previews
 
-Generate and open the project, select the FitnessTimer scheme with Debug configuration, and open `FitnessTimer/Features/TimerPreviews.swift`. Show the Xcode canvas and resume previews. The 19 previews cover setup, presets, preparation, all four timer modes, both work/rest phases, interval countdowns, pause, completion, small phone, phone landscape, iPad portrait/landscape, a Duo-sized wide window, and accessibility text.
+Generate and open the project, select the FitnessTimer scheme with Debug configuration, and open `FitnessTimer/Features/TimerPreviews.swift`. Show the Xcode canvas and resume previews. The 25 previews cover setup, presets, preparation, all four timer modes, both work/rest phases, interval countdowns, pause, completion, small phone, phone landscape, iPad portrait/landscape, a Duo-sized wide window, accessibility text, and the TV timer at 1920 × 1080.
 
 The watch target has 12 additional previews in `FitnessTimerWatch/WatchPreviews.swift`. Select the FitnessTimerWatch scheme and an Apple Watch destination to use them.
 

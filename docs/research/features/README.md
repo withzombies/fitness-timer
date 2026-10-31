@@ -22,7 +22,7 @@ Status values: **Done** means merged and verified with `Scripts/verify.sh`. Ever
 | 8 | [Watch Double Tap](watch-double-tap.md) | Do, small | — |
 | 9 | [Widgets and complications](widgets-complications.md) | Do later | 1, 2 |
 | 10 | [HealthKit workout session](healthkit-workout-session.md) | Needs product decision | — |
-| 11 | [External display](external-display.md) | Do later | — |
+| 11 | [External display](external-display.md) | **Built** 2026-10-31 (iOS 27+): TV timer through AirPlay mirroring or a cable; Apple TV check open | — |
 | 12 | [WorkoutKit export](workoutkit-export.md) | Do later | — |
 | 13 | [Phone and watch sync](phone-watch-sync.md) | Presets: do later. Live session: not now | 1 |
 | 14 | [Foundation Models](foundation-models.md) | Not now | 2 |
