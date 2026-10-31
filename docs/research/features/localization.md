@@ -46,8 +46,12 @@ listing copy for each (`Scripts/store_listings.py`).
 - App Store screenshots exist for every language: `Scripts/store_screenshots.sh` runs the store tests once per
   language (`STORE_LANGUAGE`) and frames the captures with translated captions from `Scripts/store_captions.py`.
   English keeps `Marketing/AppStore/<slot>/`; other languages use `Marketing/AppStore/<language>/<slot>/`.
-- Not verified: native-speaker review of every language and its screenshot captions, and VoiceOver in each
-  language on hardware.
+- Translation review (2026-10-31): a native Russian speaker found literal translations («Работа», a job, for the
+  exercise work phase). One reviewer per language then rechecked every app string, listing and caption against
+  same-language fitness apps, coaching sites and Apple's localized terms; the glossaries, changes, sources and open
+  concerns are in `plans/archive/translation-review/context.md`. "Done" is now three entries (button, finish word,
+  finished round), because the three uses need different words or gender in several languages.
+- Not verified: native-speaker review of languages other than Russian, and VoiceOver in each language on hardware.
 
 Rule: rank App Store languages by the market they open, with consumer spend first and iOS downloads second, and
 take the top ten. Then add Russian because the task asks for it when it is not in the top ten.
