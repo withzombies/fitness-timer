@@ -18,8 +18,8 @@ Prepared 2026-10-31 for App Store Connect app6828951924. The version remains **P
 **Privacy is complete:** App Store Connect confirms **Data Not Collected** is published, with the correct privacy-policy URL (verified 2026-10-31). Localized image upload and placement verification are complete.
 
 1. Complete the account's EU Digital Services Act status/verification in App Store Connect Business for worldwide distribution. Business identity and public contact declarations belong to the account owner.
-2. Upload an **App Store eligible** build containing the in-app Help/privacy links, then select it for version1.0.0. All existing uploads are INTERNAL_ONLY and cannot be submitted to the App Store. Cloud capacity is exhausted, with a displayed November18 renewal; no subscription change was made.
-3. Obtain both final Cloud Default results and clear any region-specific requirements Apple presents for worldwide availability. Do not infer Cloud success from local builds or archive upload.
-4. Review the complete submission, then use the established release-tag workflow when ready. No release tag, App Review submission, or billing change was made during preparation.
+2. Review the complete submission after beta testing, then use the established release-tag workflow or explicit local `app-store` command when ready. No public App Review submission or release tag was made during preparation.
+
+**Build preparation is complete:** locally verified **1.0.0 (42)** is processed and App Store eligible, selected on the draft, available internally and submitted for external TestFlight review. Both app bundles declare non-exempt encryption=false. See `docs/local-distribution.md` for the fallback workflow. Cloud capacity remains exhausted; both final Cloud Default results are still required as separate migration evidence when Cloud resumes, rather than inferred from local success.
 
 Detailed capture, API and local test evidence is in `plans/active/first-release/`; private operational responses remain in ignored build storage.

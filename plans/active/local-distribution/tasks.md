@@ -6,5 +6,6 @@
 - [x] Verify signing/export and full checks; commit the verified implementation.
 
 ## Next
-- [ ] Build committed revision, upload locally and read back processed eligible Internal TestFlight delivery.
-- [ ] Record evidence, Cloud counter handoff and any concrete Apple blockers.
+- [x] Build committed revisionc3492fb, upload locally and verify eligible build1.0.0(42) in Internal TestFlight.
+- [x] Verify both final encryption flags=false; submit build42 for Beta App Review and verify External Testers assignment (WAITING_FOR_REVIEW).
+- [x] Record evidence and Cloud counter handoff: next number must be at least43; last observed assigned Cloud run41. Apple beta review is pending; External Testers currently has0 members.

@@ -65,11 +65,11 @@ Encrypted GitHub repository secrets `APPSTORE_CONNECT_API_KEY_ID`, `APPSTORE_CON
 
 Internal Testers contains the existing account holder. Open TestFlight on a personal phone using the invited App Store Connect Apple ID to install FIT TMR. External Testers has no members and its public link is disabled; add intended testers before expecting external delivery. Beta review contact, no-sign-in instructions, description and feedback address are configured. Committed `TestFlight/WhatToTest.en-US.txt` supplies notes for future Cloud uploads and remains outside target resources.
 
-The store draft matches version 1.0.0 with twelve localized listings, live support/privacy URLs, age questionnaire, supplied review contact, 121 uploaded screenshots in eleven languages, and Free/worldwide availability. All132 locale-specific placements are ACTIVE and verified in order. Data Not Collected is published. EU DSA verification and an App Store eligible build remain. See `Marketing/AppStore/release-preparation.md` for current evidence and blockers. The helper fails on missing metadata. App icons, screenshots and listing copy remain under `Marketing/AppStore/`.
+The store draft matches version 1.0.0 with twelve localized listings, live support/privacy URLs, age questionnaire, supplied review contact, 121 uploaded screenshots in eleven languages, and Free/worldwide availability. All132 locale-specific placements are ACTIVE and verified in order. Data Not Collected is published. Eligible local build1.0.0(42) is selected on the draft and submitted for external TestFlight review; owner EU DSA verification remains. See `Marketing/AppStore/release-preparation.md` for current evidence and blockers. The helper fails on missing metadata. App icons, screenshots and listing copy remain under `Marketing/AppStore/`.
 
 ## Local distribution fallback
 
-When Cloud compute is exhausted, use [local distribution](local-distribution.md) to verify, sign, upload to Internal TestFlight and explicitly promote that exact build. Cloud tag automation remains unchanged. Synchronize its next build number before returning to Cloud delivery. Local test evidence is recorded separately from Cloud run results.
+When Cloud compute is exhausted, use [local distribution](local-distribution.md) to verify, sign, upload to Internal TestFlight and explicitly promote that exact build. Cloud tag automation remains unchanged. Synchronize its next build number before returning to Cloud delivery: after local build42 it must be at least43. Local test evidence is recorded separately from Cloud run results.
 
 ## Local equivalent
 

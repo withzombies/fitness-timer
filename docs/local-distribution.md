@@ -47,3 +47,10 @@ Local commands do not change Cloud workflows, tag triggers or their verification
 Do not run local and Cloud producers concurrently for the same marketing version. Number checks detect existing conflicts but are not a server-side reservation. A failed/conflicting upload remains a failure, not a successful delivery.
 
 References: [Apple distribution](https://developer.apple.com/documentation/xcode/distributing-your-app-for-beta-testing-and-releases/), [uploading builds](https://developer.apple.com/help/app-store-connect/manage-builds/upload-builds/), [automatic distribution signing](https://help.apple.com/xcode/mac/current/en.lproj/devff5ececf8.html), [Cloud numbering](https://developer.apple.com/documentation/xcode/setting-the-next-build-number-for-xcode-cloud-builds/).
+
+
+## Verified delivery
+
+On2026-10-31, these commands built revision `c3492fb` and uploaded **1.0.0 (42)** with all451 tests passing. Apple reports VALID and APP_STORE_ELIGIBLE, with non-exempt encryption=false. Internal Testers can access it; External Testers is assigned and Beta App Review is WAITING_FOR_REVIEW. The external group currently has no testers. No tag was required.
+
+The manifest is `.build/distribution/c3492fbfea38-42/manifest.json`. Retain the complete artifact directory. The minimum next Cloud build number is43; the last assigned run observed during this handoff was41.

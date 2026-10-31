@@ -12,7 +12,8 @@
 - [x] User chose Free; all175 current price territories verified0.00.
 - [x] Verify App Privacy is published as Data Not Collected; Apple UI confirms publication.
 - [x] Validate all121 images; upload/process110 translated replacements and verify132 matching-language ACTIVE placements in order across12 listings.
-- [ ] App Store eligible current build and both final Cloud Defaults (quota blocker).
+- [x] App Store eligible local build1.0.0(42) selected on draft; external TestFlight review submitted.
+- [ ] Both final Cloud Defaults as separate migration evidence (quota blocker).
 - [x] User chose Worldwide; all175 territories and future territories configured. Free Apps Agreement is Active; DSA verification remains owner-only.
 
 ## Done

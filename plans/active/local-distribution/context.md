@@ -21,3 +21,17 @@ The unchanged failed German case passed in `.build/LocalDistributionVerification
 
 
 Complete gate rerun succeeded:147 iOS tests and121 watch tests, zero failures/skips;102 portable Swift and81 Python tests; Debug/Release builds of both platforms. Formatting checks77 files, strict lint76 files, zero compiler/linter warnings. Result bundles: `.build/LocalDistributionVerification/.build/Results/FitnessTimer-20261031T201739Z.xcresult` and `FitnessTimerWatch-20261031T203607Z.xcresult`. Every current app/test Swift/catalog input and every Python/shell script matches the passing snapshot. Final root Python81 and whitespace checks pass. Commit the implementation, then use its real build/upload commands for the final delivery proof.
+
+
+User explicitly authorizes external TestFlight upload/review, with a tag only if required. The local path requires no tag. Both Configuration app Info.plists already contain ITSAppUsesNonExemptEncryption as Boolean false; both signed preflight IPA bundle Info.plists also contain false. Confirm again in final build42. Apple primary references: https://help.apple.com/xcode/mac/current/en.lproj/dev0dc15d044.html and https://developer.apple.com/documentation/Security/complying-with-encryption-export-regulations/ ; the app uses no non-exempt encryption. Submit only Beta App Review and assign the exact eligible local build to External Testers; this authorization does not submit the app for public App Store review/release.
+
+
+## End-to-end delivery proof
+
+The committed CLI built revisionc3492fbfea38d06d7101ce1dae0f817a3db2772f as1.0.0(42). The complete gate passed again:147 iOS +121 watch native tests,102 portable tests and81 Python tests, zero failures/skips/compiler/linter warnings. Source archive checks, phone/watch archive signatures/metadata, App Store export and final IPA resource/profile/hash checks passed. Both final app Info.plists contain Boolean ITSAppUsesNonExemptEncryption=false, and ASC reports usesNonExemptEncryption=false.
+
+`upload` validated and uploaded the exact IPA using altool with no errors, read back VALID/APP_STORE_ELIGIBLE Apple build7b634fa0-3fec-447d-9962-5c3b108725f2, saved tester notes, confirmed Internal Testers membership and IN_BETA_TESTING. `external` submitted that same build for Beta App Review and confirmed External Testers assignment. Independent readback: betaReviewState=WAITING_FOR_REVIEW, externalState=WAITING_FOR_BETA_REVIEW. The group currently has0 testers; no invitations or public link were created. No tag or public App Review submission was needed/made.
+
+The prepared App Store1.0.0 draft now selects this eligible build and still has PREPARE_FOR_SUBMISSION /AFTER_APPROVAL. Account-owner EU DSA work remains separate. Cloud's last observed assigned run was41; before Cloud resumes, set its Next Build Number to at least43 (or retain any already-higher value). No billing/workflow change was made.
+
+Artifacts and immutable manifest: `.build/distribution/c3492fbfea38-42/manifest.json` with source.tar, verification.log, FitnessTimer.xcarchive/dSYMs, exported IPA, validation/upload receipts. Independent operational proof: `.build/cloud-distribution/local-external-delivery-verified.json`, `local-42-native-results.json`, `local-42-store-draft.json`. Private operational files remain ignored. The initial simulator-shutdown failure is retained separately; it was not counted as a successful gate.
