@@ -4,19 +4,19 @@ Each document describes one iPhone, iPad or Apple Watch platform feature that FI
 
 ## Starting point
 
-The app is foreground only. It keeps all state in memory. It has no App Intents, no widget extension, no App Group, no persistence, no background cues and no haptics on iPhone. `TimerEngine` is pure, so every phase boundary of EMOM, AMRAP and Intervals can be computed up front from a `WorkoutConfiguration`. Most features below build on that.
+The app is foreground only. It stores the selected mode, each mode's setup, the sound and haptics settings and, on iPhone and iPad, named presets in `UserDefaults` (no App Group yet). It plays haptic cues on iPhone and Apple Watch. It has no App Intents, no widget extension, no App Group and no background cues. `TimerEngine` is pure, so every phase boundary of EMOM, AMRAP and Intervals can be computed up front from a `WorkoutConfiguration`. Most features below build on that.
 
 ## Recommended order
 
 | Order | Document | Recommendation | Depends on |
 | --- | --- | --- | --- |
-| 1 | [Persistence and presets](persistence-presets.md) | Do first | — |
+| 1 | [Persistence and presets](persistence-presets.md) | Implemented | — |
 | 2 | [App Intents, Siri, Shortcuts](app-intents-siri.md) | Do | 1 |
 | 3 | [Controls and Action button](controls-action-button.md) | Do | 2 |
 | 4 | [Live Activities and Dynamic Island](live-activities.md) | Do | 1, 2 |
 | 5 | [Background cues](background-cues.md) | Do | — |
 | 6 | [AlarmKit](alarmkit.md) | Do for Rest mode and completion | 4 |
-| 7 | [Haptics and spoken cues](haptics-spoken-cues.md) | Do | — |
+| 7 | [Haptics and spoken cues](haptics-spoken-cues.md) | Haptics implemented; spoken cues: do | — |
 | 8 | [Watch Double Tap](watch-double-tap.md) | Do, small | — |
 | 9 | [Widgets and complications](widgets-complications.md) | Do later | 1, 2 |
 | 10 | [HealthKit workout session](healthkit-workout-session.md) | Needs product decision | — |
