@@ -4,17 +4,19 @@ import Foundation
 enum WorkoutStoreKey: Hashable, Sendable {
     case selectedMode
     case soundEnabled
+    case hapticsEnabled
     case configuration(WorkoutMode)
     case presets
 
     static var allCases: [Self] {
-        [.selectedMode, .soundEnabled, .presets] + WorkoutMode.allCases.map(configuration)
+        [.selectedMode, .soundEnabled, .hapticsEnabled, .presets] + WorkoutMode.allCases.map(configuration)
     }
 
     var name: String {
         switch self {
         case .selectedMode: "workout.selectedMode"
         case .soundEnabled: "workout.soundEnabled"
+        case .hapticsEnabled: "workout.hapticsEnabled"
         case let .configuration(mode): "workout.configuration.\(mode.rawValue)"
         case .presets: "workout.presets"
         }
@@ -32,6 +34,11 @@ extension WorkoutStore {
     var isSoundEnabled: Bool {
         get { value(Bool.self, forKey: .soundEnabled) ?? true }
         set { setValue(newValue, forKey: .soundEnabled) }
+    }
+
+    var isHapticsEnabled: Bool {
+        get { value(Bool.self, forKey: .hapticsEnabled) ?? true }
+        set { setValue(newValue, forKey: .hapticsEnabled) }
     }
 
     var selectedMode: WorkoutMode? {

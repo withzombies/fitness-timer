@@ -25,7 +25,11 @@ final class TimerSession {
         }
     }
 
-    var isHapticsEnabled = true
+    var isHapticsEnabled: Bool {
+        didSet {
+            store.isHapticsEnabled = isHapticsEnabled
+        }
+    }
 
     @ObservationIgnored private let clock: any TimerClock
     @ObservationIgnored private let cues: any CuePlaying
@@ -56,6 +60,7 @@ final class TimerSession {
         self.screen = screen
         self.store = store
         isSoundEnabled = store.isSoundEnabled
+        isHapticsEnabled = store.isHapticsEnabled
     }
 
     func start(_ configuration: WorkoutConfiguration) {

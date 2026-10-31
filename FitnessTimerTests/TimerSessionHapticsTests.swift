@@ -4,6 +4,16 @@ import Testing
 /// Sound and haptics are independent channels for the same timer cues.
 @MainActor
 struct TimerSessionHapticsTests {
+    @Test func hapticsSettingIsStoredAndRestored() {
+        let store = InMemoryWorkoutStore()
+        let fixture = SessionFixture(store: store)
+        #expect(fixture.session.isHapticsEnabled)
+        fixture.session.isHapticsEnabled = false
+        #expect(!store.isHapticsEnabled)
+        let relaunched = SessionFixture(store: store)
+        #expect(!relaunched.session.isHapticsEnabled)
+    }
+
     @Test func mutingSoundKeepsHaptics() {
         let fixture = SessionFixture()
         fixture.session.isSoundEnabled = false

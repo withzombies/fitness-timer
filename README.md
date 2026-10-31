@@ -42,7 +42,7 @@ Test result bundles, including screenshots of all running modes, are preserved u
 
 Start/restart adds a separate three-second lead-in. Every interval change shows a large **3, 2, 1** with a beep each second and a distinct start tone. These later warnings fall inside outgoing intervals, preserving workout duration. Resume continues immediately. Reset returns to the selected configuration. Sound is enabled on first launch and can be muted in the app; system output volume still applies. Sounds mix with music.
 
-On iPhone, each cue also plays a haptic: a light tap for each countdown second, a heavy tap when the phase changes and the system success pattern at the end. Haptics are on initially. The haptics button next to the sound button turns them off; sound and haptics are independent, so muting sound keeps haptics. The haptics button is not shown on hardware that cannot play haptics, such as most iPads. Haptics play only while a workout runs in the foreground.
+On iPhone, each cue also plays a haptic: a light tap for each countdown second, a heavy tap when the phase changes and the system success pattern at the end. Haptics are on at first launch. The haptics button next to the sound button turns them off; sound and haptics are independent, so muting sound keeps haptics. The haptics button is not shown on hardware that cannot play haptics, such as most iPads. Haptics play only while a workout runs in the foreground.
 
 The display stays awake only while a workout runs in the foreground. Switching apps or locking the screen suppresses cues, but elapsed time remains correct when you return. This version has no background alerts, account, or workout history.
 
@@ -52,7 +52,7 @@ The app stores these values on the device in its own `UserDefaults` and restores
 
 - the selected mode (on Apple Watch, the mode that was open);
 - the last valid setup of each mode, so switching modes keeps each mode's values;
-- the sound setting;
+- the sound and haptics settings;
 - on iPhone and iPad, the named presets.
 
 A running or paused workout is never stored. A relaunch always starts at setup. Stored values that are damaged or outside the setup ranges are ignored, and the built-in defaults are used. Nothing leaves the device: there is no account, no network access, no iCloud sync and no tracking. The privacy manifest (`FitnessTimer/Resources/PrivacyInfo.xcprivacy`, in both apps) declares UserDefaults use with reason `CA92.1`.
