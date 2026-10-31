@@ -122,7 +122,7 @@ struct RunningWorkoutView: View {
                     .accessibilityValue(String(localized: phaseTitle))
             }
             Spacer(minLength: 0)
-            HeaderButtons(session: session, ink: ink)
+            CueButtons(session: session, ink: ink)
         }
         .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { headerHeight = $0 }
     }

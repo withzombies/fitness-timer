@@ -50,8 +50,9 @@ final class LongTextLayoutTests: XCTestCase {
             for identifier in ["mode.\(mode)", "presets.open", "sound.toggle", "haptics.toggle", "timer.start"] {
                 assertOnScreen(app.buttons[identifier], in: app)
             }
-            assertOnScreen(app.descendants(matching: .any)["airplay.picker"], in: app)
-            assertOnScreen(app.staticTexts["airplay.hint"], in: app)
+            // The AirPlay picker only moved the sound, and the Screen Mirroring hint crowded START.
+            XCTAssertFalse(app.descendants(matching: .any)["airplay.picker"].exists)
+            XCTAssertFalse(app.staticTexts["airplay.hint"].exists)
             capture(app, "\(prefix)-setup-\(mode)")
         }
 

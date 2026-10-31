@@ -6,6 +6,6 @@ On iPhone and iPad, rotate the device and try the largest accessibility text siz
 
 The Apple Watch companion runs its own independent workout. Please check setup, playback, adjustments, and controls on the watch. Phone and watch workouts do not synchronize. The watch app uses foreground execution; wrist-down and display sleep remain controlled by watchOS.
 
-On iOS 27 or later, try an Apple TV or connected display using Control Center → Screen Mirroring or a cable. Check that the TV follows the workout, pause/resume and reset, and that cue sounds play correctly. The AirPlay button selects a TV or speaker for audio; use Screen Mirroring for the picture.
+On iOS 27 or later, try an Apple TV or connected display using Control Center → Screen Mirroring or a cable. Check that the TV follows the workout, pause/resume and reset, and that cue sounds play correctly.
 
 No account or sign-in is required. Send issues through TestFlight feedback, including the workout mode, device, and steps to reproduce.

@@ -10,9 +10,11 @@
 - [x] Merged into `main` (`8559c2e`) and pushed; Xcode Cloud and TestFlight started.
 
 ## In progress
-- [ ] Hint overflow with doubled strings on 393×852 phones (see `context.md` > Known issue). Fix and focused test exist
-      in the other agent's uncommitted local-distribution work; commit, then rerun `LongTextLayoutTests`,
-      `PoseLayoutTests` and `AirPlayControlTests` on iPhone 16 and iPhone 17 Pro Max.
+- [x] Remove the AirPlay picker and the Screen Mirroring hint (device: the picker moved only the sound; the hint
+      crowded START). This also closes the hint-overflow issue.
+- [ ] Show each phase name once: no repeated REST or PAUSED line on the phone or the TV.
+- [ ] Scale the TV phase label and countdown prompt with the screen; larger TV caption and round line.
+- [ ] Larger setup subtitle on the phone.
 - [ ] TestFlight "What to Test" note for TV mode (drafted in `TestFlight/WhatToTest.en-US.txt`, not committed).
 
 ## Needs an Apple TV (owner)
@@ -20,13 +22,10 @@
 - [ ] Run each mode through lead-in, work, rest, pause, reset and completion; the TV follows the phone.
 - [ ] Beeps play on the TV and are not clipped at 3, 2, 1. If they clip, keep the audio session active between cues
       (`AudioCuePlayer`) with a RED test first.
-- [ ] What the AirPlay picker does by itself (audio only, or the picture too). If it does nothing useful, remove it
-      and keep the hint.
+- [x] What the AirPlay picker does by itself: audio only (owner, 2026-10-31). Removed.
 - [ ] Overscan: text stays inside the TV's visible area.
 - [ ] Lock the phone and record what the TV shows.
 - [ ] iPad: a second window shares the running timer; Stage Manager extended display gives an interactive window.
 
 ## Follow-ups
-- [ ] Native-speaker review of the three new strings ("Show on TV", its hint, and the Screen Mirroring hint).
-- [ ] Regenerate the store screenshots: the setup frames do not show the AirPlay button and hint yet.
 - [ ] Mention TV mode in the App Store listing once the device check passes.

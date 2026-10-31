@@ -44,3 +44,11 @@ see `plans/active/local-distribution/`. The build-48 snapshot that failed must n
 ## Testing limits
 - Xcode 27 Device Hub cannot attach an external display to a simulator, and `simctl io screenConfig` ports stay
   black, so the TV window itself is verified only on a device.
+
+## Owner feedback on build 50 (2026-10-31)
+- The in-app AirPlay picker sent only the audio to the Apple TV; Control Center > Screen Mirroring sent the picture.
+  Screen Mirroring may also have sent the sound; this is not confirmed (see the open Apple TV beep task).
+  The picker and the Screen Mirroring hint were removed: the hint crowded START, and the owner did not want it.
+- Rest mode showed REST three times: the caption (mode name), `RoundSubtitle` (phase) and the `TimerDisplay` phase
+  label. Paused Intervals showed PAUSED twice for the same reason.
+- On the TV the phase label (44 pt) and countdown prompt (18 pt) did not scale with the screen.

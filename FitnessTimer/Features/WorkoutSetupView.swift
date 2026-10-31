@@ -27,13 +27,13 @@ struct WorkoutSetupView: View {
             if stacksHeader {
                 VStack(alignment: .trailing, spacing: 12) {
                     modePicker
-                    HStack(spacing: 10) { presetsButton; HeaderButtons(session: session, filled: true) }
+                    HStack(spacing: 10) { presetsButton; CueButtons(session: session, filled: true) }
                 }
             } else {
                 HStack(spacing: 10) {
                     modePicker
                     if cuesFitInHeader {
-                        HeaderButtons(session: session, filled: true)
+                        CueButtons(session: session, filled: true)
                     }
                 }
                 .frame(maxWidth: .infinity)
@@ -44,7 +44,7 @@ struct WorkoutSetupView: View {
                         modePicker
                             .fixedSize()
                             .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { pickerIdealWidth = $0 }
-                        HeaderButtons(session: session, filled: true)
+                        CueButtons(session: session, filled: true)
                             .fixedSize()
                             .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { cueButtonsWidth = $0 }
                     }
@@ -67,20 +67,17 @@ struct WorkoutSetupView: View {
                     .foregroundStyle(TimerTheme.orange)
                     .accessibilityIdentifier("setup.error")
             }
-            VStack(spacing: 8) {
-                if stacksHeader {
-                    startButton
-                } else {
-                    // Beside START, these buttons keep the header to one row on narrow phones.
-                    HStack(spacing: 10) {
-                        if !cuesFitInHeader {
-                            HeaderButtons(session: session, filled: true)
-                        }
-                        presetsButton
-                        startButton
+            if stacksHeader {
+                startButton
+            } else {
+                // Beside START, these buttons keep the header to one row on narrow phones.
+                HStack(spacing: 10) {
+                    if !cuesFitInHeader {
+                        CueButtons(session: session, filled: true)
                     }
+                    presetsButton
+                    startButton
                 }
-                ScreenMirroringHint()
             }
         }
         .frame(maxWidth: 800)

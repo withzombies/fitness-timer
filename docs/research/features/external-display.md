@@ -7,7 +7,8 @@ Status (2026-10-31): built for iOS 27+ and merged into `main` (`8559c2e`).
   5% overscan margin; the phone stays the remote.
 - `TimerRootView` registers it with `sceneAccessory { ExternalNonInteractiveAccessory { … } }`;
   `UIApplicationSupportsMultipleScenes` is now YES, and the app-level scene phase alone drives the session.
-- An `AVRoutePickerView` button sits with the cue buttons, and the setup screen explains Screen Mirroring.
+- Start it from Control Center > Screen Mirroring or with a cable. An `AVRoutePickerView` button and a Screen
+  Mirroring hint were built, then removed: on a device the button moved only the sound, and the hint crowded START.
 - iOS 26 keeps the old behaviour (plain mirroring); the iOS 26 UIKit path below was not built.
 - Open: the Apple TV checks, and a hint-overflow fix for doubled strings on 393×852 phones. See
   `plans/active/external-display/`.
@@ -104,7 +105,7 @@ simulator cannot test it: Xcode 27 Device Hub has no external-display option.
 
 ### Open questions
 
-- Does choosing an Apple TV in `AVRoutePickerView` start screen mirroring for an app without `AVPlayer` content? Unknown; check on a device.
+- Does choosing an Apple TV in `AVRoutePickerView` start screen mirroring for an app without `AVPlayer` content? No: on a device (2026-10-31) it moved only the audio. Screen Mirroring sent the picture. The button was removed.
 - Does iOS 27's accessory path also require `UIApplicationSupportsMultipleScenes: true`? Unknown; check with the iOS 27 simulator.
 - Should the TV show the 3-second preparation count and the AMRAP round count? Likely yes.
 - Should multiple iPad windows be allowed, or should the app limit them? SwiftUI offers no direct switch once multiple scenes are on.
