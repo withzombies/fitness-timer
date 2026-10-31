@@ -115,13 +115,13 @@ class AppStoreAPIError(RuntimeError):
 
 
 class AppStoreAPI:
-    def __init__(self):
+    def __init__(self, private_key=None):
         self.issuer = os.environ["APPSTORE_CONNECT_ISSUER_ID"]
         self.key_id = os.environ["APPSTORE_CONNECT_API_KEY_ID"]
-        self.private_key = os.environ["APPSTORE_CONNECT_API_KEY"]
+        self.private_key = private_key if private_key is not None else os.environ["APPSTORE_CONNECT_API_KEY"]
 
     def __call__(self, path, method="GET", body=None):
-        import jwt  # PyJWT[crypto] is installed by the GitHub release job only.
+        import jwt  # Import only when making authenticated requests.
         issued = int(time.time())
         token = jwt.encode({"iss": self.issuer, "iat": issued, "exp": issued + 600,
                             "aud": "appstoreconnect-v1"}, self.private_key, algorithm="ES256",
@@ -135,6 +135,8 @@ class AppStoreAPI:
             data=json.dumps(body).encode() if body is not None else None)
         try:
             with urllib.request.urlopen(request, timeout=60) as response:
+                if response.status == 204:
+                    return {}
                 result = json.load(response)
         except urllib.error.HTTPError as error:
             details = json.loads(error.read()).get("errors", [])

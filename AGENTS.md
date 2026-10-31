@@ -41,7 +41,7 @@ New user-visible strings, including accessibility labels, values and hints, go t
 
 The watch app reuses domain/timing/theme/audio sources and owns an independent local session. Watch previews live in `FitnessTimerWatch/WatchPreviews.swift`. Keep the foreground-only policy explicit: no HealthKit session or extended runtime is requested, and watchOS controls display sleep. Do not imply phone/watch synchronization.
 
-Xcode Cloud bootstraps with `ci_scripts/ci_post_clone.sh`; configure native Test and Archive actions using the shared schemes as described in `docs/xcode-cloud.md`. A local bootstrap/build does not prove a cloud run. Remote access and first-time App Store Connect onboarding must be verified separately.
+Xcode Cloud bootstraps with `ci_scripts/ci_post_clone.sh`; configure native Test and Archive actions using the shared schemes as described in `docs/xcode-cloud.md`. Local distribution is documented in `docs/local-distribution.md` and implemented by `Scripts/distribute.py`; uploads retain verification/artifact evidence and must not select unrelated builds. A local bootstrap/build does not prove a cloud run. Remote access and first-time App Store Connect onboarding must be verified separately.
 
 Full-screen iPhone Duo validation requires Xcode 27.1+ and the matching simulator. Do not call generic resizing tests Duo-device validation. Physical-device audio, auto-lock, and unavailable device checks must be reported honestly.
 

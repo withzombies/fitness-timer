@@ -1,0 +1,23 @@
+# Context
+
+Approved2026-10-31: all distribution paths, explicit local commands; existing tag automation stays Cloud-based. Existing `Scripts/submit_release.py` provides ASC authentication and review submission but requires exact successful Cloud provenance for its CLI. Reuse those functions without weakening that path. `Scripts/verify.sh` already checks format/lint/Python/portable tests, both Debug/Release platforms and native test plans.
+
+Study: complete relevant Apple guides reviewed during planning: https://developer.apple.com/documentation/xcode/distributing-your-app-for-beta-testing-and-releases/ ; https://developer.apple.com/help/app-store-connect/manage-builds/upload-builds/ ; https://help.apple.com/xcode/mac/current/en.lproj/devff5ececf8.html . Also reviewed https://developer.apple.com/documentation/xcode/setting-the-next-build-number-for-xcode-cloud-builds/ and installed Xcode27.2 `xcodebuild -help` / `altool --help`. Native export supports app-store-connect, automatic signing and disabling version rewrite/internal-only restriction. Installed altool supports API-key validation/upload and API_PRIVATE_KEYS_DIR.
+
+Initial signing inventory: Apple Development and Developer ID Application identities, no local Apple Distribution identity. Automatic provisioning must establish usable distribution signing without revoking existing certificates. ASC app6828951924, teamZHKQWG3G6W. API key already stored outside repository. Cloud quota does not prevent normal ASC signing/upload, but does not prove those operations will succeed.
+
+
+RED–GREEN: initial13 policy tests failed because the local command was absent. Added staged regressions for empty204 API responses, missing beta review, archive/evidence mutation, source mutation during verification, actual internal testing state, registration404 vs authorization403, uploader key-file naming, expiry and rejected beta review. Each new behavior failed before its fix. Current81 Python tests pass, including23 Cloud-release regressions; normal tests stub JWT signing and need neither keys nor PyJWT.
+
+Signing preflight: native Release archive36 succeeded with embedded watch, automatic App Store export succeeded, both exported signatures/team profiles/resources and versions verified. Apple's altool validation reports no errors. No preflight upload or review submission made. Existing Internal/External Testers groups and build14's IN_BETA_TESTING state were read back through supported APIs. Full native verification runs in an isolated source snapshot on owned fixtures894E336E-FE47-4722-BE24-B6586E330AAC /AFE7EACA-A7F0-4F42-B1B4-2883FB961BD8. A broad ps inventory stalled; targeted read-only investigation confirmed UI tests continued, so no test or timeout change was made.
+
+
+Snapshot formatting preflight exposed an existing tooling issue: SwiftFormat inherited the checkout parent's `.build` exclusion and checked zero files inside the frozen snapshot. `swiftformat --lint . --config .swiftformat --unexclude .` checks all77 source files while still excluding generated build contents (101 skipped), with no formatting failures. Updated the verification command to use that explicit configuration in any checkout/snapshot. No source formatting was rewritten.
+
+
+First full gate failed:146 phone tests passed, one German accessibility case was terminated when the entire owned simulator shut down; zero skips. Diagnostics confirm launchd_sim/testmanagerd and unrelated daemons receivedSIGTERM approximately9 seconds into the case, not an app assertion failure or configured timeout. Caller unknown. See simulator-shutdown.md. Preserve failed result and unchanged test assertions/bounds; targeted reproduction and complete gate rerun are required before commit/delivery.
+
+The unchanged failed German case passed in `.build/LocalDistributionVerification/.build/Results/LocalGermanRepro.xcresult`. Complete gate rerun is in `.build/cloud-distribution/local-distribution-full-verify-rerun.log`; includes final81 Python tests and the corrected77-file formatting check. No assertions or execution bounds changed.
+
+
+Complete gate rerun succeeded:147 iOS tests and121 watch tests, zero failures/skips;102 portable Swift and81 Python tests; Debug/Release builds of both platforms. Formatting checks77 files, strict lint76 files, zero compiler/linter warnings. Result bundles: `.build/LocalDistributionVerification/.build/Results/FitnessTimer-20261031T201739Z.xcresult` and `FitnessTimerWatch-20261031T203607Z.xcresult`. Every current app/test Swift/catalog input and every Python/shell script matches the passing snapshot. Final root Python81 and whitespace checks pass. Commit the implementation, then use its real build/upload commands for the final delivery proof.

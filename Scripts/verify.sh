@@ -1,7 +1,7 @@
 #!/bin/bash
 set -euo pipefail
 cd "$(dirname "$0")/.."
-swiftformat --lint .
+swiftformat --lint . --config .swiftformat --unexclude .
 swiftlint lint --strict
 python3 -m unittest discover -s Scripts/tests
 swift test -Xswiftc -warnings-as-errors
