@@ -56,6 +56,12 @@
             "state" : "translated",
             "value" : "总时长 %@"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "總時長 %@"
+          }
         }
       }
     },
@@ -114,6 +120,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "已过 %@"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已過 %@"
           }
         }
       }
@@ -174,6 +186,12 @@
             "state" : "translated",
             "value" : "%2$@ 内完成 %1$@"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%2$@ 內完成 %1$@"
+          }
         }
       }
     },
@@ -232,6 +250,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$@须介于 %2$@ 和 %3$@ 之间。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@須介於 %2$@ 和 %3$@ 之間。"
           }
         }
       }
@@ -292,6 +316,12 @@
             "state" : "translated",
             "value" : "%1$@须介于 %2$lld 和 %3$lld 之间。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@須介於 %2$lld 和 %3$lld 之間。"
+          }
         }
       }
     },
@@ -350,6 +380,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$@，每轮训练 %2$@、休息 %3$@"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@，每回合訓練 %2$@、休息 %3$@"
           }
         }
       }
@@ -410,6 +446,12 @@
             "state" : "translated",
             "value" : "休息 %@"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "休息 %@"
+          }
         }
       }
     },
@@ -465,6 +507,12 @@
           }
         },
         "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld/%2$lld"
+          }
+        },
+        "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$lld/%2$lld"
@@ -672,6 +720,18 @@
               }
             }
           }
+        },
+        "zh-Hant" : {
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld 回合"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -874,6 +934,18 @@
               }
             }
           }
+        },
+        "zh-Hant" : {
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld 回合 +"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -935,6 +1007,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "已有同名预设。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已有同名的預設。"
           }
         }
       }
@@ -999,6 +1077,12 @@
             "state" : "translated",
             "value" : "AMRAP · 限时 %@"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AMRAP · 限時 %@"
+          }
         }
       }
     },
@@ -1056,6 +1140,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "增加一轮"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "增加一回合"
           }
         }
       }
@@ -1115,6 +1205,12 @@
             "state" : "translated",
             "value" : "训练与恢复交替进行"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "訓練與恢復交替進行"
+          }
         }
       }
     },
@@ -1172,6 +1268,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "尽可能多地完成轮数"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "盡可能完成最多回合"
           }
         }
       }
@@ -1231,6 +1333,12 @@
             "state" : "translated",
             "value" : "返回计时器"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "返回計時器"
+          }
         }
       }
     },
@@ -1285,6 +1393,12 @@
           }
         },
         "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "取消"
+          }
+        },
+        "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "取消"
@@ -1348,6 +1462,12 @@
             "state" : "translated",
             "value" : "清除名称"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "清除名稱"
+          }
         }
       }
     },
@@ -1403,6 +1523,12 @@
           }
         },
         "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已完成"
+          }
+        },
+        "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "已完成"
@@ -1465,6 +1591,12 @@
             "state" : "translated",
             "value" : "已完成轮数"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已完成回合"
+          }
         }
       }
     },
@@ -1519,6 +1651,12 @@
           }
         },
         "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "控制"
+          }
+        },
+        "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "控制"
@@ -1581,6 +1719,12 @@
             "state" : "translated",
             "value" : "减少%@"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "減少%@"
+          }
         }
       }
     },
@@ -1639,6 +1783,12 @@
             "state" : "translated",
             "value" : "删除"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "刪除"
+          }
         }
       }
     },
@@ -1694,6 +1844,12 @@
           }
         },
         "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "完成"
+          }
+        },
+        "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "完成"
@@ -1760,6 +1916,12 @@
             "state" : "translated",
             "value" : "编辑%@"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "編輯%@"
+          }
         }
       }
     },
@@ -1818,6 +1980,12 @@
             "state" : "translated",
             "value" : "编辑训练"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "編輯訓練"
+          }
         }
       }
     },
@@ -1875,6 +2043,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "打开声音"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "開啟聲音"
           }
         }
       }
@@ -1935,6 +2109,12 @@
             "state" : "translated",
             "value" : "请输入名称。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請輸入名稱。"
+          }
         }
       }
     },
@@ -1993,6 +2173,12 @@
             "state" : "translated",
             "value" : "请为每个间歇输入正数秒数。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請為每個間歇輸入正數秒數。"
+          }
         }
       }
     },
@@ -2050,6 +2236,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "请至少输入一轮。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請至少輸入一回合。"
           }
         }
       }
@@ -2110,6 +2302,12 @@
             "state" : "translated",
             "value" : "间隔"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "間隔"
+          }
         }
       }
     },
@@ -2165,6 +2363,12 @@
           }
         },
         "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每 %1$@，共 %2$@"
+          }
+        },
+        "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "每 %1$@，共 %2$@"
@@ -2228,6 +2432,12 @@
             "state" : "translated",
             "value" : "距结束"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "距離結束"
+          }
         }
       }
     },
@@ -2285,6 +2495,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "健身计时器"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "健身計時器"
           }
         }
       }
@@ -2344,6 +2560,12 @@
             "state" : "translated",
             "value" : "请先修正设置再存储。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "請先修正設定再儲存。"
+          }
         }
       }
     },
@@ -2401,6 +2623,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "再来一次"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "再來一次"
           }
         }
       }
@@ -2461,6 +2689,12 @@
             "state" : "translated",
             "value" : "准备"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "準備"
+          }
         }
       }
     },
@@ -2519,6 +2753,12 @@
             "state" : "translated",
             "value" : "再来一次"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "再來一次"
+          }
         }
       }
     },
@@ -2576,6 +2816,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "振动"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "震動"
           }
         }
       }
@@ -2636,6 +2882,12 @@
             "state" : "translated",
             "value" : "间歇"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "間歇"
+          }
         }
       }
     },
@@ -2690,6 +2942,12 @@
           }
         },
         "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "增加%@"
+          }
+        },
+        "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "增加%@"
@@ -2752,6 +3010,12 @@
             "state" : "translated",
             "value" : "间歇进度"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "間歇進度"
+          }
         }
       }
     },
@@ -2809,6 +3073,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "将此预设载入设置。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "將此預設載入設定。"
           }
         }
       }
@@ -2868,6 +3138,12 @@
             "state" : "translated",
             "value" : "%@的更多选项"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@的更多選項"
+          }
         }
       }
     },
@@ -2926,6 +3202,12 @@
             "state" : "translated",
             "value" : "关闭声音"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "關閉聲音"
+          }
         }
       }
     },
@@ -2983,6 +3265,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "名称"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "名稱"
           }
         }
       }
@@ -3043,6 +3331,12 @@
             "state" : "translated",
             "value" : "距下一轮"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "距離下一回合"
+          }
         }
       }
     },
@@ -3100,6 +3394,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "暂无预设。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "尚無預設。"
           }
         }
       }
@@ -3159,6 +3459,12 @@
             "state" : "translated",
             "value" : "关"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "關閉"
+          }
         }
       }
     },
@@ -3216,6 +3522,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "开"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "開啟"
           }
         }
       }
@@ -3275,6 +3587,12 @@
             "state" : "translated",
             "value" : "暂停"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "暫停"
+          }
         }
       }
     },
@@ -3332,6 +3650,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "暂停"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "暫停"
           }
         }
       }
@@ -3391,6 +3715,12 @@
             "state" : "translated",
             "value" : "已暂停"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已暫停"
+          }
         }
       }
     },
@@ -3449,6 +3779,12 @@
             "state" : "translated",
             "value" : "预设"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "預設"
+          }
         }
       }
     },
@@ -3504,6 +3840,12 @@
           }
         },
         "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "休息"
+          }
+        },
+        "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "休息"
@@ -3566,6 +3908,12 @@
             "state" : "translated",
             "value" : "继续"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "繼續"
+          }
         }
       }
     },
@@ -3624,6 +3972,12 @@
             "state" : "translated",
             "value" : "轮数"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "回合"
+          }
         }
       }
     },
@@ -3681,6 +4035,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "轮数 +"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "回合 +"
           }
         }
       }
@@ -3741,6 +4101,12 @@
             "state" : "translated",
             "value" : "就绪"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "就緒"
+          }
         }
       }
     },
@@ -3798,6 +4164,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "剩余"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "剩餘"
           }
         }
       }
@@ -3857,6 +4229,12 @@
             "state" : "translated",
             "value" : "减少一轮"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "減少一回合"
+          }
         }
       }
     },
@@ -3914,6 +4292,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "重命名"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "重新命名"
           }
         }
       }
@@ -3973,6 +4357,12 @@
             "state" : "translated",
             "value" : "重命名预设"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "重新命名預設"
+          }
         }
       }
     },
@@ -4027,6 +4417,12 @@
           }
         },
         "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "重置"
+          }
+        },
+        "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "重置"
@@ -4090,6 +4486,12 @@
             "state" : "translated",
             "value" : "休息"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "休息"
+          }
         }
       }
     },
@@ -4147,6 +4549,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "休息时长"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "休息時長"
           }
         }
       }
@@ -4207,6 +4615,12 @@
             "state" : "translated",
             "value" : "距休息"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "距離休息"
+          }
         }
       }
     },
@@ -4264,6 +4678,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "继续"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "繼續"
           }
         }
       }
@@ -4323,6 +4743,12 @@
             "state" : "translated",
             "value" : "轮次"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "回合"
+          }
         }
       }
     },
@@ -4380,6 +4806,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "第 %lld 轮"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "第 %lld 回合"
           }
         }
       }
@@ -4439,6 +4871,12 @@
             "state" : "translated",
             "value" : "第 %1$lld / %2$lld 轮"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "第 %1$lld / %2$lld 回合"
+          }
         }
       }
     },
@@ -4496,6 +4934,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "第 %1$lld 轮，共 %2$lld 轮"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "第 %1$lld 回合，共 %2$lld 回合"
           }
         }
       }
@@ -4556,6 +5000,12 @@
             "state" : "translated",
             "value" : "轮数"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "回合數"
+          }
         }
       }
     },
@@ -4613,6 +5063,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "本次训练"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "本次訓練"
           }
         }
       }
@@ -4672,6 +5128,12 @@
             "state" : "translated",
             "value" : "开始"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "開始"
+          }
         }
       }
     },
@@ -4729,6 +5191,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "开始休息"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "開始休息"
           }
         }
       }
@@ -4788,6 +5256,12 @@
             "state" : "translated",
             "value" : "存储"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "儲存"
+          }
         }
       }
     },
@@ -4845,6 +5319,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "存储预设"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "儲存預設"
           }
         }
       }
@@ -4904,6 +5384,12 @@
             "state" : "translated",
             "value" : "存储当前设置"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "儲存目前設定"
+          }
         }
       }
     },
@@ -4961,6 +5447,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "已存储"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已儲存"
           }
         }
       }
@@ -5020,6 +5512,12 @@
             "state" : "translated",
             "value" : "秒数"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "秒數"
+          }
         }
       }
     },
@@ -5077,6 +5575,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "已静音"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已靜音"
           }
         }
       }
@@ -5136,6 +5640,12 @@
             "state" : "translated",
             "value" : "声音不可用。屏幕计时仍在进行。"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無法播放聲音。畫面計時仍在進行。"
+          }
         }
       }
     },
@@ -5193,6 +5703,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "开始"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "開始"
           }
         }
       }
@@ -5252,6 +5768,12 @@
             "state" : "translated",
             "value" : "开始%@"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "開始%@"
+          }
         }
       }
     },
@@ -5309,6 +5831,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "开始休息"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "開始休息"
           }
         }
       }
@@ -5368,6 +5896,12 @@
             "state" : "translated",
             "value" : "每个间隔开始一组"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每個間隔開始一組"
+          }
         }
       }
     },
@@ -5425,6 +5959,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "训练时间过长。请缩短时长或减少轮数。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "訓練時間過長。請縮短時長或減少回合數。"
           }
         }
       }
@@ -5485,6 +6025,12 @@
             "state" : "translated",
             "value" : "限时"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "限時"
+          }
         }
       }
     },
@@ -5544,6 +6090,12 @@
             "state" : "translated",
             "value" : "限时 %@"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "限時 %@"
+          }
         }
       }
     },
@@ -5601,6 +6153,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "剩余时间"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "剩餘時間"
           }
         }
       }
@@ -5660,6 +6218,12 @@
             "state" : "translated",
             "value" : "关闭振动"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "關閉震動"
+          }
         }
       }
     },
@@ -5717,6 +6281,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "打开振动"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "開啟震動"
           }
         }
       }
@@ -5916,6 +6486,18 @@
                 "stringUnit" : {
                   "state" : "translated",
                   "value" : "最多 %lld 个字符。"
+                }
+              }
+            }
+          }
+        },
+        "zh-Hant" : {
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "最多 %lld 個字元。"
                 }
               }
             }
@@ -6123,6 +6705,18 @@
               }
             }
           }
+        },
+        "zh-Hant" : {
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "請使用不超過 %lld 個字元。"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -6182,6 +6776,12 @@
             "state" : "translated",
             "value" : "训练"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "訓練"
+          }
         }
       }
     },
@@ -6239,6 +6839,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "训练已用时"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "訓練已用時間"
           }
         }
       }
@@ -6299,6 +6905,12 @@
             "state" : "translated",
             "value" : "距训练"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "距離訓練"
+          }
         }
       }
     },
@@ -6357,6 +6969,12 @@
             "state" : "translated",
             "value" : "训练搭配固定休息时间"
           }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "訓練搭配固定休息時間"
+          }
         }
       }
     },
@@ -6414,6 +7032,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "训练时长"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "訓練時長"
           }
         }
       }
