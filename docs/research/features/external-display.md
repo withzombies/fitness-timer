@@ -1,11 +1,21 @@
 # External display
 
-This feature shows a large clock on a gym TV through AirPlay or a wired display. The iPhone keeps the controls; the TV shows the digits, the phase colour and the round. iOS gives apps a dedicated non-interactive scene for this. The work is UIKit scene plumbing plus one new SwiftUI view that reads the same `TimerSession`. Recommendation: **Do later; good fit for CrossFit boxes**.
+This feature shows a large clock on a gym TV through AirPlay or a wired display. The iPhone keeps the controls; the TV shows the digits, the phase colour and the round. iOS gives apps a dedicated non-interactive scene for this. The work is one new SwiftUI view that reads the same `TimerSession`, plus a scene accessory. Recommendation: **Done for iOS 27+; Apple TV check open**.
 
-Status (2026-10-31): built for iOS 27+ with the SwiftUI `sceneAccessory` API; device checks on an Apple TV are open.
-See `plans/active/external-display/`. Correction to the notes below: iOS 27 has a SwiftUI-only path
-(`View.sceneAccessory` with `ExternalNonInteractiveAccessory`), so no `UIViewControllerRepresentable` host or scene
-delegate is needed there, but `UIApplicationSupportsMultipleScenes` must be YES.
+Status (2026-10-31): built for iOS 27+ and merged into `main` (`8559c2e`).
+- `ExternalTimerView` shows ready, lead-in, running, paused and completed stages full screen, with no controls and a
+  5% overscan margin; the phone stays the remote.
+- `TimerRootView` registers it with `sceneAccessory { ExternalNonInteractiveAccessory { … } }`;
+  `UIApplicationSupportsMultipleScenes` is now YES, and the app-level scene phase alone drives the session.
+- An `AVRoutePickerView` button sits with the cue buttons, and the setup screen explains Screen Mirroring.
+- iOS 26 keeps the old behaviour (plain mirroring); the iOS 26 UIKit path below was not built.
+- Open: the Apple TV checks, and a hint-overflow fix for doubled strings on 393×852 phones. See
+  `plans/active/external-display/`.
+
+Correction to the notes below: iOS 27 has a SwiftUI-only path (`View.sceneAccessory` with
+`ExternalNonInteractiveAccessory`), so no `UIViewControllerRepresentable` host or scene delegate is needed, but
+`UIApplicationSupportsMultipleScenes` must be YES; without it iOS keeps the app to one scene and mirrors it. The
+simulator cannot test it: Xcode 27 Device Hub has no external-display option.
 
 ## What
 

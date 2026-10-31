@@ -29,3 +29,18 @@
   `LanguageLayoutTests` and `LongTextLayoutTests`; launch, layout and persistence tests pass on iPhone 17 Pro Max and
   iPad Pro 13-inch with multiple scenes enabled.
 - The TV view was rendered at 1920×1080 for every stage with `ImageRenderer` and reviewed.
+- Merged into `main` as `8559c2e` on 2026-10-31 (six commits from `6b35067`), rebased on `2db95c4`; unit and Python
+  checks passed again after the rebase. The push started Xcode Cloud and a TestFlight build.
+
+## Known issue (found 2026-10-31, fix in progress)
+The local full verification for TestFlight build 48 (from `54a32c9`) failed `LongTextLayoutTests`: with doubled
+strings on a 393×852 iPhone (iPhone 16 size), `airplay.hint` sat at y 819.67 + 47, below the window. The AirPlay
+runs above used the taller iPhone 17 Pro Max, so they missed it. The other agent's local-distribution work reproduces
+it with `AirPlayControlTests.testDoubledIntervalSetupKeepsMirroringHintOnScreen` and fixes it by letting the two
+24-point setup spacers yield and grouping the hint with the START row at 8-point spacing; `PoseLayoutTests` and both
+AirPlay tests pass on iPhone 16 with that change (`TestFlightHintAndPoseGreen.xcresult`). It is not committed yet;
+see `plans/active/local-distribution/`. The build-48 snapshot that failed must not be uploaded.
+
+## Testing limits
+- Xcode 27 Device Hub cannot attach an external display to a simulator, and `simctl io screenConfig` ports stay
+  black, so the TV window itself is verified only on a device.
