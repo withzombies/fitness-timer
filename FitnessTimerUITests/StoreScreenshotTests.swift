@@ -3,14 +3,18 @@ import XCTest
 
 /// Captures the real screens that Scripts/store_screenshots.sh composes into App Store screenshots.
 /// Each test freezes the workout at the moment shown on the design canvas and asserts the digits,
-/// so a capture is also a regression test for the running layout. Run via the FitnessTimerStore scheme.
+/// so a capture is also a regression test for the running layout. Run via the FitnessTimerStore scheme,
+/// once per App Store language (see `StoreLanguage`).
 final class StoreScreenshotTests: XCTestCase {
+    private var language = StoreLanguage.all[0]
+
     @MainActor private var isPad: Bool {
         UIDevice.current.userInterfaceIdiom == .pad
     }
 
-    override func setUp() {
+    override func setUpWithError() throws {
         continueAfterFailure = false
+        language = try XCTUnwrap(StoreLanguage.current, "STORE_LANGUAGE is not an App Store language")
     }
 
     @MainActor func testModes() throws {
@@ -24,7 +28,7 @@ final class StoreScreenshotTests: XCTestCase {
         try XCTSkipIf(isPad, "phone slot only")
         let app = launch(elapsed: 201)
         start(app, mode: "emom")
-        XCTAssertEqual(app.staticTexts["timer.remaining"].value as? String, "42 seconds")
+        XCTAssertEqual(app.staticTexts["timer.remaining"].value as? String, language.spoken(seconds: 42))
         store(app, "emom")
     }
 
@@ -36,7 +40,7 @@ final class StoreScreenshotTests: XCTestCase {
             app.buttons["round.add"].tap()
         }
         XCTAssertEqual(app.buttons["round.add"].value as? String, "7")
-        XCTAssertEqual(app.staticTexts["timer.remaining"].value as? String, "7 minutes, 24 seconds")
+        XCTAssertEqual(app.staticTexts["timer.remaining"].value as? String, language.spoken(seconds: 444))
         settle()
         store(app, "amrap")
     }
@@ -45,7 +49,7 @@ final class StoreScreenshotTests: XCTestCase {
         try XCTSkipIf(isPad, "phone slot only")
         let app = launch(elapsed: 135)
         start(app, mode: "intervals")
-        XCTAssertEqual(app.staticTexts["timer.remaining"].value as? String, "18 seconds")
+        XCTAssertEqual(app.staticTexts["timer.remaining"].value as? String, language.spoken(seconds: 18))
         store(app, "intervals")
     }
 
@@ -56,8 +60,8 @@ final class StoreScreenshotTests: XCTestCase {
         app.buttons["sound.toggle"].tap()
         start(app, mode: nil)
         app.buttons["timer.startRest"].tap()
-        XCTAssertEqual(app.staticTexts["timer.phase"].value as? String, "Rest")
-        XCTAssertEqual(app.staticTexts["timer.remaining"].value as? String, "1 minute, 30 seconds")
+        XCTAssertEqual(app.staticTexts["timer.phase"].value as? String, language.rest)
+        XCTAssertEqual(app.staticTexts["timer.remaining"].value as? String, language.spoken(seconds: 90))
         XCTAssertTrue(app.staticTexts["timer.muted"].exists)
         store(app, "rest")
     }
@@ -70,12 +74,12 @@ final class StoreScreenshotTests: XCTestCase {
         waitForStableLayout(app)
         start(app, mode: "emom")
         // The final three seconds of a round show the bare countdown digit.
-        XCTAssertEqual(app.staticTexts["timer.remaining"].value as? String, "3 seconds")
+        XCTAssertEqual(app.staticTexts["timer.remaining"].value as? String, language.spoken(seconds: 3))
         store(app, "ipad-emom")
     }
 
     @MainActor private func launch(elapsed: Int?) -> XCUIApplication {
-        let app = XCUIApplication.withCleanStore()
+        let app = XCUIApplication.withCleanStore(language: language.code, locale: language.locale)
         if let elapsed {
             app.launchArguments += ["-storeScreenshotElapsedSeconds", "\(elapsed)"]
         }
@@ -98,7 +102,8 @@ final class StoreScreenshotTests: XCTestCase {
             app.swipeUp()
         }
         start.tap()
-        expectation(for: NSPredicate(format: "value == %@", "Work"), evaluatedWith: app.staticTexts["timer.phase"])
+        let working = NSPredicate(format: "value == %@", language.work)
+        expectation(for: working, evaluatedWith: app.staticTexts["timer.phase"])
         waitForExpectations(timeout: 8)
     }
 

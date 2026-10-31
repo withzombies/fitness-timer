@@ -1,10 +1,14 @@
 import XCTest
 
 /// Captures the Apple Watch screens for the App Store, frozen at the moments on the design canvas.
-/// Run via the FitnessTimerWatchStore scheme from Scripts/store_screenshots.sh.
+/// Run via the FitnessTimerWatchStore scheme from Scripts/store_screenshots.sh, once per App Store language
+/// (see `StoreLanguage`).
 final class WatchStoreScreenshotTests: XCTestCase {
-    override func setUp() {
+    private var language = StoreLanguage.all[0]
+
+    override func setUpWithError() throws {
         continueAfterFailure = false
+        language = try XCTUnwrap(StoreLanguage.current, "STORE_LANGUAGE is not an App Store language")
     }
 
     @MainActor func testSetup() {
@@ -16,19 +20,19 @@ final class WatchStoreScreenshotTests: XCTestCase {
 
     @MainActor func testEmom() {
         let app = launch(elapsed: 201)
-        start(app, mode: "emom", phase: "Work")
-        XCTAssertEqual(app.staticTexts["timer.remaining"].value as? String, "42 seconds")
+        start(app, mode: "emom", phase: language.work)
+        XCTAssertEqual(app.staticTexts["timer.remaining"].value as? String, language.spoken(seconds: 42))
         capture(app, name: "store-watch-emom")
     }
 
     @MainActor func testAmrap() {
         let app = launch(elapsed: 159)
-        start(app, mode: "amrap", phase: "Work")
+        start(app, mode: "amrap", phase: language.work)
         for _ in 0 ..< 7 {
             app.buttons["round.add"].tap()
         }
         XCTAssertEqual(app.buttons["round.add"].value as? String, "7")
-        XCTAssertEqual(app.staticTexts["timer.remaining"].value as? String, "7 minutes, 24 seconds")
+        XCTAssertEqual(app.staticTexts["timer.remaining"].value as? String, language.spoken(seconds: 444))
         // Let the numeric text transition on the round counter finish before the capture.
         _ = XCTWaiter.wait(for: [expectation(description: "animations settle")], timeout: 0.8)
         capture(app, name: "store-watch-amrap")
@@ -36,13 +40,13 @@ final class WatchStoreScreenshotTests: XCTestCase {
 
     @MainActor func testIntervalsRest() {
         let app = launch(elapsed: 162)
-        start(app, mode: "intervals", phase: "Rest")
-        XCTAssertEqual(app.staticTexts["timer.remaining"].value as? String, "21 seconds")
+        start(app, mode: "intervals", phase: language.rest)
+        XCTAssertEqual(app.staticTexts["timer.remaining"].value as? String, language.spoken(seconds: 21))
         capture(app, name: "store-watch-intervals")
     }
 
     @MainActor private func launch(elapsed: Int?) -> XCUIApplication {
-        let app = XCUIApplication.withCleanStore()
+        let app = XCUIApplication.withCleanStore(language: language.code, locale: language.locale)
         if let elapsed {
             app.launchArguments += ["-storeScreenshotElapsedSeconds", "\(elapsed)"]
         }

@@ -10,7 +10,7 @@ import store_assets  # noqa: E402
 
 class CommittedOutputTests(unittest.TestCase):
     def test_committed_store_assets_match_their_slots_without_alpha(self):
-        problems = store_assets.check_outputs(Path(__file__).parents[2] / "Marketing" / "AppStore")
+        problems = store_assets.check_all(Path(__file__).parents[2] / "Marketing" / "AppStore")
         self.assertEqual(problems, [])
 
 

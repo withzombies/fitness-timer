@@ -17,6 +17,13 @@ def png_bytes(width, height, color_type):
     return b"\x89PNG\r\n\x1a\n" + struct.pack(">I", 13) + b"IHDR" + header + b"\0\0\0\0"
 
 
+def known_languages():
+    """The project's languages other than English, from knownRegions."""
+    project = (REPO / "FitnessTimer.xcodeproj" / "project.pbxproj").read_text()
+    block = re.search(r"knownRegions = \((.*?)\);", project, re.S).group(1)
+    return {region.strip().strip('"') for region in block.split(",") if region.strip()} - {"Base", "en"}
+
+
 class AttachmentSelectionTests(unittest.TestCase):
     def test_exported_attachment_names_map_to_shot_ids(self):
         self.assertEqual(store_assets.shot_id("store-emom_0_266D65EA-1D8E-4A14-9C6B-1F2A3B4C5D6E.png"), "emom")
@@ -91,6 +98,42 @@ class CompositionTests(unittest.TestCase):
         self.assertIn("width: 2224px; height: 1668px", html)
         self.assertIn("Bigger numbers.", html)
 
+    def test_every_app_language_has_captions_for_every_shot(self):
+        self.assertEqual(store_assets.languages()[0], "en")
+        self.assertEqual(set(store_assets.languages()), known_languages() | {"en"})
+        for language in store_assets.languages():
+            for key in store_assets.SHOTS:
+                with self.subTest(language=language, shot=key):
+                    caption = store_assets.caption(key, language)
+                    self.assertTrue(caption.sub)
+                    self.assertTrue(all(text.strip() for line in caption.headline for text, _ in line))
+                    self.assertTrue(all(color in (None, "orange", "blue") for line in caption.headline
+                                        for _, color in line))
+                    # Work and Rest keep their phase colors in every language.
+                    if key == "intervals":
+                        self.assertEqual([color for _, color in caption.headline[0]], ["orange", "blue"])
+            self.assertTrue(store_assets.caption("watch", language).footer)
+
+    def test_localized_html_sets_the_language_and_translated_captions(self):
+        html = store_assets.render_html("emom", {"emom": "/raw/store-emom.png"}, REPO, "ja")
+        self.assertIn('<html lang="ja">', html)
+        self.assertNotIn("across the gym", html)
+        for text, _ in store_assets.caption("emom", "ja").headline[1]:
+            self.assertIn(text, html)
+        english = store_assets.render_html("emom", {"emom": "/raw/store-emom.png"}, REPO)
+        self.assertIn('<html lang="en">', english)
+
+    def test_captions_are_escaped_for_html(self):
+        self.assertEqual(store_assets.escape_caption("A & B <C>"), "A &amp; B &lt;C&gt;")
+
+    def test_english_keeps_the_slot_folders_and_other_languages_get_their_own(self):
+        english = store_assets.expected_outputs("en")
+        german = store_assets.expected_outputs("de")
+        self.assertIn(Path("iphone-6.9") / "01-modes.png", english)
+        self.assertIn(Path("de") / "iphone-6.9" / "01-modes.png", german)
+        self.assertIn(Path("de") / "watch-46mm" / "04-intervals.png", german)
+        self.assertEqual(len(english), len(german))
+
     def test_chrome_command_sets_window_output_and_private_profile(self):
         command = store_assets.chrome_command("/chrome", Path("/html/a.html"), Path("/out/a.png"), (1320, 2868), Path("/profile"))
         self.assertEqual(command[0], "/chrome")
@@ -133,9 +176,7 @@ class CompositionTests(unittest.TestCase):
         self.assertIn("no se recopila ningún dato", description)
 
     def test_every_supported_language_has_a_listing_within_store_limits(self):
-        project = (REPO / "FitnessTimer.xcodeproj" / "project.pbxproj").read_text()
-        block = re.search(r"knownRegions = \((.*?)\);", project, re.S).group(1)
-        languages = {region.strip().strip('"') for region in block.split(",") if region.strip()} - {"Base", "en"}
+        languages = known_languages()
         listed = {name[len("listing-"):-len(".md")] for name in store_assets.LISTING_FILES if name != "listing.md"}
         self.assertEqual(listed, languages)
         for name, listing in store_assets.LISTING_FILES.items():

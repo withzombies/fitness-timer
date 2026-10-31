@@ -6,7 +6,8 @@ are the two command-line entry points used by Scripts/store_screenshots.sh. Pyth
 """
 
 import argparse
-from dataclasses import dataclass, field
+import html as html_text
+from dataclasses import dataclass
 import json
 from pathlib import Path
 import re
@@ -17,6 +18,7 @@ import sys
 from typing import Dict, List, Optional, Sequence, Tuple
 
 sys.path.insert(0, str(Path(__file__).parent))
+from store_captions import CAPTIONS, Caption  # noqa: E402
 from store_listings import LOCALIZED_LISTINGS  # noqa: E402
 
 Size = Tuple[int, int]
@@ -42,40 +44,22 @@ class Shot:
     output: str
     device: str
     theme: str
-    headline: Sequence[Sequence[Tuple[str, Optional[str]]]]
-    sub: str
     captures: List[str]
     canvas: Size
     pad: str
-    footer: Optional[str] = None
-    extra: Dict[str, str] = field(default_factory=dict)
 
 
 PHONE = {"device": "phone", "canvas": (1320, 2868), "pad": "140px 100px 80px"}
 SHOTS: Dict[str, Shot] = {
-    "modes": Shot(slot="iphone-6.9", output="01-modes", theme="orange", captures=["modes"],
-                  headline=[[("Every timer.", None)], [("Zero fuss.", None)]],
-                  sub="EMOM, AMRAP, Rest and Intervals. Set it, start it, lift.", **PHONE),
-    "emom": Shot(slot="iphone-6.9", output="02-emom", theme="black", captures=["emom"],
-                 headline=[[("Read it from", None)], [("across the gym.", "orange")]],
-                 sub="Huge numbers and a beep on 3, 2, 1. Every minute, on the minute.", **PHONE),
-    "amrap": Shot(slot="iphone-6.9", output="03-amrap", theme="black", captures=["amrap"],
-                  headline=[[("Tap to count", None)], [("every round.", "orange")]],
-                  sub="One giant button. No keeping score in your head.", **PHONE),
-    "intervals": Shot(slot="iphone-6.9", output="04-intervals", theme="black", captures=["intervals"],
-                      headline=[[("Work. ", "orange"), ("Rest.", "blue")], [("Repeat.", None)]],
-                      sub="The whole screen changes color with each phase.", **PHONE),
-    "rest": Shot(slot="iphone-6.9", output="05-rest", theme="black", captures=["rest"],
-                 headline=[[("Rest between", None)], [("heavy sets.", "blue")]],
-                 sub="Cues play over your music. Mute them anytime.", **PHONE),
+    "modes": Shot(slot="iphone-6.9", output="01-modes", theme="orange", captures=["modes"], **PHONE),
+    "emom": Shot(slot="iphone-6.9", output="02-emom", theme="black", captures=["emom"], **PHONE),
+    "amrap": Shot(slot="iphone-6.9", output="03-amrap", theme="black", captures=["amrap"], **PHONE),
+    "intervals": Shot(slot="iphone-6.9", output="04-intervals", theme="black", captures=["intervals"], **PHONE),
+    "rest": Shot(slot="iphone-6.9", output="05-rest", theme="black", captures=["rest"], **PHONE),
     "watch": Shot(slot="iphone-6.9", output="06-watch", device="watch", theme="orange",
                   captures=["watch-emom", "watch-amrap", "watch-setup", "watch-intervals"],
-                  headline=[[("On your", None)], [("wrist, too.", None)]],
-                  sub="EMOM, AMRAP, Rest and Intervals on Apple Watch.", footer="Works offline. No account.",
                   canvas=(1320, 2868), pad="140px 89px 140px"),
     "ipad": Shot(slot="ipad-13", output="01-emom", device="ipad", theme="black", captures=["ipad-emom"],
-                 headline=[[("Big screen. ", None)], [("Bigger numbers.", "orange")]],
-                 sub="Prop it up at the rack and see every round at a glance.",
                  canvas=(2752, 2064), pad="100px 182px 100px"),
 }
 
@@ -139,6 +123,19 @@ LISTING_FILES = {
     **{f"listing-{language}.md": listing for language, listing in LOCALIZED_LISTINGS.items()},
 }
 
+def languages() -> List[str]:
+    """English first, then the other app languages in a fixed order."""
+    return list(CAPTIONS)
+
+
+def caption(shot_key: str, language: str = "en") -> Caption:
+    return CAPTIONS[language][shot_key]
+
+
+def escape_caption(text: str) -> str:
+    return html_text.escape(text, quote=False)
+
+
 _SHOT_FILE = re.compile(r"^store-([a-z0-9-]+?)(?:_\d+_[0-9A-Za-z-]+)?\.png$")
 
 
@@ -187,11 +184,11 @@ def _uri(path) -> str:
     return "file://" + str(path)
 
 
-def _headline(shot: Shot, ink: str) -> str:
+def _headline(copy: Caption, ink: str) -> str:
     lines = []
-    for line in shot.headline:
+    for line in copy.headline:
         spans = "".join(
-            f'<span style="color: {COLORS[key] if key else ink}">{text}</span>' for text, key in line)
+            f'<span style="color: {COLORS[key] if key else ink}">{escape_caption(text)}</span>' for text, key in line)
         lines.append(f"<div>{spans}</div>")
     return "".join(lines)
 
@@ -201,11 +198,13 @@ def _frame(image: str, size: Size, radius: int) -> str:
             f'<img src="{_uri(image)}" alt=""></div>')
 
 
-def render_html(shot_key: str, images: Dict[str, str], repo: Path) -> str:
+def render_html(shot_key: str, images: Dict[str, str], repo: Path, language: str = "en") -> str:
     shot = SHOTS[shot_key]
     theme = THEMES[shot.theme]
+    text = caption(shot_key, language)
     copy = (f'<div class="copy{" row" if shot.device == "ipad" else ""}">'
-            f'<div class="headline">{_headline(shot, theme["ink"])}</div><div class="sub">{shot.sub}</div></div>')
+            f'<div class="headline">{_headline(text, theme["ink"])}</div>'
+            f'<div class="sub">{escape_caption(text.sub)}</div></div>')
     if shot.device == "phone":
         capture = shot.captures[0]
         body = _frame(images[capture], fit(CAPTURE_SIZES[capture], (1014, 2210)), 114)
@@ -216,12 +215,13 @@ def render_html(shot_key: str, images: Dict[str, str], repo: Path) -> str:
         cells = "".join(_frame(images[name], fit(CAPTURE_SIZES[name], (541, 645)), 125) for name in shot.captures)
         body = f'<div class="grid">{cells}</div>'
     footer = ""
-    if shot.footer:
+    if text.footer:
         icon = repo / "FitnessTimer" / "Assets.xcassets" / "AppIcon.appiconset" / "AppIcon-1024.png"
         footer = (f'<div class="footer"><img src="{_uri(icon)}" alt="FIT TMR app icon">'
-                  f'<div><div class="brand">FIT TMR</div><div class="tagline">{shot.footer}</div></div></div>')
+                  f'<div><div class="brand">FIT TMR</div><div class="tagline">{escape_caption(text.footer)}</div></div></div>')
     values = {
-        "title": f"FIT TMR App Store screenshot: {shot_key}",
+        "title": f"FIT TMR App Store screenshot: {shot_key} ({language})",
+        "lang": language,
         "fonts": _uri(repo / "Design" / "Fonts"),
         "bundled_fonts": _uri(repo / "FitnessTimer" / "Resources" / "Fonts"),
         "width": str(shot.canvas[0]), "height": str(shot.canvas[1]),
@@ -270,16 +270,26 @@ Category {listing["category"]} · Age rating {listing["age_rating"]} · App priv
 """
 
 
-def expected_outputs() -> Dict[Path, Size]:
-    outputs = {Path(shot.slot) / f"{shot.output}.png": shot.canvas for shot in SHOTS.values()}
+def language_folder(language: str) -> Path:
+    """English, the primary App Store language, keeps the slot folders; other languages get their own folder."""
+    return Path() if language == "en" else Path(language)
+
+
+def expected_outputs(language: str = "en") -> Dict[Path, Size]:
+    folder = language_folder(language)
+    outputs = {folder / shot.slot / f"{shot.output}.png": shot.canvas for shot in SHOTS.values()}
     for index, capture in enumerate(WATCH_OUTPUTS, start=1):
-        outputs[Path(WATCH_SLOT) / f"{index:02d}-{capture[len('watch-'):]}.png"] = CAPTURE_SIZES[capture]
+        outputs[folder / WATCH_SLOT / f"{index:02d}-{capture[len('watch-'):]}.png"] = CAPTURE_SIZES[capture]
     return outputs
 
 
-def check_outputs(root: Path) -> List[str]:
+def check_all(root: Path) -> List[str]:
+    return [problem for language in languages() for problem in check_outputs(root, language)]
+
+
+def check_outputs(root: Path, language: str = "en") -> List[str]:
     problems = []
-    for relative, size in expected_outputs().items():
+    for relative, size in expected_outputs(language).items():
         path = root / relative
         if not path.exists():
             problems.append(f"missing {relative}")
@@ -302,7 +312,7 @@ def _strip_alpha(source: Path, destination: Path) -> None:
     subprocess.run(["magick", str(source), "-alpha", "off", f"PNG24:{destination}"], check=True)
 
 
-def compose(raw: Path, out: Path, chrome: str, repo: Path) -> None:
+def compose(raw: Path, out: Path, chrome: str, repo: Path, language: str) -> None:
     images: Dict[str, Path] = {}
     for manifest in raw.glob("*/manifest.json"):
         for capture, name in select_captures(json.loads(manifest.read_text())).items():
@@ -310,7 +320,7 @@ def compose(raw: Path, out: Path, chrome: str, repo: Path) -> None:
     missing = sorted(set(CAPTURE_SIZES) - set(images))
     if missing:
         raise SystemExit(f"captures missing from {raw}: {', '.join(missing)}")
-    work = repo / ".build" / "store"
+    work = repo / ".build" / "store" / "compose" / language
     captures_dir, html_dir, render_dir, profile = work / "captures", work / "html", work / "render", work / "chrome-profile"
     for folder in (captures_dir, html_dir, render_dir, profile):
         shutil.rmtree(folder, ignore_errors=True)
@@ -325,18 +335,19 @@ def compose(raw: Path, out: Path, chrome: str, repo: Path) -> None:
             raise SystemExit(f"{path.name} is {actual[0]}x{actual[1]}; expected {CAPTURE_SIZES[capture]} for {capture}")
     for key, shot in SHOTS.items():
         html = html_dir / f"{key}.html"
-        html.write_text(render_html(key, {name: str(images[name]) for name in shot.captures}, repo))
+        html.write_text(render_html(key, {name: str(images[name]) for name in shot.captures}, repo, language))
         rendered = render_dir / f"{key}.png"
         subprocess.run(chrome_command(chrome, html, rendered, shot.canvas, profile), check=True,
                        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-        _strip_alpha(rendered, out / shot.slot / f"{shot.output}.png")
+        _strip_alpha(rendered, out / language_folder(language) / shot.slot / f"{shot.output}.png")
     for index, capture in enumerate(WATCH_OUTPUTS, start=1):
-        _strip_alpha(images[capture], out / WATCH_SLOT / f"{index:02d}-{capture[len('watch-'):]}.png")
+        name = f"{index:02d}-{capture[len('watch-'):]}.png"
+        _strip_alpha(images[capture], out / language_folder(language) / WATCH_SLOT / name)
     write_listings(out)
-    problems = check_outputs(out)
+    problems = check_outputs(out, language)
     if problems:
         raise SystemExit("\n".join(problems))
-    print(f"Wrote {len(expected_outputs())} screenshots and {', '.join(LISTING_FILES)} to {out}")
+    print(f"Wrote {len(expected_outputs(language))} {language} screenshots and the listing copy to {out}")
 
 
 def write_listings(out: Path) -> None:
@@ -350,22 +361,27 @@ def main(argv: Optional[Sequence[str]] = None) -> None:
     commands = parser.add_subparsers(dest="command", required=True)
     build = commands.add_parser("compose", help="render store screenshots from exported captures")
     build.add_argument("--raw", type=Path, required=True, help="folder holding one xcresulttool export per device")
+    build.add_argument("--language", choices=languages(), default="en")
     build.add_argument("--out", type=Path, default=repo / "Marketing" / "AppStore")
     build.add_argument("--chrome", default="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")
     copy = commands.add_parser("listing", help="write the listing copy files only")
     copy.add_argument("--out", type=Path, default=repo / "Marketing" / "AppStore")
+    commands.add_parser("languages", help="print the screenshot languages, English first")
     verify = commands.add_parser("check", help="validate sizes and alpha of the committed screenshots")
     verify.add_argument("root", type=Path, nargs="?", default=repo / "Marketing" / "AppStore")
     args = parser.parse_args(argv)
     if args.command == "compose":
-        compose(args.raw, args.out, args.chrome, repo)
+        compose(args.raw, args.out, args.chrome, repo, args.language)
     elif args.command == "listing":
         write_listings(args.out)
+    elif args.command == "languages":
+        print(" ".join(languages()))
     else:
-        problems = check_outputs(args.root)
+        problems = check_all(args.root)
         if problems:
             raise SystemExit("\n".join(problems))
-        print(f"{len(expected_outputs())} screenshots match their App Store slots")
+        count = sum(len(expected_outputs(language)) for language in languages())
+        print(f"{count} screenshots in {len(languages())} languages match their App Store slots")
 
 
 if __name__ == "__main__":
