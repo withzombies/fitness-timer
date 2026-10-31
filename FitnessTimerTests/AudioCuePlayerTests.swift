@@ -16,6 +16,27 @@ struct AudioCuePlayerTests {
         #expect(await controller.wasReleasedAfterActivation)
     }
 
+    /// Sessions and pauses call `stop()` before any sound plays, including once at launch.
+    /// Deactivating a session the app never activated starts the audio hardware for nothing.
+    @Test func stoppingBeforeAnySoundLeavesTheAudioSessionAlone() async {
+        let controller = RecordingAudioSession()
+        let player = AudioCuePlayer(audioSession: controller)
+        player.stop()
+        player.stop()
+        await player.playbackTask?.value
+        #expect(await controller.calls.isEmpty)
+    }
+
+    @Test func stoppingAfterASoundReleasesTheAudioSessionOnce() async throws {
+        let controller = RecordingAudioSession()
+        let player = AudioCuePlayer(audioSession: controller)
+        try player.play(.countdown(3))
+        player.stop()
+        player.stop()
+        await player.playbackTask?.value
+        #expect(await controller.calls == [false])
+    }
+
     @Test func preparingSoundsPreservesOtherAppsAudio() throws {
         let audioSession = AVAudioSession.sharedInstance()
         let previousCategory = audioSession.category
@@ -28,6 +49,14 @@ struct AudioCuePlayerTests {
         let player = AudioCuePlayer()
         defer { player.stop() }
         #expect(audioSession.category == .soloAmbient)
+    }
+}
+
+private actor RecordingAudioSession: AudioSessionControlling {
+    private(set) var calls: [Bool] = []
+
+    func setActive(_ active: Bool) async throws {
+        calls.append(active)
     }
 }
 

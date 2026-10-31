@@ -52,7 +52,11 @@ private actor SoundPlaybackEngine {
 @MainActor
 final class AudioCuePlayer: CuePlaying {
     private var playbackError: (any Error)?
-    private var playbackTask: Task<Void, Never>?
+    private(set) var playbackTask: Task<Void, Never>?
+    /// True from the first queued sound until `stop()` queues the release.
+    /// `stop()` runs at launch and on each pause or reset; without this it would
+    /// deactivate a session the app never activated and start the audio hardware for nothing.
+    private var needsRelease = false
     private let audioSession: any AudioSessionControlling
     private let playback = SoundPlaybackEngine()
 
@@ -66,6 +70,7 @@ final class AudioCuePlayer: CuePlaying {
         }
         let asset = SoundAsset(cue: cue)
         _ = try asset.url
+        needsRelease = true
         let previous = playbackTask
         previous?.cancel()
         let audioSession = audioSession
@@ -94,6 +99,8 @@ final class AudioCuePlayer: CuePlaying {
     }
 
     func stop() {
+        guard needsRelease else { return }
+        needsRelease = false
         let previous = playbackTask
         previous?.cancel()
         let audioSession = audioSession
