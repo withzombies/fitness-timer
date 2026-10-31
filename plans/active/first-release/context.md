@@ -33,3 +33,10 @@ Free pricing read-back:1manual USA point plus174 automatic territories all custo
 `Scripts/verify.sh` completed successfully against the immutable working-source snapshot: phone103 unit +37 UI, watch101 unit +15 UI,97 portable Swift and52 Python tests; both platforms Debug and Release builds. Zero compiler/linter warnings. Root formatting check covered73 files; strict lint covered72 files. Actionlint and diff whitespace checks passed. Results: `.build/FirstReleaseVerification/.build/Results/FitnessTimer-20261031T182246Z.xcresult` and `FitnessTimerWatch-20261031T184118Z.xcresult`.
 
 Both screenshot plans reran successfully after the Help UI change, producing11 valid temporary compositions under `.build/cloud-distribution/release-screenshot-check`; platform-specific capture guards retain their existing selections. The uploaded/committed images still match the exact upload-manifest hashes. New Help navigation is outside the captured primary timer screens. No committed image was overwritten by the verification rerun.
+
+
+## Privacy publication and localized image follow-up
+
+User replied “continue” to the privacy-publishing confirmation and noted Codex is generating images for all localizations. Fresh App Store Connect UI already showed “Published a few seconds ago by Ryan Stortz,” Data Not Collected and the canonical privacy-policy URL; no additional publish click was necessary. Privacy publishing is complete.
+
+Localized images are in progress in separate work; no completed localized output path/manifest is currently available in this task. Preserve the uploaded English placements while that generation runs. On handoff, validate image dimensions/alpha, actual language and visual quality, map every output locale to its ASC locale (including both Spanish listings), upload/process via App Asset Library, then read back ordered ACTIVE placements before marking this work complete. Do not overwrite or regenerate the other work's outputs.

@@ -65,7 +65,7 @@ Encrypted GitHub repository secrets `APPSTORE_CONNECT_API_KEY_ID`, `APPSTORE_CON
 
 Internal Testers contains the existing account holder. Open TestFlight on a personal phone using the invited App Store Connect Apple ID to install FIT TMR. External Testers has no members and its public link is disabled; add intended testers before expecting external delivery. Beta review contact, no-sign-in instructions, description and feedback address are configured. Committed `TestFlight/WhatToTest.en-US.txt` supplies notes for future Cloud uploads and remains outside target resources.
 
-The store draft matches version 1.0.0 with twelve localized listings, live support/privacy URLs, age questionnaire, supplied review contact, eleven uploaded screenshots, and Free/worldwide availability. The saved Data Not Collected declaration still needs owner confirmation of Apple’s publishing agreement; EU DSA verification and an App Store eligible build also remain. See `Marketing/AppStore/release-preparation.md` for current evidence and blockers. The helper fails on missing metadata. App icons, screenshots and listing copy remain under `Marketing/AppStore/`.
+The store draft matches version 1.0.0 with twelve localized listings, live support/privacy URLs, age questionnaire, supplied review contact, eleven uploaded screenshots, and Free/worldwide availability. Data Not Collected is published. Locale-specific images are being generated separately; EU DSA verification and an App Store eligible build also remain. See `Marketing/AppStore/release-preparation.md` for current evidence and blockers. The helper fails on missing metadata. App icons, screenshots and listing copy remain under `Marketing/AppStore/`.
 
 ## Local equivalent
 

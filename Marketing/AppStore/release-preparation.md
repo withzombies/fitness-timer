@@ -5,7 +5,7 @@ Prepared 2026-10-31 for App Store Connect app6828951924. The version remains **P
 ## Listing and images
 
 - Eleven verified generated screenshots are uploaded to the App Asset Library, processed and attached in file order: six iPhone, one iPad, four Apple Watch.
-- All twelve localized listings reuse those English images (eleven app languages, with Spanish Spain/Mexico variants). Every image, placement, order, translated subtitle/copy and URL was read back from Apple's API. Placement state is ACTIVE.
+- All twelve localized listings currently reuse those English images (eleven app languages, with Spanish Spain/Mexico variants). Codex is generating locale-specific replacements in separate work; upload and verify those when ready. Every image, placement, order, translated subtitle/copy and URL was read back from Apple's API. Placement state is ACTIVE.
 - Support and marketing URL: https://www.aquilon.dev/fittmr/
 - Privacy URL: https://www.aquilon.dev/fittmr/privacy/
 - Terms page: https://www.aquilon.dev/fittmr/terms/; Apple's standard EULA remains selected.
@@ -15,7 +15,9 @@ Prepared 2026-10-31 for App Store Connect app6828951924. The version remains **P
 
 ## Before the first release
 
-1. Publish the saved **Data Not Collected** privacy declaration after the owner's explicit confirmation of Apple's publishing agreement. The policy URL and declaration draft are already saved.
+1. Validate and upload the localized images being generated, then verify processing, language and ordered placements for each listing. The current English images remain in place until replacements are ready.
+
+   **Privacy is complete:** App Store Connect confirms **Data Not Collected** is published, with the correct privacy-policy URL (verified 2026-10-31).
 2. Complete the account's EU Digital Services Act status/verification in App Store Connect Business for worldwide distribution. Business identity and public contact declarations belong to the account owner.
 3. Upload an **App Store eligible** build containing the in-app Help/privacy links, then select it for version1.0.0. All existing uploads are INTERNAL_ONLY and cannot be submitted to the App Store. Cloud capacity is exhausted, with a displayed November18 renewal; no subscription change was made.
 4. Obtain both final Cloud Default results and clear any region-specific requirements Apple presents for worldwide availability. Do not infer Cloud success from local builds or archive upload.

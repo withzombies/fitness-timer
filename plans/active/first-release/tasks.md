@@ -9,7 +9,8 @@
 
 ## Awaiting user / external state
 - [x] User chose Free; all175 current price territories verified0.00.
-- [ ] Action-time confirmation of Apple's privacy-publishing agreement.
+- [x] Verify App Privacy is published as Data Not Collected; Apple UI confirms publication.
+- [ ] Validate and upload the per-language screenshots Codex is generating, then verify locale-specific placement/order. Keep current English placements until replacements are ready.
 - [ ] App Store eligible current build and both final Cloud Defaults (quota blocker).
 - [x] User chose Worldwide; all175 territories and future territories configured. Free Apps Agreement is Active; DSA verification remains owner-only.
 

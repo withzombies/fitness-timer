@@ -51,12 +51,11 @@ holds the page text; the pages are hosted under `https://www.aquilon.dev/fittmr/
    `https://www.aquilon.dev/fittmr/privacy/` and `terms-of-use.md` at `https://www.aquilon.dev/fittmr/terms/`.
 2. Support and Privacy Policy URLs are saved in every localized App Store listing. Keep them current when the deployed pages change. Keep Apple's standard license
    agreement, and link the terms of use at the end of the App Store description if you want them visible.
-3. App Privacy: the "Data Not Collected" draft is saved; publishing requires the owner confirmation described in `release-preparation.md`. Stored settings and presets stay on the device, which Apple does not
+3. App Privacy: "Data Not Collected" is published (verified in App Store Connect on 2026-10-31). Stored settings and presets stay on the device, which Apple does not
    count as collection. Both apps declare their UserDefaults use in `FitnessTimer/Resources/PrivacyInfo.xcprivacy`.
 4. Update the privacy policy and terms when the app starts to use a new kind of data (for example HealthKit).
 5. Have a lawyer review the terms of use before release; they are a plain-language starting point.
-6. Follow-up: screenshots exist in English only. Every localized App Store page shows the English screenshots
-   until `Scripts/store_screenshots.sh` can pass `-AppleLanguages` and `-AppleLocale` and write one set per language.
+6. Codex is generating screenshots for all localizations in separate work. Current listings use English images; validate and upload each completed localized set before replacing its placements. Track the handoff in `plans/active/first-release/tasks.md`.
 
 ## Current first-release preparation
 
