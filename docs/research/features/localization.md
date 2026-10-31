@@ -28,6 +28,44 @@ Status: Spanish complete on 2026-10-31, merged into `main`. `Scripts/tests/test_
   `WatchSpanishLocalizationTests` run in `es_ES`.
 - The Spanish App Store listing is `Marketing/AppStore/listing-es.md`. Spanish screenshots are a follow-up.
 
+## Language selection (top App Store languages)
+
+Status: chosen on 2026-10-31 for branch `feature/localization-top-languages`.
+
+Rule: rank App Store languages by the market they open, with consumer spend first and iOS downloads second, and
+take the top ten. Then add Russian because the task asks for it when it is not in the top ten.
+
+| Rank | Language | Code | Storefronts and evidence |
+| --- | --- | --- | --- |
+| 1 | English | `en` | United States (about 37% of spend, 22.5% of iOS downloads), United Kingdom, Canada, Australia. Done. |
+| 2 | Chinese (Simplified) | `zh-Hans` | China, second in spend (about 17%) and iOS downloads (13.8%); also Singapore and Malaysia. |
+| 3 | Japanese | `ja` | Japan, third in spend (about 9%) and iOS downloads (4.7%). |
+| 4 | Korean | `ko` | South Korea, about 5% of spend. |
+| 5 | German | `de` | Germany (about 3.5% of spend, 2.9% of iOS downloads), Austria, Switzerland. |
+| 6 | Chinese (Traditional) | `zh-Hant` | Taiwan (about 2.5% of spend) and Hong Kong. |
+| 7 | French | `fr` | France (about 2% of spend, 2.8% of iOS downloads), French Canada, Belgium, Switzerland. |
+| 8 | Portuguese (Brazil) | `pt-BR` | Brazil, about 1.8% of spend and fourth in iOS downloads (4.5%, +18%). |
+| 9 | Spanish | `es` | Mexico, Spain and Latin America. Done. |
+| 10 | Italian | `it` | Italy; the next European market by spend after France. |
+| + | Russian | `ru` | Russia is seventh in iOS downloads (3.6%) but not in the top ten by spend; added on request. |
+
+Not chosen: Dutch (small storefront, high English reading), Vietnamese and Indonesian (many downloads, low spend),
+Hindi (India storefront reads English), Turkish, Polish and Arabic (each about half a percent; Arabic also needs a
+right-to-left review).
+
+Limits of the evidence: the spend shares mix iOS and Google Play except for China, and the sources disagree by about
+one percentage point. The order of the US, China and Japan is consistent in every source. Listing in mainland China
+needs an ICP filing number in App Store Connect; the Simplified Chinese localization does not remove that step.
+Russian App Store payments are limited for developers outside Russia; a free app is not affected.
+
+Sources for the selection:
+
+- [App Store localizations (App Store Connect Help)](https://developer.apple.com/help/app-store-connect/reference/app-information/app-store-localizations): the 50 App Store languages and locale codes.
+- [App Store ecosystem reaches $1.4 trillion (Apple Newsroom, June 2026)](https://www.apple.com/newsroom/2026/06/app-store-ecosystem-reaches-1-point-4-trillion-usd-as-developers-thrive-globally/): 2025 billings and sales; China, the US and Europe are the largest regions.
+- [App downloads by country 2025 (AppTweak)](https://www.apptweak.com/en/reports/app-downloads-by-country): iOS downloads, Nov 2024 to Nov 2025: US, China, Japan, Brazil, UK, India, Russia, Germany, Vietnam, France.
+- [The 12 highest-revenue app store markets (LocalizeListings)](https://localizelistings.com/blog/12-highest-revenue-app-store-markets): 2025 consumer spend shares from data.ai/Sensor Tower, Statista and AppMagic.
+- [Language plural rules (Unicode CLDR)](https://www.unicode.org/cldr/charts/latest/supplemental/language_plural_rules.html): the cardinal plural categories that the catalog test checks.
+
 ## What
 
 - One `Localizable.xcstrings` String Catalog under `FitnessTimer/Resources` (new). That folder is compiled into the iOS and watchOS targets, so one catalog serves both apps.
