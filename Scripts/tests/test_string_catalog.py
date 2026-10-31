@@ -1,12 +1,35 @@
-"""Check that every string in the shared String Catalog has a reviewed Spanish translation."""
+"""Check that every string in the shared String Catalog is translated into every supported language.
+
+The supported languages are the `knownRegions` of the native Xcode project, so adding a region without
+translations fails here. Plural variants must use exactly the CLDR cardinal categories of each language.
+"""
 
 import json
 from pathlib import Path
 import re
 import unittest
 
-CATALOG = Path(__file__).parents[2] / "FitnessTimer" / "Resources" / "Localizable.xcstrings"
+ROOT = Path(__file__).parents[2]
+CATALOG = ROOT / "FitnessTimer" / "Resources" / "Localizable.xcstrings"
+PROJECT = ROOT / "FitnessTimer.xcodeproj" / "project.pbxproj"
 SPECIFIER = re.compile(r"%(?:\d+\$)?(lld|@)")
+
+# Cardinal plural categories from the Unicode CLDR language plural rules chart:
+# https://www.unicode.org/cldr/charts/latest/supplemental/language_plural_rules.html
+# The "many" form of es, fr, it and pt is for millions ("1000000 de rondas"); the app never shows it, but
+# Foundation falls back to "other" without it, which is wrong for those numbers.
+PLURAL_CATEGORIES = {
+    "de": {"one", "other"},
+    "en": {"one", "other"},
+    "es": {"one", "many", "other"},
+    "fr": {"one", "many", "other"},
+    "it": {"one", "many", "other"},
+    "ja": {"other"},
+    "ko": {"other"},
+    "pt": {"one", "many", "other"},
+    "ru": {"one", "few", "many", "other"},
+    "zh": {"other"},
+}
 
 
 def specifiers(text):
@@ -19,30 +42,64 @@ def values(localization):
     return {form: entry["stringUnit"] for form, entry in localization["variations"]["plural"].items()}
 
 
+def known_regions():
+    block = re.search(r"knownRegions = \((.*?)\);", PROJECT.read_text(), re.S).group(1)
+    return [region.strip().strip('"') for region in block.split(",") if region.strip()]
+
+
+def translated_languages():
+    """Every supported language except the English source and the Base pseudo-region."""
+    return [region for region in known_regions() if region not in ("Base", "en")]
+
+
+def plural_categories(language):
+    return PLURAL_CATEGORIES[language.split("-")[0]]
+
+
 class StringCatalogTests(unittest.TestCase):
     def setUp(self):
         self.catalog = json.loads(CATALOG.read_text())
 
     def test_english_is_the_source_language(self):
         self.assertEqual(self.catalog["sourceLanguage"], "en")
+        self.assertIn("en", known_regions())
 
-    def test_every_string_is_translated_to_spanish_or_marked_not_translatable(self):
-        for key, entry in self.catalog["strings"].items():
-            with self.subTest(key=key):
+    def test_every_supported_language_has_known_plural_rules(self):
+        for language in translated_languages():
+            with self.subTest(language=language):
+                self.assertIn(language.split("-")[0], PLURAL_CATEGORIES)
+
+    def test_every_string_is_translated_or_marked_not_translatable(self):
+        for language in translated_languages():
+            for key, entry in self.catalog["strings"].items():
                 if entry.get("shouldTranslate") is False:
                     continue
-                spanish = values(entry["localizations"]["es"])
-                for unit in spanish.values():
-                    self.assertEqual(unit["state"], "translated")
-                    self.assertEqual(specifiers(unit["value"]), specifiers(key))
+                with self.subTest(language=language, key=key):
+                    self.assertIn(language, entry.get("localizations", {}))
+                    for unit in values(entry["localizations"][language]).values():
+                        self.assertEqual(unit["state"], "translated")
+                        self.assertTrue(unit["value"].strip())
+                        self.assertEqual(specifiers(unit["value"]), specifiers(key))
 
-    def test_counted_strings_have_plural_forms_in_both_languages(self):
+    def test_no_entry_has_a_language_the_project_does_not_list(self):
+        supported = set(known_regions())
         for key, entry in self.catalog["strings"].items():
-            if "variations" not in entry.get("localizations", {}).get("es", {}):
-                continue
             with self.subTest(key=key):
-                for language in ("en", "es"):
-                    self.assertEqual(set(values(entry["localizations"][language])), {"one", "other"})
+                self.assertLessEqual(set(entry.get("localizations", {})), supported)
+
+    def test_counted_strings_use_the_cldr_plural_categories_of_every_language(self):
+        for key, entry in self.catalog["strings"].items():
+            localizations = entry.get("localizations", {})
+            if "variations" not in localizations.get("en", {}):
+                continue
+            for language in ["en", *translated_languages()]:
+                with self.subTest(key=key, language=language):
+                    self.assertIn("variations", localizations[language])
+                    self.assertEqual(set(values(localizations[language])), plural_categories(language))
+
+    def test_region_list_is_read_from_the_project(self):
+        # Guards the parser: an empty list would pass every check above for the wrong reason.
+        self.assertIn("es", translated_languages())
 
 
 if __name__ == "__main__":
