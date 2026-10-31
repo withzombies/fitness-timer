@@ -142,7 +142,7 @@ struct WorkoutSetupView: View {
 
     private var modePicker: some View {
         let layout = dynamicTypeSize.isAccessibilitySize
-            ? AnyLayout(VStackLayout(spacing: 4)) : AnyLayout(HStackLayout(spacing: 4))
+            ? AnyLayout(VStackLayout(spacing: 4)) : AnyLayout(SegmentRow(spacing: 4))
         return layout {
             ForEach(WorkoutMode.allCases) { mode in
                 Button { selectMode(mode) } label: {
@@ -266,5 +266,34 @@ struct WorkoutSetupView: View {
             }
         }
         .presentationDetents([.medium, .large])
+    }
+}
+
+/// One row of segments sized by `SegmentWidths`. An `HStack` gives flexible segments equal widths, which shrank a long
+/// label ("INTERVALLES") to the width of a short one ("EMOM") while the short one had space to spare.
+private struct SegmentRow: Layout {
+    let spacing: CGFloat
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache _: inout ()) -> CGSize {
+        let ideals = subviews.map { $0.sizeThatFits(.unspecified).width }
+        let gaps = spacing * CGFloat(max(subviews.count - 1, 0))
+        // With no width, or an infinite one, the row takes its ideal width.
+        let width = proposal.width.flatMap { $0.isFinite ? $0 : nil } ?? ideals.reduce(gaps, +)
+        let widths = SegmentWidths.fitting(ideals, in: width - gaps)
+        let height = zip(subviews, widths)
+            .map { $0.sizeThatFits(ProposedViewSize(width: $1, height: proposal.height)).height }
+            .max() ?? 0
+        return CGSize(width: width, height: height)
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal _: ProposedViewSize, subviews: Subviews, cache _: inout ()) {
+        let gaps = spacing * CGFloat(max(subviews.count - 1, 0))
+        let ideals = subviews.map { $0.sizeThatFits(.unspecified).width }
+        var leading = bounds.minX
+        for (subview, width) in zip(subviews, SegmentWidths.fitting(ideals, in: bounds.width - gaps)) {
+            subview.place(at: CGPoint(x: leading, y: bounds.minY),
+                          proposal: ProposedViewSize(width: width, height: bounds.height))
+            leading += width + spacing
+        }
     }
 }

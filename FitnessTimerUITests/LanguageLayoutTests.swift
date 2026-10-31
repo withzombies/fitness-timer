@@ -14,6 +14,7 @@ final class LanguageLayoutTests: XCTestCase {
     private let german = Language(code: "de", locale: "de_DE", start: "START", work: "Belastung")
     private let russian = Language(code: "ru", locale: "ru_RU", start: "СТАРТ", work: "Работа")
     private let japanese = Language(code: "ja", locale: "ja_JP", start: "スタート", work: "運動")
+    private let french = Language(code: "fr", locale: "fr_FR", start: "DÉMARRER", work: "Effort")
     private let modes = ["rest", "emom", "amrap", "intervals"]
 
     override func setUp() {
@@ -30,6 +31,14 @@ final class LanguageLayoutTests: XCTestCase {
 
     @MainActor func testJapaneseKeepsEveryModeOnScreen() {
         exerciseModes(japanese)
+    }
+
+    @MainActor func testFrenchIntervalsLabelGetsTheRoomItNeeds() {
+        exerciseModeLabelWidths(french)
+    }
+
+    @MainActor func testRussianIntervalsLabelGetsTheRoomItNeeds() {
+        exerciseModeLabelWidths(russian)
     }
 
     @MainActor func testGermanStaysReachableAtAccessibilityTextSizes() {
@@ -80,6 +89,23 @@ final class LanguageLayoutTests: XCTestCase {
             assertOneLine(app.buttons["timer.resume"], like: app.buttons["timer.reset"])
             app.buttons["timer.reset"].tap()
         }
+    }
+
+    /// Equal segments shrank "INTERVALLES" and "ИНТЕРВАЛЫ" to fit the width of "EMOM", while EMOM had space to spare.
+    /// A segment must be at least as wide as its label needs, so the longest label gets the widest segment.
+    @MainActor private func exerciseModeLabelWidths(_ language: Language) {
+        let app = XCUIApplication.withCleanStore(language: language.code, locale: language.locale)
+        app.launchArguments.append("-assumeHapticHardware")
+        app.launch()
+        let emom = app.buttons["mode.emom"]
+        let intervals = app.buttons["mode.intervals"]
+        XCTAssertTrue(intervals.waitForExistence(timeout: 5))
+        XCTAssertGreaterThan(intervals.frame.width, emom.frame.width + 8,
+                             "\(intervals.label) has no more room than \(emom.label)")
+        for id in modes.map({ "mode.\($0)" }) + ["presets.open", "haptics.toggle", "sound.toggle", "timer.start"] {
+            assertVisible(app.buttons[id], in: app)
+        }
+        capture(app, "\(language.code)-mode-picker")
     }
 
     @MainActor private func exerciseAccessibilitySizes(_ language: Language) {
