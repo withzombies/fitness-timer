@@ -6,6 +6,8 @@ struct TimerDisplay: View {
     let status: SessionStatus
     let width: CGFloat
     let height: CGFloat
+    /// The largest clock size. A phone keeps 480; an external display lets the clock fill the screen.
+    var maxClock: CGFloat = 480
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     private var isIntervals: Bool {
@@ -48,7 +50,7 @@ struct TimerDisplay: View {
         let progress: CGFloat = configuration.mode == .rest && snapshot.phase == .work ? 0 : (compact ? 6.0 : 10.0)
         let gaps: CGFloat = (phase > 0 ? 1 : 0) + (prompt > 0 ? 1 : 0) + (progress > 0 ? 1 : 0)
         let remaining = height - phase - prompt - progress - gaps * (compact ? 6 : 16)
-        return min(480, width * 0.58, max(24, remaining / 1.3))
+        return min(maxClock, width * 0.58, max(24, remaining / 1.3))
     }
 
     var body: some View {

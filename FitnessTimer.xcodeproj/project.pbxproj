@@ -86,6 +86,7 @@
 			membershipExceptions = (
 				App/FitnessTimerApp.swift,
 				Assets.xcassets,
+				Features/ExternalTimerView.swift,
 				Features/FoldedSessionSummary.swift,
 				Features/PresetsView.swift,
 				Features/RoundSchedule.swift,

@@ -6,8 +6,12 @@ import SwiftUI
 private struct TimerPreviewScene: View {
     @State private var session: TimerSession
     @State private var library: WorkoutLibrary
+    private let external: Bool
 
-    init(mode: WorkoutMode = .emom, elapsed: Duration? = nil, paused: Bool = false, rounds: Int = 0) {
+    init(mode: WorkoutMode = .emom, elapsed: Duration? = nil, paused: Bool = false, rounds: Int = 0,
+         external: Bool = false)
+    {
+        self.external = external
         let clock = PreviewClock()
         let services = PreviewServices()
         let store = InMemoryWorkoutStore()
@@ -33,7 +37,11 @@ private struct TimerPreviewScene: View {
     }
 
     var body: some View {
-        TimerRootView(session: session, library: library)
+        if external {
+            ExternalTimerView(session: session)
+        } else {
+            TimerRootView(session: session, library: library)
+        }
     }
 }
 
@@ -121,6 +129,30 @@ private final class PreviewServices: CuePlaying, HapticPlaying, ScreenAwakeContr
 
 #Preview("Complete") {
     TimerPreviewScene(elapsed: .seconds(603))
+}
+
+#Preview("TV · ready", traits: .fixedLayout(width: 1920, height: 1080)) {
+    TimerPreviewScene(external: true)
+}
+
+#Preview("TV · lead-in", traits: .fixedLayout(width: 1920, height: 1080)) {
+    TimerPreviewScene(elapsed: .zero, external: true)
+}
+
+#Preview("TV · EMOM", traits: .fixedLayout(width: 1920, height: 1080)) {
+    TimerPreviewScene(elapsed: .seconds(201), external: true)
+}
+
+#Preview("TV · Intervals recovery", traits: .fixedLayout(width: 1920, height: 1080)) {
+    TimerPreviewScene(mode: .intervals, elapsed: .seconds(36), external: true)
+}
+
+#Preview("TV · AMRAP", traits: .fixedLayout(width: 1920, height: 1080)) {
+    TimerPreviewScene(mode: .amrap, elapsed: .seconds(159), rounds: 7, external: true)
+}
+
+#Preview("TV · complete", traits: .fixedLayout(width: 1920, height: 1080)) {
+    TimerPreviewScene(elapsed: .seconds(605), external: true)
 }
 
 #Preview("iPad landscape window", traits: .fixedLayout(width: 1194, height: 834)) {

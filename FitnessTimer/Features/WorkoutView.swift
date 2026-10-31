@@ -138,7 +138,7 @@ struct WorkoutView: View {
                 .foregroundStyle(TimerTheme.orange)
                 .accessibilityIdentifier("timer.phase")
                 .accessibilityValue(String(localized: TimerPhase.completed.title))
-            completionSummary
+            CompletionSummary(session: session)
                 .font(TimerTheme.body(20, strong: true))
                 .accessibilityIdentifier("timer.summary")
             if let error = session.audioError {
@@ -164,24 +164,31 @@ struct WorkoutView: View {
         return "\(String(localized: configuration.mode.title)) · \(configuration.summary())"
     }
 
-    /// "10:00 complete", or "7 rounds in 10:00" for AMRAP. VoiceOver reads the time in words.
-    private var completionSummary: some View {
-        let seconds = session.configuration.totalSeconds ?? 0
-        let time = ClockText.compact(seconds: seconds)
-        let spoken = ClockText.spoken(seconds: seconds)
-        guard mode == .amrap else {
-            return Text("\(time) complete").accessibilityLabel(Text("\(spoken) complete"))
-        }
-        let rounds = LocalizedStringResource("\(session.countedRounds) rounds", comment: "A number of workout rounds")
-        return Text("\(rounds) in \(time)", comment: "AMRAP result: rounds, then the time cap")
-            .accessibilityLabel(Text("\(rounds) in \(spoken)", comment: "AMRAP result: rounds, then the time cap"))
-    }
-
     private func caption(_ text: String) -> some View {
         Text(verbatim: text.uppercased())
             .font(TimerTheme.body(14, strong: true))
             .tracking(2)
             .foregroundStyle(TimerTheme.secondary)
             .accessibilityIdentifier("timer.caption")
+    }
+}
+
+/// "10:00 complete", or "7 rounds in 10:00" for AMRAP, on the phone and on an external display. VoiceOver reads
+/// the time in words.
+struct CompletionSummary: View {
+    let session: TimerSession
+
+    var body: some View {
+        let seconds = session.configuration.totalSeconds ?? 0
+        let time = ClockText.compact(seconds: seconds)
+        let spoken = ClockText.spoken(seconds: seconds)
+        if session.configuration.mode == .amrap {
+            let rounds = LocalizedStringResource("\(session.countedRounds) rounds",
+                                                 comment: "A number of workout rounds")
+            Text("\(rounds) in \(time)", comment: "AMRAP result: rounds, then the time cap")
+                .accessibilityLabel(Text("\(rounds) in \(spoken)", comment: "AMRAP result: rounds, then the time cap"))
+        } else {
+            Text("\(time) complete").accessibilityLabel(Text("\(spoken) complete"))
+        }
     }
 }
