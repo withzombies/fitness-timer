@@ -360,6 +360,7 @@
 			knownRegions = (
 				Base,
 				en,
+				de,
 				es,
 			);
 			mainGroup = 0E8C4BA655028B0474FF62C5;

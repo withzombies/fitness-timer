@@ -21,6 +21,36 @@ struct LocalizationTests {
         }
     }
 
+    @Test(arguments: translatedLocales)
+    func everyLanguageTranslatesModesFieldsPhasesAndPrompts(locale: Locale) {
+        var resources: [LocalizedStringResource] = [TimerPhase.preparing.title, TimerPhase.work.title,
+                                                    TimerPhase.rest.title, TimerPhase.completed.title,
+                                                    WorkoutMode.rest.title, WorkoutMode.intervals.title]
+        for mode in WorkoutMode.allCases {
+            resources.append(mode.subtitle)
+            resources += mode.fields.map { $0.title(for: mode) }
+        }
+        for resource in resources {
+            #expect(resource.resolved(locale) != resource.resolved(english), "\(resource.key) in \(locale)")
+        }
+        #expect(WorkoutMode.emom.title.resolved(locale) == "EMOM")
+        #expect(WorkoutMode.amrap.title.resolved(locale) == "AMRAP")
+    }
+
+    @Test(arguments: translatedLocales)
+    func everyLanguageKeepsAsciiClockDigits(locale: Locale) {
+        #expect(ClockText.compact(seconds: 75, locale: locale) == "1:15")
+        #expect(WorkoutConfiguration.defaults(for: .emom).summary(locale: locale) == "10 × 1:00")
+    }
+
+    @Test func germanUsesPluralRoundsAndFoundationDurations() throws {
+        let one = try WorkoutConfiguration(mode: .emom, workSeconds: 90, rounds: 1)
+        #expect(one.spokenSummary.resolved(german) == "Alle 1 Minute und 30 Sekunden, 1 Runde")
+        #expect(WorkoutConfiguration.defaults(for: .emom).spokenSummary.resolved(german) == "Alle 1 Minute, 10 Runden")
+        #expect(WorkoutMode.intervals.title.resolved(german) == "INTERVALLE")
+        #expect(ClockText.spoken(seconds: 3600, locale: german) == "1 Stunde")
+    }
+
     @Test func phaseTitlesTranslate() {
         #expect(TimerPhase.preparing.title.resolved(spanish) == "Prepárate")
         #expect(TimerPhase.work.title.resolved(spanish) == "Trabajo")

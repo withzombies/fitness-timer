@@ -3,6 +3,12 @@
   "strings" : {
     "%@ complete" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gesamtzeit: %@"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -14,6 +20,12 @@
     "%@ elapsed" : {
       "comment" : "AMRAP time\nAMRAP time since the start",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ vergangen"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -25,6 +37,12 @@
     "%@ in %@" : {
       "comment" : "AMRAP result: rounds, then the time cap",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ in %2$@"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -36,6 +54,12 @@
     "%@ must be between %@ and %@." : {
       "comment" : "Field name, then the shortest and longest duration",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@: Wähle einen Wert zwischen %2$@ und %3$@."
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -47,6 +71,12 @@
     "%@ must be between %lld and %lld." : {
       "comment" : "Field name, then the lowest and highest count",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@: Wähle einen Wert zwischen %2$lld und %3$lld."
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -58,6 +88,12 @@
     "%@ of %@ work and %@ rest" : {
       "comment" : "Intervals summary for VoiceOver: rounds, work time, rest time",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ mit %2$@ Belastung und %3$@ Erholung"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -69,6 +105,12 @@
     "%@ rest" : {
       "comment" : "Rest mode summary for VoiceOver",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ Erholung"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -80,6 +122,12 @@
     "%lld of %lld" : {
       "comment" : "Current round of all rounds",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld von %2$lld"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -91,6 +139,24 @@
     "%lld rounds" : {
       "comment" : "A number of workout rounds",
       "localizations" : {
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Runde"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Runden"
+                }
+              }
+            }
+          }
+        },
         "en" : {
           "variations" : {
             "plural" : {
@@ -137,6 +203,24 @@
     },
     "%lld rounds +" : {
       "localizations" : {
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Runde +"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Runden +"
+                }
+              }
+            }
+          }
+        },
         "en" : {
           "variations" : {
             "plural" : {
@@ -187,6 +271,12 @@
     "A preset with this name already exists." : {
       "comment" : "Preset name problem",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Es gibt bereits eine Vorlage mit diesem Namen."
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -202,6 +292,12 @@
     "AMRAP · %@ cap" : {
       "comment" : "AMRAP header\nAMRAP header with the time cap",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AMRAP · Limit %@"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -212,6 +308,12 @@
     },
     "Add round" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Runde zählen"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -222,6 +324,12 @@
     },
     "Alternate work and recovery" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Belastung und Erholung im Wechsel"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -232,6 +340,12 @@
     },
     "As many rounds as possible" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "So viele Runden wie möglich"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -242,6 +356,12 @@
     },
     "Back to timer" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zurück zum Timer"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -252,6 +372,12 @@
     },
     "Cancel" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abbrechen"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -263,6 +389,12 @@
     "Clear name" : {
       "comment" : "Button that empties the preset name field",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Name löschen"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -274,6 +406,12 @@
     "Complete" : {
       "comment" : "Timer phase: workout finished",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abgeschlossen"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -284,6 +422,12 @@
     },
     "Completed rounds" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geschaffte Runden"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -294,6 +438,12 @@
     },
     "Controls" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Steuerung"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -304,6 +454,12 @@
     },
     "Decrease %@" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ verringern"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -314,6 +470,12 @@
     },
     "Delete" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Löschen"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -325,6 +487,12 @@
     "Done" : {
       "comment" : "A finished round in the round list",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fertig"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -339,6 +507,12 @@
     },
     "Edit %@" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ bearbeiten"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -349,6 +523,12 @@
     },
     "Edit workout" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Workout bearbeiten"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -359,6 +539,12 @@
     },
     "Enable sound" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ton einschalten"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -370,6 +556,12 @@
     "Enter a name." : {
       "comment" : "Preset name problem",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gib einen Namen ein."
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -380,6 +572,12 @@
     },
     "Enter a positive number of seconds for each interval." : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gib für jedes Intervall eine positive Anzahl Sekunden ein."
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -390,6 +588,12 @@
     },
     "Enter at least one round." : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gib mindestens eine Runde ein."
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -401,6 +605,12 @@
     "Every" : {
       "comment" : "EMOM setup field: interval length",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Intervall"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -412,6 +622,12 @@
     "Every %@ for %@" : {
       "comment" : "EMOM summary for VoiceOver: interval length, then rounds",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alle %1$@, %2$@"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -423,6 +639,12 @@
     "Finishing in" : {
       "comment" : "Shown above a 3-2-1 countdown",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ende in"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -433,6 +655,12 @@
     },
     "Fitness Timer" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fitness-Timer"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -443,6 +671,12 @@
     },
     "Fix the setup to save it." : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Korrigiere die Einstellungen, um sie zu sichern."
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -453,6 +687,12 @@
     },
     "GO AGAIN" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "NOCHMAL"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -464,6 +704,12 @@
     "Get ready" : {
       "comment" : "Timer phase: the lead-in before work",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bereit machen"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -474,6 +720,12 @@
     },
     "Go again" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nochmal"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -484,6 +736,12 @@
     },
     "Haptics" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vibration"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -495,6 +753,12 @@
     "INTERVALS" : {
       "comment" : "Mode name, upper case",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "INTERVALLE"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -505,6 +769,12 @@
     },
     "Increase %@" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ erhöhen"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -515,6 +785,12 @@
     },
     "Interval progress" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Intervallfortschritt"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -525,6 +801,12 @@
     },
     "Loads this preset into the setup." : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lädt diese Vorlage in die Einstellungen."
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -535,6 +817,12 @@
     },
     "More for %@" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weitere Optionen für %@"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -545,6 +833,12 @@
     },
     "Mute sound" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ton ausschalten"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -555,6 +849,12 @@
     },
     "Name" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Name"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -566,6 +866,12 @@
     "Next round in" : {
       "comment" : "Shown above a 3-2-1 countdown",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nächste Runde in"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -576,6 +882,12 @@
     },
     "No presets yet." : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noch keine Vorlagen."
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -586,6 +898,12 @@
     },
     "Off" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aus"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -596,6 +914,12 @@
     },
     "On" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -606,6 +930,12 @@
     },
     "PAUSE" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PAUSE"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -616,6 +946,12 @@
     },
     "Pause" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pause"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -626,6 +962,12 @@
     },
     "Paused" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pausiert"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -636,6 +978,12 @@
     },
     "Presets" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vorlagen"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -647,6 +995,12 @@
     "REST" : {
       "comment" : "Mode name, upper case",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ERHOLUNG"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -657,6 +1011,12 @@
     },
     "RESUME" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "WEITER"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -667,6 +1027,12 @@
     },
     "ROUNDS" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RUNDEN"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -677,6 +1043,12 @@
     },
     "ROUNDS +" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RUNDEN +"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -688,6 +1060,12 @@
     "Ready" : {
       "comment" : "Timer phase before a workout",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bereit"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -698,6 +1076,12 @@
     },
     "Remaining" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verbleibend"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -708,6 +1092,12 @@
     },
     "Remove a round" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Runde abziehen"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -718,6 +1108,12 @@
     },
     "Rename" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Umbenennen"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -728,6 +1124,12 @@
     },
     "Rename Preset" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vorlage umbenennen"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -738,6 +1140,12 @@
     },
     "Reset" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zurücksetzen"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -749,6 +1157,12 @@
     "Rest" : {
       "comment" : "Rest phase or rest duration",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erholung"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -759,6 +1173,12 @@
     },
     "Rest duration" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erholungsdauer"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -770,6 +1190,12 @@
     "Rest starts in" : {
       "comment" : "Shown above a 3-2-1 countdown",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erholung in"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -780,6 +1206,12 @@
     },
     "Resume" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weiter"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -790,6 +1222,12 @@
     },
     "Round" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Runde"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -800,6 +1238,12 @@
     },
     "Round %lld" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Runde %lld"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -810,6 +1254,12 @@
     },
     "Round %lld / %lld" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Runde %1$lld / %2$lld"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -820,6 +1270,12 @@
     },
     "Round %lld of %lld" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Runde %1$lld von %2$lld"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -831,6 +1287,12 @@
     "Rounds" : {
       "comment" : "Setup field: number of rounds",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Runden"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -841,6 +1303,12 @@
     },
     "SESSION" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "EINHEIT"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -851,6 +1319,12 @@
     },
     "START" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "START"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -861,6 +1335,12 @@
     },
     "START REST" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ERHOLUNG STARTEN"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -871,6 +1351,12 @@
     },
     "Save" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sichern"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -881,6 +1367,12 @@
     },
     "Save Preset" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vorlage sichern"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -891,6 +1383,12 @@
     },
     "Save current setup" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aktuelle Einstellungen sichern"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -901,6 +1399,12 @@
     },
     "Saved" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gesichert"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -911,6 +1415,12 @@
     },
     "Seconds" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sekunden"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -921,6 +1431,12 @@
     },
     "Sound muted" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ton aus"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -931,6 +1447,12 @@
     },
     "Sound unavailable. The visual timer is still running." : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ton nicht verfügbar. Der Timer läuft sichtbar weiter."
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -941,6 +1463,12 @@
     },
     "Start" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -951,6 +1479,12 @@
     },
     "Start %@" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ starten"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -961,6 +1495,12 @@
     },
     "Start Rest" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erholung starten"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -971,6 +1511,12 @@
     },
     "Start a set on every interval" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Starte in jedem Intervall einen Satz"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -981,6 +1527,12 @@
     },
     "This workout is too long. Reduce its duration or rounds." : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieses Workout ist zu lang. Verkürze die Dauer oder reduziere die Runden."
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -992,6 +1544,12 @@
     "Time cap" : {
       "comment" : "AMRAP setup field: total time",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zeitlimit"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1003,6 +1561,12 @@
     "Time cap of %@" : {
       "comment" : "AMRAP summary for VoiceOver",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zeitlimit %@"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1013,6 +1577,12 @@
     },
     "Time remaining" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verbleibende Zeit"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1023,6 +1593,12 @@
     },
     "Turn off haptics" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vibration ausschalten"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1033,6 +1609,12 @@
     },
     "Turn on haptics" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vibration einschalten"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1043,6 +1625,24 @@
     },
     "Up to %lld characters." : {
       "localizations" : {
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Bis zu %lld Zeichen."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Bis zu %lld Zeichen."
+                }
+              }
+            }
+          }
+        },
         "en" : {
           "variations" : {
             "plural" : {
@@ -1090,6 +1690,24 @@
     "Use %lld characters or fewer." : {
       "comment" : "Preset name problem",
       "localizations" : {
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Verwende höchstens %lld Zeichen."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Verwende höchstens %lld Zeichen."
+                }
+              }
+            }
+          }
+        },
         "en" : {
           "variations" : {
             "plural" : {
@@ -1137,6 +1755,12 @@
     "Work" : {
       "comment" : "Work phase or work duration",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Belastung"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1147,6 +1771,12 @@
     },
     "Work elapsed" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Belastungszeit"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1158,6 +1788,12 @@
     "Work starts in" : {
       "comment" : "Shown above a 3-2-1 countdown",
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Belastung in"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1168,6 +1804,12 @@
     },
     "Work with a set recovery time" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Training mit fester Erholungszeit"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1178,6 +1820,12 @@
     },
     "Workout time" : {
       "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Workout-Dauer"
+          }
+        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
