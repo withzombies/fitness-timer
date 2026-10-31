@@ -14,12 +14,21 @@ struct WatchTimerRootView: View {
 
     var body: some View {
         NavigationStack(path: path) {
-            List(WorkoutMode.allCases) { mode in
-                NavigationLink(value: mode) {
-                    Label(mode.title, systemImage: mode.symbol)
-                        .font(TimerTheme.body(18, strong: true))
+            List {
+                ForEach(WorkoutMode.allCases) { mode in
+                    NavigationLink(value: mode) {
+                        Label(mode.title, systemImage: mode.symbol)
+                            .font(TimerTheme.body(18, strong: true))
+                    }
+                    .accessibilityIdentifier("mode.\(mode.rawValue)")
                 }
-                .accessibilityIdentifier("mode.\(mode.rawValue)")
+                NavigationLink {
+                    AppInformationView()
+                } label: {
+                    Label("Help and Privacy", systemImage: "info.circle")
+                        .font(TimerTheme.body(14))
+                }
+                .accessibilityIdentifier("help.open")
             }
             .navigationTitle("Fitness Timer")
             .navigationDestination(for: WorkoutMode.self) { mode in

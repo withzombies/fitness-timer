@@ -10,7 +10,8 @@
 
 ## Next
 
-- [ ] Recheck listing URLs, rating/privacy declarations, screenshots and all ASC first-release requirements before an actual release tag; parallel listing work may have satisfied earlier gaps.
+- [x] Save/read back localized listing URLs, age questionnaire, eleven screenshots, Free price and worldwide availability; see `plans/active/first-release/`.
+- [ ] Finish privacy publishing agreement, owner EU DSA verification and eligible build before an actual release tag.
 - [ ] Add intended external testers before expecting external group delivery; no external invitations or public link were created.
 
 ## Done

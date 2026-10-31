@@ -12,12 +12,12 @@ app itself, then regenerate.
 | `listing.md` | Subtitle, promotional text, keywords, description | `LISTING` in `Scripts/store_assets.py` |
 | `listing-es.md` | Spanish (Spain and Mexico) subtitle, promotional text, keywords, description | `LISTING_ES` in `Scripts/store_assets.py` |
 | `listing-<language>.md` | The same fields for de, fr, it, pt-BR, ru, ja, ko, zh-Hans and zh-Hant | `LOCALIZED_LISTINGS` in `Scripts/store_listings.py` |
-| `support.md` | Support URL (required): `https://aquilon.dev/fittmr/` | Hand-written; host it |
-| `privacy-policy.md` | Privacy Policy URL (required): `https://aquilon.dev/fittmr/privacy/` | Hand-written; host it |
-| `terms-of-use.md` | License agreement link: `https://aquilon.dev/fittmr/terms/` | Hand-written; host it |
+| `support.md` | Support URL (required): `https://www.aquilon.dev/fittmr/` | Hand-written; live |
+| `privacy-policy.md` | Privacy Policy URL (required): `https://www.aquilon.dev/fittmr/privacy/` | Hand-written; live |
+| `terms-of-use.md` | License agreement link: `https://www.aquilon.dev/fittmr/terms/` | Hand-written; live |
 
-Every localized listing uses the same English Support URL (`https://aquilon.dev/fittmr/`) and Privacy Policy URL
-(`https://aquilon.dev/fittmr/privacy/`). Run `python3 Scripts/store_assets.py listing` to rewrite every listing file
+Every localized listing uses the same English Support URL (`https://www.aquilon.dev/fittmr/`) and Privacy Policy URL
+(`https://www.aquilon.dev/fittmr/privacy/`). Run `python3 Scripts/store_assets.py listing` to rewrite every listing file
 without screenshots; `Scripts/tests/test_store_assets.py` fails when a committed listing file differs from the script.
 
 Every PNG is opaque RGB; `Scripts/tests/test_store_outputs.py` fails if a file is missing, has the wrong size
@@ -45,15 +45,19 @@ App icons are rendered separately by `Scripts/render_icons.sh` from `Design/Icon
 ## Submission checklist
 
 App Store Connect does not accept a submission without a Privacy Policy URL and a Support URL. The repository
-holds the page text; the pages are hosted under `https://aquilon.dev/fittmr/`. Support email: ryan@aquilon.dev.
+holds the page text; the pages are hosted under `https://www.aquilon.dev/fittmr/`. Support email: ryan@aquilon.dev.
 
-1. Publish `support.md` at `https://aquilon.dev/fittmr/`, `privacy-policy.md` at
-   `https://aquilon.dev/fittmr/privacy/` and `terms-of-use.md` at `https://aquilon.dev/fittmr/terms/`.
-2. In App Store Connect, enter the Support URL and the Privacy Policy URL. Keep Apple's standard license
+1. The pages are live (verified 2026-10-31): `support.md` at `https://www.aquilon.dev/fittmr/`, `privacy-policy.md` at
+   `https://www.aquilon.dev/fittmr/privacy/` and `terms-of-use.md` at `https://www.aquilon.dev/fittmr/terms/`.
+2. Support and Privacy Policy URLs are saved in every localized App Store listing. Keep them current when the deployed pages change. Keep Apple's standard license
    agreement, and link the terms of use at the end of the App Store description if you want them visible.
-3. App Privacy: answer "Data Not Collected". Stored settings and presets stay on the device, which Apple does not
+3. App Privacy: the "Data Not Collected" draft is saved; publishing requires the owner confirmation described in `release-preparation.md`. Stored settings and presets stay on the device, which Apple does not
    count as collection. Both apps declare their UserDefaults use in `FitnessTimer/Resources/PrivacyInfo.xcprivacy`.
 4. Update the privacy policy and terms when the app starts to use a new kind of data (for example HealthKit).
 5. Have a lawyer review the terms of use before release; they are a plain-language starting point.
 6. Follow-up: screenshots exist in English only. Every localized App Store page shows the English screenshots
    until `Scripts/store_screenshots.sh` can pass `-AppleLanguages` and `-AppleLocale` and write one set per language.
+
+## Current first-release preparation
+
+See [release-preparation.md](release-preparation.md) for the uploaded screenshots, worldwide Free configuration, verification evidence and remaining release blockers. Screenshots use the current App Asset Library and placements API. All eleven English screenshots are reused, in file order, across twelve localized listings.
