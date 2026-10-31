@@ -103,6 +103,7 @@ struct WatchWorkoutView: View {
             .buttonStyle(.borderedProminent)
             .accessibilityIdentifier("timer.start")
             .disabled(draft.validationMessage != nil)
+            .handGestureShortcut(.primaryAction)
         }
     }
 
@@ -123,7 +124,9 @@ struct WatchWorkoutView: View {
                 }
                 Button("Go again") { session.start(session.configuration) }
                     .accessibilityIdentifier("timer.restart")
-                Button("Edit workout", action: session.reset).accessibilityIdentifier("timer.reset")
+                Button("Edit workout", action: session.reset)
+                    .accessibilityIdentifier("timer.reset")
+                    .handGestureShortcut(.primaryAction)
             }
         }
     }

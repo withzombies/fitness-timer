@@ -108,6 +108,11 @@ struct WatchRunningView: View {
         .accessibilityValue(snapshot.progress.formatted(.percent.precision(.fractionLength(0))))
     }
 
+    /// The control Double Tap presses; none on the controls page, where it scrolls the list.
+    private var primary: PrimaryAction? {
+        PrimaryAction.resolve(status: session.status, mode: mode, phase: snapshot.phase, isControlsPage: page == 1)
+    }
+
     private var actions: some View {
         HStack {
             if page == 0, snapshot.phase != .preparing {
@@ -116,10 +121,12 @@ struct WatchRunningView: View {
                         .accessibilityLabel("Add round")
                         .accessibilityValue(session.countedRounds.formatted())
                         .accessibilityIdentifier("round.add")
+                        .handGestureShortcut(.primaryAction, isEnabled: primary == .addRound)
                 } else if mode == .rest, snapshot.phase == .work {
                     Button("Start Rest", action: session.startRest)
                         .disabled(session.status != .running)
                         .accessibilityIdentifier("timer.startRest")
+                        .handGestureShortcut(.primaryAction, isEnabled: primary == .startRest)
                 }
             }
             Button {
@@ -134,6 +141,7 @@ struct WatchRunningView: View {
             }
             .accessibilityLabel(session.status == .paused ? Text("Resume") : Text("Pause"))
             .accessibilityIdentifier(session.status == .paused ? "timer.resume" : "timer.pause")
+            .handGestureShortcut(.primaryAction, isEnabled: primary == .pause || primary == .resume)
         }
         .buttonStyle(.bordered)
         .tint(colored ? ink : TimerTheme.orange)
