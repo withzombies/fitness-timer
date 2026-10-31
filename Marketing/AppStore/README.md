@@ -78,3 +78,5 @@ holds the page text; the pages are hosted under `https://www.aquilon.dev/fittmr/
 ## Current first-release preparation
 
 See [release-preparation.md](release-preparation.md) for the uploaded screenshots, worldwide Free configuration, verification evidence and remaining release blockers. Screenshots use the current App Asset Library and placements API. All 121 images across eleven languages are processed; 132 ACTIVE placements across twelve localized listings match the committed files and expected order.
+
+The complete set and all twelve localized marketing records were refreshed from reviewed source `aebc91b` on2026-10-31:121 fresh image uploads,132 ordered ACTIVE placements, with every current hash and copy field verified. Older image assets are retained in the library, but no listing placement reuses them.

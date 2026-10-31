@@ -4,8 +4,8 @@ Prepared 2026-10-31 for App Store Connect app6828951924. The version remains **P
 
 ## Listing and images
 
-- All 121 screenshots across eleven languages are uploaded to the App Asset Library and processed: each language has six iPhone, one iPad and four Apple Watch images.
-- All twelve localized listings use their matching language images; Spanish Spain/Mexico share the Spanish set. All 121 file hashes match committed images. Every image, all 132 ordered ACTIVE placements, translated subtitle/copy and URL were read back from Apple's API.
+- All 121 screenshots across eleven languages were fully re-uploaded from the reviewed, idiomatic sourceaebc91b and processed: each language has six iPhone, one iPad and four Apple Watch images. Even English uses fresh uploads; no previous image ID was reused.
+- All twelve localized listings use their matching language images; Spanish Spain/Mexico share the Spanish set. All 121 file hashes match committed images. Every image, all 132 ordered ACTIVE placements, reviewed name/subtitle/description/keywords/promotional copy and URLs were read back from Apple's API.
 - Support and marketing URL: https://www.aquilon.dev/fittmr/
 - Privacy URL: https://www.aquilon.dev/fittmr/privacy/
 - Terms page: https://www.aquilon.dev/fittmr/terms/; Apple's standard EULA remains selected.

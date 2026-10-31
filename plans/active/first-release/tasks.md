@@ -1,6 +1,7 @@
 # Tasks
 
 ## Now
+- [x] Fully replace all121 screenshots and refresh12 marketing localizations from reviewed sourceaebc91b; read back132 ACTIVE placements and exact copy.
 - [x] Finish screenshot processing, placements and read-back validation:11 processed images /132 ACTIVE placements /12 locales.
 - [x] RED–GREEN: in-app support/privacy/terms access on phone and watch, eleven translations.
 - [x] Verify all native tests (140 phone /116 watch, zero failures/skips), 97 portable and52 Python tests, Debug/Release builds, strict lint and formatting.
