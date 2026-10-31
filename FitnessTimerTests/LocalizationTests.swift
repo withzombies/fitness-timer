@@ -79,6 +79,24 @@ struct LocalizationTests {
         #expect(TimerPhase.preparing.title.resolved(brazilianPortuguese) == "Prepare-se")
     }
 
+    /// Russian plural forms: 1 and 21 are "one", 2 to 4 and 22 are "few", 5 to 20 (with 11) are "many".
+    @Test(arguments: [(1, "1 раунд"), (2, "2 раунда"), (4, "4 раунда"), (5, "5 раундов"), (11, "11 раундов"),
+                      (21, "21 раунд"), (22, "22 раунда")])
+    func russianRoundsUseEveryPluralForm(count: Int, expected: String) {
+        #expect(LocalizedStringResource("\(count) rounds", bundle: .catalog).resolved(russian) == expected)
+    }
+
+    @Test func russianSummariesAvoidCaseEndingsOnDurations() {
+        #expect(WorkoutConfiguration.defaults(for: .emom).spokenSummary.resolved(russian)
+            == "Интервал 1 минута, 10 раундов")
+        #expect(WorkoutConfiguration.defaults(for: .intervals).spokenSummary.resolved(russian)
+            == "5 раундов: работа 30 секунд, отдых 30 секунд")
+        var rounds = WorkoutDraft(mode: .emom)
+        rounds.roundsText = "100"
+        #expect(rounds.validationMessage?.resolved(russian) == "Раунды: выберите значение от 1 до 99.")
+        #expect(PresetNameError.tooLong.message.resolved(russian) == "Не более 30 символов.")
+    }
+
     @Test func phaseTitlesTranslate() {
         #expect(TimerPhase.preparing.title.resolved(spanish) == "Prepárate")
         #expect(TimerPhase.work.title.resolved(spanish) == "Trabajo")

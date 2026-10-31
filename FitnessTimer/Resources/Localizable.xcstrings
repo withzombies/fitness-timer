@@ -32,6 +32,12 @@
             "state" : "translated",
             "value" : "Tempo total: %@"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Общее время: %@"
+          }
         }
       }
     },
@@ -66,6 +72,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Decorrido: %@"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Прошло времени: %@"
           }
         }
       }
@@ -102,6 +114,12 @@
             "state" : "translated",
             "value" : "%1$@ em %2$@"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@, лимит %2$@"
+          }
         }
       }
     },
@@ -136,6 +154,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$@: escolha um valor entre %2$@ e %3$@."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@: выберите значение в диапазоне %2$@ – %3$@."
           }
         }
       }
@@ -172,6 +196,12 @@
             "state" : "translated",
             "value" : "%1$@: escolha um valor entre %2$lld e %3$lld."
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@: выберите значение от %2$lld до %3$lld."
+          }
         }
       }
     },
@@ -206,6 +236,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$@ de %2$@ de esforço e %3$@ de descanso"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@: работа %2$@, отдых %3$@"
           }
         }
       }
@@ -242,6 +278,12 @@
             "state" : "translated",
             "value" : "%@ de descanso"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отдых: %@"
+          }
         }
       }
     },
@@ -276,6 +318,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$lld de %2$lld"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld из %2$lld"
           }
         }
       }
@@ -410,6 +458,36 @@
                 "stringUnit" : {
                   "state" : "translated",
                   "value" : "%lld rodadas"
+                }
+              }
+            }
+          }
+        },
+        "ru" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld раунда"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld раундов"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld раунд"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld раунда"
                 }
               }
             }
@@ -550,6 +628,36 @@
               }
             }
           }
+        },
+        "ru" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld раунда +"
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld раундов +"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld раунд +"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld раунда +"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -587,6 +695,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Já existe uma predefinição com este nome."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Шаблон с таким названием уже есть."
           }
         }
       }
@@ -627,6 +741,12 @@
             "state" : "translated",
             "value" : "AMRAP · limite %@"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AMRAP · лимит %@"
+          }
         }
       }
     },
@@ -660,6 +780,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Somar rodada"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Добавить раунд"
           }
         }
       }
@@ -695,6 +821,12 @@
             "state" : "translated",
             "value" : "Alterne esforço e recuperação"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Чередование работы и отдыха"
+          }
         }
       }
     },
@@ -728,6 +860,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "O máximo de rodadas possível"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Как можно больше раундов"
           }
         }
       }
@@ -763,6 +901,12 @@
             "state" : "translated",
             "value" : "Voltar ao timer"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Назад к таймеру"
+          }
         }
       }
     },
@@ -796,6 +940,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cancelar"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отменить"
           }
         }
       }
@@ -832,6 +982,12 @@
             "state" : "translated",
             "value" : "Limpar nome"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Очистить название"
+          }
         }
       }
     },
@@ -867,6 +1023,12 @@
             "state" : "translated",
             "value" : "Concluído"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Завершено"
+          }
         }
       }
     },
@@ -900,6 +1062,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rodadas concluídas"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выполнено раундов"
           }
         }
       }
@@ -935,6 +1103,12 @@
             "state" : "translated",
             "value" : "Controles"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Управление"
+          }
         }
       }
     },
@@ -968,6 +1142,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Diminuir %@"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@: уменьшить"
           }
         }
       }
@@ -1003,6 +1183,12 @@
             "state" : "translated",
             "value" : "Apagar"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Удалить"
+          }
         }
       }
     },
@@ -1037,6 +1223,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Concluído"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Готово"
           }
         }
       }
@@ -1076,6 +1268,12 @@
             "state" : "translated",
             "value" : "Editar %@"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@: изменить"
+          }
         }
       }
     },
@@ -1110,6 +1308,12 @@
             "state" : "translated",
             "value" : "Editar treino"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Изменить тренировку"
+          }
         }
       }
     },
@@ -1143,6 +1347,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ativar som"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Включить звук"
           }
         }
       }
@@ -1179,6 +1389,12 @@
             "state" : "translated",
             "value" : "Digite um nome."
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Введите название."
+          }
         }
       }
     },
@@ -1213,6 +1429,12 @@
             "state" : "translated",
             "value" : "Digite um número positivo de segundos para cada intervalo."
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Введите положительное число секунд для каждого интервала."
+          }
         }
       }
     },
@@ -1246,6 +1468,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Digite pelo menos uma rodada."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Укажите хотя бы один раунд."
           }
         }
       }
@@ -1282,6 +1510,12 @@
             "state" : "translated",
             "value" : "Intervalo"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Интервал"
+          }
         }
       }
     },
@@ -1316,6 +1550,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "A cada %1$@ por %2$@"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Интервал %1$@, %2$@"
           }
         }
       }
@@ -1352,6 +1592,12 @@
             "state" : "translated",
             "value" : "Termina em"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Финиш через"
+          }
         }
       }
     },
@@ -1385,6 +1631,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Timer de treino"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Фитнес-таймер"
           }
         }
       }
@@ -1420,6 +1672,12 @@
             "state" : "translated",
             "value" : "Corrija os ajustes para salvá-los."
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Исправьте настройки, чтобы сохранить их."
+          }
         }
       }
     },
@@ -1453,6 +1711,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "REPETIR"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ЕЩЁ РАЗ"
           }
         }
       }
@@ -1489,6 +1753,12 @@
             "state" : "translated",
             "value" : "Prepare-se"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Приготовьтесь"
+          }
         }
       }
     },
@@ -1523,6 +1793,12 @@
             "state" : "translated",
             "value" : "Repetir"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ещё раз"
+          }
         }
       }
     },
@@ -1556,6 +1832,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vibração"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вибрация"
           }
         }
       }
@@ -1592,6 +1874,12 @@
             "state" : "translated",
             "value" : "INTERVALOS"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ИНТЕРВАЛЫ"
+          }
         }
       }
     },
@@ -1625,6 +1913,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aumentar %@"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@: увеличить"
           }
         }
       }
@@ -1660,6 +1954,12 @@
             "state" : "translated",
             "value" : "Progresso do intervalo"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Прогресс интервала"
+          }
         }
       }
     },
@@ -1693,6 +1993,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Carrega esta predefinição nos ajustes."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Загружает этот шаблон в настройки."
           }
         }
       }
@@ -1728,6 +2034,12 @@
             "state" : "translated",
             "value" : "Mais opções de %@"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ещё: %@"
+          }
         }
       }
     },
@@ -1762,6 +2074,12 @@
             "state" : "translated",
             "value" : "Silenciar som"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выключить звук"
+          }
         }
       }
     },
@@ -1795,6 +2113,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nome"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Название"
           }
         }
       }
@@ -1831,6 +2155,12 @@
             "state" : "translated",
             "value" : "Próxima rodada em"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Следующий раунд через"
+          }
         }
       }
     },
@@ -1864,6 +2194,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nenhuma predefinição ainda."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Шаблонов пока нет."
           }
         }
       }
@@ -1899,6 +2235,12 @@
             "state" : "translated",
             "value" : "Desativada"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выкл."
+          }
         }
       }
     },
@@ -1932,6 +2274,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ativada"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Вкл."
           }
         }
       }
@@ -1967,6 +2315,12 @@
             "state" : "translated",
             "value" : "PAUSAR"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ПАУЗА"
+          }
         }
       }
     },
@@ -2000,6 +2354,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pausar"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Пауза"
           }
         }
       }
@@ -2035,6 +2395,12 @@
             "state" : "translated",
             "value" : "Pausado"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Пауза"
+          }
         }
       }
     },
@@ -2068,6 +2434,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Predefinições"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Шаблоны"
           }
         }
       }
@@ -2104,6 +2476,12 @@
             "state" : "translated",
             "value" : "DESCANSO"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ОТДЫХ"
+          }
         }
       }
     },
@@ -2137,6 +2515,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "RETOMAR"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ПРОДОЛЖИТЬ"
           }
         }
       }
@@ -2172,6 +2556,12 @@
             "state" : "translated",
             "value" : "RODADAS"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "РАУНДЫ"
+          }
         }
       }
     },
@@ -2205,6 +2595,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "RODADAS +"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "РАУНДЫ +"
           }
         }
       }
@@ -2241,6 +2637,12 @@
             "state" : "translated",
             "value" : "Pronto"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Готов к старту"
+          }
         }
       }
     },
@@ -2274,6 +2676,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Restante"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Осталось"
           }
         }
       }
@@ -2309,6 +2717,12 @@
             "state" : "translated",
             "value" : "Tirar uma rodada"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Убрать раунд"
+          }
         }
       }
     },
@@ -2342,6 +2756,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Renomear"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Переименовать"
           }
         }
       }
@@ -2377,6 +2797,12 @@
             "state" : "translated",
             "value" : "Renomear predefinição"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Переименовать шаблон"
+          }
         }
       }
     },
@@ -2410,6 +2836,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Redefinir"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сбросить"
           }
         }
       }
@@ -2446,6 +2878,12 @@
             "state" : "translated",
             "value" : "Descanso"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отдых"
+          }
         }
       }
     },
@@ -2479,6 +2917,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Duração do descanso"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Длительность отдыха"
           }
         }
       }
@@ -2515,6 +2959,12 @@
             "state" : "translated",
             "value" : "Descanso em"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отдых через"
+          }
         }
       }
     },
@@ -2548,6 +2998,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Retomar"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Продолжить"
           }
         }
       }
@@ -2583,6 +3039,12 @@
             "state" : "translated",
             "value" : "Rodada"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Раунд"
+          }
         }
       }
     },
@@ -2616,6 +3078,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rodada %lld"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Раунд %lld"
           }
         }
       }
@@ -2651,6 +3119,12 @@
             "state" : "translated",
             "value" : "Rodada %1$lld / %2$lld"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Раунд %1$lld / %2$lld"
+          }
         }
       }
     },
@@ -2684,6 +3158,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rodada %1$lld de %2$lld"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Раунд %1$lld из %2$lld"
           }
         }
       }
@@ -2720,6 +3200,12 @@
             "state" : "translated",
             "value" : "Rodadas"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Раунды"
+          }
         }
       }
     },
@@ -2753,6 +3239,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "SESSÃO"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ТРЕНИРОВКА"
           }
         }
       }
@@ -2788,6 +3280,12 @@
             "state" : "translated",
             "value" : "INICIAR"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "СТАРТ"
+          }
         }
       }
     },
@@ -2821,6 +3319,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "DESCANSAR"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "НАЧАТЬ ОТДЫХ"
           }
         }
       }
@@ -2856,6 +3360,12 @@
             "state" : "translated",
             "value" : "Salvar"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сохранить"
+          }
         }
       }
     },
@@ -2889,6 +3399,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Salvar predefinição"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сохранить шаблон"
           }
         }
       }
@@ -2924,6 +3440,12 @@
             "state" : "translated",
             "value" : "Salvar ajustes atuais"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сохранить текущие настройки"
+          }
         }
       }
     },
@@ -2957,6 +3479,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Salvas"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сохранённые"
           }
         }
       }
@@ -2992,6 +3520,12 @@
             "state" : "translated",
             "value" : "Segundos"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Секунды"
+          }
         }
       }
     },
@@ -3025,6 +3559,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Som silenciado"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Звук выключен"
           }
         }
       }
@@ -3060,6 +3600,12 @@
             "state" : "translated",
             "value" : "Som indisponível. O timer visual continua funcionando."
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Звук недоступен. Таймер на экране продолжает работать."
+          }
         }
       }
     },
@@ -3093,6 +3639,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Iniciar"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Старт"
           }
         }
       }
@@ -3128,6 +3680,12 @@
             "state" : "translated",
             "value" : "Iniciar %@"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Старт: %@"
+          }
         }
       }
     },
@@ -3161,6 +3719,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Descansar"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Начать отдых"
           }
         }
       }
@@ -3196,6 +3760,12 @@
             "state" : "translated",
             "value" : "Comece uma série a cada intervalo"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Подход в начале каждого интервала"
+          }
         }
       }
     },
@@ -3229,6 +3799,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Este treino é longo demais. Reduza a duração ou as rodadas."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Тренировка слишком длинная. Уменьшите длительность или число раундов."
           }
         }
       }
@@ -3265,6 +3841,12 @@
             "state" : "translated",
             "value" : "Tempo limite"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Лимит времени"
+          }
         }
       }
     },
@@ -3300,6 +3882,12 @@
             "state" : "translated",
             "value" : "Tempo limite de %@"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Лимит времени: %@"
+          }
         }
       }
     },
@@ -3333,6 +3921,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tempo restante"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Осталось времени"
           }
         }
       }
@@ -3368,6 +3962,12 @@
             "state" : "translated",
             "value" : "Desativar vibração"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выключить вибрацию"
+          }
         }
       }
     },
@@ -3401,6 +4001,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ativar vibração"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Включить вибрацию"
           }
         }
       }
@@ -3534,6 +4140,36 @@
                 "stringUnit" : {
                   "state" : "translated",
                   "value" : "Até %lld caracteres."
+                }
+              }
+            }
+          }
+        },
+        "ru" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "До %lld символов."
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "До %lld символов."
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "До %lld символа."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "До %lld символа."
                 }
               }
             }
@@ -3675,6 +4311,36 @@
               }
             }
           }
+        },
+        "ru" : {
+          "variations" : {
+            "plural" : {
+              "few" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Не более %lld символов."
+                }
+              },
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Не более %lld символов."
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Не более %lld символа."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Не более %lld символа."
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -3710,6 +4376,12 @@
             "state" : "translated",
             "value" : "Esforço"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Работа"
+          }
         }
       }
     },
@@ -3743,6 +4415,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tempo de esforço"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Время работы"
           }
         }
       }
@@ -3779,6 +4457,12 @@
             "state" : "translated",
             "value" : "Esforço em"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Работа через"
+          }
         }
       }
     },
@@ -3813,6 +4497,12 @@
             "state" : "translated",
             "value" : "Treine com um descanso fixo"
           }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Работа с фиксированным отдыхом"
+          }
         }
       }
     },
@@ -3846,6 +4536,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Duração do treino"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Время тренировки"
           }
         }
       }
