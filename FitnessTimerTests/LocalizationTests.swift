@@ -51,6 +51,18 @@ struct LocalizationTests {
         #expect(ClockText.spoken(seconds: 3600, locale: german) == "1 Stunde")
     }
 
+    @Test func frenchUsesPluralToursAndFoundationDurations() throws {
+        let one = try WorkoutConfiguration(mode: .emom, workSeconds: 15, rounds: 1)
+        // French puts a no-break space before a colon; CLDR puts one after the number of some units.
+        #expect(one.spokenSummary.resolved(french) == "Intervalle de 15\u{00A0}secondes, 1 tour")
+        #expect(WorkoutConfiguration.defaults(for: .emom).spokenSummary.resolved(french)
+            == "Intervalle de 1 minute, 10 tours")
+        var draft = WorkoutDraft(mode: .amrap)
+        draft.workSecondsText = "59"
+        #expect(draft.validationMessage?.resolved(french)
+            == "Temps limite\u{00A0}: choisissez une valeur entre 1 minute et 1\u{00A0}heure.")
+    }
+
     @Test func phaseTitlesTranslate() {
         #expect(TimerPhase.preparing.title.resolved(spanish) == "Prepárate")
         #expect(TimerPhase.work.title.resolved(spanish) == "Trabajo")
