@@ -14,8 +14,8 @@ enum WorkoutMode: String, CaseIterable, Identifiable, Sendable {
         switch self {
         case .emom: "EMOM"
         case .amrap: "AMRAP"
-        case .rest: "Rest"
-        case .intervals: "Intervals"
+        case .rest: "REST"
+        case .intervals: "INTERVALS"
         }
     }
 
@@ -23,7 +23,7 @@ enum WorkoutMode: String, CaseIterable, Identifiable, Sendable {
         switch self {
         case .emom: "Start a set on every interval"
         case .amrap: "As many rounds as possible"
-        case .rest: "Recover between lifting sets"
+        case .rest: "Work with a set recovery time"
         case .intervals: "Alternate work and recovery"
         }
     }

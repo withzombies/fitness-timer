@@ -1,0 +1,9 @@
+# Context
+
+User restored Text(draft.mode.subtitle) in FitnessTimer/Features/WorkoutSetupView.swift and changed mode title/copy in Domain/WorkoutConfiguration.swift. Their two files were already staged; preserve that staging and their wording.
+
+Studied Apple public reference pages in full: [accessibilityIdentifier](https://developer.apple.com/documentation/swiftui/view/accessibilityidentifier(_:)), [multilineTextAlignment](https://developer.apple.com/documentation/swiftui/view/multilinetextalignment(_:)), and [fixedSize](https://developer.apple.com/documentation/swiftui/view/fixedsize(horizontal:vertical:)). Native Text already exposes its spoken content, and TimerTheme.body already scales relative to body. Add an identifier without a redundant spoken label or header trait; allow wrapping at full text height.
+
+RED: added setup.subtitle visibility to the existing all-mode/all-rotation UI test; xcodebuild test exited65 because the identifier did not exist, .build/Results/SubtitleRed.xcresult. The initial verification was interrupted to restart with the newly requested accessibility work; it is not counted as a passing run.
+
+GREEN: full SIMULATOR_ID=C7FD9682-759F-4C08-9D23-62E7DFE168B7 Scripts/verify.sh exited0, /tmp/subtitle-final-verify.log. Zero format/lint/compiler warnings; Debug/Release builds both schemes; 17 Python, 42 portable Swift, 44 native unit tests per platform; all11 iOS UI tests (including subtitle visibility across16 mode/rotation combinations and largest accessibility text) and8 watch UI tests pass. iPhone SE3 iOS26.5 and Watch Series12 42mm watchOS27.2. Results: .build/Results/FitnessTimer-20261031T142529Z.xcresult and .build/Results/FitnessTimerWatch-20261031T143110Z.xcresult. This is local verification; no new Cloud run was requested or claimed. User requested committing the verified subtitle changes after local verification; no push requested.

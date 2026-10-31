@@ -10,6 +10,9 @@ final class LayoutTests: XCTestCase {
             rotate(orientation, in: app)
             for mode in ["rest", "emom", "amrap", "intervals"] {
                 app.buttons["mode.\(mode)"].tap()
+                let subtitle = app.staticTexts["setup.subtitle"]
+                assertVisible(subtitle, in: app)
+                XCTAssertFalse(subtitle.label.isEmpty)
                 assertVisible(app.buttons["timer.start"], in: app)
                 app.buttons["timer.start"].tap()
                 assertVisible(app.buttons["timer.pause"], in: app)
@@ -35,6 +38,16 @@ final class LayoutTests: XCTestCase {
             }
         }
         XCUIDevice.shared.orientation = .portrait
+    }
+
+    @MainActor func testSetupSubtitleSupportsAccessibilityText() {
+        let app = XCUIApplication()
+        app.launchArguments += ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"]
+        app.launch()
+        let subtitle = app.staticTexts["setup.subtitle"]
+        assertVisible(subtitle, in: app)
+        XCTAssertEqual(subtitle.label, "Start a set on every interval")
+        XCTAssertGreaterThan(subtitle.frame.height, 20)
     }
 
     @MainActor private func rotate(_ orientation: UIDeviceOrientation, in app: XCUIApplication) {
