@@ -50,6 +50,8 @@ final class LongTextLayoutTests: XCTestCase {
             for identifier in ["mode.\(mode)", "presets.open", "sound.toggle", "haptics.toggle", "timer.start"] {
                 assertOnScreen(app.buttons[identifier], in: app)
             }
+            assertOnScreen(app.descendants(matching: .any)["airplay.picker"], in: app)
+            assertOnScreen(app.staticTexts["airplay.hint"], in: app)
             capture(app, "\(prefix)-setup-\(mode)")
         }
 

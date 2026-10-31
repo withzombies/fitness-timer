@@ -65,6 +65,7 @@ final class LanguageLayoutTests: XCTestCase {
             for id in modes.map({ "mode.\($0)" }) + ["presets.open", "haptics.toggle", "sound.toggle", "timer.start"] {
                 assertVisible(app.buttons[id], in: app)
             }
+            assertVisible(app.descendants(matching: .any)["airplay.picker"], in: app)
             assertVisible(app.staticTexts["setup.subtitle"], in: app)
             capture(app, "\(language.code)-\(mode)-setup")
             app.buttons["timer.start"].tap()
@@ -105,6 +106,7 @@ final class LanguageLayoutTests: XCTestCase {
         for id in modes.map({ "mode.\($0)" }) + ["presets.open", "haptics.toggle", "sound.toggle", "timer.start"] {
             assertVisible(app.buttons[id], in: app)
         }
+        assertVisible(app.descendants(matching: .any)["airplay.picker"], in: app)
         capture(app, "\(language.code)-mode-picker")
     }
 

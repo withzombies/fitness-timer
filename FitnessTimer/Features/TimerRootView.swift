@@ -31,14 +31,19 @@ struct TimerRootView: View {
 /// adds the display as a non-interactive scene; the phone keeps its own screen and controls.
 private struct ExternalDisplayAccessory: ViewModifier {
     let session: TimerSession
+    @State private var isShowing = false
 
     func body(content: Content) -> some View {
         if #available(iOS 27, *) {
-            content.sceneAccessory {
-                ExternalNonInteractiveAccessory {
-                    ExternalTimerView(session: session)
+            content
+                .environment(\.isShowingOnExternalDisplay, isShowing)
+                .sceneAccessory {
+                    ExternalNonInteractiveAccessory {
+                        ExternalTimerView(session: session)
+                            .onAppear { isShowing = true }
+                            .onDisappear { isShowing = false }
+                    }
                 }
-            }
         } else {
             content
         }

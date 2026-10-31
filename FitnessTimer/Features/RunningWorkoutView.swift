@@ -121,7 +121,7 @@ struct RunningWorkoutView: View {
                     .accessibilityValue(String(localized: phaseTitle))
             }
             Spacer(minLength: 0)
-            CueButtons(session: session, ink: ink)
+            HeaderButtons(session: session, ink: ink)
         }
     }
 

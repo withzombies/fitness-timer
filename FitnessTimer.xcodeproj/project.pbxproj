@@ -90,6 +90,7 @@
 				Features/FoldedSessionSummary.swift,
 				Features/PresetsView.swift,
 				Features/RoundSchedule.swift,
+				Features/RoutePickerButton.swift,
 				Features/RunningWorkoutView.swift,
 				Features/TimerDisplay.swift,
 				Features/TimerPreviews.swift,
