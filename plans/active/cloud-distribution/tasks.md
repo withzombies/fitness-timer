@@ -12,7 +12,8 @@
 
 - [x] Save/read back localized listing URLs, age questionnaire, eleven screenshots, Free price and worldwide availability; see `plans/active/first-release/`.
 - [x] Verify Data Not Collected privacy declaration is published.
-- [ ] Finish owner EU DSA verification, localized image handoff and eligible build before an actual release tag.
+- [x] Complete localized image handoff:121 processed images /132 ordered ACTIVE placements across12 listings.
+- [ ] Finish owner EU DSA verification and eligible build before an actual release tag.
 - [ ] Add intended external testers before expecting external group delivery; no external invitations or public link were created.
 
 ## Done

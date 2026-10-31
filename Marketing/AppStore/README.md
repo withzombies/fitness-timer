@@ -72,11 +72,10 @@ holds the page text; the pages are hosted under `https://www.aquilon.dev/fittmr/
    count as collection. Both apps declare their UserDefaults use in `FitnessTimer/Resources/PrivacyInfo.xcprivacy`.
 4. Update the privacy policy and terms when the app starts to use a new kind of data (for example HealthKit).
 5. Have a lawyer review the terms of use before release; they are a plain-language starting point.
-6. The per-language screenshot sets are ready under `<language>/`. Current listings use English images; validate
-   and upload each language's set to its localization before replacing its placements, and track the handoff in
-   `plans/active/first-release/tasks.md`. Have native speakers review the captions in `Scripts/store_captions.py`
+6. All per-language screenshot sets are uploaded and verified on their matching localized listings (2026-10-31).
+   Both Spanish listings share the Spanish set. Have native speakers review the captions in `Scripts/store_captions.py`
    with the listing copy.
 
 ## Current first-release preparation
 
-See [release-preparation.md](release-preparation.md) for the uploaded screenshots, worldwide Free configuration, verification evidence and remaining release blockers. Screenshots use the current App Asset Library and placements API. All eleven English screenshots are reused, in file order, across twelve localized listings.
+See [release-preparation.md](release-preparation.md) for the uploaded screenshots, worldwide Free configuration, verification evidence and remaining release blockers. Screenshots use the current App Asset Library and placements API. All 121 images across eleven languages are processed; 132 ACTIVE placements across twelve localized listings match the committed files and expected order.
