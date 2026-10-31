@@ -11,12 +11,13 @@ app itself, then regenerate.
 | `watch-46mm/` | Apple Watch Series 12/11/10 (416 × 496) | Apple Watch Series 12 (46mm) captures, unframed as Apple requires |
 | `listing.md` | Subtitle, promotional text, keywords, description | `LISTING` in `Scripts/store_assets.py` |
 | `listing-es.md` | Spanish (Spain and Mexico) subtitle, promotional text, keywords, description | `LISTING_ES` in `Scripts/store_assets.py` |
+| `listing-<language>.md` | The same fields for de, fr, it, pt-BR, ru, ja, ko, zh-Hans and zh-Hant | `LOCALIZED_LISTINGS` in `Scripts/store_listings.py` |
 | `support.md` | Support URL (required): `https://aquilon.dev/fittmr/` | Hand-written; host it |
 | `privacy-policy.md` | Privacy Policy URL (required): `https://aquilon.dev/fittmr/privacy/` | Hand-written; host it |
 | `terms-of-use.md` | License agreement link: `https://aquilon.dev/fittmr/terms/` | Hand-written; host it |
 
-The Spanish listing uses the same English Support URL (`https://aquilon.dev/fittmr/`) and Privacy Policy URL
-(`https://aquilon.dev/fittmr/privacy/`). Run `python3 Scripts/store_assets.py listing` to rewrite both listing files
+Every localized listing uses the same English Support URL (`https://aquilon.dev/fittmr/`) and Privacy Policy URL
+(`https://aquilon.dev/fittmr/privacy/`). Run `python3 Scripts/store_assets.py listing` to rewrite every listing file
 without screenshots; `Scripts/tests/test_store_assets.py` fails when a committed listing file differs from the script.
 
 Every PNG is opaque RGB; `Scripts/tests/test_store_outputs.py` fails if a file is missing, has the wrong size
@@ -54,5 +55,5 @@ holds the page text; the pages are hosted under `https://aquilon.dev/fittmr/`. S
    count as collection. Both apps declare their UserDefaults use in `FitnessTimer/Resources/PrivacyInfo.xcprivacy`.
 4. Update the privacy policy and terms when the app starts to use a new kind of data (for example HealthKit).
 5. Have a lawyer review the terms of use before release; they are a plain-language starting point.
-6. Follow-up: Spanish screenshots are not captured yet. The Spanish App Store pages show the English screenshots
-   until `Scripts/store_screenshots.sh` can pass `-AppleLanguages (es) -AppleLocale es_ES` and write a Spanish set.
+6. Follow-up: screenshots exist in English only. Every localized App Store page shows the English screenshots
+   until `Scripts/store_screenshots.sh` can pass `-AppleLanguages` and `-AppleLocale` and write one set per language.

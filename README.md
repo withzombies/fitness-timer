@@ -67,24 +67,32 @@ UI tests and App Store screenshot tests launch with `-inMemoryWorkoutStore`, so 
 
 ## Languages
 
-FIT TMR runs in English (development language) and Spanish on iPhone, iPad and Apple Watch. Both apps share one
-String Catalog, `FitnessTimer/Resources/Localizable.xcstrings`. The name "FIT TMR" and the mode names EMOM and
-AMRAP are not translated. Counts use plural forms ("1 ronda", "2 rondas").
+FIT TMR runs in 11 languages on iPhone, iPad and Apple Watch: English (development language), Spanish, German,
+French, Italian, Brazilian Portuguese, Russian, Japanese, Korean, and Simplified and Traditional Chinese. The
+choice and its sources are in `docs/research/features/localization.md`. Both apps share one String Catalog,
+`FitnessTimer/Resources/Localizable.xcstrings`. The name "FIT TMR" and the mode names EMOM and AMRAP are not
+translated. Counts use each language's plural forms ("1 ronda", "2 rondas"; Russian "1 раунд", "2 раунда",
+"5 раундов").
 
 Times follow the device locale. The large clock keeps positional `m:ss` digits from Foundation's
 `Duration.TimeFormatStyle`, with ASCII digits for the Barlow font. VoiceOver reads times in words
-("1 minuto y 30 segundos") from `Duration.UnitsFormatStyle`.
+("1 minuto y 30 segundos") from `Duration.UnitsFormatStyle`. Barlow has Latin letters only, so Cyrillic and
+Chinese, Japanese and Korean text uses the system font.
 
-To run in Spanish, select Spanish as the App Language in the scheme's Run options, or pass the launch arguments
-`-AppleLanguages (es) -AppleLocale es_ES`, for example:
+To run in another language, select it as the App Language in the scheme's Run options, or pass the launch
+arguments, for example:
 
 ```sh
-xcrun simctl launch booted dev.aquilon.fitnesstimer -AppleLanguages "(es)" -AppleLocale es_ES
+xcrun simctl launch booted dev.aquilon.fitnesstimer -AppleLanguages "(ru)" -AppleLocale ru_RU
 ```
 
-`SpanishLocalizationTests` and `WatchSpanishLocalizationTests` run the apps in Spanish. Other UI tests pin English
-through `XCUIApplication.withCleanStore()`, so they pass whatever the simulator language is.
-`Scripts/tests/test_string_catalog.py` fails when a catalog entry has no reviewed Spanish translation.
+`SpanishLocalizationTests` and `WatchSpanishLocalizationTests` check Spanish text. `LanguageLayoutTests`,
+`WatchLanguageLayoutTests` and `LongTextLayoutTests` run German, Russian, Japanese and double-length strings and
+require every control to stay on screen with button titles on one line. Other UI tests pin English through
+`XCUIApplication.withCleanStore()`, so they pass whatever the simulator language is.
+`Scripts/tests/test_string_catalog.py` fails when an entry lacks a reviewed translation in any language listed in
+the project's known regions, or lacks that language's plural forms. `Scripts/tests/test_source_strings.py` fails
+when a user-facing literal has no catalog entry.
 
 ## Layout and device validation
 
