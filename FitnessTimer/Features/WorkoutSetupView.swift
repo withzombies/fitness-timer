@@ -109,7 +109,9 @@ struct WorkoutSetupView: View {
             Label("START", systemImage: "play.fill")
                 .tracking(2)
                 .lineLimit(1)
-                .minimumScaleFactor(0.6)
+                // Long translations shrink rather than cut off the primary action.
+                .allowsTightening(true)
+                .minimumScaleFactor(0.4)
         }
         .buttonStyle(WorkoutButtonStyle(fill: TimerTheme.orange, compact: compact))
         .disabled(draft.validationMessage != nil)
