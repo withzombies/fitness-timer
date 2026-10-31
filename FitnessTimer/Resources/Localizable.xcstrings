@@ -30,13 +30,13 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "合計時間 %@"
+            "value" : "%@ 完了"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "총 시간: %@"
+            "value" : "%@ 완료"
           }
         },
         "pt-BR" : {
@@ -119,7 +119,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "已过 %@"
+            "value" : "已用时 %@"
           }
         },
         "zh-Hant" : {
@@ -178,7 +178,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@, лимит %2$@"
+            "value" : "%1$@ за %2$@"
           }
         },
         "zh-Hans" : {
@@ -373,7 +373,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@: работа %2$@, отдых %3$@"
+            "value" : "%1$@: нагрузка %2$@, отдых %3$@"
           }
         },
         "zh-Hans" : {
@@ -1012,7 +1012,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "已有同名的預設。"
+            "value" : "已有同名的預設組。"
           }
         }
       }
@@ -1051,7 +1051,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "AMRAP · 制限 %@"
+            "value" : "AMRAP · 制限時間 %@"
           }
         },
         "ko" : {
@@ -1127,7 +1127,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Somar rodada"
+            "value" : "Adicionar rodada"
           }
         },
         "ru" : {
@@ -1185,7 +1185,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "운동과 휴식을 번갈아"
+            "value" : "운동과 휴식을 번갈아 반복"
           }
         },
         "pt-BR" : {
@@ -1197,7 +1197,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Чередование работы и отдыха"
+            "value" : "Чередование нагрузки и отдыха"
           }
         },
         "zh-Hans" : {
@@ -1243,7 +1243,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "できるだけ多くのラウンドを"
+            "value" : "できるだけ多くのラウンド"
           }
         },
         "ko" : {
@@ -1659,7 +1659,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "控制"
+            "value" : "控制項"
           }
         }
       }
@@ -1793,7 +1793,7 @@
       }
     },
     "Done" : {
-      "comment" : "A finished round in the round list",
+      "comment" : "Button that closes a sheet or editor",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -1804,13 +1804,13 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Listo"
+            "value" : "OK"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Terminé"
+            "value" : "OK"
           }
         },
         "it" : {
@@ -1834,7 +1834,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Concluído"
+            "value" : "OK"
           }
         },
         "ru" : {
@@ -2153,7 +2153,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "각 인터벌의 초를 양수로 입력하세요."
+            "value" : "각 인터벌을 1초 이상으로 입력하세요."
           }
         },
         "pt-BR" : {
@@ -2171,13 +2171,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "请为每个间歇输入正数秒数。"
+            "value" : "每个间歇的秒数须大于 0。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "請為每個間歇輸入正數秒數。"
+            "value" : "各段秒數都必須大於 0。"
           }
         }
       }
@@ -2235,7 +2235,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "请至少输入一轮。"
+            "value" : "轮数至少为 1。"
           }
         },
         "zh-Hant" : {
@@ -2317,7 +2317,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Alle %1$@, %2$@"
+            "value" : "%2$@ zu je %1$@"
           }
         },
         "es" : {
@@ -2477,7 +2477,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "피트니스 타이머"
+            "value" : "운동 타이머"
           }
         },
         "pt-BR" : {
@@ -2768,7 +2768,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vibration"
+            "value" : "Haptik"
           }
         },
         "es" : {
@@ -2816,13 +2816,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "振动"
+            "value" : "触感"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "震動"
+            "value" : "觸覺回饋"
           }
         }
       }
@@ -2886,7 +2886,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "協助與隱私"
+            "value" : "說明與隱私權"
           }
         }
       }
@@ -3143,7 +3143,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "將此預設載入設定。"
+            "value" : "將此預設組載入設定。"
           }
         }
       }
@@ -3464,7 +3464,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "尚無預設。"
+            "value" : "尚無預設組。"
           }
         }
       }
@@ -3632,7 +3632,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "일시정지"
+            "value" : "일시 정지"
           }
         },
         "pt-BR" : {
@@ -3696,7 +3696,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "일시정지"
+            "value" : "일시 정지"
           }
         },
         "pt-BR" : {
@@ -3760,7 +3760,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "일시정지됨"
+            "value" : "일시 정지됨"
           }
         },
         "pt-BR" : {
@@ -3848,7 +3848,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "預設"
+            "value" : "預設組"
           }
         }
       }
@@ -4222,7 +4222,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Готов к старту"
+            "value" : "Готово к старту"
           }
         },
         "zh-Hans" : {
@@ -4326,7 +4326,7 @@
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Togli un round"
+            "value" : "Rimuovi un round"
           }
         },
         "ja" : {
@@ -4344,7 +4344,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tirar uma rodada"
+            "value" : "Remover rodada"
           }
         },
         "ru" : {
@@ -4490,7 +4490,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "重新命名預設"
+            "value" : "重新命名預設組"
           }
         }
       }
@@ -4536,7 +4536,7 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Redefinir"
+            "value" : "Zerar"
           }
         },
         "ru" : {
@@ -5453,7 +5453,7 @@
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "儲存預設"
+            "value" : "儲存預設組"
           }
         }
       }
@@ -5557,7 +5557,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "저장됨"
+            "value" : "저장 목록"
           }
         },
         "pt-BR" : {
@@ -6087,7 +6087,7 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "支持"
+            "value" : "技术支持"
           }
         },
         "zh-Hant" : {
@@ -6425,7 +6425,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vibration ausschalten"
+            "value" : "Haptik ausschalten"
           }
         },
         "es" : {
@@ -6473,13 +6473,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "关闭振动"
+            "value" : "关闭触感"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "關閉震動"
+            "value" : "關閉觸覺回饋"
           }
         }
       }
@@ -6489,7 +6489,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vibration einschalten"
+            "value" : "Haptik einschalten"
           }
         },
         "es" : {
@@ -6537,13 +6537,13 @@
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "打开振动"
+            "value" : "打开触感"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "開啟震動"
+            "value" : "開啟觸覺回饋"
           }
         }
       }
@@ -7025,7 +7025,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Работа"
+            "value" : "Нагрузка"
           }
         },
         "zh-Hans" : {
@@ -7053,7 +7053,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Trabajo transcurrido"
+            "value" : "Tiempo de trabajo"
           }
         },
         "fr" : {
@@ -7089,7 +7089,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Время работы"
+            "value" : "Время подхода"
           }
         },
         "zh-Hans" : {
@@ -7154,7 +7154,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Работа через"
+            "value" : "Нагрузка через"
           }
         },
         "zh-Hans" : {
@@ -7206,7 +7206,7 @@
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "정해진 휴식 시간으로 운동"
+            "value" : "세트 사이에 정해진 시간 휴식"
           }
         },
         "pt-BR" : {
@@ -7218,13 +7218,13 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Работа с фиксированным отдыхом"
+            "value" : "Подходы с заданным отдыхом"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "训练搭配固定休息时间"
+            "value" : "组间按设定时长休息"
           }
         },
         "zh-Hant" : {
@@ -7295,6 +7295,148 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "訓練時長"
+          }
+        }
+      }
+    },
+    "finish.title" : {
+      "comment" : "Big word shown when the whole workout has finished",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fertig"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Done"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¡Listo!"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fini"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fine"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "完了"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "완료"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fim"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Финиш"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "完成"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "完成"
+          }
+        }
+      }
+    },
+    "round.finished" : {
+      "comment" : "Status of a finished round in the round list",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fertig"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Done"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hecha"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Terminé"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fatto"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "完了"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "완료"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Feita"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Выполнен"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已完成"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已完成"
           }
         }
       }

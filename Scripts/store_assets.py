@@ -88,38 +88,9 @@ Works fully offline on iPhone, iPad and Apple Watch, in 11 languages. Settings s
     "privacy": "Data Not Collected",
 }
 
-# Neutral Spanish ("tú") for the Spain and Mexico App Store localizations. The support and privacy URLs stay the
-# English pages.
-LISTING_ES = {
-    "name": "FIT TMR",
-    "language": "Spanish (es-ES, es-MX)",
-    "subtitle": "Temporizador EMOM y AMRAP",
-    "promotional_text": "Temporizadores grandes y claros para EMOM, AMRAP, descanso e intervalos. "
-                        "Configúralo en segundos, empieza con un toque y léelo desde lejos.",
-    "keywords": "tabata,hiit,wod,intervalos,descanso,pesas,halterofilia,gimnasio,cronómetro,cuenta atrás,entreno",
-    "description": """FIT TMR es el temporizador de entrenamiento para quienes levantan pesas. Sin cuentas, sin feeds, sin distracciones. Solo los temporizadores que de verdad usas, con números tan grandes que se leen desde el otro lado del gimnasio.
-
-EMOM: elige un intervalo y un número de rondas. Por defecto, 60 segundos × 10.
-AMRAP: fija un tiempo límite y toca un botón gigante para contar cada ronda. Sin llevar la cuenta de memoria.
-DESCANSO: una cuenta atrás de recuperación entre series pesadas. Por defecto, 90 segundos.
-INTERVALOS: fases de trabajo y descanso que se repiten, y toda la pantalla cambia de color para que siempre sepas dónde estás.
-
-Cada entrenamiento empieza con una cuenta de preparación de 3 segundos. Los pitidos en 3, 2, 1 suenan dentro de cada intervalo, así que tu entrenamiento dura exactamente lo que configuraste. Pausa y reanuda al instante, o reinicia para volver a tu configuración.
-
-Los avisos suenan por encima de tu música. En iPhone y Apple Watch, cada aviso también te da un toque de vibración en la muñeca o en el bolsillo. El sonido y la vibración tienen interruptores separados, así que puedes silenciar los pitidos y seguir sintiendo la cuenta. La pantalla no se apaga mientras haya un entrenamiento en marcha.
-
-Guarda los entrenamientos que repites como preajustes con nombre en iPhone y iPad, y empieza uno con un solo toque. FIT TMR recuerda tu última configuración de cada temporizador y tus preferencias de sonido y vibración, en cada dispositivo.
-
-Funciona sin conexión en iPhone, iPad y Apple Watch, en 11 idiomas. Tus ajustes se quedan en tu dispositivo. No hace falta registrarse y no se recopila ningún dato.""",
-    "category": "Health & Fitness (Salud y forma física)",
-    "age_rating": "4+",
-    "privacy": "Data Not Collected (No se recopilan datos)",
-}
-
 # Generated listing files in Marketing/AppStore/, one per App Store language.
 LISTING_FILES = {
     "listing.md": LISTING,
-    "listing-es.md": LISTING_ES,
     **{f"listing-{language}.md": listing for language, listing in LOCALIZED_LISTINGS.items()},
 }
 

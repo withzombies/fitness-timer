@@ -45,8 +45,8 @@ struct LocalizationTests {
 
     @Test func germanUsesPluralRoundsAndFoundationDurations() throws {
         let one = try WorkoutConfiguration(mode: .emom, workSeconds: 90, rounds: 1)
-        #expect(one.spokenSummary.resolved(german) == "Alle 1 Minute und 30 Sekunden, 1 Runde")
-        #expect(WorkoutConfiguration.defaults(for: .emom).spokenSummary.resolved(german) == "Alle 1 Minute, 10 Runden")
+        #expect(one.spokenSummary.resolved(german) == "1 Runde zu je 1 Minute und 30 Sekunden")
+        #expect(WorkoutConfiguration.defaults(for: .emom).spokenSummary.resolved(german) == "10 Runden zu je 1 Minute")
         #expect(WorkoutMode.intervals.title.resolved(german) == "INTERVALLE")
         #expect(ClockText.spoken(seconds: 3600, locale: german) == "1 Stunde")
     }
@@ -90,7 +90,7 @@ struct LocalizationTests {
         #expect(WorkoutConfiguration.defaults(for: .emom).spokenSummary.resolved(russian)
             == "Интервал 1 минута, 10 раундов")
         #expect(WorkoutConfiguration.defaults(for: .intervals).spokenSummary.resolved(russian)
-            == "5 раундов: работа 30 секунд, отдых 30 секунд")
+            == "5 раундов: нагрузка 30 секунд, отдых 30 секунд")
         var rounds = WorkoutDraft(mode: .emom)
         rounds.roundsText = "100"
         #expect(rounds.validationMessage?.resolved(russian) == "Раунды: выберите значение от 1 до 99.")

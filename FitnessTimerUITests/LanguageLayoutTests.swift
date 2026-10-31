@@ -12,7 +12,7 @@ final class LanguageLayoutTests: XCTestCase {
     }
 
     private let german = Language(code: "de", locale: "de_DE", start: "START", work: "Belastung")
-    private let russian = Language(code: "ru", locale: "ru_RU", start: "СТАРТ", work: "Работа")
+    private let russian = Language(code: "ru", locale: "ru_RU", start: "СТАРТ", work: "Нагрузка")
     private let japanese = Language(code: "ja", locale: "ja_JP", start: "スタート", work: "運動")
     private let french = Language(code: "fr", locale: "fr_FR", start: "DÉMARRER", work: "Effort")
     private let modes = ["rest", "emom", "amrap", "intervals"]

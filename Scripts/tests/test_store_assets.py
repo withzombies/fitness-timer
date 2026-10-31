@@ -162,7 +162,7 @@ class CompositionTests(unittest.TestCase):
         self.assertIn("no data collected", description)
 
     def test_spanish_listing_copy_matches_app_defaults_and_store_limits(self):
-        listing = store_assets.LISTING_ES
+        listing = store_assets.LOCALIZED_LISTINGS["es"]
         self.assertLessEqual(len(listing["subtitle"]), 30)
         self.assertLessEqual(len(listing["promotional_text"]), 170)
         self.assertLessEqual(len(listing["keywords"]), 100)

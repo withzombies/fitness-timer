@@ -15,7 +15,7 @@ struct StoreLanguage {
                       StoreLanguage(code: "fr", locale: "fr_FR", work: "Effort", rest: "Repos"),
                       StoreLanguage(code: "it", locale: "it_IT", work: "Lavoro", rest: "Recupero"),
                       StoreLanguage(code: "pt-BR", locale: "pt_BR", work: "Esforço", rest: "Descanso"),
-                      StoreLanguage(code: "ru", locale: "ru_RU", work: "Работа", rest: "Отдых"),
+                      StoreLanguage(code: "ru", locale: "ru_RU", work: "Нагрузка", rest: "Отдых"),
                       StoreLanguage(code: "ja", locale: "ja_JP", work: "運動", rest: "休憩"),
                       StoreLanguage(code: "ko", locale: "ko_KR", work: "운동", rest: "휴식"),
                       StoreLanguage(code: "zh-Hans", locale: "zh_CN", work: "训练", rest: "休息"),

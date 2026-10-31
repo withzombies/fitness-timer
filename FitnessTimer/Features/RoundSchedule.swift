@@ -33,7 +33,8 @@ struct RoundSchedule: View {
 
     private func scheduleValue(_ round: Int) -> Text {
         if round < snapshot.round {
-            return Text("Done", comment: "A finished round in the round list")
+            return Text(LocalizedStringResource("round.finished", defaultValue: "Done",
+                                                comment: "Status of a finished round in the round list"))
         }
         let seconds = round == snapshot.round ? (snapshot.remainingSeconds ?? 0) : configuration.workSeconds
         return Text(ClockText.compact(seconds: seconds)).accessibilityLabel(ClockText.spoken(seconds: seconds))

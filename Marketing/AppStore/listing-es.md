@@ -10,10 +10,10 @@ Temporizador EMOM y AMRAP
 
 Temporizadores grandes y claros para EMOM, AMRAP, descanso e intervalos. Configúralo en segundos, empieza con un toque y léelo desde lejos.
 
-## Keywords (95 / 100)
+## Keywords (97 / 100)
 
 ```
-tabata,hiit,wod,intervalos,descanso,pesas,halterofilia,gimnasio,cronómetro,cuenta atrás,entreno
+tabata,hiit,wod,intervalos,descanso,pesas,halterofilia,gimnasio,cronómetro,cuenta atrás,regresiva
 ```
 
 ## Description (1645 / 4000)

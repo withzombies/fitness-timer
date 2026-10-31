@@ -10,13 +10,13 @@ Timer EMOM, AMRAP e intervalos
 
 Timers grandes e claros para EMOM, AMRAP, descanso e intervalos. Configure em segundos, comece com um toque e leia de longe na academia.
 
-## Keywords (94 / 100)
+## Keywords (98 / 100)
 
 ```
-tabata,hiit,wod,intervalo,descanso,musculação,levantamento,academia,cronômetro,contagem,treino
+tabata,hiit,wod,intervalo,descanso,musculação,levantamento,academia,cronômetro,temporizador,treino
 ```
 
-## Description (1476 / 4000)
+## Description (1480 / 4000)
 
 FIT TMR é o timer de treino para quem levanta peso. Sem conta, sem feed, sem distrações. Só os timers que você realmente usa, com números grandes o bastante para ler do outro lado da academia.
 
@@ -25,7 +25,7 @@ AMRAP: defina um tempo limite e toque em um botão enorme para contar cada rodad
 DESCANSO: uma contagem regressiva de recuperação entre séries pesadas. Padrão: 90 segundos.
 INTERVALOS: fases de esforço e descanso que se repetem, e a tela inteira muda de cor para você saber sempre onde está.
 
-Todo treino começa com uma contagem de preparação de 3 segundos. Os bipes em 3, 2, 1 caem dentro de cada intervalo, então o treino dura exatamente o que você configurou. Pause e retome na hora, ou reinicie para voltar às suas configurações.
+Todo treino começa com uma contagem de preparação de 3 segundos. Os bipes em 3, 2, 1 caem dentro de cada intervalo, então o treino dura exatamente o que você configurou. Pause e retome na hora, ou zere o timer para voltar às suas configurações.
 
 Os avisos tocam por cima da sua música. No iPhone e no Apple Watch, cada aviso também vem como vibração no pulso ou no bolso. Som e vibração têm botões separados: silencie os bipes e continue sentindo a contagem. A tela fica ligada enquanto o treino estiver rodando.
 
