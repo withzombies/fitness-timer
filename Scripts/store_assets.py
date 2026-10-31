@@ -101,6 +101,37 @@ Works fully offline on iPhone, iPad and Apple Watch. Settings stay on your devic
     "privacy": "Data Not Collected",
 }
 
+# Neutral Spanish ("tú") for the Spain and Mexico App Store localizations. The support and privacy URLs stay the
+# English pages.
+LISTING_ES = {
+    "name": "FIT TMR",
+    "language": "Spanish (es-ES, es-MX)",
+    "subtitle": "Temporizador EMOM y AMRAP",
+    "promotional_text": "Temporizadores grandes y claros para EMOM, AMRAP, descanso e intervalos. "
+                        "Configúralo en segundos, empieza con un toque y léelo desde lejos.",
+    "keywords": "tabata,hiit,wod,intervalos,descanso,pesas,halterofilia,gimnasio,cronómetro,cuenta atrás,entreno",
+    "description": """FIT TMR es el temporizador de entrenamiento para quienes levantan pesas. Sin cuentas, sin feeds, sin distracciones. Solo los temporizadores que de verdad usas, con números tan grandes que se leen desde el otro lado del gimnasio.
+
+EMOM: elige un intervalo y un número de rondas. Por defecto, 60 segundos × 10.
+AMRAP: fija un tiempo límite y toca un botón gigante para contar cada ronda. Sin llevar la cuenta de memoria.
+DESCANSO: una cuenta atrás de recuperación entre series pesadas. Por defecto, 90 segundos.
+INTERVALOS: fases de trabajo y descanso que se repiten, y toda la pantalla cambia de color para que siempre sepas dónde estás.
+
+Cada entrenamiento empieza con una cuenta de preparación de 3 segundos. Los pitidos en 3, 2, 1 suenan dentro de cada intervalo, así que tu entrenamiento dura exactamente lo que configuraste. Pausa y reanuda al instante, o reinicia para volver a tu configuración.
+
+Los avisos suenan por encima de tu música. En iPhone y Apple Watch, cada aviso también te da un toque de vibración en la muñeca o en el bolsillo. El sonido y la vibración tienen interruptores separados, así que puedes silenciar los pitidos y seguir sintiendo la cuenta. La pantalla no se apaga mientras haya un entrenamiento en marcha.
+
+Guarda los entrenamientos que repites como preajustes con nombre en iPhone y iPad, y empieza uno con un solo toque. FIT TMR recuerda tu última configuración de cada temporizador y tus preferencias de sonido y vibración, en cada dispositivo.
+
+Funciona sin conexión en iPhone, iPad y Apple Watch, en español y en inglés. Tus ajustes se quedan en tu dispositivo. No hace falta registrarse y no se recopila ningún dato.""",
+    "category": "Health & Fitness (Salud y forma física)",
+    "age_rating": "4+",
+    "privacy": "Data Not Collected (No se recopilan datos)",
+}
+
+# Generated listing files in Marketing/AppStore/, one per App Store language.
+LISTING_FILES = {"listing.md": LISTING, "listing-es.md": LISTING_ES}
+
 _SHOT_FILE = re.compile(r"^store-([a-z0-9-]+?)(?:_\d+_[0-9A-Za-z-]+)?\.png$")
 
 
@@ -206,9 +237,9 @@ def chrome_command(chrome: str, html: Path, png: Path, size: Size, profile: Path
     ]
 
 
-def listing_markdown() -> str:
-    listing = LISTING
-    return f"""# FIT TMR App Store listing copy
+def listing_markdown(listing: Dict[str, str] = LISTING) -> str:
+    language = f" ({listing['language']})" if "language" in listing else ""
+    return f"""# FIT TMR App Store listing copy{language}
 
 Category {listing["category"]} · Age rating {listing["age_rating"]} · App privacy: {listing["privacy"]}
 
@@ -294,11 +325,16 @@ def compose(raw: Path, out: Path, chrome: str, repo: Path) -> None:
         _strip_alpha(rendered, out / shot.slot / f"{shot.output}.png")
     for index, capture in enumerate(WATCH_OUTPUTS, start=1):
         _strip_alpha(images[capture], out / WATCH_SLOT / f"{index:02d}-{capture[len('watch-'):]}.png")
-    (out / "listing.md").write_text(listing_markdown())
+    write_listings(out)
     problems = check_outputs(out)
     if problems:
         raise SystemExit("\n".join(problems))
-    print(f"Wrote {len(expected_outputs())} screenshots and listing.md to {out}")
+    print(f"Wrote {len(expected_outputs())} screenshots and {', '.join(LISTING_FILES)} to {out}")
+
+
+def write_listings(out: Path) -> None:
+    for name, listing in LISTING_FILES.items():
+        (out / name).write_text(listing_markdown(listing))
 
 
 def main(argv: Optional[Sequence[str]] = None) -> None:
@@ -309,11 +345,15 @@ def main(argv: Optional[Sequence[str]] = None) -> None:
     build.add_argument("--raw", type=Path, required=True, help="folder holding one xcresulttool export per device")
     build.add_argument("--out", type=Path, default=repo / "Marketing" / "AppStore")
     build.add_argument("--chrome", default="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")
+    copy = commands.add_parser("listing", help="write the listing copy files only")
+    copy.add_argument("--out", type=Path, default=repo / "Marketing" / "AppStore")
     verify = commands.add_parser("check", help="validate sizes and alpha of the committed screenshots")
     verify.add_argument("root", type=Path, nargs="?", default=repo / "Marketing" / "AppStore")
     args = parser.parse_args(argv)
     if args.command == "compose":
         compose(args.raw, args.out, args.chrome, repo)
+    elif args.command == "listing":
+        write_listings(args.out)
     else:
         problems = check_outputs(args.root)
         if problems:

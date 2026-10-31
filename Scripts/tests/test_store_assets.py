@@ -117,6 +117,26 @@ class CompositionTests(unittest.TestCase):
         # Settings are stored on the device; "no data collected" must stay true and visible.
         self.assertIn("no data collected", description)
 
+    def test_spanish_listing_copy_matches_app_defaults_and_store_limits(self):
+        listing = store_assets.LISTING_ES
+        self.assertLessEqual(len(listing["subtitle"]), 30)
+        self.assertLessEqual(len(listing["promotional_text"]), 170)
+        self.assertLessEqual(len(listing["keywords"]), 100)
+        self.assertLessEqual(len(listing["description"]), 4000)
+        self.assertNotIn(", ", listing["keywords"])
+        description = listing["description"]
+        self.assertIn("90 segundos", description)
+        self.assertIn("preajustes", description)
+        self.assertIn("vibración", description)
+        self.assertNotIn("sincroniz", description.lower())
+        self.assertIn("no se recopila ningún dato", description)
+
+    def test_committed_listing_files_match_the_generator(self):
+        for name, listing in store_assets.LISTING_FILES.items():
+            with self.subTest(name=name):
+                committed = (REPO / "Marketing" / "AppStore" / name).read_text()
+                self.assertEqual(committed, store_assets.listing_markdown(listing))
+
 
 if __name__ == "__main__":
     unittest.main()
