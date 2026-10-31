@@ -165,54 +165,13 @@ private struct PresetRow: View {
     let start: () -> Void
     let rename: () -> Void
     let delete: () -> Void
-    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
-        let layout = dynamicTypeSize.isAccessibilitySize
-            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 12)) : AnyLayout(HStackLayout(spacing: 12))
-        return layout {
-            Button(action: load) {
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(preset.name).font(TimerTheme.body(18, strong: true))
-                    Text(verbatim: "\(String(localized: preset.configuration.mode.title)) · "
-                        + preset.configuration.summary())
-                        .font(TimerTheme.body(15))
-                        .foregroundStyle(TimerTheme.secondary)
-                }
-                .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
-                .contentShape(Rectangle())
-            }
-            .buttonStyle(.borderless)
-            .foregroundStyle(TimerTheme.chalk)
-            .accessibilityElement(children: .combine)
-            .accessibilityHint("Loads this preset into the setup.")
-            .accessibilityIdentifier("preset.load.\(preset.name)")
-            HStack(spacing: 12) {
-                Button(action: start) {
-                    Label("Start", systemImage: "play.fill")
-                        .font(TimerTheme.body(16, strong: true))
-                        .padding(.horizontal, 14)
-                        .frame(minHeight: 44)
-                        .background(TimerTheme.orange, in: Capsule())
-                        .foregroundStyle(TimerTheme.background)
-                }
-                .buttonStyle(.borderless)
-                .accessibilityLabel("Start \(preset.name)")
-                .accessibilityIdentifier("preset.start.\(preset.name)")
-                Menu {
-                    Button("Rename", systemImage: "pencil", action: rename)
-                        .accessibilityIdentifier("preset.rename")
-                    Button("Delete", systemImage: "trash", role: .destructive, action: delete)
-                        .accessibilityIdentifier("preset.delete")
-                } label: {
-                    Image(systemName: "ellipsis.circle")
-                        .font(.title2)
-                        .frame(minWidth: 44, minHeight: 44)
-                }
-                .buttonStyle(.borderless)
-                .accessibilityLabel("More for \(preset.name)")
-                .accessibilityIdentifier("preset.menu.\(preset.name)")
-            }
+        // Side by side when the name and buttons fit; otherwise the buttons go under the name, so long names,
+        // long translations and large text never squeeze the Start label.
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: 12) { details; actions }
+            VStack(alignment: .leading, spacing: 12) { details; actions }
         }
         .swipeActions(edge: .trailing) {
             Button("Delete", systemImage: "trash", role: .destructive, action: delete)
@@ -221,5 +180,60 @@ private struct PresetRow: View {
                 .tint(TimerTheme.blue)
                 .accessibilityIdentifier("preset.swipeRename")
         }
+    }
+
+    private var details: some View {
+        Button(action: load) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(preset.name).font(TimerTheme.body(18, strong: true))
+                Text(verbatim: "\(String(localized: preset.configuration.mode.title)) · "
+                    + preset.configuration.summary())
+                    .font(TimerTheme.body(15))
+                    .foregroundStyle(TimerTheme.secondary)
+            }
+            .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.borderless)
+        .foregroundStyle(TimerTheme.chalk)
+        .accessibilityElement(children: .combine)
+        .accessibilityHint("Loads this preset into the setup.")
+        .accessibilityIdentifier("preset.load.\(preset.name)")
+    }
+
+    private var actions: some View {
+        HStack(spacing: 12) {
+            Button(action: start) {
+                // An explicit icon and title: a list Label reserves an icon column and wraps a short title.
+                HStack(spacing: 8) {
+                    Image(systemName: "play.fill")
+                    Text("Start")
+                }
+                .font(TimerTheme.body(16, strong: true))
+                .lineLimit(1)
+                .fixedSize()
+                .padding(.horizontal, 14)
+                .frame(minHeight: 44)
+                .background(TimerTheme.orange, in: Capsule())
+                .foregroundStyle(TimerTheme.background)
+            }
+            .buttonStyle(.borderless)
+            .accessibilityLabel("Start \(preset.name)")
+            .accessibilityIdentifier("preset.start.\(preset.name)")
+            Menu {
+                Button("Rename", systemImage: "pencil", action: rename)
+                    .accessibilityIdentifier("preset.rename")
+                Button("Delete", systemImage: "trash", role: .destructive, action: delete)
+                    .accessibilityIdentifier("preset.delete")
+            } label: {
+                Image(systemName: "ellipsis.circle")
+                    .font(.title2)
+                    .frame(minWidth: 44, minHeight: 44)
+            }
+            .buttonStyle(.borderless)
+            .accessibilityLabel("More for \(preset.name)")
+            .accessibilityIdentifier("preset.menu.\(preset.name)")
+        }
+        .fixedSize()
     }
 }
