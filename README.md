@@ -31,6 +31,8 @@ Verification checks formatting and strict lint, runs portable unit tests, builds
 
 Test result bundles, including screenshots of all running modes, are preserved under `.build/Results/`. App Store screenshots and icons are generated separately; see `Marketing/AppStore/README.md`. Run device destinations separately to avoid Xcode's result-finalization issues with a combined simulator matrix.
 
+Console lines that the simulator shows when you run the app from Xcode are explained in [Simulator console lines](docs/troubleshooting/simulator-console.md). Read it before you investigate a console line.
+
 `swift test -Xswiftc -warnings-as-errors` also runs the domain/session tests directly on macOS. The tools-6.2 portable harness uses nonisolated defaults and compiles the same sources and resources; it adds no runtime dependency to the app. Python 3 bounds simulator startup and test execution during verification (180 seconds by default; override `XCODE_TEST_TIMEOUT_SECONDS`). A timeout fails verification rather than skipping tests.
 
 ## Workout behavior
