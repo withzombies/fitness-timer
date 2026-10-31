@@ -2,7 +2,7 @@
 
 | Status | Recommendation | Platforms | Effort | Depends on | Product constraint |
 | --- | --- | --- | --- | --- | --- |
-| Built on branch feature/watch-double-tap, not merged | Do | Apple Watch | Small | — | None |
+| Done 2026-10-31 (merged; device checks open) | Do | Apple Watch | Small | — | None |
 
 ## Executive summary
 
@@ -10,7 +10,7 @@ With a kettlebell in one hand, an athlete taps index finger and thumb together t
 
 During a set one hand is busy, and the watch screen is small. Today, to pause, count an AMRAP round or start a rest, the person must put something down or touch the screen with a chalky finger. This is a problem for every watch user mid-set, most of all in AMRAP, where each round needs a tap.
 
-We recommend this feature. It is small, needs no permission or new target, and Apple's own Timer and Stopwatch apps already pause and resume with Double Tap, so people expect it. The work is built on branch `feature/watch-double-tap` and is not merged to `main`. Before merge it needs a check on a real watch and one decision about its device-only test (see the technical plan).
+We recommend this feature. It is small, needs no permission or new target, and Apple's own Timer and Stopwatch apps already pause and resume with Double Tap, so people expect it. The work is merged to `main`. It still needs a check on a real watch, and its gesture UI test skips on the simulator, which breaks the project's no-skip rule (see the technical plan).
 
 The largest risk is reliability while the arm moves. The gesture works only on Apple Watch Series 9 and later and Ultra 2 and later. The watch simulator does not deliver the gesture to apps, so the gesture itself is not yet proven on hardware. Every button still works by touch, so the risk is low.
 
@@ -92,30 +92,30 @@ On `main` (this is not the branch):
 - `FitnessTimerWatch/WatchRunningView.swift` shows the running screen: a `TabView` with `.verticalPage` style (page 0 the timer, page 1 the controls) and a pinned action bar with Add Round (`round.add`), Start Rest (`timer.startRest`) and Pause/Resume (`timer.pause` / `timer.resume`).
 - `FitnessTimerWatch/WatchControlsView.swift` is the controls page, a `List` with sound, haptics, Remove a round and Reset.
 - `FitnessTimerWatchUITests/WatchWorkoutTests.swift` uses these accessibility identifiers.
-- `main` has no `handGestureShortcut` and no `PrimaryAction` type.
+- `main` has `PrimaryAction` in `FitnessTimer/Domain/PrimaryAction.swift` and `.handGestureShortcut(.primaryAction)` on the watch screens.
 
 ## Technical plan
 
-### What the branch built
+### What was built
 
-Branch `feature/watch-double-tap` (commits `0409b21`, `5a87c58`, `81876b0`) adds:
+Merged to `main` on 2026-10-31 from branch `feature/watch-double-tap` (rebased; the branch is deleted). It adds:
 
-- `FitnessTimer/Domain/PrimaryAction.swift` (new on the branch): `nonisolated enum PrimaryAction: Sendable { case start, pause, resume, addRound, startRest, reset }` with `static func resolve(status: SessionStatus, mode: WorkoutMode, phase: TimerPhase, isControlsPage: Bool) -> PrimaryAction?`. It is pure and lives in Domain, so the iOS tests, the watch tests and `swift test` all cover it. It returns `nil` on the controls page.
-- `FitnessTimerTests/PrimaryActionTests.swift` (new on the branch): table-driven tests for every row of the state table, the controls page and all modes.
+- `FitnessTimer/Domain/PrimaryAction.swift`: `nonisolated enum PrimaryAction: Sendable { case start, pause, resume, addRound, startRest, reset }` with `static func resolve(status: SessionStatus, mode: WorkoutMode, phase: TimerPhase, isControlsPage: Bool) -> PrimaryAction?`. It is pure and lives in Domain, so the iOS tests, the watch tests and `swift test` all cover it. It returns `nil` on the controls page.
+- `FitnessTimerTests/PrimaryActionTests.swift`: table-driven tests for every row of the state table, the controls page and all modes.
 - `FitnessTimerWatch/WatchTimerRootView.swift`: `.handGestureShortcut(.primaryAction)` on Start in setup and on "Edit workout" in the completed screen.
 - `FitnessTimerWatch/WatchRunningView.swift`: a `primary` property that calls `PrimaryAction.resolve(status:mode:phase:isControlsPage: page == 1)`, and `.handGestureShortcut(.primaryAction, isEnabled:)` on Add Round, Start Rest and Pause/Resume. Only one value is true at a time.
 - `FitnessTimerWatch/WatchControlsView.swift`: no change.
-- `FitnessTimerWatchUITests/WatchDoubleTapTests.swift` (new on the branch): start, pause and resume; AMRAP rounds; Start Rest; the finish. It uses `XCUIDevice.shared.perform(handGesture: .doubleTap)`.
+- `FitnessTimerWatchUITests/WatchDoubleTapTests.swift`: start, pause and resume; AMRAP rounds; Start Rest; the finish. It uses `XCUIDevice.shared.perform(handGesture: .doubleTap)`.
 - `README.md` watch paragraph and the feature index: mention Double Tap and the supported models.
 - No `FitnessTimer.xcodeproj/project.pbxproj`, entitlement or Info.plist change. `handGestureShortcut(_:isEnabled:)` is watchOS 11 and later and the minimum is watchOS 26, so no availability check is needed.
 
-Branch evidence: `PrimaryActionTests` pass in the package and in Xcode. The nine existing `WatchWorkoutTests` pass with the modifiers in place, so touch behaviour is unchanged.
+Evidence: `PrimaryActionTests` pass in the package and in Xcode. The nine existing `WatchWorkoutTests` pass with the modifiers in place, so touch behaviour is unchanged.
 
-### Work before merge
+### Open work
 
-1. Decide how to run `WatchDoubleTapTests`. On the branch the class throws `XCTSkip` on the simulator, because the simulator does not deliver the gesture. AGENTS.md says never to skip tests or test platforms. Options: move the class into a device-only test plan under `TestPlans/` that the simulator runs do not include, or delete it and keep the unit tests plus a written device checklist. Do not merge a skipping test without that decision.
-2. Rebase the branch on `main` and run `Scripts/verify.sh` (or the cloud gate) with both runtimes.
-3. Run the device checks below on a Series 9 or later, or an Ultra 2 or later, and record the results in `plans/active/watch-double-tap/` on the branch.
+1. Decide how to run `WatchDoubleTapTests`. On the branch the class throws `XCTSkip` on the simulator, because the simulator does not deliver the gesture. AGENTS.md says never to skip tests or test platforms. Options: move the class into a device-only test plan under `TestPlans/` that the simulator runs do not include, or delete it and keep the unit tests plus a written device checklist. The class was merged with the skip at the owner's request; this decision is still open.
+2. Run the full cloud gate (`Scripts/verify.sh` with both runtimes) on the merged `main`.
+3. Run the device checks below on a Series 9 or later, or an Ultra 2 or later, and record the results in `plans/active/watch-double-tap/`.
 4. Optional: the help line from Design guidance, with reviewed translations, and a source-strings test pass.
 
 ### Verification

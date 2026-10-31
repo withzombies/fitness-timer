@@ -28,11 +28,11 @@ FIT TMR is an offline workout timer. It works only while it is on the screen. To
 | What does "Start Rest" do from Siri, a control or the Action button? | [App Intents](app-intents-siri.md), [Controls](controls.md), [Action button](action-button.md) | The documents recommend the recovery countdown at once. |
 | Spoken cues on or off at first launch, and do they follow the sound button? | [Spoken cues](spoken-cues.md) | The document proposes off, and independent of sound. |
 | Keep the app available on Apple Vision Pro and Mac? | [Apple Vision Pro and Mac](vision-pro-and-mac.md) | Decide before the first App Store release. Test once, or turn availability off. |
-| How to test Double Tap, which the simulator cannot deliver? | [Watch Double Tap](watch-double-tap.md) | Its branch skips a UI test on the simulator, and AGENTS.md forbids skipped tests. Resolve before merge. |
+| How to test Double Tap, which the simulator cannot deliver? | [Watch Double Tap](watch-double-tap.md) | Merged with a UI test that skips on the simulator; AGENTS.md forbids skipped tests. Choose a device-only test plan or delete the class. |
 
 ## Status and recommended order
 
-Status values: **Done** means merged to `main` and verified. **Built on branch** means the work exists but is not merged. **Set aside** means reviewed and not planned. Effort: Small is one or two days, Medium about a week, Large more than a week or a new target.
+Status values: **Done** means merged to `main` and verified. **Set aside** means reviewed and not planned. Effort: Small is one or two days, Medium about a week, Large more than a week or a new target.
 
 ### Shipped
 
@@ -43,7 +43,7 @@ Status values: **Done** means merged to `main` and verified. **Built on branch**
 | [iPhone haptics](iphone-haptics.md) | A tap with each countdown second, phase change and finish | **Done** 2026-10-31 | iPhone, Apple Watch |
 | [External display](external-display.md) | A full-screen timer on a TV through AirPlay or a cable; the phone is the remote | **Done** 2026-10-31 (iOS 27+). Apple TV device checks open | iPhone, iPad |
 | [Localization](localization.md) | 11 languages, with App Store screenshots in each | **Done** 2026-10-31. Native-speaker review open | iPhone, iPad, Apple Watch |
-| [Watch Double Tap](watch-double-tap.md) | Pinch twice to press the main watch button | **Built on branch** `feature/watch-double-tap`, not merged | Apple Watch |
+| [Watch Double Tap](watch-double-tap.md) | Pinch twice to press the main watch button | **Done** 2026-10-31. Device checks open; its UI test skips on the simulator | Apple Watch |
 
 ### Recommended: do next
 
