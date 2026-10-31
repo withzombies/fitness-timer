@@ -1,6 +1,6 @@
 # Top App Store languages
 
-Status: in progress on branch `feature/localization-top-languages`.
+Status: complete on 2026-10-31. Merged into `main`. Follow-ups are in `tasks.md` under Later.
 
 ## Goal
 

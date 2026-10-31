@@ -4,7 +4,7 @@ Localization gives FIT TMR translated text, locale-aware numbers and right-to-le
 
 ## Implemented (Spanish)
 
-Status: Spanish complete on 2026-10-31, merged into `main`. `Scripts/tests/test_source_strings.py` (added at merge) fails when a user-facing literal has no catalog key. On narrow phones the setup screen moves the cue buttons beside START when the mode labels fill the header, and START may scale its label to stay on one line. German, French, Portuguese and Japanese are not done.
+Status: Spanish complete on 2026-10-31, merged into `main`. `Scripts/tests/test_source_strings.py` (added at merge) fails when a user-facing literal has no catalog key. On narrow phones the setup screen moves the cue buttons beside START when the mode labels fill the header, and START may scale its label to stay on one line. Nine more languages followed; see the next section.
 
 - One `FitnessTimer/Resources/Localizable.xcstrings` serves the iOS app, the watch app and `swift test`.
   `Package.swift` sets `defaultLocalization: "en"` and processes the catalog; `swift test` compiles it on macOS
@@ -30,7 +30,20 @@ Status: Spanish complete on 2026-10-31, merged into `main`. `Scripts/tests/test_
 
 ## Language selection (top App Store languages)
 
-Status: chosen on 2026-10-31 for branch `feature/localization-top-languages`.
+Status: complete on 2026-10-31, merged into `main`. Both apps ship German, French, Italian, Brazilian Portuguese,
+Russian, Japanese, Korean, and Simplified and Traditional Chinese, besides English and Spanish, with App Store
+listing copy for each (`Scripts/store_listings.py`).
+
+- `Scripts/tests/test_string_catalog.py` takes the languages from the project's `knownRegions` and requires a
+  reviewed translation and each language's CLDR plural forms for every entry.
+- `LanguageLayoutTests`, `WatchLanguageLayoutTests` and `LongTextLayoutTests` run German, Russian, Japanese and
+  double-length strings on iPhone and Apple Watch. Barlow has no Cyrillic or CJK glyphs; the system fallback font
+  renders those cleanly in the reviewed screenshots.
+- Found and fixed while testing: the watch title wrapped to two lines in Brazilian Portuguese, Russian and Japanese
+  and now uses the short word for "timer", as Spanish and French do. The preset Start button and the setup START
+  title no longer wrap or truncate with long text.
+- Not verified: native-speaker review of every language, VoiceOver in each language on hardware, and per-language
+  App Store screenshots (the store pages show the English set for now).
 
 Rule: rank App Store languages by the market they open, with consumer spend first and iOS downloads second, and
 take the top ten. Then add Russian because the task asks for it when it is not in the top ten.
