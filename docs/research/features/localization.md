@@ -26,7 +26,8 @@ Status: Spanish complete on 2026-10-31, merged into `main`. `Scripts/tests/test_
 - Plurals: "%lld rounds", "%lld rounds +", and the preset name length messages use plural variants.
 - UI tests pin English through `XCUIApplication.withCleanStore()`; `SpanishLocalizationTests` and
   `WatchSpanishLocalizationTests` run in `es_ES`.
-- The Spanish App Store listing is `Marketing/AppStore/listing-es.md`. Spanish screenshots are a follow-up.
+- The Spanish App Store listing is `Marketing/AppStore/listing-es.md`; the Spanish screenshots are in
+  `Marketing/AppStore/es/`.
 
 ## Language selection (top App Store languages)
 
@@ -42,8 +43,11 @@ listing copy for each (`Scripts/store_listings.py`).
 - Found and fixed while testing: the watch title wrapped to two lines in Brazilian Portuguese, Russian and Japanese
   and now uses the short word for "timer", as Spanish and French do. The preset Start button and the setup START
   title no longer wrap or truncate with long text.
-- Not verified: native-speaker review of every language, VoiceOver in each language on hardware, and per-language
-  App Store screenshots (the store pages show the English set for now).
+- App Store screenshots exist for every language: `Scripts/store_screenshots.sh` runs the store tests once per
+  language (`STORE_LANGUAGE`) and frames the captures with translated captions from `Scripts/store_captions.py`.
+  English keeps `Marketing/AppStore/<slot>/`; other languages use `Marketing/AppStore/<language>/<slot>/`.
+- Not verified: native-speaker review of every language and its screenshot captions, and VoiceOver in each
+  language on hardware.
 
 Rule: rank App Store languages by the market they open, with consumer spend first and iOS downloads second, and
 take the top ten. Then add Russian because the task asks for it when it is not in the top ten.
@@ -168,7 +172,6 @@ Sources for the selection:
 - Do both app targets write watch-only keys into the shared catalog without conflicts? Unknown; build both and inspect the catalog.
 - Can the selected scheme language use a pseudolanguage? Confirm in the native scheme editor.
 - Which languages does `InflectionRule.canInflect(language:)` support on iOS 26? Check at run time before using `inflect: true`.
-- Current output layout of `Scripts/store_screenshots.sh` for per-locale folders. Check the script.
 
 ### Sources
 

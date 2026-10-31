@@ -26,7 +26,7 @@ Status values: **Done** means merged and verified with `Scripts/verify.sh`. Ever
 | 12 | [WorkoutKit export](workoutkit-export.md) | Do later | — |
 | 13 | [Phone and watch sync](phone-watch-sync.md) | Presets: do later. Live session: not now | 1 |
 | 14 | [Foundation Models](foundation-models.md) | Not now | 2 |
-| 15 | [Localization](localization.md) | **Done** 2026-10-31: 11 languages. Native review and per-language screenshots: do later | — |
+| 15 | [Localization](localization.md) | **Done** 2026-10-31: 11 languages, with App Store screenshots in each. Native review: do later | — |
 | 16 | [Not recommended](not-recommended.md) | Do not do | — |
 
 ## Product constraints that some features change

@@ -80,5 +80,3 @@ holds the page text; the pages are hosted under `https://www.aquilon.dev/fittmr/
 ## Current first-release preparation
 
 See [release-preparation.md](release-preparation.md) for the uploaded screenshots, worldwide Free configuration, verification evidence and remaining release blockers. Screenshots use the current App Asset Library and placements API. All eleven English screenshots are reused, in file order, across twelve localized listings.
-Per-language sets now exist under `<language>/`; replace the English images in each localized listing with its own
-set (Spanish `es/` for both Spain and Mexico).
