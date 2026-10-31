@@ -749,6 +749,7 @@
 				App/FitnessTimerApp.swift,
 				Assets.xcassets,
 				Features/FoldedSessionSummary.swift,
+				Features/PresetsView.swift,
 				Features/RoundSchedule.swift,
 				Features/RunningWorkoutView.swift,
 				Features/TimerDisplay.swift,

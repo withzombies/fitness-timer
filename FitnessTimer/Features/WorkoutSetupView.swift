@@ -3,9 +3,11 @@ import SwiftUI
 struct WorkoutSetupView: View {
     @Binding var draft: WorkoutDraft
     @Bindable var session: TimerSession
+    let library: WorkoutLibrary
     let selectMode: (WorkoutMode) -> Void
     let availableSize: CGSize
     @State private var editingField: WorkoutField?
+    @State private var showsPresets = false
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     private var compact: Bool {
@@ -19,13 +21,19 @@ struct WorkoutSetupView: View {
 
     var body: some View {
         VStack(spacing: compact ? 8 : 20) {
-            if dynamicTypeSize.isAccessibilitySize || availableSize.width < 340 {
+            if stacksHeader {
                 VStack(alignment: .trailing, spacing: 12) {
                     modePicker
-                    CueButtons(session: session, filled: true)
+                    HStack(spacing: 10) { presetsButton; CueButtons(session: session, filled: true) }
                 }
             } else {
-                HStack(spacing: 10) { modePicker; CueButtons(session: session, filled: true) }
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: 10) { modePicker; CueButtons(session: session, filled: true) }
+                    VStack(alignment: .trailing, spacing: 10) {
+                        modePicker
+                        CueButtons(session: session, filled: true)
+                    }
+                }
             }
             if !compact {
                 Spacer(minLength: 24)
@@ -42,19 +50,61 @@ struct WorkoutSetupView: View {
                     .foregroundStyle(TimerTheme.orange)
                     .accessibilityIdentifier("setup.error")
             }
-            Button {
-                guard let configuration = try? draft.configuration() else { return }
-                session.start(configuration)
-            } label: {
-                Label("START", systemImage: "play.fill").tracking(2)
+            if stacksHeader {
+                startButton
+            } else {
+                // Beside START, the header keeps one row on narrow phones such as iPhone Air.
+                HStack(spacing: 10) { presetsButton; startButton }
             }
-            .buttonStyle(WorkoutButtonStyle(fill: TimerTheme.orange, compact: compact))
-            .disabled(draft.validationMessage != nil)
-            .accessibilityIdentifier("timer.start")
         }
         .frame(maxWidth: 800)
         .frame(maxWidth: .infinity)
         .sheet(item: $editingField) { field in editor(field) }
+        .sheet(isPresented: $showsPresets) {
+            PresetsView(library: library, current: try? draft.configuration(), load: load) { preset in
+                load(preset)
+                session.start(preset.configuration)
+            }
+        }
+    }
+
+    /// Large text and very narrow windows stack the header, which leaves room for the presets button there.
+    private var stacksHeader: Bool {
+        dynamicTypeSize.isAccessibilitySize || availableSize.width < 340
+    }
+
+    private var startButton: some View {
+        Button {
+            guard let configuration = try? draft.configuration() else { return }
+            session.start(configuration)
+        } label: {
+            Label("START", systemImage: "play.fill").tracking(2)
+        }
+        .buttonStyle(WorkoutButtonStyle(fill: TimerTheme.orange, compact: compact))
+        .disabled(draft.validationMessage != nil)
+        .accessibilityIdentifier("timer.start")
+    }
+
+    private var presetsButton: some View {
+        Button { showsPresets = true } label: {
+            Image(systemName: "bookmark.fill")
+                .font(.title3)
+                .frame(width: 56, height: 56)
+                .background(TimerTheme.surface, in: RoundedRectangle(cornerRadius: 16))
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("Presets")
+        .accessibilityIdentifier("presets.open")
+    }
+
+    /// Fills the setup from a preset. Another mode's preset is stored first, then that mode is selected.
+    private func load(_ preset: WorkoutPreset) {
+        if preset.configuration.mode == draft.mode {
+            draft = WorkoutDraft(configuration: preset.configuration)
+        } else {
+            library.remember(preset.configuration)
+            selectMode(preset.configuration.mode)
+        }
     }
 
     private var modePicker: some View {

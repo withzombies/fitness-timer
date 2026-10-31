@@ -73,7 +73,8 @@ struct WorkoutView: View {
     private func content(size: CGSize) -> some View {
         switch session.status {
         case .ready:
-            WorkoutSetupView(draft: $draft, session: session, selectMode: selectMode, availableSize: size)
+            WorkoutSetupView(draft: $draft, session: session, library: library, selectMode: selectMode,
+                             availableSize: size)
                 .frame(minHeight: size.height)
         case .completed:
             completion(size: size).frame(minHeight: size.height)

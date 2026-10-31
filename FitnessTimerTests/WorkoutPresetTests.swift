@@ -50,6 +50,15 @@ struct WorkoutPresetTests {
         #expect(presets.all.last?.configuration == .defaults(for: .emom))
     }
 
+    @Test func problemExplainsWhyANameCannotBeUsed() throws {
+        var presets = WorkoutPresets()
+        let tabata = try presets.add(name: "Tabata", configuration: .defaults(for: .intervals))
+        #expect(presets.problem(naming: "TABATA") == .duplicate)
+        #expect(presets.problem(naming: "TABATA", excluding: tabata.id) == nil)
+        #expect(presets.problem(naming: "") == .empty)
+        #expect(presets.problem(naming: "New") == nil)
+    }
+
     @Test func deleteRemovesOnlyThatPreset() throws {
         var presets = WorkoutPresets()
         let first = try presets.add(name: "A", configuration: .defaults(for: .emom))

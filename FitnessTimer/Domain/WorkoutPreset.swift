@@ -87,6 +87,16 @@ nonisolated struct WorkoutPresets: Equatable, Codable, Sendable {
         return valid
     }
 
+    /// Why `name` cannot be used, or nil when it can.
+    func problem(naming name: String, excluding id: UUID? = nil) -> PresetNameError? {
+        do {
+            _ = try availableName(name, excluding: id)
+            return nil
+        } catch {
+            return error
+        }
+    }
+
     @discardableResult
     mutating func add(name: String, configuration: WorkoutConfiguration) throws(PresetNameError) -> WorkoutPreset {
         let preset = try WorkoutPreset.make(id: UUID(), name: availableName(name), configuration: configuration)
