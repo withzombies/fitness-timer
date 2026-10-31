@@ -23,6 +23,26 @@ final class LongTextLayoutTests: XCTestCase {
         exerciseScreens(app, presetName: "Intervalos de piernas pesadas", prefix: "es-long-name")
     }
 
+    @MainActor func testGermanWithTheLongestPresetNameKeepsEveryControlOnScreen() {
+        let app = XCUIApplication.withCleanStore(language: "de", locale: "de_DE")
+        app.launchArguments.append("-assumeHapticHardware")
+        exerciseScreens(app, presetName: "Oberschenkel-Intervalltraining", prefix: "de-long-name")
+    }
+
+    /// Cyrillic text has no Barlow glyphs and uses the system fallback font.
+    @MainActor func testRussianWithTheLongestPresetNameKeepsEveryControlOnScreen() {
+        let app = XCUIApplication.withCleanStore(language: "ru", locale: "ru_RU")
+        app.launchArguments.append("-assumeHapticHardware")
+        exerciseScreens(app, presetName: "Тяжёлые интервалы для ног, 2-й", prefix: "ru-long-name")
+    }
+
+    /// Thirty full-width characters are about twice as wide as thirty Latin letters.
+    @MainActor func testJapaneseWithTheLongestPresetNameKeepsEveryControlOnScreen() {
+        let app = XCUIApplication.withCleanStore(language: "ja", locale: "ja_JP")
+        app.launchArguments.append("-assumeHapticHardware")
+        exerciseScreens(app, presetName: "脚の日・高重量スクワットとデッドリフトのインターバル練習中級", prefix: "ja-long-name")
+    }
+
     @MainActor private func exerciseScreens(_ app: XCUIApplication, presetName: String, prefix: String) {
         app.launch()
         for mode in modes {
