@@ -20,9 +20,27 @@ struct TimerRootView: View {
             .toolbar(.hidden, for: .navigationBar)
         }
         .preferredColorScheme(.dark)
+        .modifier(ExternalDisplayAccessory(session: session))
         .onReceive(NotificationCenter.default.publisher(for: AVAudioSession.interruptionNotification)) { _ in
             session.stopAudio()
         }
     }
 }
 
+/// Shows `ExternalTimerView` on a connected display or an AirPlay screen-mirroring target (iOS 27+). The system
+/// adds the display as a non-interactive scene; the phone keeps its own screen and controls.
+private struct ExternalDisplayAccessory: ViewModifier {
+    let session: TimerSession
+
+    func body(content: Content) -> some View {
+        if #available(iOS 27, *) {
+            content.sceneAccessory {
+                ExternalNonInteractiveAccessory {
+                    ExternalTimerView(session: session)
+                }
+            }
+        } else {
+            content
+        }
+    }
+}
