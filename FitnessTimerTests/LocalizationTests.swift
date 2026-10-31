@@ -63,6 +63,14 @@ struct LocalizationTests {
             == "Temps limite\u{00A0}: choisissez une valeur entre 1 minute et 1\u{00A0}heure.")
     }
 
+    @Test func italianUsesInvariableRoundAndFoundationDurations() throws {
+        let one = try WorkoutConfiguration(mode: .emom, workSeconds: 15, rounds: 1)
+        #expect(one.spokenSummary.resolved(italian) == "Ogni 15 secondi per 1 round")
+        #expect(WorkoutConfiguration.defaults(for: .emom).spokenSummary.resolved(italian)
+            == "Ogni 1 minuto per 10 round")
+        #expect(WorkoutMode.rest.title.resolved(italian) == "RECUPERO")
+    }
+
     @Test func phaseTitlesTranslate() {
         #expect(TimerPhase.preparing.title.resolved(spanish) == "Prepárate")
         #expect(TimerPhase.work.title.resolved(spanish) == "Trabajo")

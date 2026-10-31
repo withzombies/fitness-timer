@@ -6,8 +6,9 @@ let spanish = Locale(identifier: "es_ES")
 let german = Locale(identifier: "de_DE")
 
 let french = Locale(identifier: "fr_FR")
+let italian = Locale(identifier: "it_IT")
 /// Every translated language of the app, in the region its App Store listing targets first.
-let translatedLocales = [spanish, german, french]
+let translatedLocales = [spanish, german, french, italian]
 
 extension LocalizedStringResource {
     /// The text that a view shows for this resource when the app runs in `locale`.

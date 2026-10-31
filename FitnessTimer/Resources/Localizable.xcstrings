@@ -20,6 +20,12 @@
             "state" : "translated",
             "value" : "Durée totale : %@"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tempo totale: %@"
+          }
         }
       }
     },
@@ -42,6 +48,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Écoulé : %@"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trascorso: %@"
           }
         }
       }
@@ -66,6 +78,12 @@
             "state" : "translated",
             "value" : "%1$@ en %2$@"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ in %2$@"
+          }
         }
       }
     },
@@ -88,6 +106,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$@ : choisissez une valeur entre %2$@ et %3$@."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@: scegli un valore tra %2$@ e %3$@."
           }
         }
       }
@@ -112,6 +136,12 @@
             "state" : "translated",
             "value" : "%1$@ : choisissez une valeur entre %2$lld et %3$lld."
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@: scegli un valore tra %2$lld e %3$lld."
+          }
         }
       }
     },
@@ -134,6 +164,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$@ de %2$@ d’effort et %3$@ de repos"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ da %2$@ di lavoro e %3$@ di recupero"
           }
         }
       }
@@ -158,6 +194,12 @@
             "state" : "translated",
             "value" : "%@ de repos"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ di recupero"
+          }
         }
       }
     },
@@ -180,6 +222,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$lld sur %2$lld"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld di %2$lld"
           }
         }
       }
@@ -266,6 +314,30 @@
                 "stringUnit" : {
                   "state" : "translated",
                   "value" : "%lld tours"
+                }
+              }
+            }
+          }
+        },
+        "it" : {
+          "variations" : {
+            "plural" : {
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld di round"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld round"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld round"
                 }
               }
             }
@@ -358,6 +430,30 @@
               }
             }
           }
+        },
+        "it" : {
+          "variations" : {
+            "plural" : {
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld di round +"
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld round +"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld round +"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -383,6 +479,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Un préréglage porte déjà ce nom."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esiste già un preset con questo nome."
           }
         }
       }
@@ -411,6 +513,12 @@
             "state" : "translated",
             "value" : "AMRAP · limite %@"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AMRAP · limite %@"
+          }
         }
       }
     },
@@ -432,6 +540,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ajouter un tour"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aggiungi round"
           }
         }
       }
@@ -455,6 +569,12 @@
             "state" : "translated",
             "value" : "Alternez effort et récupération"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alterna lavoro e recupero"
+          }
         }
       }
     },
@@ -476,6 +596,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Autant de tours que possible"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Più round possibili"
           }
         }
       }
@@ -499,6 +625,12 @@
             "state" : "translated",
             "value" : "Retour au minuteur"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Torna al timer"
+          }
         }
       }
     },
@@ -520,6 +652,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Annuler"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Annulla"
           }
         }
       }
@@ -544,6 +682,12 @@
             "state" : "translated",
             "value" : "Effacer le nom"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancella nome"
+          }
         }
       }
     },
@@ -567,6 +711,12 @@
             "state" : "translated",
             "value" : "Terminé"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Completato"
+          }
         }
       }
     },
@@ -588,6 +738,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tours terminés"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Round completati"
           }
         }
       }
@@ -611,6 +767,12 @@
             "state" : "translated",
             "value" : "Commandes"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Controlli"
+          }
         }
       }
     },
@@ -632,6 +794,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Diminuer %@"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Riduci %@"
           }
         }
       }
@@ -655,6 +823,12 @@
             "state" : "translated",
             "value" : "Supprimer"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elimina"
+          }
         }
       }
     },
@@ -677,6 +851,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Terminé"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fine"
           }
         }
       }
@@ -704,6 +884,12 @@
             "state" : "translated",
             "value" : "Modifier %@"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modifica %@"
+          }
         }
       }
     },
@@ -726,6 +912,12 @@
             "state" : "translated",
             "value" : "Modifier la séance"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modifica allenamento"
+          }
         }
       }
     },
@@ -747,6 +939,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Activer le son"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Attiva suono"
           }
         }
       }
@@ -771,6 +969,12 @@
             "state" : "translated",
             "value" : "Saisissez un nom."
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inserisci un nome."
+          }
         }
       }
     },
@@ -793,6 +997,12 @@
             "state" : "translated",
             "value" : "Saisissez un nombre de secondes positif pour chaque intervalle."
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inserisci un numero positivo di secondi per ogni intervallo."
+          }
         }
       }
     },
@@ -814,6 +1024,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Saisissez au moins un tour."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inserisci almeno un round."
           }
         }
       }
@@ -838,6 +1054,12 @@
             "state" : "translated",
             "value" : "Intervalle"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Intervallo"
+          }
         }
       }
     },
@@ -860,6 +1082,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Intervalle de %1$@, %2$@"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ogni %1$@ per %2$@"
           }
         }
       }
@@ -884,6 +1112,12 @@
             "state" : "translated",
             "value" : "Fin dans"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fine tra"
+          }
         }
       }
     },
@@ -905,6 +1139,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Minuteur"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Timer fitness"
           }
         }
       }
@@ -928,6 +1168,12 @@
             "state" : "translated",
             "value" : "Corrigez les réglages pour les enregistrer."
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Correggi le impostazioni per salvarle."
+          }
         }
       }
     },
@@ -949,6 +1195,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "RECOMMENCER"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RIPETI"
           }
         }
       }
@@ -973,6 +1225,12 @@
             "state" : "translated",
             "value" : "Préparez-vous"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preparati"
+          }
         }
       }
     },
@@ -995,6 +1253,12 @@
             "state" : "translated",
             "value" : "Recommencer"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ripeti"
+          }
         }
       }
     },
@@ -1016,6 +1280,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vibrations"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vibrazione"
           }
         }
       }
@@ -1040,6 +1310,12 @@
             "state" : "translated",
             "value" : "INTERVALLES"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "INTERVALLI"
+          }
         }
       }
     },
@@ -1061,6 +1337,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Augmenter %@"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aumenta %@"
           }
         }
       }
@@ -1084,6 +1366,12 @@
             "state" : "translated",
             "value" : "Progression de l’intervalle"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avanzamento dell’intervallo"
+          }
         }
       }
     },
@@ -1105,6 +1393,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Charge ce préréglage dans les réglages."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carica questo preset nelle impostazioni."
           }
         }
       }
@@ -1128,6 +1422,12 @@
             "state" : "translated",
             "value" : "Plus d’options pour %@"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Altre opzioni per %@"
+          }
         }
       }
     },
@@ -1150,6 +1450,12 @@
             "state" : "translated",
             "value" : "Couper le son"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disattiva suono"
+          }
         }
       }
     },
@@ -1171,6 +1477,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nom"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nome"
           }
         }
       }
@@ -1195,6 +1507,12 @@
             "state" : "translated",
             "value" : "Tour suivant dans"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prossimo round tra"
+          }
         }
       }
     },
@@ -1216,6 +1534,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aucun préréglage pour l’instant."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ancora nessun preset."
           }
         }
       }
@@ -1239,6 +1563,12 @@
             "state" : "translated",
             "value" : "Désactivées"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disattivata"
+          }
         }
       }
     },
@@ -1260,6 +1590,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Activées"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Attivata"
           }
         }
       }
@@ -1283,6 +1619,12 @@
             "state" : "translated",
             "value" : "PAUSE"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PAUSA"
+          }
         }
       }
     },
@@ -1304,6 +1646,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pause"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pausa"
           }
         }
       }
@@ -1327,6 +1675,12 @@
             "state" : "translated",
             "value" : "En pause"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In pausa"
+          }
         }
       }
     },
@@ -1348,6 +1702,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Préréglages"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preset"
           }
         }
       }
@@ -1372,6 +1732,12 @@
             "state" : "translated",
             "value" : "REPOS"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RECUPERO"
+          }
         }
       }
     },
@@ -1393,6 +1759,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "REPRENDRE"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RIPRENDI"
           }
         }
       }
@@ -1416,6 +1788,12 @@
             "state" : "translated",
             "value" : "TOURS"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ROUND"
+          }
         }
       }
     },
@@ -1437,6 +1815,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "TOURS +"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ROUND +"
           }
         }
       }
@@ -1461,6 +1845,12 @@
             "state" : "translated",
             "value" : "Prêt"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pronto"
+          }
         }
       }
     },
@@ -1482,6 +1872,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Restant"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rimanente"
           }
         }
       }
@@ -1505,6 +1901,12 @@
             "state" : "translated",
             "value" : "Retirer un tour"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Togli un round"
+          }
         }
       }
     },
@@ -1526,6 +1928,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Renommer"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rinomina"
           }
         }
       }
@@ -1549,6 +1957,12 @@
             "state" : "translated",
             "value" : "Renommer le préréglage"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rinomina preset"
+          }
         }
       }
     },
@@ -1570,6 +1984,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Réinitialiser"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Azzera"
           }
         }
       }
@@ -1594,6 +2014,12 @@
             "state" : "translated",
             "value" : "Repos"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recupero"
+          }
         }
       }
     },
@@ -1615,6 +2041,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Durée du repos"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Durata del recupero"
           }
         }
       }
@@ -1639,6 +2071,12 @@
             "state" : "translated",
             "value" : "Repos dans"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recupero tra"
+          }
         }
       }
     },
@@ -1660,6 +2098,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Reprendre"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Riprendi"
           }
         }
       }
@@ -1683,6 +2127,12 @@
             "state" : "translated",
             "value" : "Tour"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Round"
+          }
         }
       }
     },
@@ -1704,6 +2154,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tour %lld"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Round %lld"
           }
         }
       }
@@ -1727,6 +2183,12 @@
             "state" : "translated",
             "value" : "Tour %1$lld / %2$lld"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Round %1$lld / %2$lld"
+          }
         }
       }
     },
@@ -1748,6 +2210,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tour %1$lld sur %2$lld"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Round %1$lld di %2$lld"
           }
         }
       }
@@ -1772,6 +2240,12 @@
             "state" : "translated",
             "value" : "Tours"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Round"
+          }
         }
       }
     },
@@ -1793,6 +2267,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "SÉANCE"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SESSIONE"
           }
         }
       }
@@ -1816,6 +2296,12 @@
             "state" : "translated",
             "value" : "DÉMARRER"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AVVIA"
+          }
         }
       }
     },
@@ -1837,6 +2323,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "PASSER AU REPOS"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AVVIA RECUPERO"
           }
         }
       }
@@ -1860,6 +2352,12 @@
             "state" : "translated",
             "value" : "Enregistrer"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salva"
+          }
         }
       }
     },
@@ -1881,6 +2379,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Enregistrer le préréglage"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salva preset"
           }
         }
       }
@@ -1904,6 +2408,12 @@
             "state" : "translated",
             "value" : "Enregistrer les réglages actuels"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salva impostazioni attuali"
+          }
         }
       }
     },
@@ -1925,6 +2435,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Enregistrés"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salvati"
           }
         }
       }
@@ -1948,6 +2464,12 @@
             "state" : "translated",
             "value" : "Secondes"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Secondi"
+          }
         }
       }
     },
@@ -1969,6 +2491,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Son coupé"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suono disattivato"
           }
         }
       }
@@ -1992,6 +2520,12 @@
             "state" : "translated",
             "value" : "Son indisponible. Le minuteur visuel continue."
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Suono non disponibile. Il timer visivo continua."
+          }
         }
       }
     },
@@ -2013,6 +2547,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Démarrer"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avvia"
           }
         }
       }
@@ -2036,6 +2576,12 @@
             "state" : "translated",
             "value" : "Démarrer %@"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avvia %@"
+          }
         }
       }
     },
@@ -2057,6 +2603,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Passer au repos"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avvia recupero"
           }
         }
       }
@@ -2080,6 +2632,12 @@
             "state" : "translated",
             "value" : "Une série au début de chaque intervalle"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inizia una serie a ogni intervallo"
+          }
         }
       }
     },
@@ -2101,6 +2659,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Cette séance est trop longue. Réduisez sa durée ou le nombre de tours."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Questo allenamento è troppo lungo. Riduci la durata o i round."
           }
         }
       }
@@ -2125,6 +2689,12 @@
             "state" : "translated",
             "value" : "Temps limite"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tempo limite"
+          }
         }
       }
     },
@@ -2148,6 +2718,12 @@
             "state" : "translated",
             "value" : "Temps limite de %@"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tempo limite di %@"
+          }
         }
       }
     },
@@ -2169,6 +2745,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Temps restant"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tempo rimanente"
           }
         }
       }
@@ -2192,6 +2774,12 @@
             "state" : "translated",
             "value" : "Désactiver les vibrations"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disattiva vibrazione"
+          }
         }
       }
     },
@@ -2213,6 +2801,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Activer les vibrations"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Attiva vibrazione"
           }
         }
       }
@@ -2298,6 +2892,30 @@
                 "stringUnit" : {
                   "state" : "translated",
                   "value" : "Jusqu’à %lld caractères."
+                }
+              }
+            }
+          }
+        },
+        "it" : {
+          "variations" : {
+            "plural" : {
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Fino a %lld di caratteri."
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Fino a %lld carattere."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Fino a %lld caratteri."
                 }
               }
             }
@@ -2391,6 +3009,30 @@
               }
             }
           }
+        },
+        "it" : {
+          "variations" : {
+            "plural" : {
+              "many" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Usa al massimo %lld di caratteri."
+                }
+              },
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Usa al massimo %lld carattere."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Usa al massimo %lld caratteri."
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -2414,6 +3056,12 @@
             "state" : "translated",
             "value" : "Effort"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lavoro"
+          }
         }
       }
     },
@@ -2435,6 +3083,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Temps d’effort"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tempo di lavoro"
           }
         }
       }
@@ -2459,6 +3113,12 @@
             "state" : "translated",
             "value" : "Effort dans"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lavoro tra"
+          }
         }
       }
     },
@@ -2481,6 +3141,12 @@
             "state" : "translated",
             "value" : "Effort avec un temps de repos fixe"
           }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lavora con un recupero fisso"
+          }
         }
       }
     },
@@ -2502,6 +3168,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Durée de la séance"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Durata allenamento"
           }
         }
       }
