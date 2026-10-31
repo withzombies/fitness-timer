@@ -756,6 +756,7 @@
 				Features/TimerRootView.swift,
 				Features/WorkoutSetupView.swift,
 				Features/WorkoutView.swift,
+				Services/HapticFeedbackPlayer.swift,
 				Services/ScreenAwakeController.swift,
 			);
 			target = 311F8D5F4F8D442CFB919E21;

@@ -26,6 +26,14 @@ protocol CuePlaying {
     func stop()
 }
 
+/// Haptic hardware. `prepare()` wakes it shortly before a cue so the tap is on time.
+@MainActor
+protocol HapticPlaying {
+    var isAvailable: Bool { get }
+    func prepare()
+    func play(_ feedback: HapticFeedback)
+}
+
 @MainActor
 protocol ScreenAwakeControlling {
     func setKeepAwake(_ enabled: Bool)

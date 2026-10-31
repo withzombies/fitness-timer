@@ -24,8 +24,11 @@ final class TimerSession {
         }
     }
 
+    var isHapticsEnabled = true
+
     @ObservationIgnored private let clock: any TimerClock
     @ObservationIgnored private let cues: any CuePlaying
+    @ObservationIgnored private let haptics: any HapticPlaying
     @ObservationIgnored private let screen: any ScreenAwakeControlling
     @ObservationIgnored private var updateTask: Task<Void, Never>?
     private var isForeground = true
@@ -38,9 +41,14 @@ final class TimerSession {
         status == .running || status == .paused
     }
 
-    init(clock: any TimerClock, cues: any CuePlaying, screen: any ScreenAwakeControlling) {
+    var supportsHaptics: Bool {
+        haptics.isAvailable
+    }
+
+    init(clock: any TimerClock, cues: any CuePlaying, haptics: any HapticPlaying, screen: any ScreenAwakeControlling) {
         self.clock = clock
         self.cues = cues
+        self.haptics = haptics
         self.screen = screen
     }
 
@@ -138,9 +146,17 @@ final class TimerSession {
         let currentElapsed = elapsed
         let engine = TimerEngine(configuration: configuration, restStartedAt: restStartedAt)
         let next = engine.snapshot(at: currentElapsed)
-        let cue = engine.cue(from: previousElapsed == nil ? nil : snapshot, to: next)
+        let previous = previousElapsed == nil ? nil : snapshot
+        let cue = engine.cue(from: previous, to: next)
         snapshot = next
         previousElapsed = currentElapsed
+        if emitCues, isHapticsEnabled {
+            if let cue {
+                haptics.play(HapticFeedback(cue: cue))
+            } else if next.remainingSeconds == 4, previous?.remainingSeconds != 4 {
+                haptics.prepare()
+            }
+        }
         if emitCues, isSoundEnabled, let cue {
             do {
                 try cues.play(cue)

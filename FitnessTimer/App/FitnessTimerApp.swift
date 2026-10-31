@@ -5,7 +5,7 @@ import SwiftUI
 struct FitnessTimerApp: App {
     @State private var session = TimerSession(
         clock: FrozenTimerClock.fromArguments(ProcessInfo.processInfo.arguments) ?? ContinuousTimerClock(),
-        cues: AudioCuePlayer(), screen: ScreenAwakeController())
+        cues: AudioCuePlayer(), haptics: HapticFeedbackPlayer(), screen: ScreenAwakeController())
 
     var body: some Scene {
         WindowGroup {

@@ -10,7 +10,7 @@ private struct WatchPreviewScene: View {
         self.mode = mode
         let clock = WatchPreviewClock()
         let services = WatchPreviewServices()
-        let session = TimerSession(clock: clock, cues: services, screen: services)
+        let session = TimerSession(clock: clock, cues: services, haptics: services, screen: services)
         if let mode, let elapsed {
             session.start(.defaults(for: mode))
             clock.offset = elapsed
@@ -49,9 +49,12 @@ private final class WatchPreviewClock: TimerClock {
 }
 
 @MainActor
-private final class WatchPreviewServices: CuePlaying, ScreenAwakeControlling {
+private final class WatchPreviewServices: CuePlaying, HapticPlaying, ScreenAwakeControlling {
+    let isAvailable = true
     func play(_: TimerCue) {}
     func stop() {}
+    func prepare() {}
+    func play(_: HapticFeedback) {}
     func setKeepAwake(_: Bool) {}
 }
 
@@ -73,8 +76,8 @@ private final class WatchPreviewServices: CuePlaying, ScreenAwakeControlling {
 
 #Preview("Controls") {
     NavigationStack {
-        WatchControlsView(session: TimerSession(clock: WatchPreviewClock(),
-                                                cues: WatchPreviewServices(), screen: WatchPreviewServices()),
+        WatchControlsView(session: TimerSession(clock: WatchPreviewClock(), cues: WatchPreviewServices(),
+                                                haptics: WatchPreviewServices(), screen: WatchPreviewServices()),
                           returnToTimer: {})
     }
 }

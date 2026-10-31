@@ -1,21 +1,19 @@
 import WatchKit
 
 @MainActor
-final class WatchCuePlayer: CuePlaying {
-    private let audio = AudioCuePlayer()
+struct WatchHapticPlayer: HapticPlaying {
+    let isAvailable = true
 
-    func play(_ cue: TimerCue) throws {
-        let haptic: WKHapticType = switch cue {
-        case .countdown: .click
-        case .transition: .start
-        case .completion: .success
+    /// `WKInterfaceDevice` has no preparation step.
+    func prepare() {}
+
+    func play(_ feedback: HapticFeedback) {
+        let haptic: WKHapticType = switch feedback {
+        case .lightImpact: .click
+        case .heavyImpact: .start
+        case .success: .success
         }
         WKInterfaceDevice.current().play(haptic)
-        try audio.play(cue)
-    }
-
-    func stop() {
-        audio.stop()
     }
 }
 

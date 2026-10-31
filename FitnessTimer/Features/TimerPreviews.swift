@@ -11,7 +11,7 @@ private struct TimerPreviewScene: View {
         self.mode = mode
         let clock = PreviewClock()
         let services = PreviewServices()
-        let session = TimerSession(clock: clock, cues: services, screen: services)
+        let session = TimerSession(clock: clock, cues: services, haptics: services, screen: services)
         if let elapsed {
             session.start(.defaults(for: mode))
             clock.advance(by: elapsed)
@@ -54,9 +54,12 @@ private final class PreviewClock: TimerClock {
 }
 
 @MainActor
-private final class PreviewServices: CuePlaying, ScreenAwakeControlling {
+private final class PreviewServices: CuePlaying, HapticPlaying, ScreenAwakeControlling {
+    let isAvailable = true
     func play(_: TimerCue) {}
     func stop() {}
+    func prepare() {}
+    func play(_: HapticFeedback) {}
     func setKeepAwake(_: Bool) {}
 }
 
