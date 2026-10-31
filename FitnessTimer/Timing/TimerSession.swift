@@ -1,7 +1,7 @@
 import Foundation
 import Observation
 
-enum SessionStatus: Sendable {
+nonisolated enum SessionStatus: Sendable {
     case ready
     case running
     case paused

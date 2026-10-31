@@ -1,4 +1,4 @@
-struct TimerReadout: Sendable {
+nonisolated struct TimerReadout: Sendable {
     let time: String
     let countdownPrompt: String?
 

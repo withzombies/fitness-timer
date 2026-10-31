@@ -1,7 +1,7 @@
 import AVFAudio
 import Foundation
 
-protocol AudioSessionControlling: Sendable {
+nonisolated protocol AudioSessionControlling: Sendable {
     func setActive(_ active: Bool) async throws
 }
 

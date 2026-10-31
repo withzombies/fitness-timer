@@ -2,11 +2,12 @@
 
 ## Now
 - [x] Verify native project/configuration/test-plan migration; commit after full local gates.
-- [ ] Adopt Swift settings with actor-boundary regression; run full verification and commit.
+- [x] Adopt Swift settings with actor-boundary regression; run full verification and commit.
 
 ## Next
 - [x] Clean checkout without generated inputs or generator access; verify discovery and builds.
-- [ ] Small-phone/iPhone 16/layout accessibility and native Duo matrix.
+- [x] Small-phone/iPhone16 rotations and largest accessibility subtitle checks.
+- [ ] Native Duo preset/rotation matrix.
 - [ ] Screenshot plans/composition to temporary storage; built-bundle inspection.
 - [ ] Two Cloud Default runs on migrated SHA; coordinate delegated distribution task.
 

@@ -1,6 +1,6 @@
 import Foundation
 
-enum WorkoutMode: String, CaseIterable, Identifiable, Sendable {
+nonisolated enum WorkoutMode: String, CaseIterable, Identifiable, Sendable {
     case emom
     case amrap
     case rest
@@ -42,7 +42,7 @@ enum WorkoutMode: String, CaseIterable, Identifiable, Sendable {
     }
 }
 
-enum ConfigurationError: LocalizedError, Sendable {
+nonisolated enum ConfigurationError: LocalizedError, Sendable {
     case invalidDuration
     case invalidRounds
     case durationOverflow
@@ -58,7 +58,7 @@ enum ConfigurationError: LocalizedError, Sendable {
     }
 }
 
-struct WorkoutConfiguration: Equatable, Sendable {
+nonisolated struct WorkoutConfiguration: Equatable, Sendable {
     let mode: WorkoutMode
     let workSeconds: Int
     let restSeconds: Int

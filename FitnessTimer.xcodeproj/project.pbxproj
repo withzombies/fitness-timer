@@ -67,6 +67,7 @@
 				TARGETED_DEVICE_FAMILY = "1,2";
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/FitnessTimer.app/FitnessTimer";
 				PRODUCT_BUNDLE_IDENTIFIER = dev.aquilon.fitnesstimer.tests;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = nonisolated;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -109,6 +110,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				PRODUCT_BUNDLE_IDENTIFIER = dev.aquilon.fitnesstimer;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
@@ -142,6 +144,7 @@
 				TARGETED_DEVICE_FAMILY = "1,2";
 				TEST_TARGET_NAME = FitnessTimer;
 				PRODUCT_BUNDLE_IDENTIFIER = dev.aquilon.fitnesstimer.uitests;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = nonisolated;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -195,6 +198,7 @@
 					"@loader_path/Frameworks",
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = dev.aquilon.fitnesstimer.watchkitapp.uitests;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = nonisolated;
 				SKIP_INSTALL = YES;
 				SDKROOT = watchos;
 				TEST_TARGET_NAME = FitnessTimerWatch;
@@ -373,6 +377,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				PRODUCT_BUNDLE_IDENTIFIER = dev.aquilon.fitnesstimer;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
@@ -385,6 +390,7 @@
 				TARGETED_DEVICE_FAMILY = "1,2";
 				TEST_TARGET_NAME = FitnessTimer;
 				PRODUCT_BUNDLE_IDENTIFIER = dev.aquilon.fitnesstimer.uitests;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = nonisolated;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -503,6 +509,7 @@
 				INFOPLIST_FILE = "Configuration/FitnessTimerWatch-Info.plist";
 				SDKROOT = watchos;
 				PRODUCT_BUNDLE_IDENTIFIER = dev.aquilon.fitnesstimer.watchkitapp;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				SKIP_INSTALL = YES;
@@ -527,6 +534,7 @@
 					"@loader_path/Frameworks",
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = dev.aquilon.fitnesstimer.watchkitapp.tests;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = nonisolated;
 				SKIP_INSTALL = YES;
 				SDKROOT = watchos;
 				BUNDLE_LOADER = "$(TEST_HOST)";
@@ -567,6 +575,7 @@
 					"@loader_path/Frameworks",
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = dev.aquilon.fitnesstimer.watchkitapp.tests;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = nonisolated;
 				SKIP_INSTALL = YES;
 				SDKROOT = watchos;
 				BUNDLE_LOADER = "$(TEST_HOST)";
@@ -588,6 +597,7 @@
 					"@loader_path/Frameworks",
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = dev.aquilon.fitnesstimer.watchkitapp.uitests;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = nonisolated;
 				SKIP_INSTALL = YES;
 				SDKROOT = watchos;
 				TEST_TARGET_NAME = FitnessTimerWatch;
@@ -615,6 +625,7 @@
 				INFOPLIST_FILE = "Configuration/FitnessTimerWatch-Info.plist";
 				SDKROOT = watchos;
 				PRODUCT_BUNDLE_IDENTIFIER = dev.aquilon.fitnesstimer.watchkitapp;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				SKIP_INSTALL = YES;
@@ -650,6 +661,7 @@
 				TARGETED_DEVICE_FAMILY = "1,2";
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/FitnessTimer.app/FitnessTimer";
 				PRODUCT_BUNDLE_IDENTIFIER = dev.aquilon.fitnesstimer.tests;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = nonisolated;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",

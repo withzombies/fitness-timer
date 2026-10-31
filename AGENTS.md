@@ -16,7 +16,7 @@
 - Commit shared schemes and the four `TestPlans/` inputs. Source folders are filesystem-synchronized; review phone/watch membership exceptions when adding shared sources. Configuration files must remain outside target resources.
 - Distribution uses Aquilon Security, LLC (`ZHKQWG3G6W`), `dev.aquilon.fitnesstimer`, and its `.watchkitapp` companion. Keep versions and signing consistent across embedded targets.
 - Use Swift 6 language mode and complete strict concurrency in every target and configuration. Do not use `@unchecked Sendable`, `nonisolated(unsafe)`, or concurrency-warning suppressions to bypass correctness.
-- Domain and timer calculations are pure Swift value types conforming to `Sendable`. UI/session state and platform adapters are explicitly `@MainActor`.
+- Native targets enable approachable concurrency and member import visibility. App defaults are `MainActor`; tests default to `nonisolated`. Domain/timer values and cross-actor audio interfaces are explicitly `nonisolated` and `Sendable`. UI/session state and platform adapters remain explicitly `@MainActor`. The portable tools-6.2 harness uses nonisolated defaults and Swift 6 language mode.
 - Derive time from an injected monotonic clock; never decrement a counter on each callback. Unit tests advance fake time without waiting.
 - Keep audio and screen-awake side effects behind small injected interfaces. Test production behavior, not the existence of test doubles.
 - Audio-session activation/deactivation must not block MainActor. Queue and cancel playback in order; release the session even if a pending activation finishes after reset.

@@ -1,6 +1,6 @@
 import Foundation
 
-struct WorkoutDraft: Sendable {
+nonisolated struct WorkoutDraft: Sendable {
     let mode: WorkoutMode
     var workSecondsText: String
     var restSecondsText: String
@@ -80,7 +80,7 @@ struct WorkoutDraft: Sendable {
     }
 }
 
-extension WorkoutConfiguration {
+nonisolated extension WorkoutConfiguration {
     var summary: String {
         let work = ClockText.compact(seconds: workSeconds)
         switch mode {
@@ -92,7 +92,7 @@ extension WorkoutConfiguration {
     }
 }
 
-enum ClockText {
+nonisolated enum ClockText {
     static func compact(seconds: Int) -> String {
         let formatted = format(seconds: seconds)
         return formatted.hasPrefix("0") ? String(formatted.dropFirst()) : formatted
@@ -113,7 +113,7 @@ enum ClockText {
     }
 }
 
-enum WorkoutField: String, Identifiable, Sendable {
+nonisolated enum WorkoutField: String, Identifiable, Sendable {
     case work
     case rest
     case rounds

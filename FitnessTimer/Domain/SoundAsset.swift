@@ -1,6 +1,6 @@
 import Foundation
 
-enum SoundAsset: String, CaseIterable, Sendable {
+nonisolated enum SoundAsset: String, CaseIterable, Sendable {
     case beep
     case transition
     case completion

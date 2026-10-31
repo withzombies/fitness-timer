@@ -1,6 +1,6 @@
 import Foundation
 
-enum TimerPhase: String, Sendable {
+nonisolated enum TimerPhase: String, Sendable {
     case ready
     case preparing
     case work
@@ -18,13 +18,13 @@ enum TimerPhase: String, Sendable {
     }
 }
 
-enum TimerCue: Equatable, Sendable {
+nonisolated enum TimerCue: Equatable, Sendable {
     case countdown(Int)
     case transition
     case completion
 }
 
-struct TimerSnapshot: Equatable, Sendable {
+nonisolated struct TimerSnapshot: Equatable, Sendable {
     let phase: TimerPhase
     let remainingSeconds: Int?
     let round: Int
@@ -50,7 +50,7 @@ struct TimerSnapshot: Equatable, Sendable {
     }
 }
 
-struct TimerEngine: Sendable {
+nonisolated struct TimerEngine: Sendable {
     let configuration: WorkoutConfiguration
 
     var restStartedAt: Duration?

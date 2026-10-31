@@ -8,7 +8,7 @@ An offline SwiftUI timer for CrossFit-style workouts and lifting recovery. EMOM,
 - SwiftLint 0.64.1, SwiftFormat 0.64.0
 - iOS/iPadOS/watchOS 26.0 or newer on devices
 
-Install command-line tools with `brew install swiftlint swiftformat` if needed. The installed Swift compiler uses Swift 6 language mode with complete concurrency checking. Compiler warnings fail the build.
+Install command-line tools with `brew install swiftlint swiftformat` if needed. The installed Swift compiler uses Swift 6 language mode with complete concurrency checking, approachable concurrency and member import visibility. App targets default to MainActor; tests and pure domain/timer APIs are nonisolated. Compiler warnings fail the build.
 
 ## Open and run
 
@@ -31,7 +31,7 @@ Verification checks formatting and strict lint, runs portable unit tests, builds
 
 Test result bundles, including screenshots of all running modes, are preserved under `.build/Results/`. App Store screenshots and icons are generated separately; see `Marketing/AppStore/README.md`. Run device destinations separately to avoid Xcode's result-finalization issues with a combined simulator matrix.
 
-`swift test -Xswiftc -warnings-as-errors` also runs the domain/session tests directly on macOS. The portable harness compiles the same sources and resources; it adds no runtime dependency to the app. Python 3 bounds simulator startup and test execution during verification (180 seconds by default; override `XCODE_TEST_TIMEOUT_SECONDS`). A timeout fails verification rather than skipping tests.
+`swift test -Xswiftc -warnings-as-errors` also runs the domain/session tests directly on macOS. The tools-6.2 portable harness uses nonisolated defaults and compiles the same sources and resources; it adds no runtime dependency to the app. Python 3 bounds simulator startup and test execution during verification (180 seconds by default; override `XCODE_TEST_TIMEOUT_SECONDS`). A timeout fails verification rather than skipping tests.
 
 ## Workout behavior
 
