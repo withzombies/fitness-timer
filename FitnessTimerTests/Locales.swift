@@ -10,8 +10,9 @@ let italian = Locale(identifier: "it_IT")
 let brazilianPortuguese = Locale(identifier: "pt_BR")
 let russian = Locale(identifier: "ru_RU")
 let japanese = Locale(identifier: "ja_JP")
+let korean = Locale(identifier: "ko_KR")
 /// Every translated language of the app, in the region its App Store listing targets first.
-let translatedLocales = [spanish, german, french, italian, brazilianPortuguese, russian, japanese]
+let translatedLocales = [spanish, german, french, italian, brazilianPortuguese, russian, japanese, korean]
 
 extension LocalizedStringResource {
     /// The text that a view shows for this resource when the app runs in `locale`.

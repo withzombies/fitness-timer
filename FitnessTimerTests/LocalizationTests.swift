@@ -105,6 +105,12 @@ struct LocalizationTests {
         #expect(PresetNameError.tooLong.message.resolved(japanese) == "30文字以内で入力してください。")
     }
 
+    @Test func koreanUsesCountersAndFoundationDurations() {
+        #expect(WorkoutConfiguration.defaults(for: .emom).spokenSummary.resolved(korean) == "1분마다, 10라운드")
+        #expect(WorkoutConfiguration.defaults(for: .amrap).spokenSummary.resolved(korean) == "제한 시간 10분")
+        #expect(TimerPhase.rest.title.resolved(korean) == "휴식")
+    }
+
     @Test func phaseTitlesTranslate() {
         #expect(TimerPhase.preparing.title.resolved(spanish) == "Prepárate")
         #expect(TimerPhase.work.title.resolved(spanish) == "Trabajo")
