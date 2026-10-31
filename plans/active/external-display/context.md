@@ -52,3 +52,8 @@ see `plans/active/local-distribution/`. The build-48 snapshot that failed must n
 - Rest mode showed REST three times: the caption (mode name), `RoundSubtitle` (phase) and the `TimerDisplay` phase
   label. Paused Intervals showed PAUSED twice for the same reason.
 - On the TV the phase label (44 pt) and countdown prompt (18 pt) did not scale with the screen.
+- Fixes verified locally on 2026-10-31: `WorkoutStageTests`, `TimerDisplayMetricsTests` and all unit tests;
+  `LongTextLayoutTests`, `PoseLayoutTests` and `LanguageLayoutTests` on iPhone 17e; `LayoutTests`, `ForegroundTests`
+  and `LaunchTests` on iPhone 17 (`testCompletedWorkoutFitsEveryRotation` timed out once in a rotation wait and passed
+  alone). TV stages rendered at 1920×1080 with `ImageRenderer` and reviewed. Full `Scripts/verify.sh` runs in Xcode
+  Cloud; the TV sizes still need a check on a real TV.

@@ -173,7 +173,7 @@ struct WorkoutSetupView: View {
                 .accessibilityIdentifier("setup.title")
                 .accessibilityAddTraits(.isHeader)
             Text(draft.mode.subtitle)
-                .font(TimerTheme.body(14, strong: false))
+                .font(TimerTheme.body(17, strong: false))
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityIdentifier("setup.subtitle")
