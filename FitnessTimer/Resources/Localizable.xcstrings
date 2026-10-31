@@ -2442,6 +2442,7 @@
       }
     },
     "Fitness Timer" : {
+      "comment" : "Watch app title; keep it to one short line",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -2470,7 +2471,7 @@
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "フィットネスタイマー"
+            "value" : "タイマー"
           }
         },
         "ko" : {
@@ -2482,13 +2483,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Timer de treino"
+            "value" : "Timer"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Фитнес-таймер"
+            "value" : "Таймер"
           }
         },
         "zh-Hans" : {
