@@ -22,7 +22,7 @@ The tested local tools are XcodeGen 2.46.0, SwiftFormat 0.64.0 and SwiftLint 0.6
 
 ## Workflow operation
 
-Cloud access is active for [withzombies/fitness-timer](https://github.com/withzombies/fitness-timer). The Account Holder accepted the updated agreement. The iOS product's Default workflow now contains required Test actions for FitnessTimer (recommended iPhones and iPads) and FitnessTimerWatch (recommended Apple Watches), using scheme settings. Default also archives FitnessTimer with Distribution Preparation set to None and no distribution post-action. It runs for main changes and pull requests targeting main. A build-only run does not prove either Test action passed.
+Cloud access is active for [withzombies/fitness-timer](https://github.com/withzombies/fitness-timer). The Account Holder accepted the updated agreement. The iOS product's Default workflow now contains required Test actions for FitnessTimer (recommended iPhones and iPads) and FitnessTimerWatch (recommended Apple Watches), using scheme settings. Default also archives FitnessTimer with Distribution Preparation set to None and no distribution post-action. It runs for main changes and pull requests targeting main. A build-only run does not prove either Test action passed. The watch product’s separate Default workflow also requires a watchOS Test action using `FitnessTimerWatch` and recommended Apple Watches; it must not duplicate the iOS scheme.
 
 1. Push validated commits, including generated shared schemes and the post-clone hook.
 2. Start Default on the intended branch for required iOS/iPad/watch tests.

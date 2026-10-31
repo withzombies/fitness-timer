@@ -1,0 +1,9 @@
+# Evidence
+
+Cloud main Default build 8 and watch-product Default build 7 fail xcodebuild test-without-building (65) in LayoutTests.testAllModesFitEveryRotationWithoutScrolling. SE3 reports x 522.0 versus 522.0838389, widths 125.0 versus 124.9161611; y 315 and height 52 unchanged. iPhone16 reports x 626.666687 versus 626.733704; y 313 and height 52 unchanged. Build/archive and other tests pass. Generic local iOS device build succeeds. Existing failing Cloud cases provide RED evidence.
+
+Studied in full via Apple public Markdown documentation: [floating accuracy assertions](https://developer.apple.com/documentation/xctest/xctassertequal(_:_:accuracy:_:file:line:)-6frfw), [predicate expectations](https://developer.apple.com/documentation/xctest/xctnspredicateexpectation), and [accessibility screen-coordinate frames](https://developer.apple.com/documentation/xcuiautomation/xcuielementattributes/frame). Use numeric accuracy rather than bit-exact CGRect equality; retain existing state waits. Half a point covers observed subpixel variation while checking all four components, including vertical movement and height.
+
+The watch-product Default workflow built watchOS but incorrectly tested the FitnessTimer iOS scheme. Corrected and saved its Test action to watchOS / FitnessTimerWatch / Use Scheme Settings / Recommended Apple Watches / Required To Pass. The main workflow retains both iOS and watchOS test actions.
+
+Local GREEN: SIMULATOR_ID=C7FD9682-759F-4C08-9D23-62E7DFE168B7 Scripts/verify.sh exited 0. iPhone SE3 geometry on iOS26.5 and Watch Series12 42mm watchOS27.2: strict format/lint zero violations; 17 Python, 42 portable Swift, 44 native unit tests per platform, 10 iOS UI and 8 watch UI tests. Debug/Release builds passed. Results: .build/Results/FitnessTimer-20261031T135438Z.xcresult and FitnessTimerWatch-20261031T140013Z.xcresult. Cloud uses a different runtime; remote verification remains required.

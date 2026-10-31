@@ -30,7 +30,7 @@ final class LayoutTests: XCTestCase {
                 app.swipeUp()
                 XCTAssertEqual(app.staticTexts["timer.remaining"].value as? String, time)
                 assertVisible(app.buttons["timer.resume"], in: app)
-                XCTAssertEqual(app.buttons["timer.resume"].frame, position)
+                assertSameFrame(app.buttons["timer.resume"].frame, position)
                 app.buttons["timer.reset"].tap()
             }
         }
@@ -119,7 +119,7 @@ final class LayoutTests: XCTestCase {
             XCTAssertTrue(app.staticTexts["EMOM · 1 × 0:15"].exists)
             let position = app.buttons["timer.reset"].frame
             app.swipeUp()
-            XCTAssertEqual(app.buttons["timer.reset"].frame, position)
+            assertSameFrame(app.buttons["timer.reset"].frame, position)
         }
     }
 }

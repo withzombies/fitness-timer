@@ -38,7 +38,7 @@ final class PoseLayoutTests: XCTestCase {
             visible(app.buttons["timer.start"], in: app, anchor: "timer.start")
             let position = app.buttons["timer.start"].frame
             primary(in: app, anchor: "timer.start").swipeUp()
-            XCTAssertEqual(app.buttons["timer.start"].frame, position)
+            assertSameFrame(app.buttons["timer.start"].frame, position)
             app.buttons["timer.start"].tap()
             visible(app.buttons["timer.pause"], in: app, anchor: "timer.pause")
             expectation(for: NSPredicate(format: "value == %@", "Work"),
@@ -59,7 +59,7 @@ final class PoseLayoutTests: XCTestCase {
             let pausedPosition = app.buttons["timer.resume"].frame
             primary(in: app, anchor: "timer.resume").swipeUp()
             visible(app.buttons["timer.resume"], in: app, anchor: "timer.resume")
-            XCTAssertEqual(app.buttons["timer.resume"].frame, pausedPosition)
+            assertSameFrame(app.buttons["timer.resume"].frame, pausedPosition)
             XCTAssertEqual(app.staticTexts["timer.remaining"].value as? String, time)
             let viewport = primary(in: app, anchor: "timer.resume").frame
             let capture = XCTAttachment(string: "Viewport: \(viewport)\nResume: \(pausedPosition)\nTime: \(time ?? "")")
