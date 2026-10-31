@@ -8,6 +8,9 @@ struct WorkoutSetupView: View {
     let availableSize: CGSize
     @State private var editingField: WorkoutField?
     @State private var showsPresets = false
+    @State private var headerWidth: CGFloat = 0
+    @State private var pickerIdealWidth: CGFloat = 0
+    @State private var cueButtonsWidth: CGFloat = 0
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     private var compact: Bool {
@@ -27,12 +30,26 @@ struct WorkoutSetupView: View {
                     HStack(spacing: 10) { presetsButton; CueButtons(session: session, filled: true) }
                 }
             } else {
-                ViewThatFits(in: .horizontal) {
-                    HStack(spacing: 10) { modePicker; CueButtons(session: session, filled: true) }
-                    VStack(alignment: .trailing, spacing: 10) {
-                        modePicker
+                HStack(spacing: 10) {
+                    modePicker
+                    if cuesFitInHeader {
                         CueButtons(session: session, filled: true)
                     }
+                }
+                .frame(maxWidth: .infinity)
+                .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { headerWidth = $0 }
+                .background {
+                    // Measures the labels at full size, so the decision follows the language and text size.
+                    ZStack {
+                        modePicker
+                            .fixedSize()
+                            .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { pickerIdealWidth = $0 }
+                        CueButtons(session: session, filled: true)
+                            .fixedSize()
+                            .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { cueButtonsWidth = $0 }
+                    }
+                    .hidden()
+                    .accessibilityHidden(true)
                 }
             }
             if !compact {
@@ -53,8 +70,14 @@ struct WorkoutSetupView: View {
             if stacksHeader {
                 startButton
             } else {
-                // Beside START, the header keeps one row on narrow phones such as iPhone Air.
-                HStack(spacing: 10) { presetsButton; startButton }
+                // Beside START, these buttons keep the header to one row on narrow phones.
+                HStack(spacing: 10) {
+                    if !cuesFitInHeader {
+                        CueButtons(session: session, filled: true)
+                    }
+                    presetsButton
+                    startButton
+                }
             }
         }
         .frame(maxWidth: 800)
@@ -73,12 +96,20 @@ struct WorkoutSetupView: View {
         dynamicTypeSize.isAccessibilitySize || availableSize.width < 340
     }
 
+    /// The cue buttons share the header row only when every mode label fits there at full size.
+    private var cuesFitInHeader: Bool {
+        headerWidth == 0 || pickerIdealWidth + 10 + cueButtonsWidth <= headerWidth
+    }
+
     private var startButton: some View {
         Button {
             guard let configuration = try? draft.configuration() else { return }
             session.start(configuration)
         } label: {
-            Label("START", systemImage: "play.fill").tracking(2)
+            Label("START", systemImage: "play.fill")
+                .tracking(2)
+                .lineLimit(1)
+                .minimumScaleFactor(0.6)
         }
         .buttonStyle(WorkoutButtonStyle(fill: TimerTheme.orange, compact: compact))
         .disabled(draft.validationMessage != nil)
