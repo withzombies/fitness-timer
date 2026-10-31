@@ -14,10 +14,16 @@ languages="${STORE_LANGUAGES:-$(python3 Scripts/store_assets.py languages)}"
 work=.build/store
 rm -rf "$work"
 mkdir -p "$work/results" "$work/raw"
+destination() { # platform udid
+    printf '%s' "platform=$1 Simulator,id=$2"
+}
+build() { # scheme platform udid
+    xcodebuild -project FitnessTimer.xcodeproj -scheme "$1" -testPlan "$1" -destination "$(destination "$2" "$3")" \
+        -derivedDataPath .build/DerivedData -configuration Debug CODE_SIGNING_ALLOWED=NO build-for-testing
+}
 capture() { # label scheme platform udid
-    local common=(-project FitnessTimer.xcodeproj -scheme "$2" -testPlan "$2" -destination "platform=$3 Simulator,id=$4"
+    local common=(-project FitnessTimer.xcodeproj -scheme "$2" -testPlan "$2" -destination "$(destination "$3" "$4")"
         -derivedDataPath .build/DerivedData -configuration Debug CODE_SIGNING_ALLOWED=NO)
-    xcodebuild "${common[@]}" build-for-testing
     xcrun simctl bootstatus "$4" -b
     if [ "$3" = iOS ]; then
         xcrun simctl status_bar "$4" override --time 9:41 --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularBars 4
@@ -34,9 +40,23 @@ capture() { # label scheme platform udid
         xcrun simctl status_bar "$4" clear
     fi
 }
-capture iphone FitnessTimerStore iOS "$phone"
-capture ipad FitnessTimerStore iOS "$ipad"
-capture watch FitnessTimerWatchStore watchOS "$watch"
+# Build each scheme once, then capture the three devices at the same time; each has its own simulator.
+build FitnessTimerStore iOS "$phone"
+build FitnessTimerWatchStore watchOS "$watch"
+capture iphone FitnessTimerStore iOS "$phone" > "$work/iphone.log" 2>&1 &
+iphone_job=$!
+capture ipad FitnessTimerStore iOS "$ipad" > "$work/ipad.log" 2>&1 &
+ipad_job=$!
+capture watch FitnessTimerWatchStore watchOS "$watch" > "$work/watch.log" 2>&1 &
+watch_job=$!
+failed=0
+for job in "$iphone_job" "$ipad_job" "$watch_job"; do
+    wait "$job" || failed=1
+done
+if [ "$failed" -ne 0 ]; then
+    tail -n 40 "$work"/iphone.log "$work"/ipad.log "$work"/watch.log >&2
+    exit 1
+fi
 for language in $languages; do
     python3 Scripts/store_assets.py compose --language "$language" --raw "$work/raw/$language" \
         --out "${STORE_OUTPUT_DIR:-Marketing/AppStore}" \
