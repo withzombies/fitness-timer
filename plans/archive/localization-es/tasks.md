@@ -13,6 +13,7 @@
 ## Blocked
 
 ## Done
+- Coordinator, at merge: audited strings from every other branch and main (none missing); added `Scripts/tests/test_source_strings.py`; replaced the spacer workaround with cue buttons beside START on narrow phones; full `Scripts/verify.sh` exit 0 on iPhone 17e and Apple Watch SE 3 44mm.
 - String Catalog shared by iOS, watchOS and `swift test`; Spanish translations with plural variants.
 - Domain text as `LocalizedStringResource`; Foundation duration formatting; spoken VoiceOver times.
 - Unit tests for Spanish text, plurals and durations; UI tests pinned to English and found by identifier.

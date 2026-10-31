@@ -4,8 +4,7 @@ Localization gives FIT TMR translated text, locale-aware numbers and right-to-le
 
 ## Implemented (Spanish)
 
-Status: Spanish shipped on the `feature/localization-es` branch. German, French, Portuguese and Japanese are not
-done.
+Status: Spanish complete on 2026-10-31, merged into `main`. `Scripts/tests/test_source_strings.py` (added at merge) fails when a user-facing literal has no catalog key. On narrow phones the setup screen moves the cue buttons beside START when the mode labels fill the header, and START may scale its label to stay on one line. German, French, Portuguese and Japanese are not done.
 
 - One `FitnessTimer/Resources/Localizable.xcstrings` serves the iOS app, the watch app and `swift test`.
   `Package.swift` sets `defaultLocalization: "en"` and processes the catalog; `swift test` compiles it on macOS

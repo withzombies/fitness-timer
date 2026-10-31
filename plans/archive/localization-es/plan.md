@@ -1,5 +1,7 @@
 # Spanish localization and locale-aware time
 
+Status: complete on 2026-10-31. Merged into `main`. Follow-ups are in `tasks.md` under Later.
+
 ## Goal
 
 Translate every user-visible string of the iOS and watch apps into Spanish ("tú", neutral Spain/Latin America

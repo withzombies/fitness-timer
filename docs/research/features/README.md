@@ -4,7 +4,7 @@ Each document describes one iPhone, iPad or Apple Watch platform feature that FI
 
 ## Starting point
 
-The app is foreground only. It stores the selected mode, each mode's setup, the sound and haptics settings and, on iPhone and iPad, named presets in `UserDefaults` (no App Group yet). It plays haptic cues on iPhone and Apple Watch. It has no App Intents, no widget extension, no App Group and no background cues. `TimerEngine` is pure, so every phase boundary of EMOM, AMRAP and Intervals can be computed up front from a `WorkoutConfiguration`. Most features below build on that.
+The app is foreground only. It stores the selected mode, each mode's setup, the sound and haptics settings and, on iPhone and iPad, named presets in `UserDefaults` (no App Group yet). It plays haptic cues on iPhone and Apple Watch, and both apps are localized into Spanish with locale-aware times. It has no App Intents, no widget extension, no App Group and no background cues. `TimerEngine` is pure, so every phase boundary of EMOM, AMRAP and Intervals can be computed up front from a `WorkoutConfiguration`. Most features below build on that.
 
 ## Recommended order
 
@@ -26,7 +26,7 @@ Status values: **Done** means merged and verified with `Scripts/verify.sh`. Ever
 | 12 | [WorkoutKit export](workoutkit-export.md) | Do later | — |
 | 13 | [Phone and watch sync](phone-watch-sync.md) | Presets: do later. Live session: not now | 1 |
 | 14 | [Foundation Models](foundation-models.md) | Not now | 2 |
-| 15 | [Localization](localization.md) | Do later; groundwork early | — |
+| 15 | [Localization](localization.md) | Spanish **Done** 2026-10-31. More languages: do later | — |
 | 16 | [Not recommended](not-recommended.md) | Do not do | — |
 
 ## Product constraints that some features change
