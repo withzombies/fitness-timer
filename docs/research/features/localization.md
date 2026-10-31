@@ -8,9 +8,9 @@ Status: Spanish complete on 2026-10-31, merged into `main`. `Scripts/tests/test_
 
 - One `FitnessTimer/Resources/Localizable.xcstrings` serves the iOS app, the watch app and `swift test`.
   `Package.swift` sets `defaultLocalization: "en"` and processes the catalog; `swift test` compiles it on macOS
-  (open question answered: yes). `project.yml` sets `developmentLanguage: en`, `SWIFT_EMIT_LOC_STRINGS`,
-  `LOCALIZED_STRING_SWIFTUI_SUPPORT` and `LOCALIZATION_PREFERS_STRING_CATALOGS`. XcodeGen 2.46 adds `es` to the
-  known regions from the catalog. `STRING_CATALOG_GENERATE_SYMBOLS` is not set: it only covers manually managed
+  (open question answered: yes). `Configuration/Shared.xcconfig` sets `SWIFT_EMIT_LOC_STRINGS`,
+  `LOCALIZED_STRING_SWIFTUI_SUPPORT` and `LOCALIZATION_PREFERS_STRING_CATALOGS`. The native project has development
+  region `en` and lists `es` in its known regions. `STRING_CATALOG_GENERATE_SYMBOLS` is not set: it only covers manually managed
   keys, and every key here is extracted from source.
 - Both targets extract into the one catalog without conflicts (open question answered). A command-line build
   does not write the catalog back; compare the `.stringsdata` files in DerivedData with the catalog after you add
