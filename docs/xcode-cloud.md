@@ -43,13 +43,29 @@ If the UI offers one platform/scheme per workflow, create an additional watch Te
 
 No YAML file in this repository purports to create a native Xcode Cloud workflow. Initial workflows and source authorization are created in Xcode; after onboarding, Xcode/App Store Connect manages them. No signing keys or credentials belong in the repository.
 
-## Verified status
+## Verification and distribution
 
-The final watch redesign passes Scripts/verify.sh on iPad mini and Apple Watch Series 12 (42mm); the iPhone 17 Pro suite also passes: Debug/Release builds, formatting and strict lint, six Python tests, 38 portable Swift tests, 40 native unit tests per platform, six iOS UI tests and eight watch UI tests. The bounded native runner defaults to 600 seconds for the expanded suite and treats timeouts as failure. All eight watch UI tests also pass on 40mm and 49mm simulators; captures were inspected. Detailed evidence is in plans/active/watch-ui-redesign/context.md.
+The native migration and Swift-settings changes passed local Debug/Release builds, formatting and strict lint, 43 portable tests, 45 native unit tests per platform, 11 iOS UI tests and eight watch UI tests. Small-phone and iPhone 16 rotation/accessibility checks passed. Both screenshot plans produced 11 valid outputs in temporary storage without changing marketing assets. Evidence lives in `plans/active/native-xcode-project/`.
 
-The earlier Aquilon development-signed local archive is at .build/Archives/FitnessTimer.xcarchive. An App Store submission or export is separate from a successful archive; this verification workflow performs no distribution.
+On native-project commit `193600f`, internal TestFlight version **1.0.0 (12)** is processed and available to the Internal Testers group. Exact build tester notes were saved and verified. The watch Default Build 11 passed all 52 tests. Phone Default Build 13 and Internal Build 12 each reported one `XCUIApplication.launch()` background-assertion error on a different iOS destination; their other tests passed. Those Cloud failures remain recorded and are being investigated; local success and successful upload do not prove the Cloud iOS test gate passed.
 
-App icons, the accent color and the dark launch screen live in the asset catalogs, and the App Store screenshots plus listing copy are committed under `Marketing/AppStore/` (see its README). The `FitnessTimerStore` and `FitnessTimerWatchStore` schemes exist only for `Scripts/store_screenshots.sh`; no Cloud workflow uses them. Uploading the assets to App Store Connect is a manual step that must be verified separately.
+The two Default workflows retain required native build/test verification; the iOS Default also archives with no distribution post-action. All workflows use pinned Xcode 27.2 RC (27B48) and matching macOS RC.
+
+| Workflow | Automatic start | Delivery |
+| --- | --- | --- |
+| Internal TestFlight Build | Every pushed branch change; auto-cancel off | Clean phone archive with embedded watch app, required iPhone/iPad/watch tests, Internal Testers group delivery |
+| External TestFlight | Every tag | Clean App Store eligible archive, same required tests, External Testers group, subject to Beta App Review |
+| App Store Release | `release-*` tags | Clean eligible archive and required tests; GitHub submits its exact successful build for review and releases after Apple approval |
+
+Cloud tag matching supports all tags or exact/prefix rules. A `release-*` tag starts both external TestFlight and App Store workflows. The watch product's older Internal TestFlight Build remains manual-only; automatic phone distribution includes its embedded watch companion. Cloud upload, group availability, action status and complete test results are verified separately: the first internal build became available while the public API still reported its tests running and post-action pending. Group `hasAccessToAllBuilds` is false; no strict availability-after-tests guarantee is inferred from that observation.
+
+Use a `release-<marketing version>` tag, such as `release-1.0.0`, after preparing that App Store version's metadata and setting the tagged code's marketing version. [The GitHub job](../.github/workflows/app-store-release.yml) waits for the App Store Release workflow's exact commit to succeed, then selects only its linked processed, eligible iOS build. [The submission helper](../Scripts/submit_release.py) attaches that build, sets `AFTER_APPROVAL` and submits through the modern review API. It hydrates exact linked build IDs because Cloud's related-build endpoint can retain empty upload placeholders. It never selects the app's latest unrelated build. A `workflow_dispatch` retry accepts an existing release tag. The job is bounded to 120 minutes; its Cloud/build wait defaults to 90 minutes.
+
+Encrypted GitHub repository secrets `APPSTORE_CONNECT_API_KEY_ID`, `APPSTORE_CONNECT_ISSUER_ID` and `APPSTORE_CONNECT_API_KEY` supply authentication. No release tag or App Review submission was created during setup. Apple approval remains necessary.
+
+Internal Testers contains the existing account holder. Open TestFlight on a personal phone using the invited App Store Connect Apple ID to install FIT TMR. External Testers has no members and its public link is disabled; add intended testers before expecting external delivery. Beta review contact, no-sign-in instructions, description and feedback address are configured. Committed `TestFlight/WhatToTest.en-US.txt` supplies notes for future Cloud uploads and remains outside target resources.
+
+The store draft matches version 1.0.0 and includes listing copy, copyright and supplied review contact. First App Store submission still needs support/privacy URLs, age-rating and privacy declarations, screenshots and any remaining availability/compliance requirements. The helper leaves those declarations to App Store Connect and fails on missing metadata. App icons, screenshots and listing copy remain under `Marketing/AppStore/`.
 
 ## Local equivalent
 
@@ -71,4 +87,4 @@ The watch app can run without launching the phone app; it does not synchronize w
 
 References: [Apple's first-workflow guide](https://developer.apple.com/documentation/xcode/configuring-your-first-xcode-cloud-workflow), [custom build hooks](https://developer.apple.com/documentation/xcode/writing-custom-build-scripts), [adding a watch target](https://developer.apple.com/documentation/watchos-apps/setting-up-a-watchos-project).
 
-Cloud verification succeeded on implementation commit `71bc0be`: [Default Build 10](https://appstoreconnect.apple.com/teams/c59896d1-d6b6-4977-9799-dbd15b80a36d/apps/6828951924/ci/builds/8d5e7205-fb37-4885-b54c-9e56a06fcd0e) passed build, required iOS tests on eight destinations, watch tests on two destinations, and Archive. The separate watch product’s [Default Build 9](https://appstoreconnect.apple.com/teams/c59896d1-d6b6-4977-9799-dbd15b80a36d/apps/6828952504/ci/builds/50c3eafb-65d8-4ece-8fa8-06c4b338459b) passed its watchOS build and required watchOS tests. Both repository Cloud status checks are successful. No distribution post-action ran.
+Current Cloud run IDs and verified outcomes are recorded in `plans/active/cloud-distribution/context.md`.

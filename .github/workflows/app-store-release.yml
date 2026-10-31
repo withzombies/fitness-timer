@@ -1,0 +1,42 @@
+name: Submit release tag to App Review
+
+on:
+  push:
+    tags: ['release-*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Existing release-<marketing version> tag to retry'
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: app-store-release-${{ github.event.inputs.tag || github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.event_name == 'push' && github.sha || format('refs/tags/{0}', inputs.tag) }}
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - name: Verify release automation
+        run: python3 -m unittest Scripts/tests/test_submit_release.py
+      - name: Install App Store Connect signing dependency
+        run: python3 -m pip install 'PyJWT[crypto]==2.15.1'
+      - name: Wait for tagged Xcode Cloud build and submit for automatic release after review
+        env:
+          RELEASE_TAG: ${{ github.event.inputs.tag || github.ref_name }}
+          APPSTORE_CONNECT_API_KEY_ID: ${{ secrets.APPSTORE_CONNECT_API_KEY_ID }}
+          APPSTORE_CONNECT_ISSUER_ID: ${{ secrets.APPSTORE_CONNECT_ISSUER_ID }}
+          APPSTORE_CONNECT_API_KEY: ${{ secrets.APPSTORE_CONNECT_API_KEY }}
+        run: python3 Scripts/submit_release.py --tag "$RELEASE_TAG" --sha "$(git rev-parse HEAD)"

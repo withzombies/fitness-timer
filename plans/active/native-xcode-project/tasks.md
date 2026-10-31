@@ -8,7 +8,7 @@
 - [x] Clean checkout without generated inputs or generator access; verify discovery and builds.
 - [x] Small-phone/iPhone16 rotations and largest accessibility subtitle checks.
 - [ ] Native Duo preset/rotation matrix.
-- [ ] Screenshot plans/composition to temporary storage; built-bundle inspection.
+- [x] Screenshot plans/composition to temporary storage; built-bundle inspection.
 - [ ] Two Cloud Default runs on migrated SHA; coordinate delegated distribution task.
 
 ## Done
