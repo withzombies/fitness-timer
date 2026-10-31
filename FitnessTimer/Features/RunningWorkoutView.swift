@@ -4,6 +4,7 @@ struct RunningWorkoutView: View {
     @Bindable var session: TimerSession
     let availableSize: CGSize
     let isWide: Bool
+    @State private var headerHeight: CGFloat = 64
 
     private var configuration: WorkoutConfiguration {
         session.configuration
@@ -44,7 +45,7 @@ struct RunningWorkoutView: View {
         let gaps: CGFloat = 4 + (rounds > 0 ? 1 : 0) + (rail > 0 ? 1 : 0)
             + (session.isSoundEnabled ? 0 : 1) + (session.audioError == nil ? 0 : 1)
         let extras: CGFloat = (session.isSoundEnabled ? 0 : 36) + (session.audioError == nil ? 0 : 42)
-        return max(56, availableSize.height - 64 - controls - rounds - rail
+        return max(56, availableSize.height - headerHeight - controls - rounds - rail
             - gaps * spacing - (compact ? 0 : 24) - extras)
     }
 
@@ -123,6 +124,7 @@ struct RunningWorkoutView: View {
             Spacer(minLength: 0)
             HeaderButtons(session: session, ink: ink)
         }
+        .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { headerHeight = $0 }
     }
 
     private var headerCaption: Text {

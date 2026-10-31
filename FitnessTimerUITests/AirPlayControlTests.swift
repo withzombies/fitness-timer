@@ -7,6 +7,30 @@ final class AirPlayControlTests: XCTestCase {
         continueAfterFailure = false
     }
 
+    @MainActor func testDoubledIntervalSetupKeepsMirroringHintOnScreen() {
+        let app = XCUIApplication.withCleanStore()
+        app.launchArguments += ["-NSDoubleLocalizedStrings", "YES", "-assumeHapticHardware"]
+        app.launch()
+        app.buttons["mode.intervals"].tap()
+        assertVisible(app.staticTexts["airplay.hint"], in: app)
+        assertVisible(app.buttons["timer.start"], in: app)
+    }
+
+    @MainActor func testDoubledIntervalWorkoutKeepsControlsOnScreen() {
+        let app = XCUIApplication.withCleanStore()
+        app.launchArguments += ["-NSDoubleLocalizedStrings", "YES", "-assumeHapticHardware"]
+        app.launch()
+        app.buttons["mode.intervals"].tap()
+        app.buttons["timer.start"].tap()
+        XCTAssertTrue(app.staticTexts["timer.remaining"].waitForExistence(timeout: 8))
+        // Let the lead-in finish before checking the running header and controls.
+        expectation(for: NSPredicate(format: "exists == true"), evaluatedWith:
+            app.descendants(matching: .any)["airplay.picker"])
+        waitForExpectations(timeout: 8)
+        assertVisible(app.buttons["timer.reset"], in: app)
+        assertVisible(app.buttons["timer.pause"], in: app)
+    }
+
     @MainActor func testAirPlayPickerSitsBesideTheCueButtons() {
         let app = XCUIApplication.withCleanStore()
         app.launchArguments.append("-assumeHapticHardware")

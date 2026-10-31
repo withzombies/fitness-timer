@@ -53,11 +53,11 @@ struct WorkoutSetupView: View {
                 }
             }
             if !compact {
-                Spacer(minLength: 24)
+                Spacer(minLength: 0)
             }
             summary
             if !compact {
-                Spacer(minLength: 24)
+                Spacer(minLength: 0)
             }
             fieldLayout {
                 ForEach(draft.fields) { field in stepper(field) }
@@ -67,19 +67,21 @@ struct WorkoutSetupView: View {
                     .foregroundStyle(TimerTheme.orange)
                     .accessibilityIdentifier("setup.error")
             }
-            if stacksHeader {
-                startButton
-            } else {
-                // Beside START, these buttons keep the header to one row on narrow phones.
-                HStack(spacing: 10) {
-                    if !cuesFitInHeader {
-                        HeaderButtons(session: session, filled: true)
-                    }
-                    presetsButton
+            VStack(spacing: 8) {
+                if stacksHeader {
                     startButton
+                } else {
+                    // Beside START, these buttons keep the header to one row on narrow phones.
+                    HStack(spacing: 10) {
+                        if !cuesFitInHeader {
+                            HeaderButtons(session: session, filled: true)
+                        }
+                        presetsButton
+                        startButton
+                    }
                 }
+                ScreenMirroringHint()
             }
-            ScreenMirroringHint()
         }
         .frame(maxWidth: 800)
         .frame(maxWidth: .infinity)
