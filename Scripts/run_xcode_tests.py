@@ -5,7 +5,8 @@ import os
 import subprocess
 import sys
 
-timeout = int(os.environ.get("XCODE_TEST_TIMEOUT_SECONDS", "600"))
+# A complete platform plan includes the serial rotation and accessibility matrices.
+timeout = int(os.environ.get("XCODE_TEST_TIMEOUT_SECONDS", "1800"))
 try:
     result = subprocess.run(sys.argv[1:], check=False, timeout=timeout)
 except subprocess.TimeoutExpired:
