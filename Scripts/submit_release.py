@@ -108,6 +108,12 @@ def submit_for_review(api, app_id, version_string, build_id):
     return draft_id
 
 
+class AppStoreAPIError(RuntimeError):
+    def __init__(self, status, message):
+        self.status = status
+        super().__init__(f"App Store Connect HTTP {status}: {message}")
+
+
 class AppStoreAPI:
     def __init__(self):
         self.issuer = os.environ["APPSTORE_CONNECT_ISSUER_ID"]
@@ -133,7 +139,7 @@ class AppStoreAPI:
         except urllib.error.HTTPError as error:
             details = json.loads(error.read()).get("errors", [])
             message = "; ".join(e.get("detail", e.get("title", "API request failed")) for e in details)
-            raise RuntimeError(f"App Store Connect HTTP {error.code}: {message}") from None
+            raise AppStoreAPIError(error.code, message) from None
         next_page = result.get("links", {}).get("next")
         if method == "GET" and next_page:
             # Pagination stays on Apple's origin; never forward credentials to arbitrary links.
@@ -175,7 +181,12 @@ def release_build(api, sha, version, deadline):
         # Cloud's related-build endpoint can retain empty upload placeholders.
         # Hydrate those exact IDs; never fall back to an app's latest global build.
         for build in linked["data"]:
-            hydrated = api(f"/v1/builds/{build['id']}?include=app,preReleaseVersion")
+            try:
+                hydrated = api(f"/v1/builds/{build['id']}?include=app,preReleaseVersion")
+            except AppStoreAPIError as error:
+                if error.status == 404:
+                    return None  # The exact Cloud-linked upload may not be registered yet.
+                raise
             result["data"].append(hydrated["data"])
             result["included"].extend(hydrated.get("included", []))
         return release_candidate(result, version)

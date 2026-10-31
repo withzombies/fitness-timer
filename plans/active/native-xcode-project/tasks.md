@@ -4,6 +4,10 @@
 - [x] Verify native project/configuration/test-plan migration; commit after full local gates.
 - [x] Adopt Swift settings with actor-boundary regression; run full verification and commit.
 
+- [x] Reuse bounded layout settling for the Cloud rotation regression; all5 affected native UI cases pass.
+- [x] Verify pending-upload404 handling with focused Python regressions.
+- [x] Refresh stale Xcode diagnostics and SwiftPM embedded resource cache; current clean builds and85 portable tests pass.
+
 ## Next
 - [x] Clean checkout without generated inputs or generator access; verify discovery and builds.
 - [x] Small-phone/iPhone16 rotations and largest accessibility subtitle checks.

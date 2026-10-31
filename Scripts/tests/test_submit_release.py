@@ -90,6 +90,32 @@ class CloudBuildTests(unittest.TestCase):
         with patch.object(release, "wait_until", side_effect=lambda check, deadline: check()):
             self.assertEqual(release.release_build(api, "a" * 40, "1.2.3", 1)["id"], "build")
 
+    def test_exact_linked_build_not_registered_yet_keeps_waiting(self):
+        def api(path):
+            if path.startswith("/v1/builds/"):
+                raise release.AppStoreAPIError(404, "Upload is not registered yet")
+            return self.api(path)
+        with patch.object(release, "wait_until", side_effect=lambda check, deadline: check()):
+            self.assertIsNone(release.release_build(api, "a" * 40, "1.2.3", 1))
+
+    def test_linked_build_authorization_failure_is_not_treated_as_pending(self):
+        def api(path):
+            if path.startswith("/v1/builds/"):
+                raise release.AppStoreAPIError(403, "Not authorized")
+            return self.api(path)
+        with patch.object(release, "wait_until", side_effect=lambda check, deadline: check()):
+            with self.assertRaises(release.AppStoreAPIError) as error:
+                release.release_build(api, "a" * 40, "1.2.3", 1)
+        self.assertEqual(error.exception.status, 403)
+
+    def test_missing_workflow_resource_is_not_treated_as_pending_upload(self):
+        def api(path):
+            raise release.AppStoreAPIError(404, "Workflow no longer exists")
+        with patch.object(release, "wait_until", side_effect=lambda check, deadline: check()):
+            with self.assertRaises(release.AppStoreAPIError) as error:
+                release.release_build(api, "a" * 40, "1.2.3", 1)
+        self.assertEqual(error.exception.status, 404)
+
     def test_cloud_upload_placeholder_waits_for_apple_metadata(self):
         # Real Cloud response shape while upload registration is still in progress.
         result = {"data": [{"id": "upload-placeholder", "attributes": {

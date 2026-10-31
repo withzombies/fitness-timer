@@ -119,7 +119,7 @@ final class LaunchTests: XCTestCase {
         let remaining = app.staticTexts["timer.remaining"].value as? String
         defer { XCUIDevice.shared.orientation = .portrait }
         for orientation in [UIDeviceOrientation.landscapeLeft, .landscapeRight, .portraitUpsideDown, .portrait] {
-            XCUIDevice.shared.orientation = orientation
+            rotateAndWaitForLayout(orientation, in: app)
             XCTAssertEqual((app.staticTexts["timer.phase"].value as? String)?.lowercased(), "paused")
             XCTAssertEqual(app.staticTexts["timer.remaining"].value as? String, remaining)
             XCTAssertTrue(app.buttons["timer.resume"].isHittable)

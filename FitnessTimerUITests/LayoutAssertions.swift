@@ -20,4 +20,22 @@ extension XCTestCase {
         XCTAssertTrue(viewport.contains(element.frame), "\(element.identifier): \(element.frame) outside \(viewport)",
                       file: file, line: line)
     }
+
+    /// Observe the actual viewport settling before inspecting rotated controls.
+    @MainActor func rotateAndWaitForLayout(_ orientation: UIDeviceOrientation, in app: XCUIApplication) {
+        XCUIDevice.shared.orientation = orientation
+        var previousFrame = CGRect.null
+        let predicate = NSPredicate { object, _ in
+            guard let element = object as? XCUIElement else { return false }
+            let frame = element.frame
+            defer { previousFrame = frame }
+            let stable = abs(frame.minX - previousFrame.minX) < 0.01
+                && abs(frame.minY - previousFrame.minY) < 0.01
+                && abs(frame.width - previousFrame.width) < 0.01
+                && abs(frame.height - previousFrame.height) < 0.01
+            return stable && frame.minX > -0.01 && frame.minY > -0.01
+        }
+        expectation(for: predicate, evaluatedWith: app.scrollViews.firstMatch)
+        waitForExpectations(timeout: 5)
+    }
 }

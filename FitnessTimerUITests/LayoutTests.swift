@@ -9,7 +9,7 @@ final class LayoutTests: XCTestCase {
         app.launchArguments.append("-assumeHapticHardware")
         app.launch()
         for orientation in [UIDeviceOrientation.landscapeLeft, .landscapeRight, .portrait, .portraitUpsideDown] {
-            rotate(orientation, in: app)
+            rotateAndWaitForLayout(orientation, in: app)
             for mode in ["rest", "emom", "amrap", "intervals"] {
                 app.buttons["mode.\(mode)"].tap()
                 let subtitle = app.staticTexts["setup.subtitle"]
@@ -52,23 +52,6 @@ final class LayoutTests: XCTestCase {
         XCTAssertGreaterThan(subtitle.frame.height, 20)
     }
 
-    @MainActor private func rotate(_ orientation: UIDeviceOrientation, in app: XCUIApplication) {
-        XCUIDevice.shared.orientation = orientation
-        var previousFrame = CGRect.null
-        let predicate = NSPredicate { object, _ in
-            guard let element = object as? XCUIElement else { return false }
-            let frame = element.frame
-            defer { previousFrame = frame }
-            let stable = abs(frame.minX - previousFrame.minX) < 0.01
-                && abs(frame.minY - previousFrame.minY) < 0.01
-                && abs(frame.width - previousFrame.width) < 0.01
-                && abs(frame.height - previousFrame.height) < 0.01
-            return stable && frame.minX > -0.01 && frame.minY > -0.01
-        }
-        expectation(for: predicate, evaluatedWith: app.scrollViews.firstMatch)
-        waitForExpectations(timeout: 5)
-    }
-
     @MainActor func testRotatingPausedWorkoutsPreservesTimeAndRounds() {
         continueAfterFailure = false
         defer { XCUIDevice.shared.orientation = .portrait }
@@ -88,7 +71,7 @@ final class LayoutTests: XCTestCase {
             app.buttons["timer.pause"].tap()
             let time = app.staticTexts["timer.remaining"].value as? String
             for orientation in [UIDeviceOrientation.landscapeLeft, .landscapeRight, .portraitUpsideDown, .portrait] {
-                rotate(orientation, in: app)
+                rotateAndWaitForLayout(orientation, in: app)
                 XCTAssertEqual(app.staticTexts["timer.remaining"].value as? String, time)
                 XCTAssertEqual(app.staticTexts["timer.phase"].value as? String, "Paused")
                 assertVisible(app.buttons["timer.resume"], in: app)
@@ -127,7 +110,7 @@ final class LayoutTests: XCTestCase {
         XCTAssertEqual(XCTWaiter.wait(for: [completed], timeout: 25), .completed, app.debugDescription)
         XCTAssertEqual(caption.label, "EMOM · 1 × 0:15", app.debugDescription)
         for orientation in [UIDeviceOrientation.landscapeLeft, .landscapeRight, .portraitUpsideDown, .portrait] {
-            rotate(orientation, in: app)
+            rotateAndWaitForLayout(orientation, in: app)
             assertVisible(app.buttons["timer.start"], in: app)
             assertVisible(app.buttons["timer.reset"], in: app)
             XCTAssertEqual(caption.label, "EMOM · 1 × 0:15")

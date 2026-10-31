@@ -109,3 +109,22 @@ Internal group access audit: hasAccessToAllBuilds=false (already), confirmed wit
 ## First Cloud iOS failure (must not claim full gate success)
 
 PhoneDefault13 and Internal12 completed FAILED in required iOS Test. Both report LaunchTests.testAmrapRoundControls(), LaunchTests.swift102, `app.launch()`: Failed to get background assertion for target app; no failure details. Default13 failed on iPad mini6; Internal12 failed on iPhone16Pro; the same test passed on the other7 destinations in each run. Each iOS action has54 SUCCESS plus1 MIXED test-result entries (55 total); watch Test/Build and iOS Build/Archive succeeded. Internal distribution post-action finished SKIPPED, yet the already processed build12 remained available in Internal Testers. This confirms availability is not a proof of all native Cloud tests passing. No tests were skipped/disabled or weakened by the agent. Failure occurs before AMRAP product assertions, so app behavior root cause is not established; investigate launch diagnostics or use a clean latest-implementation run rather than guess at a product fix. Parent informed immediately. Evidence is under ignored .build/cloud-distribution/PhoneDefault13-iOS-* and Internal12-iOS-* .
+
+## Final implementation runs and automatic notes
+
+Final implementation SHA41b69e84b0f3e766390fd747d16644f91bd16c50 triggered all three workflows without manual duplicates:
+- Internal Build14: 55661d65-cb62-4ce1-a0dd-4b2584ac45c5.
+- Phone Default Build15: 752bc83c-2b11-4a09-8355-18842937bfd7.
+- Watch Default Build12: f002fe4c-d475-4c22-88ff-9dc50b6af487.
+
+Exact final internal build IDca827a04-655a-4264-af8b-4d975b06d323 is VALID, marketing1.0.0/build14, READY_FOR_BETA_TESTING. Checked-in TestFlight/WhatToTest.en-US.txt imported automatically and exact en-US readback matches; no manual notes mutation was used for14. At this checkpoint its archive succeeded, native tests are running, and Internal Testers still contains only12.
+
+## Typed pending-upload guard (not yet committed)
+
+Observed real final-build registration window: Cloud linked the build ID before GET /v1/builds/{exactID} existed (404), then direct GET succeeded next poll. Parent authorized a minimal guarded wait. Added typed AppStoreAPIError preserving HTTP status; only404 from the exact Cloud-linked build hydration returns to the existing bounded poll. Authorization errors, other statuses, missing workflow resources and all mutations still propagate failure. No app code changed and no current Cloud runs were cancelled. RED logs release-registration-404-red.log and release-registration-404-guard-red.log confirm initial missing typed error then actual pending-upload exception; GREEN23 release-focused /40 total Python tests pass and actionlint has zero diagnostics. Parent will include patch/evidence in a later commit after final app verification.
+
+## Final implementation internal build passed
+
+Internal14 on41b69e84b0f3e766390fd747d16644f91bd16c50 completed SUCCEEDED: Archive, required iOS Test, required watch Test and internal TestFlight post-action all succeeded. Build1.0.0(14), ca827a04-655a-4264-af8b-4d975b06d323, is IN_BETA_TESTING and explicitly in Internal Testers alongside12. Automatic en-US notes import is verified. Final watch Default12 also completed SUCCEEDED with53/53 successful results including TimerIsolationTests and WatchWorkoutTests.
+
+PhoneDefault15 failed a different UI assertion: LaunchTests.testRotationPreservesPausedSession, line125 resume.isHittable immediately after direct orientation assignment. It failed on iPad mini6 and iPhone16ProMax; six other destinations passed. Original app.launch background assertion did not recur in this run. Parent owns investigation/fix and a successful phone Default rerun remains required. Do not claim both final Defaults passed yet.
