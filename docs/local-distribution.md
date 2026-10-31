@@ -21,7 +21,7 @@ python3 Scripts/distribute.py upload --manifest .build/distribution/<commit>-<bu
 
 `build` snapshots the committed revision, runs the full verification suite (including both native platforms), archives the phone app with its watch companion, exports the signed IPA and checks the exported bundle. Use `SIMULATOR_ID` and `WATCH_SIMULATOR_ID` to select the verification destinations, just as with `Scripts/verify.sh`.
 
-The command prints the actual manifest path. Keep the entire directory: it contains the source archive, verification evidence, `.xcarchive`, dSYMs, IPA, hashes and delivery logs. Upload verifies those artifacts again, validates the IPA with Apple's uploader, uploads it, waits for the exact app/version/build to process, saves tester notes and confirms Internal Testers membership. Open TestFlight with the invited Apple ID on your phone to install it. An API group-membership check does not prove installation on your physical device.
+The command prints the actual manifest path. Keep the entire directory: it contains the source archive, verification evidence, `.xcarchive`, dSYMs, IPA, hashes and delivery logs. Upload verifies those artifacts again, validates the IPA with Apple's uploader, uploads it, waits for the exact app/version/build to process, enables automatic tester notification, saves tester notes and confirms Internal Testers membership. Open TestFlight with the invited Apple ID on your phone to install it. An API group-membership check does not prove installation on your physical device.
 
 Build numbers default to one above the observed uploaded numbers and phone Cloud run numbers. `build --build-number <integer>` accepts a higher explicit number. Upload refuses an already-occupied number. If another producer takes the number before upload, build a fresh archive with a new number; do not edit an IPA or its manifest.
 
@@ -36,7 +36,7 @@ python3 Scripts/distribute.py external --manifest .build/distribution/<commit>-<
 python3 Scripts/distribute.py app-store --manifest .build/distribution/<commit>-<build>/manifest.json
 ```
 
-`external` requests Beta App Review when needed and assigns the exact build to the existing External Testers group. Apple review and actual tester membership control delivery; the command does not invite testers or enable public links.
+`external` requests Beta App Review when needed, enables automatic tester notification and confirms the exact build belongs to both Internal Testers and External Testers. Repeating it repairs missing membership even if the manifest previously recorded internal delivery. Apple review and actual tester membership control delivery; the command does not invite testers or enable public links.
 
 `app-store` submits the matching prepared iOS version for App Review and selects release after approval. Run it only when ready for review/release and account/listing requirements are complete. It reuses the existing idempotent submission helper; it does not create a release tag or wait for Cloud. Neither upload nor external testing submits the app to App Review.
 

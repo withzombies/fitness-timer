@@ -56,6 +56,27 @@ class LocalDistributionTests(unittest.TestCase):
     def save(self):
         self.path.write_text(json.dumps(self.manifest))
 
+    def test_automatic_notifications_are_enabled_and_idempotent(self):
+        enabled = False
+        writes = []
+        def api(endpoint, method="GET", body=None):
+            nonlocal enabled
+            if method == "PATCH":
+                self.assertEqual(endpoint, "/v1/buildBetaDetails/detail")
+                self.assertTrue(body["data"]["attributes"]["autoNotifyEnabled"])
+                enabled = True
+                writes.append(endpoint)
+            return {"data": {"id": "detail", "attributes": {"autoNotifyEnabled": enabled}}}
+        distribute.enable_auto_notify(api, "exact")
+        distribute.enable_auto_notify(api, "exact")
+        self.assertEqual(writes, ["/v1/buildBetaDetails/detail"])
+
+    def test_ignored_automatic_notification_update_is_a_failure(self):
+        def api(endpoint, method="GET", body=None):
+            return {"data": {"id": "detail", "attributes": {"autoNotifyEnabled": False}}}
+        with self.assertRaises(RuntimeError):
+            distribute.enable_auto_notify(api, "exact")
+
     def test_key_file_name_must_match_uploaders_expected_key_id(self):
         path = self.root / "wrong-name.p8"
         path.write_text("not a real private key")
@@ -277,7 +298,7 @@ class AppleResponseTests(unittest.TestCase):
             path = root / "manifest.json"
             path.write_text(json.dumps(m))
             submitted = False
-            assigned = False
+            assigned = set()
             def api(endpoint, method="GET", body=None):
                 nonlocal submitted, assigned
                 if endpoint.startswith("/v1/builds/exact?"):
@@ -290,16 +311,20 @@ class AppleResponseTests(unittest.TestCase):
                     self.assertEqual(body["data"]["relationships"]["build"]["data"]["id"], "exact")
                     submitted = True
                     return {"data": {"id": "review"}}
+                if endpoint.endswith("/buildBetaDetail"):
+                    return {"data": {"id": "detail", "attributes": {"autoNotifyEnabled": True}}}
                 if endpoint.endswith("/betaGroups?limit=200"):
-                    return {"data": [{"id": "external", "attributes": {"name": "External Testers"}}]}
-                if endpoint == "/v1/betaGroups/external/relationships/builds":
+                    return {"data": [{"id": "external", "attributes": {"name": "External Testers"}},
+                                     {"id": "internal", "attributes": {"name": "Internal Testers"}}]}
+                if endpoint in ["/v1/betaGroups/external/relationships/builds", "/v1/betaGroups/internal/relationships/builds"]:
+                    identifier = endpoint.split("/")[3]
                     if method == "POST":
-                        assigned = True
-                    return {"data": [{"id": "exact"}] if assigned else []}
+                        assigned.add(identifier)
+                    return {"data": [{"id": "exact"}] if identifier in assigned else []}
                 self.fail("Unexpected API call: " + endpoint)
             distribute.promote(path, api, "external", 1)
             self.assertTrue(submitted)
-            self.assertTrue(assigned)
+            self.assertEqual(assigned, {"internal", "external"})
 
 
 if __name__ == "__main__":

@@ -322,6 +322,16 @@ def wait_internal(api, identifier, timeout):
         time.sleep(min(30, max(0, deadline - time.monotonic())))
 
 
+def enable_auto_notify(api, identifier):
+    path = f"/v1/builds/{identifier}/buildBetaDetail"
+    detail = api(path)["data"]
+    if not detail["attributes"]["autoNotifyEnabled"]:
+        api("/v1/buildBetaDetails/" + detail["id"], "PATCH", {"data": {
+            "type": "buildBetaDetails", "id": detail["id"], "attributes": {"autoNotifyEnabled": True}}})
+    if api(path)["data"]["attributes"]["autoNotifyEnabled"] is not True:
+        raise RuntimeError("Apple did not enable automatic tester notification")
+
+
 def upload(path, api, key, timeout):
     path = Path(path).resolve()
     m = load_manifest(path)
@@ -344,6 +354,7 @@ def upload(path, api, key, timeout):
     b = resolve_build(api, m, timeout)
     m["build_id"] = b["id"]
     save(path, m)
+    enable_auto_notify(api, b["id"])
     tester_notes(api, b["id"])
     add_to_group(api, b["id"], "Internal Testers")
     wait_internal(api, b["id"], timeout)
@@ -374,6 +385,8 @@ def promote(path, api, destination, timeout):
             raise RuntimeError("Apple did not confirm Beta App Review submission")
         if review["attributes"]["betaReviewState"] not in {"WAITING_FOR_REVIEW", "IN_REVIEW", "APPROVED"}:
             raise ValueError("Resolve Beta App Review before external delivery: " + review["attributes"]["betaReviewState"])
+        enable_auto_notify(api, b["id"])
+        add_to_group(api, b["id"], "Internal Testers")
         add_to_group(api, b["id"], "External Testers")
         print("External TestFlight assigned; Apple Beta App Review and tester membership control availability.")
     else:
