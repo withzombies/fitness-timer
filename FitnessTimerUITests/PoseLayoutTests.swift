@@ -5,6 +5,8 @@ final class PoseLayoutTests: XCTestCase {
     @MainActor func testEveryModeFitsCurrentPose() {
         continueAfterFailure = false
         let app = XCUIApplication()
+        // Lay out the haptics control that real iPhones show.
+        app.launchArguments.append("-assumeHapticHardware")
         app.launch()
         let manual = ProcessInfo.processInfo.environment["POSE_VALIDATION"] == "manual"
         let count = manual ? Int(ProcessInfo.processInfo.environment["POSE_COUNT"] ?? "1") ?? 1 : 1

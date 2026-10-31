@@ -19,3 +19,12 @@ Inspected in this repository: `FitnessTimer/Timing/TimerSession.swift`, `TimerDe
 - Hardware check: `CHHapticEngine.capabilitiesForHardware().supportsHaptics` (Apple lists iPad as unsupported). The control is hidden when it is false. No device-name or idiom check.
 - Channels: split players. `CuePlaying` (sound) is unchanged, so `AudioCuePlayer`, its queue/cancel behavior and its tests stay the same. `HapticPlaying` is a second injected dependency. The haptic plays before the sound call so the audio-session path cannot delay it.
 - The setting is a plain stored property `isHapticsEnabled` on `TimerSession`, not persisted (another branch adds persistence).
+
+## Implementation evidence
+
+- RED: portable build failed because `HapticFeedback` and `HapticPlaying` did not exist. GREEN: `swift test` 52 tests pass; native unit suites 54 tests pass on iOS and watchOS.
+- RED: new UI tests failed because `haptics.toggle` did not exist (iPhone and watch). GREEN: `CueControlTests` (3 tests) and `WatchWorkoutTests.testHapticsAndSoundToggleIndependently` pass.
+- The iPhone Air simulator reports `supportsHaptics == false`, so the real check hides the control there (`testHapticsControlIsHiddenWithoutHapticHardware`). UI tests that need the control pass `-assumeHapticHardware`. `LayoutTests` and `PoseLayoutTests` also pass it, so the no-scroll checks include the extra button that real iPhones show.
+- Setup row stacks the mode picker above the cue buttons when the content width is under 340 points or the text size is an accessibility size. The narrow-window case was not exercised by a UI test (no narrow window on the assigned simulator).
+- `xcodegen generate` (2.46.0) rewrites the committed watch schemes (`version 1.7`, extra attributes). That drift exists before this change; the scheme files are not committed in this branch.
+- Not verified: haptic feel on a physical iPhone, silent switch and System Haptics off, iPad without haptics hardware. Store screenshots (`Marketing/AppStore/`) were not regenerated and do not show the haptics button.

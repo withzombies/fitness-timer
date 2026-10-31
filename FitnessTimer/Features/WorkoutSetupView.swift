@@ -19,13 +19,13 @@ struct WorkoutSetupView: View {
 
     var body: some View {
         VStack(spacing: compact ? 8 : 20) {
-            if dynamicTypeSize.isAccessibilitySize {
+            if dynamicTypeSize.isAccessibilitySize || availableSize.width < 340 {
                 VStack(alignment: .trailing, spacing: 12) {
                     modePicker
-                    SoundButton(session: session, filled: true)
+                    CueButtons(session: session, filled: true)
                 }
             } else {
-                HStack(spacing: 10) { modePicker; SoundButton(session: session, filled: true) }
+                HStack(spacing: 10) { modePicker; CueButtons(session: session, filled: true) }
             }
             if !compact {
                 Spacer(minLength: 24)

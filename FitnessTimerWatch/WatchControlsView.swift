@@ -9,10 +9,14 @@ struct WatchControlsView: View {
             Button("Back to timer", action: returnToTimer)
                 .accessibilityIdentifier("timer.show")
 
-            Button(session.isSoundEnabled ? "Mute cues" : "Enable cues") {
+            Button(session.isSoundEnabled ? "Mute sound" : "Enable sound") {
                 session.isSoundEnabled.toggle()
             }
             .accessibilityIdentifier("sound.toggle")
+            Button(session.isHapticsEnabled ? "Turn off haptics" : "Turn on haptics") {
+                session.isHapticsEnabled.toggle()
+            }
+            .accessibilityIdentifier("haptics.toggle")
             if session.configuration.mode == .amrap {
                 Button("Remove a round", action: session.removeRound)
                     .disabled(session.countedRounds == 0)

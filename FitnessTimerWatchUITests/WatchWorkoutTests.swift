@@ -216,6 +216,33 @@ final class WatchWorkoutTests: XCTestCase {
         XCTAssertEqual(app.buttons["round.add"].value as? String, "0")
     }
 
+    @MainActor func testHapticsAndSoundToggleIndependently() {
+        let app = XCUIApplication()
+        app.launch()
+        XCTAssertTrue(app.buttons["mode.emom"].waitForExistence(timeout: 5))
+        app.buttons["mode.emom"].tap()
+        XCTAssertTrue(app.buttons["timer.start"].waitForExistence(timeout: 5))
+        app.buttons["timer.start"].tap()
+        XCTAssertTrue(app.buttons["timer.pause"].waitForExistence(timeout: 5))
+        app.buttons.matching(identifier: "timer.controls").firstMatch.tap()
+        let haptics = app.buttons["haptics.toggle"]
+        let sound = app.buttons["sound.toggle"]
+        for _ in 0 ..< 4 where !haptics.isHittable {
+            app.swipeUp()
+        }
+        XCTAssertEqual(haptics.label, "Turn off haptics")
+        XCTAssertEqual(sound.label, "Mute sound")
+        haptics.tap()
+        XCTAssertEqual(haptics.label, "Turn on haptics")
+        XCTAssertEqual(sound.label, "Mute sound")
+        sound.tap()
+        XCTAssertEqual(sound.label, "Enable sound")
+        XCTAssertEqual(haptics.label, "Turn on haptics")
+        capture(app, name: "watch-cue-controls")
+        revealReset(app)
+        app.buttons["timer.reset"].tap()
+    }
+
     @MainActor private func configureRecovery(_ app: XCUIApplication) {
         app.buttons["edit.rest"].tap()
         for _ in 0 ..< 5 {

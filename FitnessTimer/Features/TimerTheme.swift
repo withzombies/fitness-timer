@@ -51,16 +51,33 @@ struct WorkoutButtonStyle: ButtonStyle {
     }
 }
 
-struct SoundButton: View {
+/// Sound and haptics buttons. Haptics is hidden on hardware that cannot play haptics.
+struct CueButtons: View {
     @Bindable var session: TimerSession
     var ink = TimerTheme.chalk
     var filled = false
 
     var body: some View {
-        Button {
-            session.isSoundEnabled.toggle()
-        } label: {
-            Image(systemName: session.isSoundEnabled ? "speaker.wave.2.fill" : "speaker.slash.fill")
+        HStack(spacing: 10) {
+            if session.supportsHaptics {
+                cueButton(systemImage: session.isHapticsEnabled ? "iphone.radiowaves.left.and.right" : "iphone.slash") {
+                    session.isHapticsEnabled.toggle()
+                }
+                .accessibilityLabel("Haptics")
+                .accessibilityValue(session.isHapticsEnabled ? "On" : "Off")
+                .accessibilityIdentifier("haptics.toggle")
+            }
+            cueButton(systemImage: session.isSoundEnabled ? "speaker.wave.2.fill" : "speaker.slash.fill") {
+                session.isSoundEnabled.toggle()
+            }
+            .accessibilityLabel(session.isSoundEnabled ? "Mute sound" : "Enable sound")
+            .accessibilityIdentifier("sound.toggle")
+        }
+    }
+
+    private func cueButton(systemImage: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Image(systemName: systemImage)
                 .font(.title3)
                 .frame(width: 56, height: 56)
                 .background(filled ? TimerTheme.surface : .clear, in: RoundedRectangle(cornerRadius: 16))
@@ -72,7 +89,5 @@ struct SoundButton: View {
         }
         .buttonStyle(.plain)
         .foregroundStyle(ink)
-        .accessibilityLabel(session.isSoundEnabled ? "Mute sound" : "Enable sound")
-        .accessibilityIdentifier("sound.toggle")
     }
 }

@@ -42,6 +42,8 @@ Test result bundles, including screenshots of all running modes, are preserved u
 
 Start/restart adds a separate three-second lead-in. Every interval change shows a large **3, 2, 1** with a beep each second and a distinct start tone. These later warnings fall inside outgoing intervals, preserving workout duration. Resume continues immediately. Reset returns to the selected configuration. Sound is enabled initially and can be muted in the app; system output volume still applies. Sounds mix with music.
 
+On iPhone, each cue also plays a haptic: a light tap for each countdown second, a heavy tap when the phase changes and the system success pattern at the end. Haptics are on initially. The haptics button next to the sound button turns them off; sound and haptics are independent, so muting sound keeps haptics. The haptics button is not shown on hardware that cannot play haptics, such as most iPads. Haptics play only while a workout runs in the foreground.
+
 The display stays awake only while a workout runs in the foreground. Switching apps or locking the screen suppresses cues, but elapsed time remains correct when you return. This version has no background alerts, account, history, or saved presets. Settings and sessions are kept in memory and are lost when the process ends.
 
 ## Layout and device validation
@@ -58,12 +60,12 @@ Generate and open the project, select the FitnessTimer scheme with Debug configu
 
 The watch target has 12 additional previews in `FitnessTimerWatch/WatchPreviews.swift`. Select the FitnessTimerWatch scheme and an Apple Watch destination to use them.
 
-Previews run the real timer engine and session with silent audio and a screen-awake adapter that performs no device changes. Fixed-window previews exercise layout sizes; use the actual Duo simulator for hinge behavior.
+Previews run the real timer engine and session with silent audio, silent haptics and a screen-awake adapter that performs no device changes. Fixed-window previews exercise layout sizes; use the actual Duo simulator for hinge behavior.
 
 See [AGENTS.md](AGENTS.md), [the approved contract](plans/archive/initialize-fitness-timer/plan.md), and [timer research](docs/research/timers.md) for development requirements and source references.
 
 ## Apple Watch and Xcode Cloud
 
-The embedded watchOS app runs EMOM, AMRAP, Rest and Intervals independently. It shares the tested timer engine, has native setup/round controls, audible countdowns and haptic cues, and supports pause/resume/reset and muting. Its colors, fonts and progress ring follow the supplied watch references. Workouts are local to each device; there is no phone/watch session syncing. watchOS controls display sleep; background/wrist-down time is reconciled silently when active again.
+The embedded watchOS app runs EMOM, AMRAP, Rest and Intervals independently. It shares the tested timer engine, has native setup/round controls, audible countdowns and haptic cues, and supports pause/resume/reset. Sound and haptics have separate on/off controls. Its colors, fonts and progress ring follow the supplied watch references. Workouts are local to each device; there is no phone/watch session syncing. watchOS controls display sleep; background/wrist-down time is reconciled silently when active again.
 
 `Scripts/verify.sh` checks both platforms and requires both simulator runtimes. To choose a watch, set `WATCH_SIMULATOR_NAME` (default `Apple Watch Series 12 (42mm)`) or `WATCH_SIMULATOR_ID`. Xcode Cloud uses `ci_scripts/ci_post_clone.sh` to run source checks; committed shared schemes expose all native tests. Follow [the exact cloud workflow configuration](docs/xcode-cloud.md) to complete account/repository onboarding and run the signed archive.

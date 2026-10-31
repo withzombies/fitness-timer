@@ -10,8 +10,13 @@ final class HapticFeedbackPlayer: HapticPlaying {
     private let heavy = UIImpactFeedbackGenerator(style: .heavy)
     private let notification = UINotificationFeedbackGenerator()
 
-    init(isAvailable: Bool = CHHapticEngine.capabilitiesForHardware().supportsHaptics) {
+    init(isAvailable: Bool) {
         self.isAvailable = isAvailable
+    }
+
+    /// Simulators report no haptic hardware; UI tests pass `-assumeHapticHardware` to show the control.
+    static func hardwareSupportsHaptics(arguments: [String]) -> Bool {
+        arguments.contains("-assumeHapticHardware") || CHHapticEngine.capabilitiesForHardware().supportsHaptics
     }
 
     func prepare() {

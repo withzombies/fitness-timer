@@ -120,7 +120,7 @@ struct RunningWorkoutView: View {
                     .accessibilityValue(phaseTitle)
             }
             Spacer(minLength: 0)
-            SoundButton(session: session, ink: ink)
+            CueButtons(session: session, ink: ink)
         }
     }
 

@@ -5,6 +5,8 @@ final class LayoutTests: XCTestCase {
         continueAfterFailure = false
         defer { XCUIDevice.shared.orientation = .portrait }
         let app = XCUIApplication()
+        // Lay out the haptics control that real iPhones show.
+        app.launchArguments.append("-assumeHapticHardware")
         app.launch()
         for orientation in [UIDeviceOrientation.landscapeLeft, .landscapeRight, .portrait, .portraitUpsideDown] {
             rotate(orientation, in: app)
@@ -78,6 +80,8 @@ final class LayoutTests: XCTestCase {
         continueAfterFailure = false
         defer { XCUIDevice.shared.orientation = .portrait }
         let app = XCUIApplication()
+        // Lay out the haptics control that real iPhones show.
+        app.launchArguments.append("-assumeHapticHardware")
         app.launch()
         for mode in ["rest", "emom", "amrap", "intervals"] {
             app.buttons["mode.\(mode)"].tap()
@@ -110,6 +114,8 @@ final class LayoutTests: XCTestCase {
         continueAfterFailure = false
         defer { XCUIDevice.shared.orientation = .portrait }
         let app = XCUIApplication()
+        // Lay out the haptics control that real iPhones show.
+        app.launchArguments.append("-assumeHapticHardware")
         app.launch()
         for _ in 0 ..< 3 {
             app.buttons["work.decrease"].tap()
