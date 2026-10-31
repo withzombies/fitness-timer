@@ -50,6 +50,12 @@
             "state" : "translated",
             "value" : "Общее время: %@"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "总时长 %@"
+          }
         }
       }
     },
@@ -102,6 +108,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Прошло времени: %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已过 %@"
           }
         }
       }
@@ -156,6 +168,12 @@
             "state" : "translated",
             "value" : "%1$@, лимит %2$@"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%2$@ 内完成 %1$@"
+          }
         }
       }
     },
@@ -208,6 +226,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$@: выберите значение в диапазоне %2$@ – %3$@."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@须介于 %2$@ 和 %3$@ 之间。"
           }
         }
       }
@@ -262,6 +286,12 @@
             "state" : "translated",
             "value" : "%1$@: выберите значение от %2$lld до %3$lld."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@须介于 %2$lld 和 %3$lld 之间。"
+          }
         }
       }
     },
@@ -314,6 +344,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$@: работа %2$@, отдых %3$@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@，每轮训练 %2$@、休息 %3$@"
           }
         }
       }
@@ -368,6 +404,12 @@
             "state" : "translated",
             "value" : "Отдых: %@"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "休息 %@"
+          }
         }
       }
     },
@@ -420,6 +462,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$lld из %2$lld"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld/%2$lld"
           }
         }
       }
@@ -608,6 +656,18 @@
                 "stringUnit" : {
                   "state" : "translated",
                   "value" : "%lld раунда"
+                }
+              }
+            }
+          }
+        },
+        "zh-Hans" : {
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld 轮"
                 }
               }
             }
@@ -802,6 +862,18 @@
               }
             }
           }
+        },
+        "zh-Hans" : {
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld 轮 +"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -857,6 +929,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Шаблон с таким названием уже есть."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已有同名预设。"
           }
         }
       }
@@ -915,6 +993,12 @@
             "state" : "translated",
             "value" : "AMRAP · лимит %@"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AMRAP · 限时 %@"
+          }
         }
       }
     },
@@ -966,6 +1050,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Добавить раунд"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "增加一轮"
           }
         }
       }
@@ -1019,6 +1109,12 @@
             "state" : "translated",
             "value" : "Чередование работы и отдыха"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "训练与恢复交替进行"
+          }
         }
       }
     },
@@ -1070,6 +1166,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Как можно больше раундов"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "尽可能多地完成轮数"
           }
         }
       }
@@ -1123,6 +1225,12 @@
             "state" : "translated",
             "value" : "Назад к таймеру"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "返回计时器"
+          }
         }
       }
     },
@@ -1174,6 +1282,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Отменить"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "取消"
           }
         }
       }
@@ -1228,6 +1342,12 @@
             "state" : "translated",
             "value" : "Очистить название"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "清除名称"
+          }
         }
       }
     },
@@ -1281,6 +1401,12 @@
             "state" : "translated",
             "value" : "Завершено"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已完成"
+          }
         }
       }
     },
@@ -1332,6 +1458,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Выполнено раундов"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已完成轮数"
           }
         }
       }
@@ -1385,6 +1517,12 @@
             "state" : "translated",
             "value" : "Управление"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "控制"
+          }
         }
       }
     },
@@ -1436,6 +1574,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@: уменьшить"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "减少%@"
           }
         }
       }
@@ -1489,6 +1633,12 @@
             "state" : "translated",
             "value" : "Удалить"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "删除"
+          }
         }
       }
     },
@@ -1541,6 +1691,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Готово"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "完成"
           }
         }
       }
@@ -1598,6 +1754,12 @@
             "state" : "translated",
             "value" : "%@: изменить"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "编辑%@"
+          }
         }
       }
     },
@@ -1650,6 +1812,12 @@
             "state" : "translated",
             "value" : "Изменить тренировку"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "编辑训练"
+          }
         }
       }
     },
@@ -1701,6 +1869,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Включить звук"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "打开声音"
           }
         }
       }
@@ -1755,6 +1929,12 @@
             "state" : "translated",
             "value" : "Введите название."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请输入名称。"
+          }
         }
       }
     },
@@ -1807,6 +1987,12 @@
             "state" : "translated",
             "value" : "Введите положительное число секунд для каждого интервала."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请为每个间歇输入正数秒数。"
+          }
         }
       }
     },
@@ -1858,6 +2044,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Укажите хотя бы один раунд."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请至少输入一轮。"
           }
         }
       }
@@ -1912,6 +2104,12 @@
             "state" : "translated",
             "value" : "Интервал"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "间隔"
+          }
         }
       }
     },
@@ -1964,6 +2162,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Интервал %1$@, %2$@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每 %1$@，共 %2$@"
           }
         }
       }
@@ -2018,6 +2222,12 @@
             "state" : "translated",
             "value" : "Финиш через"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "距结束"
+          }
         }
       }
     },
@@ -2069,6 +2279,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Фитнес-таймер"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "健身计时器"
           }
         }
       }
@@ -2122,6 +2338,12 @@
             "state" : "translated",
             "value" : "Исправьте настройки, чтобы сохранить их."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "请先修正设置再存储。"
+          }
         }
       }
     },
@@ -2173,6 +2395,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ЕЩЁ РАЗ"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "再来一次"
           }
         }
       }
@@ -2227,6 +2455,12 @@
             "state" : "translated",
             "value" : "Приготовьтесь"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "准备"
+          }
         }
       }
     },
@@ -2279,6 +2513,12 @@
             "state" : "translated",
             "value" : "Ещё раз"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "再来一次"
+          }
         }
       }
     },
@@ -2330,6 +2570,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Вибрация"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "振动"
           }
         }
       }
@@ -2384,6 +2630,12 @@
             "state" : "translated",
             "value" : "ИНТЕРВАЛЫ"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "间歇"
+          }
         }
       }
     },
@@ -2435,6 +2687,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@: увеличить"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "增加%@"
           }
         }
       }
@@ -2488,6 +2746,12 @@
             "state" : "translated",
             "value" : "Прогресс интервала"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "间歇进度"
+          }
         }
       }
     },
@@ -2539,6 +2803,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Загружает этот шаблон в настройки."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "将此预设载入设置。"
           }
         }
       }
@@ -2592,6 +2862,12 @@
             "state" : "translated",
             "value" : "Ещё: %@"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@的更多选项"
+          }
         }
       }
     },
@@ -2644,6 +2920,12 @@
             "state" : "translated",
             "value" : "Выключить звук"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "关闭声音"
+          }
         }
       }
     },
@@ -2695,6 +2977,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Название"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "名称"
           }
         }
       }
@@ -2749,6 +3037,12 @@
             "state" : "translated",
             "value" : "Следующий раунд через"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "距下一轮"
+          }
         }
       }
     },
@@ -2800,6 +3094,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Шаблонов пока нет."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "暂无预设。"
           }
         }
       }
@@ -2853,6 +3153,12 @@
             "state" : "translated",
             "value" : "Выкл."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "关"
+          }
         }
       }
     },
@@ -2904,6 +3210,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Вкл."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "开"
           }
         }
       }
@@ -2957,6 +3269,12 @@
             "state" : "translated",
             "value" : "ПАУЗА"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "暂停"
+          }
         }
       }
     },
@@ -3008,6 +3326,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Пауза"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "暂停"
           }
         }
       }
@@ -3061,6 +3385,12 @@
             "state" : "translated",
             "value" : "Пауза"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已暂停"
+          }
         }
       }
     },
@@ -3112,6 +3442,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Шаблоны"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "预设"
           }
         }
       }
@@ -3166,6 +3502,12 @@
             "state" : "translated",
             "value" : "ОТДЫХ"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "休息"
+          }
         }
       }
     },
@@ -3217,6 +3559,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ПРОДОЛЖИТЬ"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "继续"
           }
         }
       }
@@ -3270,6 +3618,12 @@
             "state" : "translated",
             "value" : "РАУНДЫ"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "轮数"
+          }
         }
       }
     },
@@ -3321,6 +3675,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "РАУНДЫ +"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "轮数 +"
           }
         }
       }
@@ -3375,6 +3735,12 @@
             "state" : "translated",
             "value" : "Готов к старту"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "就绪"
+          }
         }
       }
     },
@@ -3426,6 +3792,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Осталось"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "剩余"
           }
         }
       }
@@ -3479,6 +3851,12 @@
             "state" : "translated",
             "value" : "Убрать раунд"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "减少一轮"
+          }
         }
       }
     },
@@ -3530,6 +3908,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Переименовать"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "重命名"
           }
         }
       }
@@ -3583,6 +3967,12 @@
             "state" : "translated",
             "value" : "Переименовать шаблон"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "重命名预设"
+          }
         }
       }
     },
@@ -3634,6 +4024,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Сбросить"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "重置"
           }
         }
       }
@@ -3688,6 +4084,12 @@
             "state" : "translated",
             "value" : "Отдых"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "休息"
+          }
         }
       }
     },
@@ -3739,6 +4141,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Длительность отдыха"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "休息时长"
           }
         }
       }
@@ -3793,6 +4201,12 @@
             "state" : "translated",
             "value" : "Отдых через"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "距休息"
+          }
         }
       }
     },
@@ -3844,6 +4258,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Продолжить"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "继续"
           }
         }
       }
@@ -3897,6 +4317,12 @@
             "state" : "translated",
             "value" : "Раунд"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "轮次"
+          }
         }
       }
     },
@@ -3948,6 +4374,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Раунд %lld"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "第 %lld 轮"
           }
         }
       }
@@ -4001,6 +4433,12 @@
             "state" : "translated",
             "value" : "Раунд %1$lld / %2$lld"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "第 %1$lld / %2$lld 轮"
+          }
         }
       }
     },
@@ -4052,6 +4490,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Раунд %1$lld из %2$lld"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "第 %1$lld 轮，共 %2$lld 轮"
           }
         }
       }
@@ -4106,6 +4550,12 @@
             "state" : "translated",
             "value" : "Раунды"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "轮数"
+          }
         }
       }
     },
@@ -4157,6 +4607,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ТРЕНИРОВКА"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "本次训练"
           }
         }
       }
@@ -4210,6 +4666,12 @@
             "state" : "translated",
             "value" : "СТАРТ"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "开始"
+          }
         }
       }
     },
@@ -4261,6 +4723,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "НАЧАТЬ ОТДЫХ"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "开始休息"
           }
         }
       }
@@ -4314,6 +4782,12 @@
             "state" : "translated",
             "value" : "Сохранить"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "存储"
+          }
         }
       }
     },
@@ -4365,6 +4839,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Сохранить шаблон"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "存储预设"
           }
         }
       }
@@ -4418,6 +4898,12 @@
             "state" : "translated",
             "value" : "Сохранить текущие настройки"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "存储当前设置"
+          }
         }
       }
     },
@@ -4469,6 +4955,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Сохранённые"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已存储"
           }
         }
       }
@@ -4522,6 +5014,12 @@
             "state" : "translated",
             "value" : "Секунды"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "秒数"
+          }
         }
       }
     },
@@ -4573,6 +5071,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Звук выключен"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "已静音"
           }
         }
       }
@@ -4626,6 +5130,12 @@
             "state" : "translated",
             "value" : "Звук недоступен. Таймер на экране продолжает работать."
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "声音不可用。屏幕计时仍在进行。"
+          }
         }
       }
     },
@@ -4677,6 +5187,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Старт"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "开始"
           }
         }
       }
@@ -4730,6 +5246,12 @@
             "state" : "translated",
             "value" : "Старт: %@"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "开始%@"
+          }
         }
       }
     },
@@ -4781,6 +5303,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Начать отдых"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "开始休息"
           }
         }
       }
@@ -4834,6 +5362,12 @@
             "state" : "translated",
             "value" : "Подход в начале каждого интервала"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "每个间隔开始一组"
+          }
         }
       }
     },
@@ -4885,6 +5419,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Тренировка слишком длинная. Уменьшите длительность или число раундов."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "训练时间过长。请缩短时长或减少轮数。"
           }
         }
       }
@@ -4939,6 +5479,12 @@
             "state" : "translated",
             "value" : "Лимит времени"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "限时"
+          }
         }
       }
     },
@@ -4992,6 +5538,12 @@
             "state" : "translated",
             "value" : "Лимит времени: %@"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "限时 %@"
+          }
         }
       }
     },
@@ -5043,6 +5595,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Осталось времени"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "剩余时间"
           }
         }
       }
@@ -5096,6 +5654,12 @@
             "state" : "translated",
             "value" : "Выключить вибрацию"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "关闭振动"
+          }
         }
       }
     },
@@ -5147,6 +5711,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Включить вибрацию"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "打开振动"
           }
         }
       }
@@ -5334,6 +5904,18 @@
                 "stringUnit" : {
                   "state" : "translated",
                   "value" : "До %lld символа."
+                }
+              }
+            }
+          }
+        },
+        "zh-Hans" : {
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "最多 %lld 个字符。"
                 }
               }
             }
@@ -5529,6 +6111,18 @@
               }
             }
           }
+        },
+        "zh-Hans" : {
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "请使用不超过 %lld 个字符。"
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -5582,6 +6176,12 @@
             "state" : "translated",
             "value" : "Работа"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "训练"
+          }
         }
       }
     },
@@ -5633,6 +6233,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Время работы"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "训练已用时"
           }
         }
       }
@@ -5687,6 +6293,12 @@
             "state" : "translated",
             "value" : "Работа через"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "距训练"
+          }
         }
       }
     },
@@ -5739,6 +6351,12 @@
             "state" : "translated",
             "value" : "Работа с фиксированным отдыхом"
           }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "训练搭配固定休息时间"
+          }
         }
       }
     },
@@ -5790,6 +6408,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Время тренировки"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "训练时长"
           }
         }
       }

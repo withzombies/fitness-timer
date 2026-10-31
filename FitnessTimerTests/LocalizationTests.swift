@@ -111,6 +111,12 @@ struct LocalizationTests {
         #expect(TimerPhase.rest.title.resolved(korean) == "휴식")
     }
 
+    @Test func simplifiedChineseUsesCountersAndFoundationDurations() {
+        #expect(WorkoutConfiguration.defaults(for: .emom).spokenSummary.resolved(simplifiedChinese)
+            == "每 1分钟，共 10 轮")
+        #expect(WorkoutMode.intervals.title.resolved(simplifiedChinese) == "间歇")
+    }
+
     @Test func phaseTitlesTranslate() {
         #expect(TimerPhase.preparing.title.resolved(spanish) == "Prepárate")
         #expect(TimerPhase.work.title.resolved(spanish) == "Trabajo")
