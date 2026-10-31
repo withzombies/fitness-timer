@@ -1,5 +1,7 @@
 # iPhone haptic cues
 
+Status: complete on 2026-10-31. Merged into `main`. Follow-ups are in `tasks.md` under Later.
+
 Play a haptic on iPhone for each `TimerCue` that plays a sound: a light tap for `.countdown(n)`, a heavy tap for `.transition` and the system success pattern for `.completion`. Sound and haptics are two independent settings on iPhone and on the watch. Muting sound keeps haptics. Turning off haptics keeps sound.
 
 Scope: haptics only. No spoken cues, no VoiceOver announcements, no persistence, no localization, no App Intents.

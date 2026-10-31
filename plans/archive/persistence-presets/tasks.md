@@ -7,4 +7,6 @@
 - [x] Privacy manifest in both apps, verified in built bundles
 - [x] README, AGENTS.md test rule, research note, presets preview
 - [x] Scripts/verify.sh passes (2026-10-31, iPhone 17 + Apple Watch SE 3 44mm, exit 0)
-- [ ] Not in scope: Marketing/ listing copy (coordinator), docs/research/features/README.md status line
+- [x] Marketing/ listing copy and docs/research/features/README.md status line (coordinator, at merge)
+- [x] Merged into `main`; presets button moved beside START so the header fits one row on iPhone Air
+- [ ] Later: session history (Phase C); App Group when an extension needs shared data

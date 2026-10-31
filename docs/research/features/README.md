@@ -8,15 +8,17 @@ The app is foreground only. It stores the selected mode, each mode's setup, the 
 
 ## Recommended order
 
+Status values: **Done** means merged and verified with `Scripts/verify.sh`. Everything else is not started.
+
 | Order | Document | Recommendation | Depends on |
 | --- | --- | --- | --- |
-| 1 | [Persistence and presets](persistence-presets.md) | Implemented | — |
+| 1 | [Persistence and presets](persistence-presets.md) | **Done** 2026-10-31. History not started | — |
 | 2 | [App Intents, Siri, Shortcuts](app-intents-siri.md) | Do | 1 |
 | 3 | [Controls and Action button](controls-action-button.md) | Do | 2 |
 | 4 | [Live Activities and Dynamic Island](live-activities.md) | Do | 1, 2 |
 | 5 | [Background cues](background-cues.md) | Do | — |
 | 6 | [AlarmKit](alarmkit.md) | Do for Rest mode and completion | 4 |
-| 7 | [Haptics and spoken cues](haptics-spoken-cues.md) | Haptics implemented; spoken cues: do | — |
+| 7 | [Haptics and spoken cues](haptics-spoken-cues.md) | Haptics **Done** 2026-10-31. Spoken cues and VoiceOver announcements: do | — |
 | 8 | [Watch Double Tap](watch-double-tap.md) | Do, small | — |
 | 9 | [Widgets and complications](widgets-complications.md) | Do later | 1, 2 |
 | 10 | [HealthKit workout session](healthkit-workout-session.md) | Needs product decision | — |
@@ -29,13 +31,13 @@ The app is foreground only. It stores the selected mode, each mode's setup, the 
 
 ## Product constraints that some features change
 
-- README and AGENTS.md state: foreground only, no background alerts, no presets or history, no phone/watch sync, and the watch requests no HealthKit session or extended runtime.
+- README and AGENTS.md state: foreground only, no background alerts, no history, no phone/watch sync, and the watch requests no HealthKit session or extended runtime. Presets and stored settings now exist (document 1).
 - Documents 1, 4, 5, 6, 10 and 13 change one or more of these. Each one says so in its summary. Update README and AGENTS.md in the same commit that changes the behavior.
 
 ## Shared infrastructure
 
 Several features need the same three additions. Add them once, in document 1 and document 2.
 
-- An App Group, `group.dev.aquilon.fitnesstimer` (new), for state shared with extensions.
+- An App Group, `group.dev.aquilon.fitnesstimer` (new), for state shared with extensions. Document 1 deferred it: the store uses `UserDefaults.standard` until the first extension needs shared data.
 - A widget extension target in `FitnessTimer.xcodeproj/project.pbxproj` (new) for Live Activities, controls and widgets.
 - App Intents in the app target, which also means removing `LM_SKIP_METADATA_EXTRACTION = YES` from `FitnessTimer.xcodeproj/project.pbxproj`.

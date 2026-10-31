@@ -4,15 +4,17 @@ FIT TMR keeps every setting in memory today. This document proposes a shared, in
 
 ## Implemented
 
-Phase A and Phase B shipped with these deviations:
+Status: Phase A and Phase B complete on 2026-10-31 (branch `feature/persistence-presets`, merged into `main`). Phase C (history) is not started. Deviations from the plan below:
 
 - Storage is `UserDefaults.standard` with Codable JSON values (`FitnessTimer/Persistence/WorkoutStore.swift`), not an App Group suite and not SwiftData. No extension reads shared data yet, and an App Group adds signing work for no current benefit. To share data later, pass `UserDefaults(suiteName:)` to `UserDefaultsWorkoutStore(defaults:)`, add the entitlement, and add reason `1C8F.1`.
 - Presets are a Codable array in the same store (`WorkoutPresets`), not a SwiftData model. Decoding drops a damaged entry and keeps the others.
 - Decoding of `WorkoutConfiguration` also checks the stepper ranges of `WorkoutField`, not only the throwing initializer.
-- Each mode's configuration is saved whenever the setup is valid, not only on Start. `TimerSession` stores only the sound setting; `WorkoutLibrary` stores the mode, the configurations and the presets.
+- Each mode's configuration is saved whenever the setup is valid, not only on Start. `TimerSession` stores the sound and haptics settings; `WorkoutLibrary` stores the mode, the configurations and the presets.
 - UI tests select an in-memory store with `-inMemoryWorkoutStore` instead of removing a persistent domain with `-resetWorkoutStore`.
 - Apple Watch restores the open mode, each mode's setup and the sound setting. It has no preset screen and no sync.
-- `PrivacyInfo.xcprivacy` declares only `CA92.1`. Phase C (history) is not implemented.
+- `PrivacyInfo.xcprivacy` declares only `CA92.1`.
+- The presets button sits beside START in regular layouts, so the header fits one row on iPhone Air with the haptics button. Large text and very narrow windows keep it in the stacked header.
+- The listing copy, privacy policy, support page and terms of use describe the stored values (`Marketing/AppStore/`).
 
 ## What
 

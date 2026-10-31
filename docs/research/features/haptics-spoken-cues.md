@@ -4,13 +4,13 @@ The watch already plays `WKHapticType` haptics in `WatchCuePlayer`, but the iPho
 
 ## Implemented
 
-Haptics only (branch `feature/iphone-haptics`). The design is simpler than the plan below:
+Status: haptics complete on 2026-10-31 (branch `feature/iphone-haptics`, merged into `main`). Spoken cues and VoiceOver announcements are not started. The design is simpler than the plan below:
 
 - `HapticFeedback(cue:)` maps `.countdown` to a light impact, `.transition` to a heavy impact and `.completion` to the success notification. `.countdown(1)` uses the same light impact as 3 and 2.
 - Haptics are a second injected dependency, `HapticPlaying`, not a composite `CuePlaying`. `CuePlaying` and `AudioCuePlayer` did not change.
 - `TimerSession` has `isSoundEnabled` and `isHapticsEnabled` as two independent settings (no `CuePreferences` type). On the watch, muting sound no longer stops haptics.
 - iPhone: `HapticFeedbackPlayer` uses UIKit feedback generators, prepares them one second before each 3-2-1 countdown and after each tap, and checks `CHHapticEngine.capabilitiesForHardware().supportsHaptics`. The haptics button is hidden when it is false. Watch: `WatchHapticPlayer` keeps the `WKHapticType` mapping and has its own haptics row.
-- The setting is not persisted yet.
+- The haptics setting is stored with the sound setting (store key `workout.hapticsEnabled`, added at merge) and restored at launch on iPhone and Apple Watch.
 - Not verified: the feel on a physical iPhone, the silent-switch and System Haptics behavior, and an iPad without a haptics button.
 
 Follow-ups: spoken cues (`AVSpeechSynthesizer`) and VoiceOver phase announcements, as planned below.

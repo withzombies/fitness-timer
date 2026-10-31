@@ -1,5 +1,7 @@
 # Persistence and named presets
 
+Status: complete on 2026-10-31. Merged into `main`. Follow-ups are in `tasks.md`.
+
 ## Goal
 
 Keep the selected mode, the last valid configuration of each mode and the sound setting across launches on
