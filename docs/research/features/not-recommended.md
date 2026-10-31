@@ -14,7 +14,7 @@ Each entry below was reviewed and set aside. Entries state what the feature is, 
 
 **What.** A native tvOS target that shows the timer on a gym television. Several interval timers already ship Apple TV versions, for example HIIT-Counter, Workout Timer - HIIT and WOD, and Interval Timer · HIIT & Yoga.
 
-**Why not.** A tvOS target is a new platform in `project.yml`, new UI for the focus engine and Siri Remote, a new scheme and a new test matrix in `Scripts/verify.sh`. The domain and timing code port cleanly, but every view in `FitnessTimer/Features/` is touch-first. AirPlay screen mirroring from the iPhone already puts the existing large clock on a television with no new code. The current product constraints name iPhone, iPad and Apple Watch only. Gym televisions are a class-business need, not a personal-timer need.
+**Why not.** A tvOS target is a new platform in `FitnessTimer.xcodeproj/project.pbxproj`, new UI for the focus engine and Siri Remote, a new scheme and a new test matrix in `Scripts/verify.sh`. The domain and timing code port cleanly, but every view in `FitnessTimer/Features/` is touch-first. AirPlay screen mirroring from the iPhone already puts the existing large clock on a television with no new code. The current product constraints name iPhone, iPad and Apple Watch only. Gym televisions are a class-business need, not a personal-timer need.
 
 **When to revisit.** If users report mirroring as inadequate, or if a gym-owner segment becomes a goal, start with a landscape-only iPad layout review and a tvOS spike that reuses `TimerEngine` and `TimerSession`.
 

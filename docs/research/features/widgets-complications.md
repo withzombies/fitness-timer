@@ -29,9 +29,9 @@ WidgetKit widgets on the Home Screen, Lock Screen and StandBy, and accessory wid
 
 ### Changes to this repository
 
-- Widget extension targets and App Group: as listed in `live-activities.md` and `controls-action-button.md` (`FitnessTimerWidgets`, `FitnessTimerWatchWidgets`, `entitlements:` blocks in `project.yml` with `group.dev.aquilon.fitnesstimer`). All three features share them.
+- Widget extension targets and App Group: as listed in `live-activities.md` and `controls-action-button.md` (`FitnessTimerWidgets`, `FitnessTimerWatchWidgets`, checked-in entitlements files in `FitnessTimer.xcodeproj/project.pbxproj` with `group.dev.aquilon.fitnesstimer`). All three features share them.
 - `FitnessTimer/Domain/WorkoutLaunchURL.swift` (new): pure encoder and parser between `WorkoutConfiguration` and a URL such as `fittmr://start?mode=emom&work=60&rest=0&rounds=10`. Parsing calls the throwing initializer.
-- `project.yml` `info.properties` for `FitnessTimer`: `CFBundleURLTypes` with scheme `fittmr`. Add the same to `FitnessTimerWatch`.
+- `FitnessTimer.xcodeproj/project.pbxproj` the checked-in app Info.plist for `FitnessTimer`: `CFBundleURLTypes` with scheme `fittmr`. Add the same to `FitnessTimerWatch`.
 - `FitnessTimer/App/FitnessTimerApp.swift` and `FitnessTimerWatch/FitnessTimerWatchApp.swift`: `.onOpenURL` that parses the URL and calls `session.start(_:)` when `session.isLocked` is false; otherwise show the existing locked state.
 - Presets: reuse the `WorkoutStore` and preset store from `persistence-presets.md`. Do not add a second store. Depends on that product decision.
 - `FitnessTimerWidgets/PresetLauncherWidget.swift` (new): `AppIntentConfiguration` with `SelectPresetIntent` (new, `WidgetConfigurationIntent`), `TimelineReloadPolicy.never`, reload from the app with `WidgetCenter.shared.reloadTimelines(ofKind:)` when presets change.
@@ -44,13 +44,13 @@ WidgetKit widgets on the Home Screen, Lock Screen and StandBy, and accessory wid
 1. RED: `FitnessTimerTests/WorkoutLaunchURLTests.swift` (new). Assert that encoding an Intervals configuration and parsing it back yields an equal `WorkoutConfiguration`, and that `work=0` for EMOM throws `ConfigurationError.invalidDuration`. GREEN: implement the encoder and parser. REFACTOR: none.
 2. RED: `FitnessTimerTests/TimerSessionTests.swift`: add a test that `start(_:)` from a URL is ignored while `isLocked` is true. If `TimerSession.start` already guards this (it checks `!isLocked`), write the test against the app-level handler instead, in a new `FitnessTimerTests/LaunchURLHandlerTests.swift` with a fake session boundary.
 3. Land the preset store from `persistence-presets.md`; its tests cover the data.
-4. Add the extension targets and `WidgetBundle` in `project.yml`. Bootstrap needs no tests.
+4. Add the extension targets and `WidgetBundle` in `FitnessTimer.xcodeproj/project.pbxproj`. Bootstrap needs no tests.
 5. Add the launcher widget for mode defaults first. Add presets when persistence lands.
 6. Add the watch complication and `relevance()`. REFACTOR: one provider shared by both extensions.
 
 ### Verification
 
-- `xcodegen generate`, `swiftformat --lint .`, `swiftlint lint --strict`, `Scripts/verify.sh`.
+- `swiftformat --lint .`, `swiftlint lint --strict`, `Scripts/verify.sh`.
 - iOS simulator: add small and medium widgets; tap a preset; the app opens and starts. Lock Screen: add circular, rectangular and inline widgets. StandBy on a device in landscape while charging.
 - Tinted and clear Home Screen modes: check the widget with `widgetAccentedRenderingMode`.
 - watchOS simulator: add corner, circular, rectangular and inline complications to a face. Enable Settings > Developer > WidgetKit Developer Mode to bypass Smart Stack limits and confirm the `.date` relevance clue surfaces the widget.

@@ -2,7 +2,7 @@
 
 ## Approved contract
 
-Build an offline SwiftUI MVP for iOS/iPadOS 26+ with EMOM, AMRAP, manual rest countdowns, and repeating work/rest intervals. Use installed Xcode, XcodeGen, Swift 6 language mode, complete concurrency, and TDD. The installed toolchain was upgraded during implementation to Xcode 27.2 RC (27B48) / Swift 6.4.2.
+Build an offline SwiftUI MVP for iOS/iPadOS 26+ with EMOM, AMRAP, manual rest countdowns, and repeating work/rest intervals. Use installed Xcode, Swift 6 language mode, complete concurrency, and TDD. The installed toolchain was upgraded during implementation to Xcode 27.2 RC (27B48) / Swift 6.4.2.
 
 Start/restart with a separate three-second preparation phase. Beep at 3, 2, 1; mark phase starts and completion with distinct sounds. Subsequent warnings occur within outgoing intervals, never lengthening EMOM. Repeating intervals finish after final work, without final rest. Pause/resume does not add preparation time. Reject invalid inputs, prevent duplicate commands/cues, and cancel obsolete tasks.
 
@@ -18,7 +18,7 @@ Defaults: EMOM 60 seconds x 10; AMRAP 10 minutes; Rest 2 minutes; Intervals 30 s
 
 ## Acceptance
 
-- Root AGENTS.md, Git, reproducible XcodeGen project, README, strict lint/formatting and verification script.
+- Root AGENTS.md, Git, committed native Xcode project, README, strict lint/formatting and verification script.
 - Swift Testing coverage for timing/configuration/session behavior with controllable time and no real waits.
 - XCTest UI coverage for configuring all modes, start/pause/resume/reset, AMRAP rounds and rotation.
 - Debug and Release builds, all tests, strict lint and formatting pass before each commit.

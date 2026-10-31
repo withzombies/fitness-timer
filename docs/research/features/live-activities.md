@@ -29,8 +29,8 @@ A Live Activity shows the running workout on the Lock Screen, in the Dynamic Isl
 
 ### Changes to this repository
 
-- `project.yml`: add target `FitnessTimerWidgets` (new), `type: app-extension`, `platform: iOS`, `PRODUCT_BUNDLE_IDENTIFIER: dev.aquilon.fitnesstimer.widgets`, `info.properties.NSExtension.NSExtensionPointIdentifier: com.apple.widgetkit-extension`. Sources: `FitnessTimerWidgets/` (new), `FitnessTimer/LiveActivity/WorkoutActivityAttributes.swift` (new), `FitnessTimer/Features/TimerTheme.swift`, `FitnessTimer/Resources/Fonts` with `UIAppFonts`. Add `- target: FitnessTimerWidgets, embed: true` to the `FitnessTimer` dependencies and to the `FitnessTimer` scheme.
-- `project.yml`, target `FitnessTimer`: add `NSSupportsLiveActivities: true` to `info.properties`. Remove `LM_SKIP_METADATA_EXTRACTION: YES` because the app now defines App Intents.
+- `FitnessTimer.xcodeproj/project.pbxproj`: add target `FitnessTimerWidgets` (new), iOS app extension, bundle ID `dev.aquilon.fitnesstimer.widgets`, checked-in extension Info.plist with `NSExtension.NSExtensionPointIdentifier` = `com.apple.widgetkit-extension`. Sources: `FitnessTimerWidgets/` (new), `FitnessTimer/LiveActivity/WorkoutActivityAttributes.swift` (new), `FitnessTimer/Features/TimerTheme.swift`, `FitnessTimer/Resources/Fonts` with `UIAppFonts`. Embed the extension in `FitnessTimer` and add it to the shared scheme build action.
+- `FitnessTimer.xcodeproj/project.pbxproj`, target `FitnessTimer`: add `NSSupportsLiveActivities: true` to the checked-in app Info.plist. Remove `LM_SKIP_METADATA_EXTRACTION = YES` because the app now defines App Intents.
 - App Group: not required for a plain Live Activity, because the content state carries all data. Add `entitlements.properties.com.apple.security.application-groups: [group.dev.aquilon.fitnesstimer]` to both targets only if the extension must read state outside the content state. Keep it out of the first slice.
 - `FitnessTimer/LiveActivity/WorkoutActivityAttributes.swift` (new): `struct WorkoutActivityAttributes: ActivityAttributes` with `ContentState { phase: TimerPhase; round: Int; totalRounds: Int; phaseStart: Date; phaseEnd: Date?; workoutEnd: Date?; pausedAt: Date?; countedRounds: Int }`. Keep it under 4 KB. Do not add this directory to `FitnessTimerWatch` sources; ActivityKit is not on watchOS.
 - `FitnessTimer/Timing/TimerDependencies.swift`: add `@MainActor protocol WorkoutActivityControlling { func start(_ state: WorkoutActivityState) ; func update(_ state: WorkoutActivityState); func end() }`. `WorkoutActivityState` is a pure `Sendable` struct in `FitnessTimer/Timing/` so the watch target still compiles. The watch injects a no-op.
@@ -47,7 +47,7 @@ A Live Activity shows the running workout on the Lock Screen, in the Dynamic Isl
 3. RED: in `TimerSessionTests.swift`, inject a `FakeActivityController` that records calls. Assert `start` records one `start`, `pause` records an `update` with `pausedAt != nil`, `reset` records `end`, and a boundary crossing records an `update` with the new phase.
 4. GREEN: add the protocol and the calls in `TimerSession`. Keep calls out of the 50 ms refresh path unless the `phaseIndex` changed.
 5. REFACTOR: move the boundary detection into one private method shared with cue emission.
-6. Add the widget target, the attributes and the views. Build with `xcodegen generate` and `Scripts/verify.sh`.
+6. Add the widget target, the attributes and the views. Build with `Scripts/verify.sh`.
 7. RED: intents. Test `PauseWorkoutIntent().perform()` pauses the injected session (`status == .paused`).
 8. GREEN: implement intents; wire `Button(intent:)` in the views.
 

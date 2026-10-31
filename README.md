@@ -5,17 +5,18 @@ An offline SwiftUI timer for CrossFit-style workouts and lifting recovery. EMOM,
 ## Requirements
 
 - Xcode 27.2 RC (27B48) with Swift 6.4.2; iOS and watchOS 26+ simulator runtimes
-- XcodeGen 2.46.0, SwiftLint 0.64.1, SwiftFormat 0.64.0
+- SwiftLint 0.64.1, SwiftFormat 0.64.0
 - iOS/iPadOS/watchOS 26.0 or newer on devices
 
-Install command-line tools with `brew install xcodegen swiftlint swiftformat` if needed. The installed Swift compiler uses Swift 6 language mode with complete concurrency checking. Compiler warnings fail the build.
+Install command-line tools with `brew install swiftlint swiftformat` if needed. The installed Swift compiler uses Swift 6 language mode with complete concurrency checking. Compiler warnings fail the build.
 
-## Generate and run
+## Open and run
 
 ```sh
-xcodegen generate
 open FitnessTimer.xcodeproj
 ```
+
+The committed project, shared schemes, `TestPlans/`, and `Configuration/` inputs are ready at checkout. Common settings live in `Shared.xcconfig`, with Debug/Release overrides. Source folders use native filesystem synchronization; phone/watch sharing is controlled by target membership exceptions.
 
 Select the FitnessTimer scheme and an iPhone or iPad simulator. Simulator builds do not need a development team. Signing is configured for Aquilon Security, LLC (`ZHKQWG3G6W`), with bundle ID `dev.aquilon.fitnesstimer` and embedded `.watchkitapp` companion. See [Xcode Cloud setup](docs/xcode-cloud.md).
 
@@ -26,7 +27,7 @@ Scripts/verify.sh
 SIMULATOR_NAME='iPad mini (A17 Pro)' Scripts/verify.sh
 ```
 
-Verification regenerates the project, checks formatting and strict lint, runs portable unit tests, builds Debug and Release, and runs iOS and watchOS Swift Testing and XCTest UI tests. Build products live in ignored `.build/`. Set `SIMULATOR_ID` and `WATCH_SIMULATOR_ID` to select exact simulators; otherwise the script selects the newest available runtime for `SIMULATOR_NAME`. To format intentional changes, run `swiftformat .`; never edit the generated Xcode project.
+Verification checks formatting and strict lint, runs portable unit tests, builds Debug and Release, and runs iOS and watchOS Swift Testing and XCTest UI tests. Build products live in ignored `.build/`. Set `SIMULATOR_ID` and `WATCH_SIMULATOR_ID` to select exact simulators; otherwise the script selects the newest available runtime for `SIMULATOR_NAME`. To format intentional changes, run `swiftformat .`; edit the committed native Xcode project directly.
 
 Test result bundles, including screenshots of all running modes, are preserved under `.build/Results/`. App Store screenshots and icons are generated separately; see `Marketing/AppStore/README.md`. Run device destinations separately to avoid Xcode's result-finalization issues with a combined simulator matrix.
 
@@ -65,4 +66,4 @@ See [AGENTS.md](AGENTS.md), [the approved contract](plans/archive/initialize-fit
 
 The embedded watchOS app runs EMOM, AMRAP, Rest and Intervals independently. It shares the tested timer engine, has native setup/round controls, audible countdowns and haptic cues, and supports pause/resume/reset and muting. Its colors, fonts and progress ring follow the supplied watch references. Workouts are local to each device; there is no phone/watch session syncing. watchOS controls display sleep; background/wrist-down time is reconciled silently when active again.
 
-`Scripts/verify.sh` checks both platforms and requires both simulator runtimes. To choose a watch, set `WATCH_SIMULATOR_NAME` (default `Apple Watch Series 12 (42mm)`) or `WATCH_SIMULATOR_ID`. Xcode Cloud uses `ci_scripts/ci_post_clone.sh` to regenerate the project and run source checks; committed shared schemes expose all native tests. Follow [the exact cloud workflow configuration](docs/xcode-cloud.md) to complete account/repository onboarding and run the signed archive.
+`Scripts/verify.sh` checks both platforms and requires both simulator runtimes. To choose a watch, set `WATCH_SIMULATOR_NAME` (default `Apple Watch Series 12 (42mm)`) or `WATCH_SIMULATOR_ID`. Xcode Cloud uses `ci_scripts/ci_post_clone.sh` to run source checks; committed shared schemes expose all native tests. Follow [the exact cloud workflow configuration](docs/xcode-cloud.md) to complete account/repository onboarding and run the signed archive.

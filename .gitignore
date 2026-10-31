@@ -1,7 +1,3 @@
-*.xcodeproj/*
-!FitnessTimer.xcodeproj/xcshareddata/
-FitnessTimer.xcodeproj/xcshareddata/*
-!FitnessTimer.xcodeproj/xcshareddata/xcschemes/
 .build/
 DerivedData/
 *.xcresult/
@@ -10,3 +6,5 @@ xcuserdata/
 __pycache__/
 *.py[cod]
 .swiftpm/
+*.xcuserstate
+*.xcscmblueprint

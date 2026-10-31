@@ -32,7 +32,7 @@ The steps below cover preset sync with WatchConnectivity, which is the simplest 
 - `FitnessTimer/Domain/WorkoutPreset.swift` (new): `struct WorkoutPreset: Codable, Equatable, Sendable` that wraps a `WorkoutConfiguration` and a name. Add a `Codable` conformance for `WorkoutConfiguration` that decodes through the throwing initializer.
 - `FitnessTimer/Timing/PresetSyncing.swift` (new): `@MainActor protocol PresetSyncing { func publish(_ presets: [WorkoutPreset]) throws; var incoming: AsyncStream<[WorkoutPreset]> { get } }`.
 - `FitnessTimer/Services/WatchConnectivityPresetSync.swift` (new): `final class` adapter that owns `WCSession.default`, conforms to `WCSessionDelegate`, decodes the `[String: Any]` payload inside the nonisolated delegate callback, then hops to `@MainActor` with a `Sendable` array of presets. Use `updateApplicationContext(_:)` because only the latest preset list matters.
-- `project.yml`: add `FitnessTimer/Services/WatchConnectivityPresetSync.swift` to the `FitnessTimerWatch` sources list so both targets share one adapter. No entitlement is needed for WatchConnectivity. `WKRunsIndependentlyOfCompanionApp` is already `true`.
+- `FitnessTimer.xcodeproj/project.pbxproj`: add `FitnessTimer/Services/WatchConnectivityPresetSync.swift` to the `FitnessTimerWatch` sources list so both targets share one adapter. No entitlement is needed for WatchConnectivity. `WKRunsIndependentlyOfCompanionApp` is already `true`.
 - `FitnessTimer/App/FitnessTimerApp.swift` and `FitnessTimerWatch/FitnessTimerWatchApp.swift`: inject the adapter into the preset store. Previews must inject a no-op fake.
 - `FitnessTimerTests/PresetSyncTests.swift` (new): tests described below.
 - A presets store and UI do not exist. They are a prerequisite and are out of scope here.
@@ -68,9 +68,9 @@ The steps below cover preset sync with WatchConnectivity, which is the simplest 
 ### Entitlements, capabilities and Info.plist keys
 
 - WatchConnectivity: none.
-- CloudKit via SwiftData: new `.entitlements` files for both app targets with `com.apple.developer.icloud-services` = `CloudKit` and `com.apple.developer.icloud-container-identifiers` = `iCloud.dev.aquilon.fitnesstimer` (new container). Background Modes with `remote-notification` for push-driven sync. Signing must change in `project.yml`.
+- CloudKit via SwiftData: new `.entitlements` files for both app targets with `com.apple.developer.icloud-services` = `CloudKit` and `com.apple.developer.icloud-container-identifiers` = `iCloud.dev.aquilon.fitnesstimer` (new container). Background Modes with `remote-notification` for push-driven sync. Signing must change in `FitnessTimer.xcodeproj/project.pbxproj`.
 - Key-value store: `com.apple.developer.ubiquity-kvstore-identifier` entitlement.
-- Handoff: `NSUserActivityTypes` array in `info.properties` for the iOS target in `project.yml`.
+- Handoff: `NSUserActivityTypes` array in the checked-in app Info.plist for the iOS target in `FitnessTimer.xcodeproj/project.pbxproj`.
 - HealthKit mirroring: HealthKit capability and `NSHealthShareUsageDescription` / `NSHealthUpdateUsageDescription`. See `healthkit-workout-session.md`.
 
 ### App Review and policy notes

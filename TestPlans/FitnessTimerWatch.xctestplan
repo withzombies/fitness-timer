@@ -1,0 +1,37 @@
+{
+  "configurations": [
+    {
+      "id": "FA6615E8-B163-43C1-B82A-B9EBCB2AE5DE",
+      "name": "Default",
+      "options": {}
+    }
+  ],
+  "defaultOptions": {
+    "codeCoverage": true,
+    "testTimeoutsEnabled": true,
+    "defaultTestExecutionTimeAllowance": 600,
+    "maximumTestExecutionTimeAllowance": 600
+  },
+  "testTargets": [
+    {
+      "target": {
+        "containerPath": "container:FitnessTimer.xcodeproj",
+        "identifier": "61B4BE791A11C73754611D2C",
+        "name": "FitnessTimerWatchTests"
+      },
+      "parallelizable": false
+    },
+    {
+      "target": {
+        "containerPath": "container:FitnessTimer.xcodeproj",
+        "identifier": "CC35EB7193ACC32CFDE6669C",
+        "name": "FitnessTimerWatchUITests"
+      },
+      "parallelizable": false,
+      "skippedTests": [
+        "WatchStoreScreenshotTests"
+      ]
+    }
+  ],
+  "version": 1
+}

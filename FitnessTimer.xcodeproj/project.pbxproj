@@ -1,0 +1,830 @@
+// !$*UTF8*$!
+{
+	classes = {
+	};
+	objectVersion = 77;
+	archiveVersion = 1;
+	objects = {
+		E448B8B9A302BDFC8C9FD9FA = {
+			path = FitnessTimerTests.xctest;
+			isa = PBXFileReference;
+			includeInIndex = 0;
+			lastKnownFileType = wrapper.cfbundle;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		B0D4AD0812A04CA38F132F5A = {
+			isa = PBXGroup;
+			name = Products;
+			children = (
+				BEC13FE143B0CBD35B8648B5,
+				E448B8B9A302BDFC8C9FD9FA,
+				7A7EEDC02151CBDEACC4C40F,
+				9C1B6D67ACAE53110AD60565,
+				0A3F420EBF0D8B503D019527,
+				E2795C50E3A56FC232ECBE2B,
+			);
+			sourceTree = "<group>";
+		};
+		530EA14CC8A5F0EBD8B60331 = {
+			isa = XCConfigurationList;
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+			buildConfigurations = (
+				F48DFF00787F9B052459E228,
+				DF99CA5F02408F764984DB94,
+			);
+		};
+		7A7EEDC02151CBDEACC4C40F = {
+			path = FitnessTimerUITests.xctest;
+			isa = PBXFileReference;
+			includeInIndex = 0;
+			lastKnownFileType = wrapper.cfbundle;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		8C03C491F8785808FE8E5763 = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 6743BAF9DF20F06E272079C9;
+			remoteGlobalIDString = 3E05A8D95959BBAD716E5C91;
+			remoteInfo = FitnessTimer;
+			proxyType = 1;
+		};
+		C9D562E5566352D16F53FE32 = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 6743BAF9DF20F06E272079C9;
+			remoteGlobalIDString = 311F8D5F4F8D442CFB919E21;
+			remoteInfo = FitnessTimerWatch;
+			proxyType = 1;
+		};
+		37C9B1E0CB32C5D18D059068 = {
+			isa = PBXTargetDependency;
+			target = 3E05A8D95959BBAD716E5C91;
+			targetProxy = 8C03C491F8785808FE8E5763;
+		};
+		17349BA8C689C3ED59ECCCC4 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/FitnessTimer.app/FitnessTimer";
+				PRODUCT_BUNDLE_IDENTIFIER = dev.aquilon.fitnesstimer.tests;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				SDKROOT = iphoneos;
+			};
+			name = Release;
+		};
+		3C86080FA21975EEE3EB42D9 = {
+			isa = XCConfigurationList;
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+			buildConfigurations = (
+				67CE997CABC54BF575FB5317,
+				36BF84DCEC80556707BA6CA9,
+			);
+		};
+		4EE3C23C533612EAB34A9336 = {
+			isa = XCConfigurationList;
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+			buildConfigurations = (
+				41E781719DF7DBDFD2069E8B,
+				F906C170135A96277A251A68,
+			);
+		};
+		67CE997CABC54BF575FB5317 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_CFBundleDisplayName = "FIT TMR";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				INFOPLIST_FILE = "Configuration/FitnessTimer-Info.plist";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.aquilon.fitnesstimer;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		7706571A260C40B8E6A11DE0 = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 6743BAF9DF20F06E272079C9;
+			remoteGlobalIDString = 311F8D5F4F8D442CFB919E21;
+			remoteInfo = FitnessTimerWatch;
+			proxyType = 1;
+		};
+		F361CA1589D22F6F4527D64A = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		969991EFD9C18CAB70C465D2 = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		848CEBF0BC01758054797793 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = FitnessTimer;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.aquilon.fitnesstimer.uitests;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				SDKROOT = iphoneos;
+			};
+			name = Debug;
+		};
+		DF99CA5F02408F764984DB94 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+			};
+			name = Release;
+			baseConfigurationReference = D56A08996F37F2F90F4AA690;
+		};
+		BEC13FE143B0CBD35B8648B5 = {
+			path = FitnessTimer.app;
+			isa = PBXFileReference;
+			includeInIndex = 0;
+			lastKnownFileType = wrapper.application;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		39AA975A75E19E51B8E48B63 = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 6743BAF9DF20F06E272079C9;
+			remoteGlobalIDString = 311F8D5F4F8D442CFB919E21;
+			remoteInfo = FitnessTimerWatch;
+			proxyType = 1;
+		};
+		8FE90CF9FEB94626F72B0100 = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		79443D035EC286F5EC7C94D9 = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		21778DE636177787D28E627D = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.aquilon.fitnesstimer.watchkitapp.uitests;
+				SKIP_INSTALL = YES;
+				SDKROOT = watchos;
+				TEST_TARGET_NAME = FitnessTimerWatch;
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				TARGETED_DEVICE_FAMILY = 4;
+			};
+			name = Release;
+		};
+		A730B3BBCD57D8557D5A33F0 = {
+			buildConfigurationList = 176E34FBAF2D175BE1653423;
+			productReference = E448B8B9A302BDFC8C9FD9FA;
+			productType = "com.apple.product-type.bundle.unit-test";
+			packageProductDependencies = (
+			);
+			productName = FitnessTimerTests;
+			isa = PBXNativeTarget;
+			buildPhases = (
+				B6F3B24B7EA6D5411D6CEF87,
+			);
+			dependencies = (
+				641E16F98F878058BD85DF5A,
+			);
+			name = FitnessTimerTests;
+			buildRules = (
+			);
+			fileSystemSynchronizedGroups = (
+				49BDDDD5387FF27C57BA00C9,
+			);
+		};
+		641E16F98F878058BD85DF5A = {
+			isa = PBXTargetDependency;
+			target = 3E05A8D95959BBAD716E5C91;
+			targetProxy = 91A0562D47DCA5AA246B0538;
+		};
+		CCAEC5B2093190F0D8DF0CD0 = {
+			isa = PBXBuildFile;
+			fileRef = 9C1B6D67ACAE53110AD60565;
+			settings = {
+				ATTRIBUTES = (
+					RemoveHeadersOnCopy,
+				);
+			};
+		};
+		61B4BE791A11C73754611D2C = {
+			buildConfigurationList = E33DFC6A51015B6421798B8A;
+			productReference = 0A3F420EBF0D8B503D019527;
+			productType = "com.apple.product-type.bundle.unit-test";
+			packageProductDependencies = (
+			);
+			productName = FitnessTimerWatchTests;
+			isa = PBXNativeTarget;
+			buildPhases = (
+				79443D035EC286F5EC7C94D9,
+			);
+			dependencies = (
+				BCD10BD3BA0241A9362CFCE4,
+			);
+			name = FitnessTimerWatchTests;
+			buildRules = (
+			);
+			fileSystemSynchronizedGroups = (
+				49BDDDD5387FF27C57BA00C9,
+			);
+		};
+		B6F3B24B7EA6D5411D6CEF87 = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		BCD10BD3BA0241A9362CFCE4 = {
+			isa = PBXTargetDependency;
+			target = 311F8D5F4F8D442CFB919E21;
+			targetProxy = 39AA975A75E19E51B8E48B63;
+		};
+		F702247237EA57B0B594453D = {
+			isa = PBXTargetDependency;
+			target = 311F8D5F4F8D442CFB919E21;
+			targetProxy = C9D562E5566352D16F53FE32;
+		};
+		311F8D5F4F8D442CFB919E21 = {
+			buildConfigurationList = 4EE3C23C533612EAB34A9336;
+			productReference = 9C1B6D67ACAE53110AD60565;
+			productType = "com.apple.product-type.application";
+			packageProductDependencies = (
+			);
+			productName = FitnessTimerWatch;
+			isa = PBXNativeTarget;
+			buildPhases = (
+				F361CA1589D22F6F4527D64A,
+				969991EFD9C18CAB70C465D2,
+			);
+			dependencies = (
+			);
+			name = FitnessTimerWatch;
+			buildRules = (
+			);
+			fileSystemSynchronizedGroups = (
+				18E3BB8B999509AA8DD63926,
+				9AD76EEAEFE41A2B23ABF47E,
+			);
+		};
+		E33DFC6A51015B6421798B8A = {
+			isa = XCConfigurationList;
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+			buildConfigurations = (
+				F79B370DF9B6BC6170C923A9,
+				B878D57C883290F4E6B60B11,
+			);
+		};
+		3E05A8D95959BBAD716E5C91 = {
+			buildConfigurationList = 3C86080FA21975EEE3EB42D9;
+			productReference = BEC13FE143B0CBD35B8648B5;
+			productType = "com.apple.product-type.application";
+			packageProductDependencies = (
+			);
+			productName = FitnessTimer;
+			isa = PBXNativeTarget;
+			buildPhases = (
+				6E06935ADADCF5C0B48CE5E1,
+				DEB53FC079841CBE91726B4B,
+				087D14AF5EA279BCE5BE8BA0,
+			);
+			dependencies = (
+				F702247237EA57B0B594453D,
+			);
+			name = FitnessTimer;
+			buildRules = (
+			);
+			fileSystemSynchronizedGroups = (
+				9AD76EEAEFE41A2B23ABF47E,
+			);
+		};
+		9C1B6D67ACAE53110AD60565 = {
+			path = FitnessTimerWatch.app;
+			isa = PBXFileReference;
+			includeInIndex = 0;
+			explicitFileType = wrapper.application;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		2D7A1FB68E149C2FCCAA6834 = {
+			buildConfigurationList = 1D38DBF44AD6671EA136116C;
+			productReference = 7A7EEDC02151CBDEACC4C40F;
+			productType = "com.apple.product-type.bundle.ui-testing";
+			packageProductDependencies = (
+			);
+			productName = FitnessTimerUITests;
+			isa = PBXNativeTarget;
+			buildPhases = (
+				7169F22E13A56480C558E5ED,
+			);
+			dependencies = (
+				37C9B1E0CB32C5D18D059068,
+			);
+			name = FitnessTimerUITests;
+			buildRules = (
+			);
+			fileSystemSynchronizedGroups = (
+				3272923BDC68B1EF6B5F8B3A,
+			);
+		};
+		36BF84DCEC80556707BA6CA9 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_CFBundleDisplayName = "FIT TMR";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				INFOPLIST_FILE = "Configuration/FitnessTimer-Info.plist";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.aquilon.fitnesstimer;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		66B0E8D3FE0CBE8603BDE2B9 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = FitnessTimer;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.aquilon.fitnesstimer.uitests;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				SDKROOT = iphoneos;
+			};
+			name = Release;
+		};
+		F48DFF00787F9B052459E228 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+			};
+			name = Debug;
+			baseConfigurationReference = 11623FFEF668F88315B132F3;
+		};
+		91A0562D47DCA5AA246B0538 = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 6743BAF9DF20F06E272079C9;
+			remoteGlobalIDString = 3E05A8D95959BBAD716E5C91;
+			remoteInfo = FitnessTimer;
+			proxyType = 1;
+		};
+		176E34FBAF2D175BE1653423 = {
+			isa = XCConfigurationList;
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+			buildConfigurations = (
+				25B980CF3D5E1A114B55593B,
+				17349BA8C689C3ED59ECCCC4,
+			);
+		};
+		CC35EB7193ACC32CFDE6669C = {
+			buildConfigurationList = 1A33E3D2D6942B45498E8965;
+			productReference = E2795C50E3A56FC232ECBE2B;
+			productType = "com.apple.product-type.bundle.ui-testing";
+			packageProductDependencies = (
+			);
+			productName = FitnessTimerWatchUITests;
+			isa = PBXNativeTarget;
+			buildPhases = (
+				8FE90CF9FEB94626F72B0100,
+			);
+			dependencies = (
+				F242C9DC93B1321874040FDC,
+			);
+			name = FitnessTimerWatchUITests;
+			buildRules = (
+			);
+			fileSystemSynchronizedGroups = (
+				413A3D2F9908C0F0C42FD143,
+			);
+		};
+		6743BAF9DF20F06E272079C9 = {
+			buildConfigurationList = 530EA14CC8A5F0EBD8B60331;
+			targets = (
+				3E05A8D95959BBAD716E5C91,
+				A730B3BBCD57D8557D5A33F0,
+				2D7A1FB68E149C2FCCAA6834,
+				311F8D5F4F8D442CFB919E21,
+				61B4BE791A11C73754611D2C,
+				CC35EB7193ACC32CFDE6669C,
+			);
+			minimizedProjectReferenceProxies = 1;
+			developmentRegion = en;
+			knownRegions = (
+				Base,
+				en,
+			);
+			isa = PBXProject;
+			productRefGroup = B0D4AD0812A04CA38F132F5A;
+			projectDirPath = "";
+			attributes = {
+				LastUpgradeCheck = 2720;
+				BuildIndependentTargetsInParallel = YES;
+				TargetAttributes = {
+					CC35EB7193ACC32CFDE6669C = {
+						TestTargetID = 311F8D5F4F8D442CFB919E21;
+						ProvisioningStyle = Automatic;
+						DevelopmentTeam = ZHKQWG3G6W;
+					};
+					3E05A8D95959BBAD716E5C91 = {
+						ProvisioningStyle = Automatic;
+						DevelopmentTeam = ZHKQWG3G6W;
+					};
+					A730B3BBCD57D8557D5A33F0 = {
+						ProvisioningStyle = Automatic;
+						DevelopmentTeam = ZHKQWG3G6W;
+					};
+					61B4BE791A11C73754611D2C = {
+						ProvisioningStyle = Automatic;
+						DevelopmentTeam = ZHKQWG3G6W;
+					};
+					2D7A1FB68E149C2FCCAA6834 = {
+						TestTargetID = 3E05A8D95959BBAD716E5C91;
+						ProvisioningStyle = Automatic;
+						DevelopmentTeam = ZHKQWG3G6W;
+					};
+					311F8D5F4F8D442CFB919E21 = {
+						ProvisioningStyle = Automatic;
+						DevelopmentTeam = ZHKQWG3G6W;
+					};
+				};
+				LastSwiftUpdateCheck = 2720;
+			};
+			hasScannedForEncodings = 0;
+			projectRoot = "";
+			preferredProjectObjectVersion = 77;
+			mainGroup = 0E8C4BA655028B0474FF62C5;
+		};
+		41E781719DF7DBDFD2069E8B = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				INFOPLIST_KEY_CFBundleDisplayName = "FIT TMR";
+				PRODUCT_MODULE_NAME = FitnessTimer;
+				INFOPLIST_FILE = "Configuration/FitnessTimerWatch-Info.plist";
+				SDKROOT = watchos;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.aquilon.fitnesstimer.watchkitapp;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+			};
+			name = Debug;
+		};
+		E2795C50E3A56FC232ECBE2B = {
+			path = FitnessTimerWatchUITests.xctest;
+			isa = PBXFileReference;
+			includeInIndex = 0;
+			explicitFileType = wrapper.cfbundle;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		B878D57C883290F4E6B60B11 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/FitnessTimerWatch.app/FitnessTimerWatch";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.aquilon.fitnesstimer.watchkitapp.tests;
+				SKIP_INSTALL = YES;
+				SDKROOT = watchos;
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				TARGETED_DEVICE_FAMILY = 4;
+			};
+			name = Release;
+		};
+		DEB53FC079841CBE91726B4B = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		1D38DBF44AD6671EA136116C = {
+			isa = XCConfigurationList;
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+			buildConfigurations = (
+				848CEBF0BC01758054797793,
+				66B0E8D3FE0CBE8603BDE2B9,
+			);
+		};
+		6E06935ADADCF5C0B48CE5E1 = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F79B370DF9B6BC6170C923A9 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/FitnessTimerWatch.app/FitnessTimerWatch";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.aquilon.fitnesstimer.watchkitapp.tests;
+				SKIP_INSTALL = YES;
+				SDKROOT = watchos;
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				TARGETED_DEVICE_FAMILY = 4;
+			};
+			name = Debug;
+		};
+		F242C9DC93B1321874040FDC = {
+			isa = PBXTargetDependency;
+			target = 311F8D5F4F8D442CFB919E21;
+			targetProxy = 7706571A260C40B8E6A11DE0;
+		};
+		D385222A122E56698FEEF817 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.aquilon.fitnesstimer.watchkitapp.uitests;
+				SKIP_INSTALL = YES;
+				SDKROOT = watchos;
+				TEST_TARGET_NAME = FitnessTimerWatch;
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				TARGETED_DEVICE_FAMILY = 4;
+			};
+			name = Debug;
+		};
+		087D14AF5EA279BCE5BE8BA0 = {
+			buildActionMask = 2147483647;
+			dstSubfolderSpec = 16;
+			isa = PBXCopyFilesBuildPhase;
+			runOnlyForDeploymentPostprocessing = 0;
+			dstPath = "$(CONTENTS_FOLDER_PATH)/Watch";
+			files = (
+				CCAEC5B2093190F0D8DF0CD0,
+			);
+			name = "Embed Watch Content";
+		};
+		F906C170135A96277A251A68 = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				INFOPLIST_KEY_CFBundleDisplayName = "FIT TMR";
+				PRODUCT_MODULE_NAME = FitnessTimer;
+				INFOPLIST_FILE = "Configuration/FitnessTimerWatch-Info.plist";
+				SDKROOT = watchos;
+				PRODUCT_BUNDLE_IDENTIFIER = dev.aquilon.fitnesstimer.watchkitapp;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+			};
+			name = Release;
+		};
+		7169F22E13A56480C558E5ED = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		0E8C4BA655028B0474FF62C5 = {
+			isa = PBXGroup;
+			sourceTree = "<group>";
+			children = (
+				9AD76EEAEFE41A2B23ABF47E,
+				18E3BB8B999509AA8DD63926,
+				49BDDDD5387FF27C57BA00C9,
+				3272923BDC68B1EF6B5F8B3A,
+				413A3D2F9908C0F0C42FD143,
+				754164850F38C1ECDAF6B8ED,
+				A81BEBACC2DA133A9287FA20,
+				B0D4AD0812A04CA38F132F5A,
+			);
+		};
+		25B980CF3D5E1A114B55593B = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/FitnessTimer.app/FitnessTimer";
+				PRODUCT_BUNDLE_IDENTIFIER = dev.aquilon.fitnesstimer.tests;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				SDKROOT = iphoneos;
+			};
+			name = Debug;
+		};
+		0A3F420EBF0D8B503D019527 = {
+			path = FitnessTimerWatchTests.xctest;
+			isa = PBXFileReference;
+			includeInIndex = 0;
+			explicitFileType = wrapper.cfbundle;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		1A33E3D2D6942B45498E8965 = {
+			isa = XCConfigurationList;
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+			buildConfigurations = (
+				D385222A122E56698FEEF817,
+				21778DE636177787D28E627D,
+			);
+		};
+		9AD76EEAEFE41A2B23ABF47E = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = FitnessTimer;
+			sourceTree = "<group>";
+			exceptions = (
+				746693E5868D2DB9ED4E6120,
+			);
+			explicitFileTypes = {
+			};
+			explicitFolders = (
+			);
+		};
+		18E3BB8B999509AA8DD63926 = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = FitnessTimerWatch;
+			sourceTree = "<group>";
+			exceptions = (
+			);
+			explicitFileTypes = {
+			};
+			explicitFolders = (
+			);
+		};
+		49BDDDD5387FF27C57BA00C9 = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = FitnessTimerTests;
+			sourceTree = "<group>";
+			exceptions = (
+			);
+			explicitFileTypes = {
+			};
+			explicitFolders = (
+			);
+		};
+		3272923BDC68B1EF6B5F8B3A = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = FitnessTimerUITests;
+			sourceTree = "<group>";
+			exceptions = (
+			);
+			explicitFileTypes = {
+			};
+			explicitFolders = (
+			);
+		};
+		413A3D2F9908C0F0C42FD143 = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = FitnessTimerWatchUITests;
+			sourceTree = "<group>";
+			exceptions = (
+			);
+			explicitFileTypes = {
+			};
+			explicitFolders = (
+			);
+		};
+		746693E5868D2DB9ED4E6120 = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				App/FitnessTimerApp.swift,
+				Assets.xcassets,
+				Features/FoldedSessionSummary.swift,
+				Features/RoundSchedule.swift,
+				Features/RunningWorkoutView.swift,
+				Features/TimerDisplay.swift,
+				Features/TimerPreviews.swift,
+				Features/TimerRootView.swift,
+				Features/WorkoutSetupView.swift,
+				Features/WorkoutView.swift,
+				Services/ScreenAwakeController.swift,
+			);
+			target = 311F8D5F4F8D442CFB919E21;
+		};
+		11623FFEF668F88315B132F3 = {
+			isa = PBXFileReference;
+			path = Debug.xcconfig;
+			sourceTree = "<group>";
+			lastKnownFileType = text.xcconfig;
+		};
+		CC35A84B3466F9C634EB3868 = {
+			isa = PBXFileReference;
+			path = "FitnessTimer-Info.plist";
+			sourceTree = "<group>";
+			lastKnownFileType = text.plist.xml;
+		};
+		63DF13B9C4B793533FC333F8 = {
+			isa = PBXFileReference;
+			path = "FitnessTimerWatch-Info.plist";
+			sourceTree = "<group>";
+			lastKnownFileType = text.plist.xml;
+		};
+		D56A08996F37F2F90F4AA690 = {
+			isa = PBXFileReference;
+			path = Release.xcconfig;
+			sourceTree = "<group>";
+			lastKnownFileType = text.xcconfig;
+		};
+		D7D8729FD5629627DAC63199 = {
+			isa = PBXFileReference;
+			path = Shared.xcconfig;
+			sourceTree = "<group>";
+			lastKnownFileType = text.xcconfig;
+		};
+		754164850F38C1ECDAF6B8ED = {
+			isa = PBXGroup;
+			path = Configuration;
+			sourceTree = "<group>";
+			children = (
+				11623FFEF668F88315B132F3,
+				CC35A84B3466F9C634EB3868,
+				63DF13B9C4B793533FC333F8,
+				D56A08996F37F2F90F4AA690,
+				D7D8729FD5629627DAC63199,
+			);
+		};
+		FDC36BF17E553AF88EF33063 = {
+			isa = PBXFileReference;
+			path = FitnessTimerWatch.xctestplan;
+			sourceTree = "<group>";
+			lastKnownFileType = text;
+		};
+		F5D59FB30D2A9A75D08031DF = {
+			isa = PBXFileReference;
+			path = FitnessTimer.xctestplan;
+			sourceTree = "<group>";
+			lastKnownFileType = text;
+		};
+		B2D2C940A34631E8EF2EE04A = {
+			isa = PBXFileReference;
+			path = FitnessTimerStore.xctestplan;
+			sourceTree = "<group>";
+			lastKnownFileType = text;
+		};
+		6288F9C7CC5DE17082895339 = {
+			isa = PBXFileReference;
+			path = FitnessTimerWatchStore.xctestplan;
+			sourceTree = "<group>";
+			lastKnownFileType = text;
+		};
+		A81BEBACC2DA133A9287FA20 = {
+			isa = PBXGroup;
+			path = TestPlans;
+			sourceTree = "<group>";
+			children = (
+				FDC36BF17E553AF88EF33063,
+				F5D59FB30D2A9A75D08031DF,
+				B2D2C940A34631E8EF2EE04A,
+				6288F9C7CC5DE17082895339,
+			);
+		};
+	};
+	rootObject = 6743BAF9DF20F06E272079C9;
+}

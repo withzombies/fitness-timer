@@ -10,28 +10,28 @@
 | Version / initial build | `1.0.0` / `1` |
 | Signing | Automatic, inherited by every target |
 
-These are configured in `project.yml`; regenerate rather than changing signing in the generated project. Xcode Cloud manages its build numbers. Both app targets inherit the same version and build settings. The app uses no encryption beyond the OS and declares no non-exempt encryption.
+Shared settings are configured in `Configuration/Shared.xcconfig`; target identity overrides live in `FitnessTimer.xcodeproj/project.pbxproj`. Xcode Cloud manages its build numbers. Both app targets inherit the same version and build settings. The app uses no encryption beyond the OS and declares no non-exempt encryption.
 
 ## Repository support
 
-`ci_scripts/ci_post_clone.sh` installs missing XcodeGen/SwiftFormat/SwiftLint tools, logs their versions, regenerates the project, checks formatting and strict lint, runs simulator-selection tests, and runs the portable Swift tests. It stops on the first failure. Native iOS/watch unit and UI tests run through the workflow's Test actions, not through nested `xcodebuild` calls in a hook.
+`ci_scripts/ci_post_clone.sh` installs missing SwiftFormat/SwiftLint tools, logs their versions, checks formatting and strict lint, runs simulator-selection tests, and runs the portable Swift tests. It stops on the first failure. Native iOS/watch unit and UI tests run through the workflow's Test actions, not through nested `xcodebuild` calls in a hook.
 
-Generated shared schemes are committed for discovery. The project file and generated Info.plists remain ignored and are recreated after checkout. `FitnessTimer` tests the iOS app; `FitnessTimerWatch` tests the independent-running companion using the same domain/session test files. Both schemes archive Release builds. The iOS archive embeds the watch app for distribution together.
+The native project, shared schemes, four test plans, and app Info.plist inputs are committed and ready at checkout. `FitnessTimer` tests the iOS app; `FitnessTimerWatch` tests the independent-running companion using the same domain/session test files. Both schemes archive Release builds. The iOS archive embeds the watch app for distribution together.
 
-The tested local tools are XcodeGen 2.46.0, SwiftFormat 0.64.0 and SwiftLint 0.64.1. Homebrew supplies missing cloud tools; their versions appear in each hook log. If tool updates change formatting or generation, update the tools/source together and re-run all gates. Select an Xcode version with the iOS 27.1+ SDK for ArrangementView; prefer Xcode 27.2 to match local verification. The deployment minimum remains iOS/watchOS 26.0.
+The tested local tools are SwiftFormat 0.64.0 and SwiftLint 0.64.1. Homebrew supplies missing cloud tools; their versions appear in each hook log. If tool updates change formatting, update the tools/source together and re-run all gates. Select Xcode 27.2 to match local verification; if unavailable, record the blocker rather than selecting another image. The deployment minimum remains iOS/watchOS 26.0.
 
 ## Workflow operation
 
 Cloud access is active for [withzombies/fitness-timer](https://github.com/withzombies/fitness-timer). The Account Holder accepted the updated agreement. The iOS product's Default workflow now contains required Test actions for FitnessTimer (recommended iPhones and iPads) and FitnessTimerWatch (recommended Apple Watches), using scheme settings. Default also archives FitnessTimer with Distribution Preparation set to None and no distribution post-action. It runs for main changes and pull requests targeting main. A build-only run does not prove either Test action passed. The watch product’s separate Default workflow also requires a watchOS Test action using `FitnessTimerWatch` and recommended Apple Watches; it must not duplicate the iOS scheme.
 
-1. Push validated commits, including generated shared schemes and the post-clone hook.
+1. Push validated commits, including shared schemes and the post-clone hook.
 2. Start Default on the intended branch for required iOS/iPad/watch tests.
 3. Inspect Default’s Archive action for the signed iOS archive containing the watch companion. This workflow has no distribution post-action.
 4. Inspect results for both Test actions and Archive; retain the commit SHA and build links. Do not infer test success from a build-only action.
 
 ## Workflow configuration
 
-Use `main` changes and pull requests targeting `main` as start conditions. Choose a supported Xcode 27.1+ image and matching simulator runtimes from the cloud UI.
+Use `main` changes and pull requests targeting `main` as start conditions. Choose the Xcode 27.2 image and matching simulator runtimes from the cloud UI.
 
 | Action | Scheme | Configuration | Destination / purpose |
 | --- | --- | --- | --- |

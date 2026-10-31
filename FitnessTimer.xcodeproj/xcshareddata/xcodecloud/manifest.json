@@ -1,0 +1,13 @@
+{
+  "id" : "1c62162d-c8fd-4733-b0d8-9bb8ca369a3b",
+  "targets" : [
+    {
+      "id" : "45bac407-b8af-4ddf-bdda-b4a792a3ba99",
+      "name" : "FitnessTimer"
+    },
+    {
+      "id" : "761a83e8-7a52-493f-810f-2f28a7de79a0",
+      "name" : "FitnessTimerWatch"
+    }
+  ]
+}

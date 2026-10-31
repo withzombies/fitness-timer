@@ -28,7 +28,7 @@ This feature records an EMOM, AMRAP or Intervals session as a workout in Apple H
 
 ### Changes to this repository
 
-- `project.yml`: add `entitlements` to `FitnessTimerWatch` (and `FitnessTimer` if iPhone recording is chosen) with `com.apple.developer.healthkit: true`. XcodeGen writes `FitnessTimerWatch/FitnessTimerWatch.entitlements` (new). Add `info.properties` keys `NSHealthShareUsageDescription` and `NSHealthUpdateUsageDescription` to both targets. Add `WKBackgroundModes: [workout-processing]` to the watch target. Unknown; confirm the exact background-mode value in Xcode's Capabilities pane before committing. Background delivery (`com.apple.developer.healthkit.background-delivery`) is not needed; the app does not observe Health changes.
+- `FitnessTimer.xcodeproj/project.pbxproj`: add checked-in entitlements to `FitnessTimerWatch` (and `FitnessTimer` if iPhone recording is chosen) with `com.apple.developer.healthkit: true`. Create `Configuration/FitnessTimerWatch.entitlements` (new) and set the watch target’s `CODE_SIGN_ENTITLEMENTS`. Add the checked-in app Info.plist keys `NSHealthShareUsageDescription` and `NSHealthUpdateUsageDescription` to both targets. Add `WKBackgroundModes: [workout-processing]` to the watch target. Unknown; confirm the exact background-mode value in Xcode's Capabilities pane before committing. Background delivery (`com.apple.developer.healthkit.background-delivery`) is not needed; the app does not observe Health changes.
 - `FitnessTimer/Timing/TimerDependencies.swift`: add `@MainActor protocol WorkoutRecording` with `begin(_ configuration: WorkoutConfiguration, activity: HKWorkoutActivityType) async throws`, `markPhase(_ phase: TimerPhase, at: Date)`, `pause()`, `resume()`, `finish() async throws`, `discard()`. Add `struct NoWorkoutRecorder: WorkoutRecording` as the default.
 - `FitnessTimer/Domain/WorkoutRecordingPlan.swift` (new): pure `Sendable` value. Maps `WorkoutMode` to a default `HKWorkoutActivityType` and says if a mode may record. Keep HealthKit imports out of Domain; store the raw activity type as an enum of our own.
 - `FitnessTimer/Timing/TimerSession.swift`: accept `recorder: any WorkoutRecording` in `init`. Add `start(_:recordAsWorkout:)`. Call the recorder on start, pause, resume, phase change and completion. Ignore the recorder in Rest mode.
@@ -44,7 +44,7 @@ This feature records an EMOM, AMRAP or Intervals session as a workout in Apple H
 3. GREEN: extend `TimerSession`. Keep time derivation unchanged.
 4. RED: assert the setup view hides the toggle for Rest (extend `WorkoutPresentationTests.swift` if it exposes presentation state; otherwise add a UI test in `FitnessTimerUITests/LayoutTests.swift`). GREEN: add the toggle.
 5. Implement `HealthKitWorkoutRecorder`: request authorization for heart rate and active energy, `prepare()`, `startActivity(with:)`, `beginCollection`, `beginNewActivity(configuration:date:metadata:)` / `endCurrentActivity(on:)` per phase, `stopActivity(with:)`, `endCollection`, `finishWorkout`, then `end()`. Discard the workout if the user resets before the first work phase ends (HIG: discard very brief sessions).
-6. Update project.yml, entitlements and usage strings. Commit each step green with zero warnings.
+6. Update FitnessTimer.xcodeproj/project.pbxproj, entitlements and usage strings. Commit each step green with zero warnings.
 
 ### Verification
 

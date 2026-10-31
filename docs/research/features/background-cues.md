@@ -36,7 +36,7 @@ Audible cues must still sound when the screen is locked or FIT TMR is in the bac
 - `FitnessTimer/Resources/Sounds/boundary.wav` (new): `beep.wav` three times at 1 s spacing followed by `transition.wav`, under 5 s. `completion.wav` is reused for the end. Add the new case to `FitnessTimer/Domain/SoundAsset.swift` and `FitnessTimerTests/SoundAssetTests.swift`.
 - `FitnessTimer/Timing/TimerSession.swift`: in `setForeground(false)` with `status == .running`, compute `CueSchedule.upcoming(...)` from `elapsed` and call `schedule`. In `setForeground(true)`, `pause`, `reset` and on `.completed`, call `cancelAll`. Skip scheduling when `isSoundEnabled == false`.
 - `FitnessTimer/Features/WorkoutSetupView.swift`: a short line that explains background sound and Silent mode, shown before the first Start.
-- `project.yml`, target `FitnessTimer`: `entitlements.path: FitnessTimer/FitnessTimer.entitlements` (new) with `com.apple.developer.usernotifications.time-sensitive: true`. Confirm the key name in the Xcode capability editor; the documentation page did not load.
+- `FitnessTimer.xcodeproj/project.pbxproj`, target `FitnessTimer`: `CODE_SIGN_ENTITLEMENTS = Configuration/FitnessTimer.entitlements` (new) with `com.apple.developer.usernotifications.time-sensitive: true`. Confirm the key name in the Xcode capability editor; the documentation page did not load.
 - `FitnessTimerTests/CueScheduleTests.swift` (new) and new cases in `FitnessTimerTests/TimerSessionTests.swift`.
 
 Boundary schedule sketch for `CueSchedule`. All offsets are in the session's elapsed timeline. Preparation ends at 3 s.

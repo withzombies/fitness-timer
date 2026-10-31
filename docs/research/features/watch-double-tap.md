@@ -45,7 +45,7 @@ Double Tap lets a person trigger one on-screen control by tapping index finger a
 - `FitnessTimerTests/PrimaryActionTests.swift` (new): table-driven tests over the mapping above.
 - `FitnessTimerWatchUITests/WatchWorkoutTests.swift`: add a Double Tap flow using `XCUIDevice.shared.perform(handGesture: .doubleTap)`.
 - `README.md` watch paragraph: mention Double Tap and the supported models.
-- No `project.yml`, entitlement or Info.plist change. `handGestureShortcut(_:isEnabled:)` is watchOS 11+, and the minimum is 26.0, so no availability check is needed.
+- No `FitnessTimer.xcodeproj/project.pbxproj`, entitlement or Info.plist change. `handGestureShortcut(_:isEnabled:)` is watchOS 11+, and the minimum is 26.0, so no availability check is needed.
 
 ### Steps
 

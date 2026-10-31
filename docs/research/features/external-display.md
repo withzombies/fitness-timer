@@ -29,7 +29,7 @@ This feature shows a large clock on a gym TV through AirPlay or a wired display.
 
 ### Changes to this repository
 
-- `project.yml`, `FitnessTimer` `info.properties`: set `UIApplicationSupportsMultipleScenes: true`. Replace the empty `UISceneConfigurations` with `UIWindowSceneSessionRoleExternalDisplayNonInteractive: [{ UISceneConfigurationName: "External Display", UISceneDelegateClassName: "$(PRODUCT_MODULE_NAME).ExternalDisplaySceneDelegate" }]`. Keep the main window as a SwiftUI `WindowGroup`.
+- `FitnessTimer.xcodeproj/project.pbxproj`, `FitnessTimer` the checked-in app Info.plist: set `UIApplicationSupportsMultipleScenes: true`. Replace the empty `UISceneConfigurations` with `UIWindowSceneSessionRoleExternalDisplayNonInteractive: [{ UISceneConfigurationName: "External Display", UISceneDelegateClassName: "$(PRODUCT_MODULE_NAME).ExternalDisplaySceneDelegate" }]`. Keep the main window as a SwiftUI `WindowGroup`.
 - `FitnessTimer/App/FitnessTimerApp.swift`: add `@UIApplicationDelegateAdaptor(AppDelegate.self)`. Register the session with `ExternalDisplayCoordinator.shared` at init.
 - `FitnessTimer/App/AppDelegate.swift` (new): `application(_:configurationForConnecting:options:)`. For `.windowExternalDisplayNonInteractive` return a `UISceneConfiguration` with `delegateClass = ExternalDisplaySceneDelegate.self`. For other roles return `UISceneConfiguration(name: nil, sessionRole: role)` with no delegate so SwiftUI keeps the main window. This is the iOS 26 path.
 - `FitnessTimer/App/ExternalDisplaySceneDelegate.swift` (new): `UIResponder, UIWindowSceneDelegate`. In `scene(_:willConnectTo:options:)` create `UIWindow(windowScene:)`, set `rootViewController = UIHostingController(rootView: ExternalDisplayView(session:))`, and call `makeKeyAndVisible()`. Clear the window in `sceneDidDisconnect(_:)`.
@@ -44,7 +44,7 @@ This feature shows a large clock on a gym TV through AirPlay or a wired display.
 1. RED: add `FitnessTimerTests/ExternalDisplayPresentationTests.swift` (new). Build a `TimerSession` with the fake clock, start an Intervals configuration, advance to the rest phase, and assert a pure `ExternalDisplayPresentation(snapshot:status:)` value gives the rest colour token, the readout text and the round label. GREEN: add the presentation type next to the existing presentation code. REFACTOR: share helpers with `WorkoutPresentationTests.swift`.
 2. RED: assert `ExternalDisplayCoordinator` returns the registered session and returns `nil` before registration. GREEN: implement.
 3. Add `ExternalDisplayView` and the preview. Verify it in the canvas.
-4. Add `AppDelegate`, the scene delegate and the project.yml manifest. Run `xcodegen generate`. Run the iOS UI tests to confirm the main window still appears with multiple scenes enabled.
+4. Add `AppDelegate`, the scene delegate and the FitnessTimer.xcodeproj/project.pbxproj manifest. Run the iOS UI tests to confirm the main window still appears with multiple scenes enabled.
 5. Add the iOS 27 accessory host. Keep the iOS 26 delegate path; Apple says the older code can stay.
 6. Add `RoutePickerButton`. Add a UI test in `FitnessTimerUITests/LayoutTests.swift` that the button is present on iPhone and iPad and absent on watch.
 7. Commit after each green step with zero warnings.

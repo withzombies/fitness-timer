@@ -10,7 +10,7 @@ RED: portable build failed because TimerSession.startRest did not exist. GREEN: 
 
 Full initial Scripts/verify.sh passed Debug/Release and unit/UI tests for iOS and watchOS. Final Scripts/verify.sh rerun exited 0 after expanded phone cycle coverage: formatting and strict lint clean, Python tests and 37 portable tests passing, Debug/Release builds and 39 native unit tests on each platform passing, all six phone UI tests and all three watch UI tests passing. Both UI journeys cover manual work → timed recovery → automatic work, pause/resume and reset. Generic resizing test is not Duo validation; physical audio/auto-lock and manual accessibility-size checks were not performed.
 
-Verification regenerated shared schemes, replacing pre-existing uncommitted edits. Their original contents were not backed up; the user was informed.
+Verification updated shared schemes, replacing pre-existing uncommitted edits. Their original contents were not backed up; the user was informed.
 
 ## Minimal screen copy refinement
 

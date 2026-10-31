@@ -7,8 +7,6 @@ The locally installed Developer ID certificate identifies Aquilon Security, LLC,
 ## Research before implementation
 
 Read complete comparable source files through the GitHub connector:
-- https://github.com/altrhombus/FifteenTwo/blob/main/project.yml — single-target watchOS app, companion bundle relation and embedding.
-- https://github.com/8b-is/qwave/blob/main/ci_scripts/ci_post_clone.sh — generate an ignored XcodeGen project after checkout.
 - https://github.com/marvinvr/dusk-player/blob/main/ci_scripts/ci_post_clone.sh — fail-fast post-clone dependency preparation.
 
 Current primary engineering guides reviewed:
@@ -26,7 +24,7 @@ User authorized implementation and provided the intended remote for Cloud, inclu
 - Native watchOS 27 tests exposed AVAudioSession main-thread performance diagnostics. Async session activation alone was insufficient because AVAudioPlayer also activates hardware internally. Player construction/playback now belongs to a private actor; session calls use a separate actor and modern async activation where available. Ordered cancellable tasks stop stale playback and release pending activation after reset.
 - RED: missing AudioSessionControlling/injected initializer (`/tmp/fitnesstimer-red-audio-async.log`). RED: construction reconfigured audio unexpectedly (`/tmp/fitnesstimer-audio-category-red-tests.log`). GREEN: both real-service tests plus AMRAP UI test passed with no runtime warnings (`/tmp/fitnesstimer-audio-worker-tests.log`). The preparation test now verifies that constructing a player leaves the existing category untouched; playback configures mixing on its worker.
 - Added simulator selector platform regression tests. RED selected the iOS device named Watch; GREEN selects the watchOS runtime and preserves latest-iOS/default/error behavior. Three Python tests pass.
-- A clean source checkout under `.build/cloud-checkout/` ran the actual Cloud post-clone hook successfully: regenerated project, formatting/lint, Python tests and 34 portable Swift tests. Both shared scheme files match regenerated output byte-for-byte. Log: `/tmp/fitnesstimer-fresh-cloud-bootstrap.log`.
+- Historical bootstrap validation passed source checks and portable tests. Current native-checkout evidence is recorded in `plans/active/native-xcode-project/context.md`.
 
 Primary audio references: https://developer.apple.com/documentation/avfaudio/avaudiosession/activate(options:completionhandler:) and installed AVAudioSession headers. No performance checker or test was disabled.
 
@@ -36,7 +34,6 @@ Primary audio references: https://developer.apple.com/documentation/avfaudio/ava
 - iOS: 36 native unit methods in seven suites, six UI tests; watchOS: the same 36 unit methods and three watch UI tests. Portable harness: 34 methods; Python: three selector tests. Log: `/tmp/fitnesstimer-cloud-watch-final-verification.log`.
 - Native results: `.build/Results/FitnessTimer-20261030T155413Z.xcresult` and `.build/Results/FitnessTimerWatch-20261030T155554Z.xcresult`. Inspected final watch captures in `.build/validation/watch-final-screens/`.
 - Signed generic-device Release archive succeeded after the user signed in. Log: `/tmp/fitnesstimer-aquilon-signed-archive-retry.log`; archive: `.build/Archives/FitnessTimer.xcarchive`. `codesign --verify --deep --strict` passes. The iOS and embedded watch app both contain version 1.0.0/build 1, correct companion IDs, and Aquilon signatures. This is a development-signed archive, not an App Store submission/export.
-- Re-ran XcodeGen after validation; shared schemes match fresh-checkout generation byte-for-byte and have matching build/test/archive target references. Xcode itself can rewrite scheme metadata while using a project; keep the generated version in the commit.
 - Review against plan found no unsafe concurrency, skipped tests, extra runtime module, background/HealthKit claims or session-sync features. Required remote test/archive proof is tracked in watch-ui-redesign.
 
 Cloud Build 2 succeeded on 8656b03 with a build-only action. Default now has required iOS/iPad/watch scheme Test actions and Archive without distribution, plus main/PR-to-main triggers. Full remote proof must use the redesigned watch commit; a build-only result is insufficient.

@@ -35,7 +35,7 @@ Localization gives FIT TMR translated text, locale-aware numbers and right-to-le
 
 - `FitnessTimer/Resources/Localizable.xcstrings` (new). Keep the default table name.
 - `FitnessTimer/Resources/AppShortcuts.xcstrings` (new, only with App Intents). Apple DTS states App Shortcut phrases extract into a catalog named `AppShortcuts`.
-- `project.yml`: add `SWIFT_EMIT_LOC_STRINGS: YES` and `LOCALIZED_STRING_SWIFTUI_SUPPORT: YES` to base settings if the generated project does not already set them (Unknown; check the generated build settings). Add a scheme such as `FitnessTimerDE` with `run: { language: de, region: DE }`; XcodeGen documents `language` and `region` for run and test actions. `developmentLanguage` defaults to `en`.
+- `FitnessTimer.xcodeproj/project.pbxproj`: add `SWIFT_EMIT_LOC_STRINGS = YES` and `LOCALIZED_STRING_SWIFTUI_SUPPORT = YES` to base settings if the native project does not already set them (Unknown; check the effective build settings). Add a shared scheme such as `FitnessTimerDE`; configure German language and Germany region in its Run action and test plan. The project development region is `en`.
 - `Package.swift`: add the catalog to `resources` and set `defaultLocalization: "en"` so `swift test` resolves domain strings (Unknown; verify that `swift test` compiles `.xcstrings`).
 - `FitnessTimer/Domain/TimerReadout.swift`: `countdownPrompt` becomes `LocalizedStringResource?`. Pass `bundle: #bundle` so the same source works in the app and in the package module.
 - `FitnessTimer/Domain/WorkoutConfiguration.swift`: `WorkoutMode.subtitle` and `ConfigurationError.errorDescription` use `String(localized:)`. Keep `title` ("EMOM", "AMRAP") unlocalized and say so in a comment.
@@ -57,7 +57,7 @@ Localization gives FIT TMR translated text, locale-aware numbers and right-to-le
 
 ### Verification
 
-- `xcodegen generate`, `swiftformat --lint .`, `swiftlint lint --strict`, `Scripts/verify.sh`, and `swift test` on macOS.
+- `swiftformat --lint .`, `swiftlint lint --strict`, `Scripts/verify.sh`, and `swift test` on macOS.
 - Run the Xcode scheme with App Language "Double-Length Pseudolanguage", "Accented Pseudolanguage", "Bounded String Pseudolanguage" and "Right-to-Left Pseudolanguage". Check the stepper, mode cards and fold summary on iPhone, iPad and watch. These options work only when Xcode launches the app.
 - Run with `-AppleLanguages (ja)`. Confirm kana and kanji render in the system fallback font and the clock stays in Barlow Condensed.
 - Run with `-AppleLanguages (ar)`. The HIG says to reverse progress direction, not digits. Check the progress bar and the clock.
@@ -73,7 +73,7 @@ Localization gives FIT TMR translated text, locale-aware numbers and right-to-le
 
 ### Entitlements, capabilities and Info.plist keys
 
-- None. `CFBundleLocalizations` is not required when the project lists the regions. Localize `info.properties` strings with `InfoPlist.xcstrings` only if display names change per locale.
+- None. `CFBundleLocalizations` is not required when the project lists the regions. Localize the checked-in app Info.plist strings with `InfoPlist.xcstrings` only if display names change per locale.
 
 ### App Review and policy notes
 
@@ -89,7 +89,7 @@ Localization gives FIT TMR translated text, locale-aware numbers and right-to-le
 
 - Does `swift test` on macOS compile `.xcstrings` from `Package.swift` resources? Unknown; run it.
 - Do both app targets write watch-only keys into the shared catalog without conflicts? Unknown; build both and inspect the catalog.
-- Can an XcodeGen `language` value select a pseudolanguage? Unknown; check the generated `.xcscheme`.
+- Can the selected scheme language use a pseudolanguage? Confirm in the native scheme editor.
 - Which languages does `InflectionRule.canInflect(language:)` support on iOS 26? Check at run time before using `inflect: true`.
 - Current output layout of `Scripts/store_screenshots.sh` for per-locale folders. Check the script.
 
@@ -110,7 +110,6 @@ Localization gives FIT TMR translated text, locale-aware numbers and right-to-le
 - [App Shortcuts phrase localization, Apple DTS forum answer](https://developer.apple.com/forums/thread/768900)
 - [Localize App Store information (App Store Connect Help)](https://developer.apple.com/help/app-store-connect/manage-app-information/localize-app-store-information)
 - [fastlane deliver: per-locale metadata and screenshots](https://docs.fastlane.tools/actions/deliver/)
-- [XcodeGen ProjectSpec: scheme language and region](https://github.com/yonaskolb/XcodeGen/blob/master/Docs/ProjectSpec.md)
 - [Pseudolanguages in Xcode schemes (Sarunw)](https://sarunw.com/posts/how-to-test-ui-layout-for-different-languages-with-pseudolanguages/)
 - [Apple App Store ecosystem 2025 by region (AppleInsider)](https://appleinsider.com/articles/26/06/04/app-store-ecosystem-surges-to-14-trillion-globally-in-2025-from-a-certain-point-of-view)
 - [App downloads by country 2025 (AppTweak)](https://www.apptweak.com/en/reports/app-downloads-by-country)

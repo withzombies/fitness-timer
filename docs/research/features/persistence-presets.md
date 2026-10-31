@@ -14,7 +14,7 @@ FIT TMR keeps every setting in memory today. This document proposes a shared, in
 
 - Users must re-enter the same times at every launch. The README states: "Settings and sessions are kept in memory and are lost when the process ends."
 - App Intents, Control Center controls and widgets run outside the app process. Apple's WWDC24 session on controls states that a control's data "comes from a shared group container with your iOS app". A widget must create its own `ModelContainer` on the same store. A shared store is therefore the first step for every one of those features.
-- `project.yml` sets `LM_SKIP_METADATA_EXTRACTION: YES` because no App Intents exist. Persistence must exist before intents arrive.
+- `Configuration/Shared.xcconfig` sets `LM_SKIP_METADATA_EXTRACTION = YES` because no App Intents exist. Persistence must exist before intents arrive.
 - `WorkoutConfiguration` already validates its inputs in a throwing initializer. Decoding can reuse that path, so stored data cannot bypass validation.
 
 ## Why not
@@ -29,7 +29,7 @@ FIT TMR keeps every setting in memory today. This document proposes a shared, in
 
 ### Changes to this repository
 
-- `project.yml`: add an `entitlements:` block to `FitnessTimer` and `FitnessTimerWatch` with `com.apple.security.application-groups: [group.dev.aquilon.fitnesstimer]`. XcodeGen generates the `.entitlements` file at the given `path` on every `xcodegen generate`; keep it under `.build/Generated/` like the Info.plist files.
+- `FitnessTimer.xcodeproj/project.pbxproj`: add App Groups capability to `FitnessTimer` and `FitnessTimerWatch` with `com.apple.security.application-groups: [group.dev.aquilon.fitnesstimer]`. Create checked-in `.entitlements` files under `Configuration/` and set each target’s `CODE_SIGN_ENTITLEMENTS` to its file.
 - `FitnessTimer/Domain/WorkoutConfiguration.swift`: add `Codable`. Encode only `mode`, `workSeconds`, `restSeconds`, `rounds`. In `init(from:)`, decode those four values and call the existing throwing initializer. `WorkoutMode` is `String`-backed and needs no extra code.
 - `FitnessTimer/Domain/WorkoutDraft.swift`: add `init(configuration:)` so a stored configuration fills the text fields.
 - `FitnessTimer/Domain/WorkoutPreset.swift` (new): `struct WorkoutPreset: Identifiable, Codable, Equatable, Sendable` with `id`, `name`, `configuration`.
@@ -50,7 +50,7 @@ FIT TMR keeps every setting in memory today. This document proposes a shared, in
 3. RED: in `TimerSessionTests`, add an in-memory `WorkoutStore` fake next to `RecordingCuePlayer`. Assert that `start(_:)` stores the configuration and that `isSoundEnabled = false` reaches the fake. GREEN: inject the store into `TimerSession`. Update `FrozenTimerClockTests` and the preview/watch constructors.
 4. RED: in `WorkoutPresentationTests`, assert that `WorkoutDraft(configuration:)` produces the stored texts. GREEN: add the initializer. Wire `WorkoutView` and `WatchWorkoutView`.
 5. RED: in `FitnessTimerUITests/LaunchTests.swift`, change a field, terminate, relaunch without `-resetWorkoutStore`, and assert the field shows the new value. GREEN: wire the app entry points and the launch argument. Add the argument to `StoreScreenshotTests`, `LayoutTests`, `PoseLayoutTests` and the watch UI tests.
-6. Add the entitlements block to `project.yml` and the privacy manifest. Commit.
+6. Set the target entitlements paths in `FitnessTimer.xcodeproj/project.pbxproj` and the privacy manifest. Commit.
 7. RED: in `PresetStoreTests` (new), use `ModelConfiguration(isStoredInMemoryOnly: true)`. Assert save, list sorted by name, and delete. GREEN: implement `SwiftDataPresetStore`. In production, use `ModelConfiguration(groupContainer: .identifier("group.dev.aquilon.fitnesstimer"))`.
 8. Add preset UI only after the store is green. Keep history for a later plan.
 
@@ -108,4 +108,3 @@ FIT TMR keeps every setting in memory today. This document proposes a shared, in
 - [WWDC25 291: SwiftData inheritance and schema migration](https://developer.apple.com/videos/play/wwdc2025/291)
 - [Apple Developer Forums: widgets need their own ModelContainer](https://developer.apple.com/forums/thread/756788)
 - [Apple Developer Forums: adding an App Group to an existing SwiftData app](https://developer.apple.com/forums/thread/789173)
-- [XcodeGen ProjectSpec: info and entitlements](https://github.com/yonaskolb/XcodeGen/blob/master/Docs/ProjectSpec.md)

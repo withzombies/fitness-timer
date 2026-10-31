@@ -37,5 +37,5 @@ The app is foreground only. It keeps all state in memory. It has no App Intents,
 Several features need the same three additions. Add them once, in document 1 and document 2.
 
 - An App Group, `group.dev.aquilon.fitnesstimer` (new), for state shared with extensions.
-- A widget extension target in `project.yml` (new) for Live Activities, controls and widgets.
-- App Intents in the app target, which also means removing `LM_SKIP_METADATA_EXTRACTION: YES` from `project.yml`.
+- A widget extension target in `FitnessTimer.xcodeproj/project.pbxproj` (new) for Live Activities, controls and widgets.
+- App Intents in the app target, which also means removing `LM_SKIP_METADATA_EXTRACTION = YES` from `FitnessTimer.xcodeproj/project.pbxproj`.

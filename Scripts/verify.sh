@@ -1,7 +1,6 @@
 #!/bin/bash
 set -euo pipefail
 cd "$(dirname "$0")/.."
-xcodegen generate
 swiftformat --lint .
 swiftlint lint --strict
 python3 -m unittest discover -s Scripts/tests
@@ -18,7 +17,7 @@ for scheme in FitnessTimer FitnessTimerWatch; do
     common=(-project FitnessTimer.xcodeproj -scheme "$scheme" -destination "$destination" -derivedDataPath .build/DerivedData CODE_SIGNING_ALLOWED=NO)
     xcodebuild "${common[@]}" -configuration Debug build
     xcodebuild "${common[@]}" -configuration Release build
-    xcodebuild "${common[@]}" -configuration Debug build-for-testing
+    xcodebuild "${common[@]}" -testPlan "$scheme" -configuration Debug build-for-testing
     result_path=".build/Results/${scheme}-$(date -u +%Y%m%dT%H%M%SZ).xcresult"
-    python3 Scripts/run_xcode_tests.py xcodebuild "${common[@]}" -configuration Debug -resultBundlePath "$result_path" -parallel-testing-enabled NO test-without-building
+    python3 Scripts/run_xcode_tests.py xcodebuild "${common[@]}" -testPlan "$scheme" -configuration Debug -resultBundlePath "$result_path" -parallel-testing-enabled NO test-without-building
 done

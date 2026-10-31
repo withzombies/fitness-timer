@@ -32,10 +32,10 @@ If the product decision changes, this is the minimal path.
 
 - `FitnessTimer/Domain/WorkoutPhrase.swift` (new): pure `struct WorkoutPhraseResult: Sendable, Equatable` with `mode: WorkoutMode`, `workSeconds: Int?`, `restSeconds: Int?`, `rounds: Int?`, and `func draft() -> WorkoutDraft` that writes the values into a `WorkoutDraft` so `draft.configuration()` validates ranges. Keep this file free of `FoundationModels` so `swift test` on macOS and the watch target compile it.
 - `FitnessTimer/Timing/WorkoutPhraseParsing.swift` (new): `@MainActor protocol WorkoutPhraseParsing { var isAvailable: Bool { get }; func parse(_ phrase: String) async throws -> WorkoutPhraseResult }`.
-- `FitnessTimer/Services/FoundationModelsPhraseParser.swift` (new, iOS target only): `import FoundationModels`; a `@Generable` struct with `@Guide(description:)` on each field and `@Guide(.range(1...99))` on rounds; `LanguageModelSession(instructions:)` created once; `respond(to:generating:)` with `GenerationOptions(sampling: .greedy)`; maps the generated struct to `WorkoutPhraseResult`. Do not add this path to the `FitnessTimerWatch` sources in `project.yml`.
+- `FitnessTimer/Services/FoundationModelsPhraseParser.swift` (new, iOS target only): `import FoundationModels`; a `@Generable` struct with `@Guide(description:)` on each field and `@Guide(.range(1...99))` on rounds; `LanguageModelSession(instructions:)` created once; `respond(to:generating:)` with `GenerationOptions(sampling: .greedy)`; maps the generated struct to `WorkoutPhraseResult`. Do not add this path to the `FitnessTimerWatch` sources in `FitnessTimer.xcodeproj/project.pbxproj`.
 - `FitnessTimer/Features/WorkoutSetupView.swift`: add the phrase field and a progress indicator while `isResponding` is true. Show nothing when `isAvailable` is false.
 - `FitnessTimer/App/FitnessTimerApp.swift`: inject the parser. `FitnessTimer/Features/TimerPreviews.swift`: inject a fake that returns a fixed result.
-- `project.yml`: no entitlement. For spoken input add `NSMicrophoneUsageDescription` and `NSSpeechRecognitionUsageDescription` to `info.properties`; this document does not recommend the spoken path.
+- `FitnessTimer.xcodeproj/project.pbxproj`: no entitlement. For spoken input add `NSMicrophoneUsageDescription` and `NSSpeechRecognitionUsageDescription` to the checked-in app Info.plist; this document does not recommend the spoken path.
 - `FitnessTimerTests/WorkoutPhraseTests.swift` (new).
 
 ### Steps

@@ -29,9 +29,9 @@ Controls are WidgetKit templates that people place in Control Center, on the Loc
 
 ### Changes to this repository
 
-- `project.yml`: new target `FitnessTimerWidgets` (new, `type: app-extension`, `platform: iOS`, `PRODUCT_BUNDLE_IDENTIFIER: dev.aquilon.fitnesstimer.widgets`, `info.properties.NSExtension.NSExtensionPointIdentifier: com.apple.widgetkit-extension`), embedded in `FitnessTimer`. Sources: `FitnessTimerWidgets/` (new) plus `FitnessTimer/Intents` and `FitnessTimer/Domain`.
-- `project.yml`: new target `FitnessTimerWatchWidgets` (new, `platform: watchOS`, bundle `dev.aquilon.fitnesstimer.watchkitapp.widgets`), embedded in `FitnessTimerWatch`.
-- `project.yml`: an `entitlements:` block on `FitnessTimer`, `FitnessTimerWatch` and both new extensions with `com.apple.security.application-groups: [group.dev.aquilon.fitnesstimer]`. XcodeGen generates the files; keep them under `.build/Generated/` as `persistence-presets.md` proposes. Automatic signing must create the group for team `ZHKQWG3G6W`; confirm this in Xcode Cloud too.
+- `FitnessTimer.xcodeproj/project.pbxproj`: new target `FitnessTimerWidgets` (new, iOS app extension, bundle ID `dev.aquilon.fitnesstimer.widgets`, checked-in extension Info.plist with `NSExtension.NSExtensionPointIdentifier` = `com.apple.widgetkit-extension`), embedded in `FitnessTimer`. Sources: `FitnessTimerWidgets/` (new) plus `FitnessTimer/Intents` and `FitnessTimer/Domain`.
+- `FitnessTimer.xcodeproj/project.pbxproj`: new target `FitnessTimerWatchWidgets` (new, watchOS app extension, bundle `dev.aquilon.fitnesstimer.watchkitapp.widgets`), embedded in `FitnessTimerWatch`.
+- `FitnessTimer.xcodeproj/project.pbxproj`: App Groups capability on `FitnessTimer`, `FitnessTimerWatch` and both new extensions with `com.apple.security.application-groups: [group.dev.aquilon.fitnesstimer]`. Create checked-in files under `Configuration/` and set `CODE_SIGN_ENTITLEMENTS` on each target as `persistence-presets.md` proposes. Automatic signing must create the group for team `ZHKQWG3G6W`; confirm this in Xcode Cloud too.
 - Last configuration: read it from the `WorkoutStore` in the App Group that `persistence-presets.md` (Phase A) introduces. Do not add a second store.
 - `FitnessTimer/Services/ControlStatePublisher.swift` (new): a small `@MainActor` adapter that writes `isRunning` to the same `UserDefaults(suiteName:)` behind a `ControlStateStoring` protocol (new) and calls `ControlCenter.shared.reloadControls(ofKind:)` when `session.status` changes. Create it in `FitnessTimer/App/FitnessTimerApp.swift`.
 - `FitnessTimerWidgets/FitnessTimerWidgetBundle.swift` (new): `@main struct ... : WidgetBundle`.
@@ -45,13 +45,13 @@ Controls are WidgetKit templates that people place in Control Center, on the Loc
 1. Land Phase A of `persistence-presets.md` first (last configuration in the App Group) and the intents from `app-intents-siri.md`.
 2. RED: `FitnessTimerTests/ControlStatePublisherTests.swift` (new). Use a fake `ControlStateStoring` that records writes. Start a session with a fake clock; assert one write with `isRunning == true`. Pause; assert `isRunning == false`. GREEN: implement the publisher with `withObservationTracking` or an explicit call from the places that mutate status. REFACTOR: keep `TimerSession.init` unchanged if possible.
 3. RED: `FitnessTimerTests/StartLastWorkoutIntentTests.swift` (new). With a fake `WorkoutStore` that returns an EMOM configuration, `perform()` starts the session with that configuration. With an empty store, `perform()` returns a dialog and the status stays `.ready`. GREEN: implement the intent.
-4. Add the extension targets, entitlements and `WidgetBundle` in `project.yml`. Run `xcodegen generate` and the verify script. No tests exist for bootstrap configuration.
+4. Add the extension targets, entitlements and `WidgetBundle` in `FitnessTimer.xcodeproj/project.pbxproj`. Run the verify script. No tests exist for bootstrap configuration.
 5. Add the two controls. Add the watch extension with the same controls.
 6. REFACTOR: delete any state reads from the app that now come from the store; one source of truth.
 
 ### Verification
 
-- `xcodegen generate`, `swiftformat --lint .`, `swiftlint lint --strict`, `Scripts/verify.sh`.
+- `swiftformat --lint .`, `swiftlint lint --strict`, `Scripts/verify.sh`.
 - Simulator (iOS 26): add both controls from the Control Center gallery. Tap "Start Rest": the app opens and Rest mode runs. Tap "Start last workout" with no stored configuration: the app opens with a message. Lock the simulator and place a control on the Lock Screen.
 - Device: assign "Start Rest" to the Action button (iPhone 15 Pro or later). Confirm the authentication prompt behavior when the device is locked.
 - watchOS 26 simulator: the watch-app controls appear in the watch Control Center and Smart Stack gallery. The iPhone controls must not appear because they foreground the iPhone app.
@@ -68,7 +68,7 @@ Controls are WidgetKit templates that people place in Control Center, on the Loc
 
 ### Entitlements, capabilities and Info.plist keys
 
-- App Groups capability on the app, watch app and both extensions, generated from `project.yml` `entitlements:` blocks.
+- App Groups capability on the app, watch app and both extensions, configured through checked-in entitlements files and native target signing settings.
 - Extension Info.plist: `NSExtension` with `NSExtensionPointIdentifier` `com.apple.widgetkit-extension`.
 - No Siri entitlement. No background modes.
 

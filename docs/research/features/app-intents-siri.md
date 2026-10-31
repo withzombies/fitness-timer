@@ -30,15 +30,15 @@ App Intents lets FIT TMR expose workout actions to Siri, the Shortcuts app, Spot
 
 ### Changes to this repository
 
-- `project.yml`: remove `LM_SKIP_METADATA_EXTRACTION: YES` and its comment. The App Intents metadata processor must run. No public Apple documentation describes this setting; only the project comment does.
+- `Configuration/Shared.xcconfig`: remove `LM_SKIP_METADATA_EXTRACTION = YES`. The App Intents metadata processor must run. No public Apple documentation describes this setting; only the project comment does.
 - `FitnessTimer/Intents/WorkoutMode+AppEnum.swift` (new): `extension WorkoutMode: AppEnum` with `typeDisplayRepresentation` and `caseDisplayRepresentations`. Keep `FitnessTimer/Domain/WorkoutConfiguration.swift` free of `import AppIntents` so `swift test` on macOS stays pure.
 - `FitnessTimer/Intents/StartWorkoutIntent.swift` (new): `@Parameter` properties, `static let supportedModes: IntentModes = .foreground(.immediate)`, `@MainActor func perform()`.
 - `FitnessTimer/Intents/WorkoutControlIntents.swift` (new): Pause, Resume, Reset, AddRound, StartRest. Use `supportedModes = [.background, .foreground(.dynamic)]` for Pause, Reset and AddRound; use `.foreground(.immediate)` for Resume and StartRest because cues and keep-awake need the foreground. `openAppWhenRun` is deprecated on iOS 26; do not use it.
 - `FitnessTimer/Intents/FitnessTimerShortcuts.swift` (new): `AppShortcutsProvider` with phrases such as `"Start \(\.$mode) in \(.applicationName)"` and `"Start rest in \(.applicationName)"`. Keep between two and five shortcuts.
 - `FitnessTimer/App/FitnessTimerApp.swift`: add `init()` that calls `AppDependencyManager.shared.add(dependency: session)` and `FitnessTimerShortcuts.updateAppShortcutParameters()`.
-- `FitnessTimerWatch/WatchShortcuts.swift` (new): a second `AppShortcutsProvider` for the watch bundle. `FitnessTimerWatch/FitnessTimerWatchApp.swift`: same registration in `init()`. Add `FitnessTimer/Intents` to the watch target sources in `project.yml`.
-- `FitnessTimerIntentTests/` (new) and a `bundle.ui-testing` target in `project.yml`: `AppIntentsTesting` tests. Same team `ZHKQWG3G6W` as the app.
-- Optional `info.properties` keys: `NSAppIconActionTintColorName`, `NSAppIconComplementingColorNames`, `INAlternativeAppNames`.
+- `FitnessTimerWatch/WatchShortcuts.swift` (new): a second `AppShortcutsProvider` for the watch bundle. `FitnessTimerWatch/FitnessTimerWatchApp.swift`: same registration in `init()`. Add `FitnessTimer/Intents` to the watch target sources in `FitnessTimer.xcodeproj/project.pbxproj`.
+- `FitnessTimerIntentTests/` (new) and a UI testing target in `FitnessTimer.xcodeproj/project.pbxproj`: `AppIntentsTesting` tests. Same team `ZHKQWG3G6W` as the app.
+- Optional the checked-in app Info.plist keys: `NSAppIconActionTintColorName`, `NSAppIconComplementingColorNames`, `INAlternativeAppNames`.
 - No entitlement is required for App Intents or App Shortcuts.
 
 ### Steps
@@ -46,14 +46,14 @@ App Intents lets FIT TMR expose workout actions to Siri, the Shortcuts app, Spot
 1. RED: add `FitnessTimerTests/WorkoutModeAppEnumTests.swift` (new). Assert that `WorkoutMode.caseDisplayRepresentations` has one entry for every `WorkoutMode.allCases` value and that each title equals `mode.title`. The test does not compile. GREEN: add the `AppEnum` extension. REFACTOR: none.
 2. RED: add `FitnessTimerTests/StartWorkoutIntentTests.swift` (new). Build a `TimerSession` with a fake `TimerClock`, fake `CuePlaying` and fake `ScreenAwakeControlling` (the doubles already in `TimerSessionTests.swift`). Register it with a standalone or the shared `AppDependencyManager`. Set `mode = .emom`, `workSeconds = 60`, `rounds = 10`, call `try await intent.perform()`, assert `session.status == .running` and `session.configuration.mode == .emom`. Add a second test: `workSeconds = 0` throws `ConfigurationError.invalidDuration`. GREEN: implement `perform()` as `session.start(try WorkoutConfiguration(mode:workSeconds:restSeconds:rounds:))`. If `@Dependency` cannot resolve in a unit test, state this in `context.md` and cover `perform()` with `AppIntentsTesting` instead.
 3. RED: tests for the control intents. `PauseWorkoutIntent` on a ready session returns a dialog and leaves `status == .ready`. On a running session it sets `.paused`. Repeat for Resume, Reset, AddRound (asserts `countedRounds`) and StartRest. GREEN: thin `perform()` bodies that call the existing `TimerSession` methods.
-4. Add the `AppShortcutsProvider` and the `App.init` registration. Remove `LM_SKIP_METADATA_EXTRACTION`. Run `xcodegen generate` and the full verify script. The build log must show `appintentsmetadataprocessor` and the app bundle must contain `Metadata.appintents`.
+4. Add the `AppShortcutsProvider` and the `App.init` registration. Remove `LM_SKIP_METADATA_EXTRACTION`. Run the full verify script. The build log must show `appintentsmetadataprocessor` and the app bundle must contain `Metadata.appintents`.
 5. Add the watch provider and watch registration.
 6. RED: `FitnessTimerIntentTests/StartWorkoutIntentUITests.swift` (new) using `IntentDefinitions(bundleIdentifier: "dev.aquilon.fitnesstimer")`. Call `definitions.intents["StartWorkoutIntent"].makeIntent(mode: "rest", workSeconds: 0, restSeconds: 90, rounds: 1).run()`. Then run a `#if DEBUG`, `isDiscoverable = false` `WorkoutStatusIntent` (new) that returns the status string, and assert `"running"`. GREEN: add the debug intent.
 7. REFACTOR: delete any duplicated validation; the throwing initializer is the single source of errors.
 
 ### Verification
 
-- `xcodegen generate`, `swiftformat --lint .`, `swiftlint lint --strict`, `Scripts/verify.sh`.
+- `swiftformat --lint .`, `swiftlint lint --strict`, `Scripts/verify.sh`.
 - Shortcuts app on simulator: all six actions appear under FIT TMR and run.
 - Spotlight: type "FIT TMR"; the App Shortcuts tiles appear.
 - Siri on a physical iPhone: "Start rest in FIT TMR" opens the app and starts Rest mode. Try "fit timer" as the spoken name and record the result.

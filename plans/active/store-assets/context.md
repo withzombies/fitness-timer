@@ -19,7 +19,7 @@
 
 ## Repository facts verified before coding
 
-- No `.xcassets` existed; XcodeGen already emitted `ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon` for both apps.
+- No `.xcassets` existed; the project already configured `ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon` for both apps.
 - Bundled fonts lack Barlow Condensed ExtraBold (800) and Barlow Medium (500) that the canvas uses; both were
   added under `Design/Fonts/` with their OFL notices as design-time dependencies only.
 - librsvg does not honor SVG `textLength`, so Chrome renders the icon marks.
@@ -49,7 +49,7 @@
   attachment name in `suggestedHumanReadableName`; landscape iPad captures store portrait pixels with an
   orientation tag; the watch `timer.remaining` element exposes digits as its accessibility value; the round
   counter's numeric text transition needs ~0.8 s to settle before a capture.
-- `Scripts/verify.sh` (2026-10-30 15:22–15:32 local, exit 0): xcodegen, swiftformat lint, swiftlint strict, 17 Python
+- `Scripts/verify.sh` (2026-10-30 15:22–15:32 local, exit 0): swiftformat lint, swiftlint strict, 17 Python
   tests, 43 portable Swift tests, Debug/Release builds of both schemes, iOS native tests (43 unit, 6 UI;
   StoreScreenshotTests skipped by scheme) and watch native tests (43 unit, 8 UI; WatchStoreScreenshotTests
   skipped by scheme). Two strict-concurrency warnings surfaced in StoreScreenshotTests and were fixed; the UI

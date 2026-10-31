@@ -41,7 +41,7 @@ The watch already plays `WKHapticType` haptics in `WatchCuePlayer`, but the iPho
 - `FitnessTimer/App/FitnessTimerApp.swift`: build `CompositeCuePlayer(players: [AudioCuePlayer(), HapticCuePlayer.make(), SpeechCuePlayer(), VoiceOverCueAnnouncer()].compactMap { $0 })`.
 - Persist `CuePreferences` through the `WorkoutStore` from `persistence-presets.md` when it exists. Until then it stays in memory.
 - Tests: `FitnessTimerTests/TimerEngineTests.swift`, `TimerSessionTests.swift`, `SoundAssetTests.swift`, plus `CompositeCuePlayerTests.swift`, `HapticCuePlayerTests.swift` and `SpeechCuePlayerTests.swift` (new, under `FitnessTimerTests/`). Wrap UIKit-only tests in `#if os(iOS)`.
-- No `project.yml`, entitlement or Info.plist change. `AVSpeechSynthesizer` needs no usage description.
+- No `FitnessTimer.xcodeproj/project.pbxproj`, entitlement or Info.plist change. `AVSpeechSynthesizer` needs no usage description.
 
 ### Steps
 

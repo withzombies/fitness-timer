@@ -33,7 +33,7 @@ This feature sends an EMOM, AMRAP or Intervals configuration to Apple's Workout 
 - `FitnessTimer/Services/WorkoutKitExporter.swift` (new): `@MainActor` adapter behind `protocol WorkoutExporting` with `makePlan(_:) throws -> WorkoutPlan` and `schedule(_:at:) async -> ScheduleResult`. Converts `WorkoutExportPlan` to `CustomWorkout(activity: .highIntensityIntervalTraining, location: .indoor, displayName:, warmup: nil, blocks:, cooldown: nil)`. Check `CustomWorkout.supportsActivity` and `supportsGoal` first.
 - `FitnessTimer/Features/WorkoutSetupView.swift`: add the button, `@State private var isPreviewPresented`, and `.workoutPreview(plan, isPresented: $isPreviewPresented)`. Hide the button for Rest mode and when the draft is invalid.
 - `FitnessTimer/App/FitnessTimerApp.swift`: inject the real exporter. `FitnessTimer/Features/TimerPreviews.swift`: inject a fake that never calls WorkoutKit.
-- `project.yml`: no new target, entitlement or key is known. Unknown; check the WorkoutKit authorization prompt text on a device, and check whether iOS 26 requires a usage string.
+- `FitnessTimer.xcodeproj/project.pbxproj`: no new target, entitlement or key is known. Unknown; check the WorkoutKit authorization prompt text on a device, and check whether iOS 26 requires a usage string.
 - `FitnessTimerWatch`: no change. The watch app does not host the export.
 
 ### Steps
@@ -65,7 +65,7 @@ This feature sends an EMOM, AMRAP or Intervals configuration to Apple's Workout 
 ### Entitlements, capabilities and Info.plist keys
 
 - None documented. The framework page says only that scheduling needs the user's permission through `requestAuthorization()`.
-- `LM_SKIP_METADATA_EXTRACTION` in `project.yml` is unaffected; no App Intents are added.
+- `LM_SKIP_METADATA_EXTRACTION` in `Configuration/Shared.xcconfig` is unaffected; no App Intents are added.
 
 ### App Review and policy notes
 

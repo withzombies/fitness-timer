@@ -12,8 +12,8 @@
 
 ## Architecture
 
-- `project.yml` is the project source of truth. Run `xcodegen generate`; never edit the generated `.xcodeproj` manually.
-- Shared schemes under `FitnessTimer.xcodeproj/xcshareddata/xcschemes/` are committed for Xcode Cloud discovery; other generated project contents remain ignored. Regenerate schemes from `project.yml`.
+- `FitnessTimer.xcodeproj/project.pbxproj` is authoritative. Edit the native project directly in Xcode 27.2; open `FitnessTimer.xcodeproj` after checkout. Shared build policy and checked-in app Info.plists live in `Configuration/`.
+- Commit shared schemes and the four `TestPlans/` inputs. Source folders are filesystem-synchronized; review phone/watch membership exceptions when adding shared sources. Configuration files must remain outside target resources.
 - Distribution uses Aquilon Security, LLC (`ZHKQWG3G6W`), `dev.aquilon.fitnesstimer`, and its `.watchkitapp` companion. Keep versions and signing consistent across embedded targets.
 - Use Swift 6 language mode and complete strict concurrency in every target and configuration. Do not use `@unchecked Sendable`, `nonisolated(unsafe)`, or concurrency-warning suppressions to bypass correctness.
 - Domain and timer calculations are pure Swift value types conforming to `Sendable`. UI/session state and platform adapters are explicitly `@MainActor`.
@@ -25,16 +25,15 @@
 
 ## Toolchain and verification
 
-The current baseline is installed Xcode 27.2 RC (27B48) / Swift 6.4.2, XcodeGen 2.46.0, SwiftLint 0.64.1, and SwiftFormat 0.64.0; minimum iOS/iPadOS is 26.0. Swift's language-mode build setting is `6.0`, not the compiler's patch version.
+The current baseline is installed Xcode 27.2 RC (27B48) / Swift 6.4.2, SwiftLint 0.64.1, and SwiftFormat 0.64.0; minimum iOS/iPadOS is 26.0. Swift's language-mode build setting is `6.0`, not the compiler's patch version.
 
 ```sh
-xcodegen generate
 swiftformat --lint .
 swiftlint lint --strict
 Scripts/verify.sh
 ```
 
-`Scripts/verify.sh` regenerates the project, checks formatting/lint, builds Debug and Release, and runs all iOS/watchOS unit/UI tests. Set `SIMULATOR_NAME` and `WATCH_SIMULATOR_NAME`, or their corresponding `SIMULATOR_ID` / `WATCH_SIMULATOR_ID`, to choose destinations. Both runtimes are required; never skip an unavailable test platform. Simulator checks disable signing.
+`Scripts/verify.sh` checks formatting/lint, builds Debug and Release, and runs all iOS/watchOS unit/UI tests. Set `SIMULATOR_NAME` and `WATCH_SIMULATOR_NAME`, or their corresponding `SIMULATOR_ID` / `WATCH_SIMULATOR_ID`, to choose destinations. Both runtimes are required; never skip an unavailable test platform. Simulator checks disable signing.
 
 Follow the supplied HTML and PNG design references for presentation. Keep Barlow font license notices with bundled assets; the extra weights under `Design/Fonts/` are design-time only and never ship. App icons are rendered from `Design/Icons/*.svg` by `Scripts/render_icons.sh`, and App Store screenshots by `Scripts/store_screenshots.sh` into `Marketing/AppStore/`; both need headless Google Chrome and ImageMagick in addition to Xcode. Never hand-edit the generated PNGs. SwiftUI previews live in `FitnessTimer/Features/TimerPreviews.swift`; preview adapters must never play audio or change idle-timer state. Active fold regions use the system ArrangementView on iOS 27.1+, outside scrolling containers; ordinary windows retain the size-driven layout.
 

@@ -2,7 +2,7 @@
 
 ## Environment
 
-The initial workspace was empty and not a Git repository. Git is initialized on `main`. The user upgraded Xcode during implementation from 26.6 to 27.2 RC (27B48), Swift 6.4.2. XcodeGen 2.46.0, SwiftLint 0.64.1, SwiftFormat 0.64.0, and iOS 26.5/27.2 simulator runtimes are installed. The user completed Xcode's license/first-launch requirements locally.
+The initial workspace was empty and not a Git repository. Git is initialized on `main`. The user upgraded Xcode during implementation from 26.6 to 27.2 RC (27B48), Swift 6.4.2. SwiftLint 0.64.1, SwiftFormat 0.64.0, and iOS 26.5/27.2 simulator runtimes are installed. The user completed Xcode's license/first-launch requirements locally.
 
 Xcode 26.6's simulator test-service handshake failed on this macOS 27.2 host. Updating Xcode resolved test execution. This is no longer a blocker. The portable SwiftPM harness compiles the same domain/timing sources and sounds without adding an app runtime dependency.
 
@@ -16,7 +16,7 @@ The latest user clarification makes every upcoming interval visibly count down 3
 
 ## Implementation and review
 
-- `project.yml` defines app, Swift Testing and XCTest UI targets with Swift 6 language mode, complete concurrency and compiler warnings as errors. XcodeGen output is ignored. Debug/Release settings share the same gates.
+- `FitnessTimer.xcodeproj/project.pbxproj` defines app, Swift Testing and XCTest UI targets with Swift 6 language mode, complete concurrency and compiler warnings as errors. Debug/Release settings share the same gates.
 - Pure Sendable configuration, snapshots, cues and deadline calculations use injected monotonic time. MainActor session state owns cancellable update tasks and injected platform services. Tests advance fake time without waiting.
 - Audio assets are original generated PCM. The real iOS audio-session regression test caught preloading that could interrupt music. Configure playback/mixing before preparing players; release the session after preload and short cues.
 - Native NavigationStack and available-space layouts preserve the session across rotation. Dynamic Type reflows mode selection and controls. One scene is explicitly configured in the generated manifest.
@@ -36,7 +36,6 @@ Primary engineering references:
 - https://developer.apple.com/documentation/swift/continuousclock
 - https://developer.apple.com/documentation/swift/adoptingswift6
 - https://developer.apple.com/documentation/testing
-- https://github.com/yonaskolb/XcodeGen/blob/master/Docs/ProjectSpec.md
 - https://developer.apple.com/documentation/avfaudio/avaudiosession
 - https://developer.apple.com/design/human-interface-guidelines/designing-for-iphone-duo
 - https://developer.apple.com/videos/play/tech-talks/111461/

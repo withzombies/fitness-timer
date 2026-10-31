@@ -12,7 +12,7 @@ FIT TMR design canvas (claude.ai artifact `0b1d4a81-9202-4fc8-8723-4d85053f6061`
    renders them with headless Chrome (SVG `textLength` support) and strips alpha with ImageMagick into the
    single-size 1024 px AppIcon sets under `FitnessTimer/Assets.xcassets` and `FitnessTimerWatch/Assets.xcassets`.
    The iOS catalog is outside `FitnessTimer/Resources` because the watch target compiles that folder too.
-2. `project.yml` sets the accent color name, replaces the generated white launch screen with the
+2. `FitnessTimer.xcodeproj/project.pbxproj` sets the accent color name, replaces the generated white launch screen with the
    `LaunchBackground` color, and adds `FitnessTimerStore` / `FitnessTimerWatchStore` schemes that select only
    the screenshot capture tests; the verification schemes skip them.
 3. `FrozenTimerClock` (launch argument `-storeScreenshotElapsedSeconds N`) jumps a running workout to the

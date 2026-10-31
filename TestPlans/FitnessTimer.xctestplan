@@ -1,0 +1,37 @@
+{
+  "configurations": [
+    {
+      "id": "6F60D3AC-F18D-4FA5-984C-C92722471CB6",
+      "name": "Default",
+      "options": {}
+    }
+  ],
+  "defaultOptions": {
+    "codeCoverage": true,
+    "testTimeoutsEnabled": true,
+    "defaultTestExecutionTimeAllowance": 600,
+    "maximumTestExecutionTimeAllowance": 600
+  },
+  "testTargets": [
+    {
+      "target": {
+        "containerPath": "container:FitnessTimer.xcodeproj",
+        "identifier": "A730B3BBCD57D8557D5A33F0",
+        "name": "FitnessTimerTests"
+      },
+      "parallelizable": false
+    },
+    {
+      "target": {
+        "containerPath": "container:FitnessTimer.xcodeproj",
+        "identifier": "2D7A1FB68E149C2FCCAA6834",
+        "name": "FitnessTimerUITests"
+      },
+      "parallelizable": false,
+      "skippedTests": [
+        "StoreScreenshotTests"
+      ]
+    }
+  ],
+  "version": 1
+}
