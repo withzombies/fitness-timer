@@ -3,16 +3,18 @@ import SwiftUI
 struct WorkoutView: View {
     let mode: WorkoutMode
     @Bindable var session: TimerSession
+    let library: WorkoutLibrary
     let selectMode: (WorkoutMode) -> Void
     @State private var draft: WorkoutDraft
     @State private var hasDivision = false
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
-    init(mode: WorkoutMode, session: TimerSession, selectMode: @escaping (WorkoutMode) -> Void) {
+    init(mode: WorkoutMode, session: TimerSession, library: WorkoutLibrary, select: @escaping (WorkoutMode) -> Void) {
         self.mode = mode
         self.session = session
-        self.selectMode = selectMode
-        _draft = State(initialValue: WorkoutDraft(mode: mode))
+        self.library = library
+        selectMode = select
+        _draft = State(initialValue: WorkoutDraft(configuration: library.configuration(for: mode)))
     }
 
     private var background: Color {
@@ -41,6 +43,11 @@ struct WorkoutView: View {
             }
             return false
         } action: { hasDivision = $0 }
+        .onChange(of: draft) { _, draft in
+            if let configuration = try? draft.configuration() {
+                library.remember(configuration)
+            }
+        }
         .background(background.ignoresSafeArea())
         .font(TimerTheme.body())
         .foregroundStyle(TimerTheme.chalk)

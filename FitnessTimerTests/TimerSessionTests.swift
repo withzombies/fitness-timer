@@ -157,6 +157,19 @@ struct TimerSessionTests {
         fixture.session.reset()
     }
 
+    @Test func soundSettingIsStoredAndRestored() {
+        let store = InMemoryWorkoutStore()
+        let fixture = SessionFixture(store: store)
+        #expect(fixture.session.isSoundEnabled)
+        fixture.session.isSoundEnabled = false
+        #expect(!store.isSoundEnabled)
+        let relaunched = SessionFixture(store: store)
+        #expect(!relaunched.session.isSoundEnabled)
+        relaunched.session.start(.defaults(for: .emom))
+        #expect(relaunched.audio.played.isEmpty)
+        relaunched.session.reset()
+    }
+
     @Test func resetCancelsOldSessionBeforeRestart() {
         let fixture = SessionFixture()
         fixture.session.start(.defaults(for: .emom))

@@ -2,7 +2,7 @@ import XCTest
 
 final class CueControlTests: XCTestCase {
     @MainActor func testHapticsAndSoundToggleIndependently() {
-        let app = XCUIApplication()
+        let app = XCUIApplication.withCleanStore()
         app.launchArguments.append("-assumeHapticHardware")
         app.launch()
         let haptics = app.buttons["haptics.toggle"]
@@ -28,7 +28,7 @@ final class CueControlTests: XCTestCase {
     }
 
     @MainActor func testCueControlsStayReachableAtAccessibilityTextSizes() {
-        let app = XCUIApplication()
+        let app = XCUIApplication.withCleanStore()
         app.launchArguments += ["-assumeHapticHardware",
                                 "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"]
         app.launch()
@@ -42,7 +42,7 @@ final class CueControlTests: XCTestCase {
 
     /// Simulators have no haptic hardware, so the real capability check hides the control.
     @MainActor func testHapticsControlIsHiddenWithoutHapticHardware() {
-        let app = XCUIApplication()
+        let app = XCUIApplication.withCleanStore()
         app.launch()
         XCTAssertTrue(app.buttons["sound.toggle"].waitForExistence(timeout: 5))
         XCTAssertFalse(app.buttons["haptics.toggle"].exists)

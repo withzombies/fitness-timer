@@ -3,20 +3,28 @@ import SwiftUI
 
 struct WatchTimerRootView: View {
     @Bindable var session: TimerSession
+    let library: WorkoutLibrary
     @Environment(\.scenePhase) private var scenePhase
 
+    /// The open mode is stored, so a relaunch returns to its setup screen.
+    private var path: Binding<[WorkoutMode]> {
+        Binding(get: { library.selectedMode.map { [$0] } ?? [] },
+                set: { library.select($0.last) })
+    }
+
     var body: some View {
-        NavigationStack {
+        NavigationStack(path: path) {
             List(WorkoutMode.allCases) { mode in
-                NavigationLink {
-                    WatchWorkoutView(mode: mode, session: session)
-                } label: {
+                NavigationLink(value: mode) {
                     Label(mode.title, systemImage: mode.symbol)
                         .font(TimerTheme.body(18, strong: true))
                 }
                 .accessibilityIdentifier("mode.\(mode.rawValue)")
             }
             .navigationTitle("Fitness Timer")
+            .navigationDestination(for: WorkoutMode.self) { mode in
+                WatchWorkoutView(mode: mode, session: session, library: library)
+            }
         }
         .tint(TimerTheme.orange)
         .onChange(of: scenePhase, initial: true) { _, phase in
@@ -31,12 +39,14 @@ struct WatchTimerRootView: View {
 struct WatchWorkoutView: View {
     let mode: WorkoutMode
     @Bindable var session: TimerSession
+    let library: WorkoutLibrary
     @State private var draft: WorkoutDraft
 
-    init(mode: WorkoutMode, session: TimerSession) {
+    init(mode: WorkoutMode, session: TimerSession, library: WorkoutLibrary) {
         self.mode = mode
         self.session = session
-        _draft = State(initialValue: WorkoutDraft(mode: mode))
+        self.library = library
+        _draft = State(initialValue: WorkoutDraft(configuration: library.configuration(for: mode)))
     }
 
     var body: some View {
@@ -52,6 +62,11 @@ struct WatchWorkoutView: View {
         .navigationBarBackButtonHidden(session.isLocked)
         .font(TimerTheme.body(16))
         .tint(TimerTheme.orange)
+        .onChange(of: draft) { _, draft in
+            if let configuration = try? draft.configuration() {
+                library.remember(configuration)
+            }
+        }
     }
 
     private var setup: some View {

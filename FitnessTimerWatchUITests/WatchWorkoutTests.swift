@@ -2,7 +2,7 @@ import XCTest
 
 final class WatchWorkoutTests: XCTestCase {
     @MainActor func testTimerDoesNotOverlapPinnedActions() {
-        let app = XCUIApplication()
+        let app = XCUIApplication.withCleanStore()
         app.launch()
         capture(app, name: "watch-selection")
         app.buttons["mode.emom"].tap()
@@ -20,7 +20,7 @@ final class WatchWorkoutTests: XCTestCase {
     }
 
     @MainActor func testIntervalEditorRetainsEachAdjustment() {
-        let app = XCUIApplication()
+        let app = XCUIApplication.withCleanStore()
         app.launch()
         app.swipeUp()
         app.buttons["mode.intervals"].tap()
@@ -54,7 +54,7 @@ final class WatchWorkoutTests: XCTestCase {
     }
 
     @MainActor func testCrownEditorClampsAtBounds() {
-        let app = XCUIApplication()
+        let app = XCUIApplication.withCleanStore()
         app.launch()
         app.buttons["mode.emom"].tap()
         app.buttons["edit.rounds"].tap()
@@ -67,7 +67,7 @@ final class WatchWorkoutTests: XCTestCase {
     }
 
     @MainActor func testCompletionRestartsAndReturnsToSetup() {
-        let app = XCUIApplication()
+        let app = XCUIApplication.withCleanStore()
         app.launch()
         app.buttons["mode.emom"].tap()
         for (field, count) in [("work", 3), ("rounds", 9)] {
@@ -91,7 +91,7 @@ final class WatchWorkoutTests: XCTestCase {
     }
 
     @MainActor func testAccessibilityEditorAndPrimaryActionRemainReachable() {
-        let app = XCUIApplication()
+        let app = XCUIApplication.withCleanStore()
         app.launchArguments += ["-UIPreferredContentSizeCategoryName",
                                 "UICTContentSizeCategoryAccessibilityXXXL"]
         app.launch()
@@ -110,7 +110,7 @@ final class WatchWorkoutTests: XCTestCase {
 
     @MainActor func testEveryModeStartsPausesResumesAndResets() {
         for mode in ["emom", "amrap", "rest", "intervals"] {
-            let app = XCUIApplication()
+            let app = XCUIApplication.withCleanStore()
             app.launch()
             let modeButton = app.buttons["mode.\(mode)"]
             if !modeButton.isHittable {
@@ -157,7 +157,7 @@ final class WatchWorkoutTests: XCTestCase {
     }
 
     @MainActor func testEveryIntervalHasAVisibleCountdown() {
-        let app = XCUIApplication()
+        let app = XCUIApplication.withCleanStore()
         app.launch()
         let mode = app.buttons["mode.intervals"]
         if !mode.isHittable {
@@ -190,7 +190,7 @@ final class WatchWorkoutTests: XCTestCase {
     }
 
     @MainActor func testAmrapRoundsCanBeAddedAndRemoved() {
-        let app = XCUIApplication()
+        let app = XCUIApplication.withCleanStore()
         app.launch()
         app.buttons["mode.amrap"].tap()
         let start = app.buttons["timer.start"]
@@ -217,7 +217,7 @@ final class WatchWorkoutTests: XCTestCase {
     }
 
     @MainActor func testHapticsAndSoundToggleIndependently() {
-        let app = XCUIApplication()
+        let app = XCUIApplication.withCleanStore()
         app.launch()
         XCTAssertTrue(app.buttons["mode.emom"].waitForExistence(timeout: 5))
         app.buttons["mode.emom"].tap()
@@ -256,5 +256,52 @@ final class WatchWorkoutTests: XCTestCase {
             app.swipeUp()
         }
         XCTAssertTrue(app.buttons["timer.reset"].isHittable)
+    }
+}
+
+/// Uses the real store on purpose: the test needs values to survive a relaunch.
+final class WatchPersistenceTests: XCTestCase {
+    @MainActor func testOpenModeAndConfigurationSurviveRelaunch() {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launch()
+        returnToModeList(app)
+        let row = app.buttons["mode.intervals"]
+        if !row.isHittable {
+            app.swipeUp()
+        }
+        row.tap()
+        reveal(app.buttons["edit.rounds"], in: app).tap()
+        let rounds = app.staticTexts["setup.rounds"]
+        let direction = rounds.label == "99" ? "decrease" : "increase"
+        app.buttons["rounds.\(direction)"].tap()
+        let expected = rounds.label
+        app.buttons["setup.done"].tap()
+
+        app.terminate()
+        app.launch()
+        XCTAssertTrue(app.buttons["edit.work"].waitForExistence(timeout: 5))
+        reveal(app.buttons["edit.rounds"], in: app).tap()
+        XCTAssertEqual(app.staticTexts["setup.rounds"].label, expected)
+        app.buttons["setup.done"].tap()
+        returnToModeList(app)
+
+        app.terminate()
+        app.launch()
+        XCTAssertTrue(app.buttons["mode.emom"].waitForExistence(timeout: 5))
+    }
+
+    @MainActor private func reveal(_ element: XCUIElement, in app: XCUIApplication) -> XCUIElement {
+        if !element.waitForExistence(timeout: 2) || !element.isHittable {
+            app.swipeUp()
+        }
+        XCTAssertTrue(element.waitForExistence(timeout: 3), app.debugDescription)
+        return element
+    }
+
+    @MainActor private func returnToModeList(_ app: XCUIApplication) {
+        guard !app.buttons["mode.emom"].waitForExistence(timeout: 3) else { return }
+        app.navigationBars.buttons.firstMatch.tap()
+        XCTAssertTrue(app.buttons["mode.emom"].waitForExistence(timeout: 3))
     }
 }

@@ -42,7 +42,7 @@ final class WatchStoreScreenshotTests: XCTestCase {
     }
 
     @MainActor private func launch(elapsed: Int?) -> XCUIApplication {
-        let app = XCUIApplication()
+        let app = XCUIApplication.withCleanStore()
         if let elapsed {
             app.launchArguments += ["-storeScreenshotElapsedSeconds", "\(elapsed)"]
         }

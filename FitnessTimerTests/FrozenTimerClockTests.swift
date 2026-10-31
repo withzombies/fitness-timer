@@ -25,7 +25,7 @@ struct FrozenTimerClockTests {
     @Test func freezesARunningSessionAtTheDesignedMoment() async throws {
         let clock = FrozenTimerClock(elapsed: .seconds(201))
         let session = TimerSession(clock: clock, cues: SilentCuePlayer(), haptics: SilentHapticPlayer(),
-                                   screen: IgnoredScreenController())
+                                   screen: IgnoredScreenController(), store: InMemoryWorkoutStore())
         session.start(.defaults(for: .emom))
         #expect(session.snapshot.phase == .preparing)
         try await clock.waitForNextUpdate()

@@ -5,13 +5,15 @@ import SwiftUI
 @MainActor
 private struct TimerPreviewScene: View {
     @State private var session: TimerSession
-    private let mode: WorkoutMode
+    @State private var library: WorkoutLibrary
 
     init(mode: WorkoutMode = .emom, elapsed: Duration? = nil, paused: Bool = false, rounds: Int = 0) {
-        self.mode = mode
         let clock = PreviewClock()
         let services = PreviewServices()
-        let session = TimerSession(clock: clock, cues: services, haptics: services, screen: services)
+        let store = InMemoryWorkoutStore()
+        let session = TimerSession(clock: clock, cues: services, haptics: services, screen: services, store: store)
+        let library = WorkoutLibrary(store: store)
+        library.select(mode)
         if let elapsed {
             session.start(.defaults(for: mode))
             clock.advance(by: elapsed)
@@ -27,10 +29,11 @@ private struct TimerPreviewScene: View {
             }
         }
         _session = State(initialValue: session)
+        _library = State(initialValue: library)
     }
 
     var body: some View {
-        TimerRootView(session: session, initialMode: mode)
+        TimerRootView(session: session, library: library)
     }
 }
 

@@ -16,8 +16,9 @@ final class TimerSession {
     private(set) var status = SessionStatus.ready
     private(set) var countedRounds = 0
     private(set) var audioError: String?
-    var isSoundEnabled = true {
+    var isSoundEnabled: Bool {
         didSet {
+            store.isSoundEnabled = isSoundEnabled
             if !isSoundEnabled {
                 cues.stop()
             }
@@ -30,6 +31,7 @@ final class TimerSession {
     @ObservationIgnored private let cues: any CuePlaying
     @ObservationIgnored private let haptics: any HapticPlaying
     @ObservationIgnored private let screen: any ScreenAwakeControlling
+    @ObservationIgnored private let store: any WorkoutStore
     @ObservationIgnored private var updateTask: Task<Void, Never>?
     private var isForeground = true
     private var anchor: Duration?
@@ -45,11 +47,15 @@ final class TimerSession {
         haptics.isAvailable
     }
 
-    init(clock: any TimerClock, cues: any CuePlaying, haptics: any HapticPlaying, screen: any ScreenAwakeControlling) {
+    init(clock: any TimerClock, cues: any CuePlaying, haptics: any HapticPlaying,
+         screen: any ScreenAwakeControlling, store: any WorkoutStore)
+    {
         self.clock = clock
         self.cues = cues
         self.haptics = haptics
         self.screen = screen
+        self.store = store
+        isSoundEnabled = store.isSoundEnabled
     }
 
     func start(_ configuration: WorkoutConfiguration) {

@@ -4,13 +4,15 @@ import SwiftUI
 @MainActor
 private struct WatchPreviewScene: View {
     @State private var session: TimerSession
+    @State private var library = WorkoutLibrary(store: InMemoryWorkoutStore())
     private let mode: WorkoutMode?
 
     init(mode: WorkoutMode? = nil, elapsed: Duration? = nil, paused: Bool = false) {
         self.mode = mode
         let clock = WatchPreviewClock()
         let services = WatchPreviewServices()
-        let session = TimerSession(clock: clock, cues: services, haptics: services, screen: services)
+        let session = TimerSession(
+            clock: clock, cues: services, haptics: services, screen: services, store: InMemoryWorkoutStore())
         if let mode, let elapsed {
             session.start(.defaults(for: mode))
             clock.offset = elapsed
@@ -27,9 +29,9 @@ private struct WatchPreviewScene: View {
 
     var body: some View {
         if let mode {
-            NavigationStack { WatchWorkoutView(mode: mode, session: session) }
+            NavigationStack { WatchWorkoutView(mode: mode, session: session, library: library) }
         } else {
-            WatchTimerRootView(session: session)
+            WatchTimerRootView(session: session, library: library)
         }
     }
 }
@@ -77,7 +79,8 @@ private final class WatchPreviewServices: CuePlaying, HapticPlaying, ScreenAwake
 #Preview("Controls") {
     NavigationStack {
         WatchControlsView(session: TimerSession(clock: WatchPreviewClock(), cues: WatchPreviewServices(),
-                                                haptics: WatchPreviewServices(), screen: WatchPreviewServices()),
+                                                haptics: WatchPreviewServices(), screen: WatchPreviewServices(),
+                                                store: InMemoryWorkoutStore()),
                           returnToTimer: {})
     }
 }

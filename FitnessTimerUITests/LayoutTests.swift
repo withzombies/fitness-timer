@@ -4,7 +4,7 @@ final class LayoutTests: XCTestCase {
     @MainActor func testAllModesFitEveryRotationWithoutScrolling() {
         continueAfterFailure = false
         defer { XCUIDevice.shared.orientation = .portrait }
-        let app = XCUIApplication()
+        let app = XCUIApplication.withCleanStore()
         // Lay out the haptics control that real iPhones show.
         app.launchArguments.append("-assumeHapticHardware")
         app.launch()
@@ -43,7 +43,7 @@ final class LayoutTests: XCTestCase {
     }
 
     @MainActor func testSetupSubtitleSupportsAccessibilityText() {
-        let app = XCUIApplication()
+        let app = XCUIApplication.withCleanStore()
         app.launchArguments += ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"]
         app.launch()
         let subtitle = app.staticTexts["setup.subtitle"]
@@ -79,7 +79,7 @@ final class LayoutTests: XCTestCase {
     @MainActor func testRotatingPausedWorkoutsPreservesTimeAndRounds() {
         continueAfterFailure = false
         defer { XCUIDevice.shared.orientation = .portrait }
-        let app = XCUIApplication()
+        let app = XCUIApplication.withCleanStore()
         // Lay out the haptics control that real iPhones show.
         app.launchArguments.append("-assumeHapticHardware")
         app.launch()
@@ -113,7 +113,7 @@ final class LayoutTests: XCTestCase {
     @MainActor func testCompletedWorkoutFitsEveryRotation() {
         continueAfterFailure = false
         defer { XCUIDevice.shared.orientation = .portrait }
-        let app = XCUIApplication()
+        let app = XCUIApplication.withCleanStore()
         // Lay out the haptics control that real iPhones show.
         app.launchArguments.append("-assumeHapticHardware")
         app.launch()

@@ -2,7 +2,7 @@ import XCTest
 
 final class LaunchTests: XCTestCase {
     @MainActor func testNewIntervalShowsCountdownBeforeStarting() {
-        let app = XCUIApplication()
+        let app = XCUIApplication.withCleanStore()
         app.launch()
         app.buttons["mode.intervals"].tap()
         for field in ["work", "rest"] {
@@ -29,7 +29,7 @@ final class LaunchTests: XCTestCase {
     }
 
     @MainActor func testInvalidInputDisablesStart() {
-        let app = XCUIApplication()
+        let app = XCUIApplication.withCleanStore()
         app.launch()
         app.buttons["edit.work"].tap()
         let duration = app.textFields["setup.workSeconds"]
@@ -42,7 +42,7 @@ final class LaunchTests: XCTestCase {
     }
 
     @MainActor func testAppLaunches() {
-        let app = XCUIApplication()
+        let app = XCUIApplication.withCleanStore()
         app.launch()
         XCTAssertTrue(app.staticTexts["setup.title"].waitForExistence(timeout: 5))
         XCTAssertEqual(app.staticTexts["setup.title"].label, "EMOM")
@@ -50,7 +50,7 @@ final class LaunchTests: XCTestCase {
     }
 
     @MainActor func testEveryModeCanBeConfiguredStartedPausedAndReset() {
-        let app = XCUIApplication()
+        let app = XCUIApplication.withCleanStore()
         app.launch()
         for mode in ["emom", "amrap", "rest", "intervals"] {
             app.buttons["mode.\(mode)"].tap()
@@ -98,7 +98,7 @@ final class LaunchTests: XCTestCase {
     }
 
     @MainActor func testAmrapRoundControls() {
-        let app = XCUIApplication()
+        let app = XCUIApplication.withCleanStore()
         app.launch()
         app.buttons["mode.amrap"].tap()
         app.buttons["timer.start"].tap()
@@ -112,7 +112,7 @@ final class LaunchTests: XCTestCase {
     }
 
     @MainActor func testRotationPreservesPausedSession() {
-        let app = XCUIApplication()
+        let app = XCUIApplication.withCleanStore()
         app.launch()
         app.buttons["timer.start"].tap()
         app.buttons["timer.pause"].tap()

@@ -3,20 +3,19 @@ import SwiftUI
 
 struct TimerRootView: View {
     @Bindable var session: TimerSession
+    let library: WorkoutLibrary
     @Environment(\.scenePhase) private var scenePhase
-    @State private var selectedMode: WorkoutMode
 
-    init(session: TimerSession, initialMode: WorkoutMode = .emom) {
-        self.session = session
-        _selectedMode = State(initialValue: initialMode)
+    private var selectedMode: WorkoutMode {
+        library.selectedMode ?? .emom
     }
 
     var body: some View {
         NavigationStack {
-            WorkoutView(mode: selectedMode, session: session) { mode in
+            WorkoutView(mode: selectedMode, session: session, library: library) { mode in
                 guard !session.isLocked else { return }
                 session.reset()
-                selectedMode = mode
+                library.select(mode)
             }
             .id(selectedMode)
             .toolbar(.hidden, for: .navigationBar)

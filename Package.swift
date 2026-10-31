@@ -19,7 +19,7 @@ let package = Package(
             name: "FitnessTimer",
             path: "FitnessTimer",
             exclude: ["App", "Assets.xcassets", "Features", "Services", "Resources/Fonts"],
-            sources: ["Domain", "Timing"],
+            sources: ["Domain", "Persistence", "Timing"],
             resources: [.process("Resources/Sounds")],
             swiftSettings: concurrencySettings),
         .testTarget(name: "FitnessTimerTests", dependencies: ["FitnessTimer"], path: "FitnessTimerTests",

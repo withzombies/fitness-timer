@@ -9,8 +9,8 @@ struct SessionFixture {
     let screen = RecordingScreenController()
     let session: TimerSession
 
-    init() {
-        session = TimerSession(clock: clock, cues: audio, haptics: haptics, screen: screen)
+    init(store: any WorkoutStore = InMemoryWorkoutStore()) {
+        session = TimerSession(clock: clock, cues: audio, haptics: haptics, screen: screen, store: store)
     }
 }
 

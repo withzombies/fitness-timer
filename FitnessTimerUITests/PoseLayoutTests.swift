@@ -4,7 +4,7 @@ import XCTest
 final class PoseLayoutTests: XCTestCase {
     @MainActor func testEveryModeFitsCurrentPose() {
         continueAfterFailure = false
-        let app = XCUIApplication()
+        let app = XCUIApplication.withCleanStore()
         // Lay out the haptics control that real iPhones show.
         app.launchArguments.append("-assumeHapticHardware")
         app.launch()
