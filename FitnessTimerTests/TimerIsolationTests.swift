@@ -9,7 +9,7 @@ struct TimerIsolationTests {
         #expect(result.snapshot.remainingSeconds == 5)
         #expect(result.readout.time == "0:05")
         #expect(result.summary == "0:05 / 0:05")
-        #expect(result.formatted == "00:05")
+        #expect(result.formatted == "0:05")
         #expect(result.cue == .transition)
     }
 }
@@ -32,8 +32,8 @@ private actor TimerCalculationWorker {
         let engine = TimerEngine(configuration: configuration)
         let snapshot = engine.snapshot(at: .seconds(8))
         let readout = TimerReadout(snapshot: snapshot, configuration: configuration, status: .running)
-        return TimerCalculation(snapshot: snapshot, readout: readout, summary: configuration.summary,
-                                formatted: ClockText.format(seconds: 5),
+        return TimerCalculation(snapshot: snapshot, readout: readout, summary: configuration.summary(locale: english),
+                                formatted: ClockText.compact(seconds: 5, locale: english),
                                 cue: engine.cue(from: .seconds(7), to: .seconds(8)))
     }
 }

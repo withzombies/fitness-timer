@@ -46,7 +46,7 @@ struct WorkoutSetupView: View {
                 ForEach(draft.fields) { field in stepper(field) }
             }
             if let message = draft.validationMessage {
-                Label(message, systemImage: "exclamationmark.circle")
+                Label { Text(message) } icon: { Image(systemName: "exclamationmark.circle") }
                     .foregroundStyle(TimerTheme.orange)
                     .accessibilityIdentifier("setup.error")
             }
@@ -133,7 +133,7 @@ struct WorkoutSetupView: View {
 
     private var summary: some View {
         VStack(spacing: 6) {
-            Text(draft.mode.title.uppercased())
+            Text(draft.mode.title)
                 .font(TimerTheme.body(14, strong: true))
                 .tracking(3)
                 .foregroundStyle(TimerTheme.secondary)
@@ -144,13 +144,20 @@ struct WorkoutSetupView: View {
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityIdentifier("setup.subtitle")
-            Text(draft.summary)
+            Text(draft.summary())
                 .font(TimerTheme.digits(compact ? 36 : 82))
                 .lineLimit(1)
                 .minimumScaleFactor(0.4)
+                .accessibilityLabel(spokenSummary)
+                .accessibilityIdentifier("setup.summary")
         }
         .multilineTextAlignment(.center)
         .frame(maxWidth: .infinity)
+    }
+
+    private var spokenSummary: Text {
+        guard let configuration = try? draft.configuration() else { return Text(draft.summary()) }
+        return Text(configuration.spokenSummary)
     }
 
     private func stepper(_ field: WorkoutField) -> some View {
@@ -158,7 +165,8 @@ struct WorkoutSetupView: View {
             adjustButton(field, direction: -1)
             Button { editingField = field } label: {
                 VStack(spacing: 2) {
-                    Text(field.title(for: draft.mode).uppercased())
+                    Text(field.title(for: draft.mode))
+                        .textCase(.uppercase)
                         .font(TimerTheme.body(13, strong: true))
                         .tracking(2)
                         .foregroundStyle(TimerTheme.secondary)
@@ -171,7 +179,7 @@ struct WorkoutSetupView: View {
             }
             .buttonStyle(.plain)
             .accessibilityLabel("Edit \(field.title(for: draft.mode))")
-            .accessibilityValue(fieldValue(field))
+            .accessibilityValue(spokenValue(field))
             .accessibilityIdentifier("edit.\(field.rawValue)")
             adjustButton(field, direction: 1)
         }
@@ -181,7 +189,12 @@ struct WorkoutSetupView: View {
 
     private func fieldValue(_ field: WorkoutField) -> String {
         guard let number = Int(draft.text(for: field)) else { return "—" }
-        return field == .rounds ? String(number) : ClockText.compact(seconds: number)
+        return field == .rounds ? ClockText.count(number) : ClockText.compact(seconds: number)
+    }
+
+    private func spokenValue(_ field: WorkoutField) -> String {
+        guard let number = Int(draft.text(for: field)) else { return "—" }
+        return field == .rounds ? number.formatted() : ClockText.spoken(seconds: number)
     }
 
     private func adjustButton(_ field: WorkoutField, direction: Int) -> some View {
@@ -196,7 +209,8 @@ struct WorkoutSetupView: View {
         .buttonStyle(.plain)
         .disabled(direction > 0 ? value >= range.upperBound : value <= range.lowerBound)
         .opacity((direction > 0 ? value >= range.upperBound : value <= range.lowerBound) ? 0.35 : 1)
-        .accessibilityLabel("\(direction > 0 ? "Increase" : "Decrease") \(field.title(for: draft.mode))")
+        .accessibilityLabel(direction > 0 ? Text("Increase \(field.title(for: draft.mode))")
+            : Text("Decrease \(field.title(for: draft.mode))"))
         .accessibilityIdentifier("\(field.rawValue).\(direction > 0 ? "increase" : "decrease")")
     }
 
@@ -211,7 +225,7 @@ struct WorkoutSetupView: View {
                     Text(message).accessibilityIdentifier("setup.error")
                 }
             }
-            .navigationTitle(field.title(for: draft.mode))
+            .navigationTitle(Text(field.title(for: draft.mode)))
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Done") { editingField = nil }.accessibilityIdentifier("setup.done")

@@ -13,6 +13,7 @@ let concurrencySettings: [SwiftSetting] = [
 /// The app has no package dependency and no additional runtime module.
 let package = Package(
     name: "FitnessTimer",
+    defaultLocalization: "en",
     platforms: [.macOS(.v15)],
     targets: [
         .target(
@@ -20,7 +21,7 @@ let package = Package(
             path: "FitnessTimer",
             exclude: ["App", "Assets.xcassets", "Features", "Services", "Resources/Fonts", "Resources/PrivacyInfo.xcprivacy"],
             sources: ["Domain", "Persistence", "Timing"],
-            resources: [.process("Resources/Sounds")],
+            resources: [.process("Resources/Sounds"), .process("Resources/Localizable.xcstrings")],
             swiftSettings: concurrencySettings),
         .testTarget(name: "FitnessTimerTests", dependencies: ["FitnessTimer"], path: "FitnessTimerTests",
                     swiftSettings: concurrencySettings),

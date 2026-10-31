@@ -26,16 +26,16 @@ final class WatchWorkoutTests: XCTestCase {
         app.buttons["mode.intervals"].tap()
         app.buttons["edit.work"].tap()
         XCTAssertTrue(app.buttons["work.increase"].waitForExistence(timeout: 3))
-        for expected in ["0:35", "0:40", "0:45"] {
+        for expected in ["35 seconds", "40 seconds", "45 seconds"] {
             app.buttons["work.increase"].coordinate(withNormalizedOffset: CGVector(dx: 0.15, dy: 0.5)).tap()
-            XCTAssertEqual(app.staticTexts["setup.work"].label, expected)
+            XCTAssertEqual(app.staticTexts["setup.work"].value as? String, expected)
         }
         app.buttons["work.decrease"].coordinate(withNormalizedOffset: CGVector(dx: 0.85, dy: 0.5)).tap()
-        XCTAssertEqual(app.staticTexts["setup.work"].label, "0:40")
+        XCTAssertEqual(app.staticTexts["setup.work"].value as? String, "40 seconds")
         XCTAssertGreaterThanOrEqual(app.buttons["work.increase"].frame.height, 44)
         app.buttons["setup.done"].tap()
         app.buttons["edit.work"].tap()
-        XCTAssertEqual(app.staticTexts["setup.work"].label, "0:40")
+        XCTAssertEqual(app.staticTexts["setup.work"].value as? String, "40 seconds")
         app.buttons["setup.done"].tap()
         for field in ["rest", "rounds"] {
             let row = app.buttons["edit.\(field)"]
@@ -43,9 +43,9 @@ final class WatchWorkoutTests: XCTestCase {
                 app.swipeUp()
             }
             row.tap()
-            let expected = field == "rest" ? "0:35" : "6"
+            let expected = field == "rest" ? "35 seconds" : "6"
             app.buttons["\(field).increase"].tap()
-            XCTAssertEqual(app.staticTexts["setup.\(field)"].label, expected)
+            XCTAssertEqual(app.staticTexts["setup.\(field)"].value as? String, expected)
             XCUIDevice.shared.rotateDigitalCrown(delta: 10, velocity: .init(rawValue: 20))
             XCTAssertTrue(app.buttons["\(field).increase"].waitForExistence(timeout: 2))
             XCUIDevice.shared.rotateDigitalCrown(delta: -10, velocity: .init(rawValue: 20))
@@ -59,10 +59,10 @@ final class WatchWorkoutTests: XCTestCase {
         app.buttons["mode.emom"].tap()
         app.buttons["edit.rounds"].tap()
         XCUIDevice.shared.rotateDigitalCrown(delta: 50, velocity: .init(rawValue: 20))
-        XCTAssertEqual(app.staticTexts["setup.rounds"].label, "99")
+        XCTAssertEqual(app.staticTexts["setup.rounds"].value as? String, "99")
         XCTAssertFalse(app.buttons["rounds.increase"].isEnabled)
         XCUIDevice.shared.rotateDigitalCrown(delta: -50, velocity: .init(rawValue: 20))
-        XCTAssertEqual(app.staticTexts["setup.rounds"].label, "1")
+        XCTAssertEqual(app.staticTexts["setup.rounds"].value as? String, "1")
         XCTAssertFalse(app.buttons["rounds.decrease"].isEnabled)
     }
 
@@ -183,7 +183,8 @@ final class WatchWorkoutTests: XCTestCase {
         let countdown = app.staticTexts["timer.countdown"]
         XCTAssertTrue(countdown.waitForExistence(timeout: 10))
         XCTAssertEqual(countdown.label, "Rest starts in")
-        XCTAssertTrue(["3", "2", "1"].contains(app.staticTexts["timer.remaining"].value as? String ?? ""))
+        XCTAssertTrue(["3 seconds", "2 seconds", "1 second"]
+            .contains(app.staticTexts["timer.remaining"].value as? String ?? ""))
         expectation(for: NSPredicate(format: "value == %@", "Rest"),
                     evaluatedWith: app.staticTexts["timer.phase"])
         waitForExpectations(timeout: 5)
@@ -263,7 +264,7 @@ final class WatchWorkoutTests: XCTestCase {
 final class WatchPersistenceTests: XCTestCase {
     @MainActor func testOpenModeAndConfigurationSurviveRelaunch() {
         continueAfterFailure = false
-        let app = XCUIApplication()
+        let app = XCUIApplication.localized()
         app.launch()
         returnToModeList(app)
         let row = app.buttons["mode.intervals"]
@@ -273,16 +274,16 @@ final class WatchPersistenceTests: XCTestCase {
         row.tap()
         reveal(app.buttons["edit.rounds"], in: app).tap()
         let rounds = app.staticTexts["setup.rounds"]
-        let direction = rounds.label == "99" ? "decrease" : "increase"
+        let direction = rounds.value as? String == "99" ? "decrease" : "increase"
         app.buttons["rounds.\(direction)"].tap()
-        let expected = rounds.label
+        let expected = rounds.value as? String
         app.buttons["setup.done"].tap()
 
         app.terminate()
         app.launch()
         XCTAssertTrue(app.buttons["edit.work"].waitForExistence(timeout: 5))
         reveal(app.buttons["edit.rounds"], in: app).tap()
-        XCTAssertEqual(app.staticTexts["setup.rounds"].label, expected)
+        XCTAssertEqual(app.staticTexts["setup.rounds"].value as? String, expected)
         app.buttons["setup.done"].tap()
         returnToModeList(app)
 

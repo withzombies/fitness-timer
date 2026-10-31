@@ -10,21 +10,22 @@ nonisolated enum WorkoutMode: String, CaseIterable, Codable, Identifiable, Senda
         rawValue
     }
 
-    var title: String {
+    /// The mode name. The catalog marks the acronyms EMOM and AMRAP as not translatable.
+    var title: LocalizedStringResource {
         switch self {
-        case .emom: "EMOM"
-        case .amrap: "AMRAP"
-        case .rest: "REST"
-        case .intervals: "INTERVALS"
+        case .emom: LocalizedStringResource("EMOM", bundle: .catalog, comment: "Mode acronym; do not translate")
+        case .amrap: LocalizedStringResource("AMRAP", bundle: .catalog, comment: "Mode acronym; do not translate")
+        case .rest: LocalizedStringResource("REST", bundle: .catalog, comment: "Mode name, upper case")
+        case .intervals: LocalizedStringResource("INTERVALS", bundle: .catalog, comment: "Mode name, upper case")
         }
     }
 
-    var subtitle: String {
+    var subtitle: LocalizedStringResource {
         switch self {
-        case .emom: "Start a set on every interval"
-        case .amrap: "As many rounds as possible"
-        case .rest: "Work with a set recovery time"
-        case .intervals: "Alternate work and recovery"
+        case .emom: LocalizedStringResource("Start a set on every interval", bundle: .catalog)
+        case .amrap: LocalizedStringResource("As many rounds as possible", bundle: .catalog)
+        case .rest: LocalizedStringResource("Work with a set recovery time", bundle: .catalog)
+        case .intervals: LocalizedStringResource("Alternate work and recovery", bundle: .catalog)
         }
     }
 
@@ -52,19 +53,36 @@ nonisolated enum WorkoutMode: String, CaseIterable, Codable, Identifiable, Senda
     }
 }
 
-nonisolated enum ConfigurationError: LocalizedError, Sendable {
+nonisolated enum ConfigurationError: Error, Sendable {
     case invalidDuration
     case invalidRounds
     case durationOverflow
-    case outOfRange(label: String, lower: Int, upper: Int)
+    case outOfRange(WorkoutField, WorkoutMode)
 
-    var errorDescription: String? {
+    /// Why the setup cannot start, as the setup screen shows it.
+    var message: LocalizedStringResource {
         switch self {
-        case .invalidDuration: "Enter a positive number of seconds for each interval."
-        case .invalidRounds: "Enter at least one round."
-        case .durationOverflow: "This workout is too long. Reduce its duration or rounds."
-        case let .outOfRange(label, lower, upper): "\(label) must be between \(lower) and \(upper)."
+        case .invalidDuration:
+            LocalizedStringResource("Enter a positive number of seconds for each interval.", bundle: .catalog)
+        case .invalidRounds: LocalizedStringResource("Enter at least one round.", bundle: .catalog)
+        case .durationOverflow:
+            LocalizedStringResource("This workout is too long. Reduce its duration or rounds.", bundle: .catalog)
+        case let .outOfRange(field, mode): Self.rangeMessage(field, mode)
         }
+    }
+
+    private static func rangeMessage(_ field: WorkoutField, _ mode: WorkoutMode) -> LocalizedStringResource {
+        let title = field.title(for: mode)
+        let range = field.range(for: mode)
+        if field == .rounds {
+            return LocalizedStringResource("\(title) must be between \(range.lowerBound) and \(range.upperBound).",
+                                           bundle: .catalog, comment: "Field name, then the lowest and highest count")
+        }
+        let lower = Duration.seconds(range.lowerBound)
+        let upper = Duration.seconds(range.upperBound)
+        return LocalizedStringResource(
+            "\(title) must be between \(lower, format: .spokenDuration) and \(upper, format: .spokenDuration).",
+            bundle: .catalog, comment: "Field name, then the shortest and longest duration")
     }
 }
 
@@ -75,7 +93,7 @@ nonisolated struct WorkoutConfiguration: Equatable, Sendable {
     let rounds: Int
     let totalSeconds: Int?
 
-    init(mode: WorkoutMode, workSeconds: Int, restSeconds: Int = 0, rounds: Int = 1) throws {
+    init(mode: WorkoutMode, workSeconds: Int, restSeconds: Int = 0, rounds: Int = 1) throws(ConfigurationError) {
         guard
             mode == .rest || workSeconds > 0, restSeconds >= 0,
             mode != .rest || restSeconds > 0, mode != .intervals || restSeconds > 0
@@ -136,9 +154,7 @@ nonisolated extension WorkoutConfiguration: Codable {
         let rounds = try container.decode(Int.self, forKey: .rounds)
         let values: [WorkoutField: Int] = [.work: work, .rest: rest, .rounds: rounds]
         for field in mode.fields where !field.range(for: mode).contains(values[field] ?? 0) {
-            throw ConfigurationError.outOfRange(label: field.title(for: mode),
-                                                lower: field.range(for: mode).lowerBound,
-                                                upper: field.range(for: mode).upperBound)
+            throw ConfigurationError.outOfRange(field, mode)
         }
         try self.init(mode: mode, workSeconds: work, restSeconds: rest, rounds: rounds)
     }

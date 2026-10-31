@@ -9,12 +9,16 @@ struct WatchControlsView: View {
             Button("Back to timer", action: returnToTimer)
                 .accessibilityIdentifier("timer.show")
 
-            Button(session.isSoundEnabled ? "Mute sound" : "Enable sound") {
+            Button {
                 session.isSoundEnabled.toggle()
+            } label: {
+                session.isSoundEnabled ? Text("Mute sound") : Text("Enable sound")
             }
             .accessibilityIdentifier("sound.toggle")
-            Button(session.isHapticsEnabled ? "Turn off haptics" : "Turn on haptics") {
+            Button {
                 session.isHapticsEnabled.toggle()
+            } label: {
+                session.isHapticsEnabled ? Text("Turn off haptics") : Text("Turn on haptics")
             }
             .accessibilityIdentifier("haptics.toggle")
             if session.configuration.mode == .amrap {

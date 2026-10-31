@@ -94,19 +94,19 @@ struct WorkoutView: View {
         return VStack(spacing: compact ? 8 : 24) {
             caption(sessionCaption)
             Spacer(minLength: compact ? 0 : 16)
-            Text(session.status == .paused ? "Paused" : "Get ready")
+            Text(preparationTitle)
                 .font(TimerTheme.body(22, strong: true))
                 .textCase(.uppercase)
                 .tracking(4)
                 .accessibilityIdentifier("timer.phase")
-                .accessibilityValue(session.status == .paused ? "Paused" : "Get ready")
-            Text(String(session.snapshot.remainingSeconds ?? 0))
+                .accessibilityValue(String(localized: preparationTitle))
+            Text(ClockText.count(session.snapshot.remainingSeconds ?? 0))
                 .font(TimerTheme.digits(min(300, max(44, (size.height - 180) * 0.7)), bold: true))
                 .foregroundStyle(TimerTheme.orange)
                 .lineLimit(1)
                 .minimumScaleFactor(0.4)
                 .accessibilityLabel("Time remaining")
-                .accessibilityValue(ClockText.compact(seconds: session.snapshot.remainingSeconds ?? 0))
+                .accessibilityValue(ClockText.spoken(seconds: session.snapshot.remainingSeconds ?? 0))
                 .accessibilityIdentifier("timer.remaining")
             HStack(spacing: 10) {
                 ForEach(0 ..< 3) { index in
@@ -141,9 +141,10 @@ struct WorkoutView: View {
                 .font(TimerTheme.digits(compact ? 64 : 96, bold: true))
                 .foregroundStyle(TimerTheme.orange)
                 .accessibilityIdentifier("timer.phase")
-                .accessibilityValue("Complete")
-            Text(mode == .amrap ? "\(session.countedRounds) rounds in \(totalTime)" : "\(totalTime) complete")
+                .accessibilityValue(String(localized: TimerPhase.completed.title))
+            completionSummary
                 .font(TimerTheme.body(20, strong: true))
+                .accessibilityIdentifier("timer.summary")
             if let error = session.audioError {
                 Text(error).accessibilityIdentifier("sound.error")
             }
@@ -158,19 +159,33 @@ struct WorkoutView: View {
         .multilineTextAlignment(.center)
     }
 
-    private var sessionCaption: String {
-        let configuration = session.configuration
-        return "\(configuration.mode.title) · \(configuration.summary)"
+    private var preparationTitle: LocalizedStringResource {
+        session.status == .paused ? "Paused" : TimerPhase.preparing.title
     }
 
-    private var totalTime: String {
-        ClockText.compact(seconds: session.configuration.totalSeconds ?? 0)
+    private var sessionCaption: String {
+        let configuration = session.configuration
+        return "\(String(localized: configuration.mode.title)) · \(configuration.summary())"
+    }
+
+    /// "10:00 complete", or "7 rounds in 10:00" for AMRAP. VoiceOver reads the time in words.
+    private var completionSummary: some View {
+        let seconds = session.configuration.totalSeconds ?? 0
+        let time = ClockText.compact(seconds: seconds)
+        let spoken = ClockText.spoken(seconds: seconds)
+        guard mode == .amrap else {
+            return Text("\(time) complete").accessibilityLabel(Text("\(spoken) complete"))
+        }
+        let rounds = LocalizedStringResource("\(session.countedRounds) rounds", comment: "A number of workout rounds")
+        return Text("\(rounds) in \(time)", comment: "AMRAP result: rounds, then the time cap")
+            .accessibilityLabel(Text("\(rounds) in \(spoken)", comment: "AMRAP result: rounds, then the time cap"))
     }
 
     private func caption(_ text: String) -> some View {
-        Text(text.uppercased())
+        Text(verbatim: text.uppercased())
             .font(TimerTheme.body(14, strong: true))
             .tracking(2)
             .foregroundStyle(TimerTheme.secondary)
+            .accessibilityIdentifier("timer.caption")
     }
 }

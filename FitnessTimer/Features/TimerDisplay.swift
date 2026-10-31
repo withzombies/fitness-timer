@@ -16,7 +16,7 @@ struct TimerDisplay: View {
         isIntervals ? TimerTheme.background : TimerTheme.chalk
     }
 
-    private var phaseTitle: String {
+    private var phaseTitle: LocalizedStringResource {
         status == .paused ? "Paused" : snapshot.phase.title
     }
 
@@ -34,8 +34,8 @@ struct TimerDisplay: View {
         return configuration.mode == .rest ? TimerTheme.blue : TimerTheme.chalk
     }
 
-    private var timeLabel: String {
-        configuration.mode == .rest && snapshot.phase == .work ? "Work elapsed" : "Time remaining"
+    private var timeLabel: Text {
+        configuration.mode == .rest && snapshot.phase == .work ? Text("Work elapsed") : Text("Time remaining")
     }
 
     private var compact: Bool {
@@ -54,11 +54,12 @@ struct TimerDisplay: View {
     var body: some View {
         VStack(spacing: compact ? 6 : 16) {
             if isIntervals || configuration.mode == .rest {
-                Text(phaseTitle.uppercased())
+                Text(phaseTitle)
+                    .textCase(.uppercase)
                     .font(TimerTheme.digits(compact ? 28 : 44, bold: true))
                     .tracking(4)
                     .accessibilityIdentifier("timer.phase")
-                    .accessibilityValue(phaseTitle)
+                    .accessibilityValue(String(localized: phaseTitle))
             }
             if let prompt = readout.countdownPrompt {
                 Text(prompt)
@@ -74,7 +75,7 @@ struct TimerDisplay: View {
                 .opacity(status == .paused ? 0.45 : 1)
                 .accessibilityIdentifier("timer.remaining")
                 .accessibilityLabel(timeLabel)
-                .accessibilityValue(readout.time)
+                .accessibilityValue(readout.spokenTime)
                 .accessibilityAddTraits(.updatesFrequently)
             if !(configuration.mode == .rest && snapshot.phase == .work) {
                 GeometryReader { geometry in

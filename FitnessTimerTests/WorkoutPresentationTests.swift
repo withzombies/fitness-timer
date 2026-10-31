@@ -18,12 +18,12 @@ struct WorkoutPresentationTests {
     }
 
     @Test func clockTextHandlesSecondsMinutesAndHours() {
-        #expect(ClockText.format(seconds: -1) == "00:00")
-        #expect(ClockText.format(seconds: 59) == "00:59")
-        #expect(ClockText.format(seconds: 60) == "01:00")
-        #expect(ClockText.format(seconds: 3599) == "59:59")
-        #expect(ClockText.format(seconds: 3600) == "1:00:00")
-        #expect(ClockText.format(seconds: 86399) == "23:59:59")
+        #expect(ClockText.compact(seconds: -1, locale: english) == "0:00")
+        #expect(ClockText.compact(seconds: 59, locale: english) == "0:59")
+        #expect(ClockText.compact(seconds: 60, locale: english) == "1:00")
+        #expect(ClockText.compact(seconds: 3599, locale: english) == "59:59")
+        #expect(ClockText.compact(seconds: 3600, locale: english) == "1:00:00")
+        #expect(ClockText.compact(seconds: 86399, locale: english) == "23:59:59")
     }
 
     @Test(arguments: ["", "abc", "3.5", "0", "-1", "999999999999999999999999999999"])
@@ -69,19 +69,21 @@ struct WorkoutPresentationTests {
     }
 
     @Test func summariesAndCompactClockMatchDesign() {
-        #expect(WorkoutDraft(mode: .emom).summary == "10 × 1:00")
-        #expect(WorkoutDraft(mode: .amrap).summary == "10:00")
-        #expect(WorkoutDraft(mode: .intervals).summary == "0:30 / 0:30")
-        #expect(ClockText.compact(seconds: 42) == "0:42")
-        #expect(ClockText.compact(seconds: 3600) == "1:00:00")
+        #expect(WorkoutDraft(mode: .emom).summary(locale: english) == "10 × 1:00")
+        #expect(WorkoutDraft(mode: .amrap).summary(locale: english) == "10:00")
+        #expect(WorkoutDraft(mode: .intervals).summary(locale: english) == "0:30 / 0:30")
+        #expect(ClockText.compact(seconds: 42, locale: english) == "0:42")
+        #expect(ClockText.compact(seconds: 3600, locale: english) == "1:00:00")
     }
 
     @Test func savedConfigurationsSummarizeTheirActualValues() throws {
-        #expect(try WorkoutConfiguration(mode: .emom, workSeconds: 15, rounds: 1).summary == "1 × 0:15")
-        #expect(try WorkoutConfiguration(mode: .amrap, workSeconds: 120).summary == "2:00")
-        #expect(try WorkoutConfiguration(mode: .rest, workSeconds: 0, restSeconds: 75).summary == "1:15")
-        #expect(try WorkoutConfiguration(mode: .intervals, workSeconds: 45, restSeconds: 10, rounds: 3).summary
-            == "0:45 / 0:10")
+        #expect(try WorkoutConfiguration(mode: .emom, workSeconds: 15, rounds: 1).summary(locale: english)
+            == "1 × 0:15")
+        #expect(try WorkoutConfiguration(mode: .amrap, workSeconds: 120).summary(locale: english) == "2:00")
+        #expect(try WorkoutConfiguration(mode: .rest, workSeconds: 0, restSeconds: 75).summary(locale: english)
+            == "1:15")
+        #expect(try WorkoutConfiguration(mode: .intervals, workSeconds: 45, restSeconds: 10, rounds: 3)
+            .summary(locale: english) == "0:45 / 0:10")
     }
 
     @Test func editorEnforcesStepperBounds() {

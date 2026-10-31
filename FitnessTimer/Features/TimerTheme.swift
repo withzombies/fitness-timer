@@ -64,13 +64,13 @@ struct CueButtons: View {
                     session.isHapticsEnabled.toggle()
                 }
                 .accessibilityLabel("Haptics")
-                .accessibilityValue(session.isHapticsEnabled ? "On" : "Off")
+                .accessibilityValue(session.isHapticsEnabled ? Text("On") : Text("Off"))
                 .accessibilityIdentifier("haptics.toggle")
             }
             cueButton(systemImage: session.isSoundEnabled ? "speaker.wave.2.fill" : "speaker.slash.fill") {
                 session.isSoundEnabled.toggle()
             }
-            .accessibilityLabel(session.isSoundEnabled ? "Mute sound" : "Enable sound")
+            .accessibilityLabel(session.isSoundEnabled ? Text("Mute sound") : Text("Enable sound"))
             .accessibilityIdentifier("sound.toggle")
         }
     }

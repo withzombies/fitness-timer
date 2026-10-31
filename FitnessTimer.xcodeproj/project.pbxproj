@@ -459,6 +459,7 @@
 			knownRegions = (
 				Base,
 				en,
+				es,
 			);
 			isa = PBXProject;
 			productRefGroup = B0D4AD0812A04CA38F132F5A;

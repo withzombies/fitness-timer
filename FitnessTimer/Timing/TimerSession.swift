@@ -15,7 +15,7 @@ final class TimerSession {
     private(set) var snapshot = TimerSnapshot.ready(configuration: .defaults(for: .emom))
     private(set) var status = SessionStatus.ready
     private(set) var countedRounds = 0
-    private(set) var audioError: String?
+    private(set) var audioError: LocalizedStringResource?
     var isSoundEnabled: Bool {
         didSet {
             store.isSoundEnabled = isSoundEnabled
@@ -173,7 +173,8 @@ final class TimerSession {
                 try cues.play(cue)
                 audioError = nil
             } catch {
-                audioError = "Sound unavailable. The visual timer is still running."
+                audioError = LocalizedStringResource("Sound unavailable. The visual timer is still running.",
+                                                     bundle: .catalog)
             }
         }
         if snapshot.phase == .completed {

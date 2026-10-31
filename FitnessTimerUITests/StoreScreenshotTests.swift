@@ -24,7 +24,7 @@ final class StoreScreenshotTests: XCTestCase {
         try XCTSkipIf(isPad, "phone slot only")
         let app = launch(elapsed: 201)
         start(app, mode: "emom")
-        XCTAssertEqual(app.staticTexts["timer.remaining"].value as? String, "0:42")
+        XCTAssertEqual(app.staticTexts["timer.remaining"].value as? String, "42 seconds")
         store(app, "emom")
     }
 
@@ -36,7 +36,7 @@ final class StoreScreenshotTests: XCTestCase {
             app.buttons["round.add"].tap()
         }
         XCTAssertEqual(app.buttons["round.add"].value as? String, "7")
-        XCTAssertEqual(app.staticTexts["timer.remaining"].value as? String, "7:24")
+        XCTAssertEqual(app.staticTexts["timer.remaining"].value as? String, "7 minutes, 24 seconds")
         settle()
         store(app, "amrap")
     }
@@ -45,7 +45,7 @@ final class StoreScreenshotTests: XCTestCase {
         try XCTSkipIf(isPad, "phone slot only")
         let app = launch(elapsed: 135)
         start(app, mode: "intervals")
-        XCTAssertEqual(app.staticTexts["timer.remaining"].value as? String, "0:18")
+        XCTAssertEqual(app.staticTexts["timer.remaining"].value as? String, "18 seconds")
         store(app, "intervals")
     }
 
@@ -57,8 +57,8 @@ final class StoreScreenshotTests: XCTestCase {
         start(app, mode: nil)
         app.buttons["timer.startRest"].tap()
         XCTAssertEqual(app.staticTexts["timer.phase"].value as? String, "Rest")
-        XCTAssertEqual(app.staticTexts["timer.remaining"].value as? String, "1:30")
-        XCTAssertTrue(app.staticTexts["Sound muted"].exists)
+        XCTAssertEqual(app.staticTexts["timer.remaining"].value as? String, "1 minute, 30 seconds")
+        XCTAssertTrue(app.staticTexts["timer.muted"].exists)
         store(app, "rest")
     }
 
@@ -70,7 +70,7 @@ final class StoreScreenshotTests: XCTestCase {
         waitForStableLayout(app)
         start(app, mode: "emom")
         // The final three seconds of a round show the bare countdown digit.
-        XCTAssertEqual(app.staticTexts["timer.remaining"].value as? String, "3")
+        XCTAssertEqual(app.staticTexts["timer.remaining"].value as? String, "3 seconds")
         store(app, "ipad-emom")
     }
 

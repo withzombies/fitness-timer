@@ -5,11 +5,11 @@ import XCTest
 final class PersistenceTests: XCTestCase {
     @MainActor func testSetupAndSoundSurviveRelaunch() {
         continueAfterFailure = false
-        let app = XCUIApplication()
+        let app = XCUIApplication.localized()
         app.launch()
         app.buttons["mode.intervals"].tap()
         let work = app.buttons["edit.work"]
-        let seconds = work.value as? String == "0:45" ? "50" : "45"
+        let seconds = work.value as? String == "45 seconds" ? "50" : "45"
         work.tap()
         let field = app.textFields["setup.workSeconds"]
         field.tap()
@@ -18,7 +18,7 @@ final class PersistenceTests: XCTestCase {
         app.buttons["setup.done"].tap()
         app.buttons["mode.emom"].tap()
         app.buttons["mode.intervals"].tap()
-        XCTAssertEqual(work.value as? String, "0:\(seconds)")
+        XCTAssertEqual(work.value as? String, "\(seconds) seconds")
         let sound = app.buttons["sound.toggle"]
         sound.tap()
         let soundLabel = sound.label
@@ -28,12 +28,12 @@ final class PersistenceTests: XCTestCase {
         XCTAssertTrue(app.staticTexts["setup.title"].waitForExistence(timeout: 5))
         XCTAssertEqual(app.staticTexts["setup.title"].label, "INTERVALS")
         XCTAssertTrue(app.buttons["mode.intervals"].isSelected)
-        XCTAssertEqual(app.buttons["edit.work"].value as? String, "0:\(seconds)")
+        XCTAssertEqual(app.buttons["edit.work"].value as? String, "\(seconds) seconds")
         XCTAssertEqual(app.buttons["sound.toggle"].label, soundLabel)
     }
 
     @MainActor func testRunningWorkoutIsNotRestored() {
-        let app = XCUIApplication()
+        let app = XCUIApplication.localized()
         app.launch()
         app.buttons["mode.emom"].tap()
         app.buttons["timer.start"].tap()

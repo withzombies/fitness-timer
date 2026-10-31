@@ -17,7 +17,7 @@ nonisolated struct WorkoutDraft: Equatable, Sendable {
         roundsText = String(configuration.rounds)
     }
 
-    func configuration() throws -> WorkoutConfiguration {
+    func configuration() throws(ConfigurationError) -> WorkoutConfiguration {
         let work = mode == .rest ? 0 : try value(for: .work)
         let rest = mode == .intervals || mode == .rest ? try value(for: .rest) : 0
         let rounds = mode.hasRounds ? try value(for: .rounds) : 1
@@ -28,8 +28,8 @@ nonisolated struct WorkoutDraft: Equatable, Sendable {
         mode.fields
     }
 
-    var summary: String {
-        (try? configuration())?.summary ?? "—"
+    func summary(locale: Locale = .autoupdatingCurrent) -> String {
+        (try? configuration())?.summary(locale: locale) ?? "—"
     }
 
     func text(for field: WorkoutField) -> String {
@@ -56,58 +56,60 @@ nonisolated struct WorkoutDraft: Equatable, Sendable {
         setText(String(min(range.upperBound, max(range.lowerBound, next))), for: field)
     }
 
-    private func value(for field: WorkoutField) throws -> Int {
+    private func value(for field: WorkoutField) throws(ConfigurationError) -> Int {
         guard let number = Int(text(for: field)) else {
-            throw field == .rounds ? ConfigurationError.invalidRounds : ConfigurationError.invalidDuration
+            throw field == .rounds ? .invalidRounds : .invalidDuration
         }
-        let range = field.range(for: mode)
-        guard range.contains(number) else {
-            throw ConfigurationError.outOfRange(label: field.title(for: mode), lower: range.lowerBound,
-                                                upper: range.upperBound)
+        guard field.range(for: mode).contains(number) else {
+            throw .outOfRange(field, mode)
         }
         return number
     }
 
-    var validationMessage: String? {
+    var validationMessage: LocalizedStringResource? {
         do {
             _ = try configuration()
             return nil
         } catch {
-            return error.localizedDescription
+            return error.message
         }
     }
 }
 
 nonisolated extension WorkoutConfiguration {
-    var summary: String {
-        let work = ClockText.compact(seconds: workSeconds)
+    /// The symbolic summary in clock digits, such as "10 × 1:00" or "0:30 / 0:30".
+    func summary(locale: Locale = .autoupdatingCurrent) -> String {
+        let work = ClockText.compact(seconds: workSeconds, locale: locale)
+        let rest = ClockText.compact(seconds: restSeconds, locale: locale)
         switch mode {
-        case .emom: return "\(rounds) × \(work)"
+        case .emom: return "\(ClockText.count(rounds, locale: locale)) × \(work)"
         case .amrap: return work
-        case .rest: return ClockText.compact(seconds: restSeconds)
-        case .intervals: return "\(work) / \(ClockText.compact(seconds: restSeconds))"
+        case .rest: return rest
+        case .intervals: return "\(work) / \(rest)"
         }
     }
-}
 
-nonisolated enum ClockText {
-    static func compact(seconds: Int) -> String {
-        let formatted = format(seconds: seconds)
-        return formatted.hasPrefix("0") ? String(formatted.dropFirst()) : formatted
-    }
-
-    static func format(seconds: Int) -> String {
-        let seconds = max(0, seconds)
-        let minutes = (seconds / 60) % 60
-        let remainder = padded(seconds % 60)
-        if seconds >= 3600 {
-            return "\(seconds / 3600):\(padded(minutes)):\(remainder)"
+    /// The summary in words, for VoiceOver.
+    var spokenSummary: LocalizedStringResource {
+        let work = Duration.seconds(workSeconds)
+        let rest = Duration.seconds(restSeconds)
+        let rounds = LocalizedStringResource("\(rounds) rounds", bundle: .catalog,
+                                             comment: "A number of workout rounds")
+        switch mode {
+        case .emom:
+            return LocalizedStringResource("Every \(work, format: .spokenDuration) for \(rounds)", bundle: .catalog,
+                                           comment: "EMOM summary for VoiceOver: interval length, then rounds")
+        case .amrap:
+            return LocalizedStringResource("Time cap of \(work, format: .spokenDuration)", bundle: .catalog,
+                                           comment: "AMRAP summary for VoiceOver")
+        case .rest:
+            return LocalizedStringResource("\(rest, format: .spokenDuration) rest", bundle: .catalog,
+                                           comment: "Rest mode summary for VoiceOver")
+        case .intervals:
+            return LocalizedStringResource(
+                "\(rounds) of \(work, format: .spokenDuration) work and \(rest, format: .spokenDuration) rest",
+                bundle: .catalog, comment: "Intervals summary for VoiceOver: rounds, work time, rest time")
         }
-        return "\(padded(minutes)):\(remainder)"
-    }
-
-    private static func padded(_ value: Int) -> String {
-        value < 10 ? "0\(value)" : String(value)
     }
 }
 
@@ -128,16 +130,19 @@ nonisolated enum WorkoutField: String, Identifiable, Sendable {
         }
     }
 
-    func title(for mode: WorkoutMode) -> String {
+    func title(for mode: WorkoutMode) -> LocalizedStringResource {
         switch self {
-        case .rounds: "Rounds"
-        case .rest: "Rest"
+        case .rounds: LocalizedStringResource("Rounds", bundle: .catalog, comment: "Setup field: number of rounds")
+        case .rest: LocalizedStringResource("Rest", bundle: .catalog, comment: "Rest phase or rest duration")
         case .work:
             switch mode {
-            case .emom: "Every"
-            case .amrap: "Time cap"
-            case .rest: "Rest"
-            case .intervals: "Work"
+            case .emom:
+                LocalizedStringResource("Every", bundle: .catalog, comment: "EMOM setup field: interval length")
+            case .amrap:
+                LocalizedStringResource("Time cap", bundle: .catalog, comment: "AMRAP setup field: total time")
+            case .rest: LocalizedStringResource("Rest", bundle: .catalog, comment: "Rest phase or rest duration")
+            case .intervals:
+                LocalizedStringResource("Work", bundle: .catalog, comment: "Work phase or work duration")
             }
         }
     }

@@ -21,7 +21,12 @@ struct WatchFieldEditor: View {
 
     static func value(_ draft: WorkoutDraft, field: WorkoutField) -> String {
         guard let number = Int(draft.text(for: field)) else { return "—" }
-        return field == .rounds ? String(number) : ClockText.compact(seconds: number)
+        return field == .rounds ? ClockText.count(number) : ClockText.compact(seconds: number)
+    }
+
+    static func spokenValue(_ draft: WorkoutDraft, field: WorkoutField) -> String {
+        guard let number = Int(draft.text(for: field)) else { return "—" }
+        return field == .rounds ? number.formatted() : ClockText.spoken(seconds: number)
     }
 
     var body: some View {
@@ -30,6 +35,8 @@ struct WatchFieldEditor: View {
                 .font(TimerTheme.digits(48))
                 .lineLimit(1).minimumScaleFactor(0.5)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .accessibilityLabel(Text(field.title(for: draft.mode)))
+                .accessibilityValue(Self.spokenValue(draft, field: field))
                 .accessibilityIdentifier("setup.\(field.rawValue)")
                 .focusable()
                 .focused($crownFocused)
@@ -47,7 +54,7 @@ struct WatchFieldEditor: View {
                 .accessibilityIdentifier("setup.done")
         }
         .scenePadding(.horizontal)
-        .navigationTitle(field.title(for: draft.mode))
+        .navigationTitle(Text(field.title(for: draft.mode)))
         .navigationBarTitleDisplayMode(.inline)
         .onAppear { crownFocused = true }
     }
@@ -64,7 +71,8 @@ struct WatchFieldEditor: View {
         }
         .buttonStyle(.bordered)
         .disabled(direction > 0 ? number >= range.upperBound : number <= range.lowerBound)
-        .accessibilityLabel("\(direction > 0 ? "Increase" : "Decrease") \(field.title(for: draft.mode))")
+        .accessibilityLabel(direction > 0 ? Text("Increase \(field.title(for: draft.mode))")
+            : Text("Decrease \(field.title(for: draft.mode))"))
         .accessibilityIdentifier("\(field.rawValue).\(direction > 0 ? "increase" : "decrease")")
     }
 }

@@ -21,7 +21,7 @@ struct RunningWorkoutView: View {
         mode == .intervals ? TimerTheme.background : TimerTheme.chalk
     }
 
-    private var phaseTitle: String {
+    private var phaseTitle: LocalizedStringResource {
         session.status == .paused ? "Paused" : snapshot.phase.title
     }
 
@@ -109,35 +109,38 @@ struct RunningWorkoutView: View {
     private var header: some View {
         HStack(alignment: .top, spacing: 12) {
             VStack(alignment: .leading, spacing: 4) {
-                Text(headerCaption.uppercased())
+                headerCaption
+                    .textCase(.uppercase)
                     .font(TimerTheme.body(14, strong: true))
                     .tracking(2)
                     .foregroundStyle(ink.opacity(0.7))
-                Text(headerSubtitle)
+                headerSubtitle
                     .font(TimerTheme.body(24, strong: true))
                     .accessibilityIdentifier(
                         mode == .rest ? "timer.header" : mode == .intervals ? "timer.round" : "timer.phase")
-                    .accessibilityValue(phaseTitle)
+                    .accessibilityValue(String(localized: phaseTitle))
             }
             Spacer(minLength: 0)
             CueButtons(session: session, ink: ink)
         }
     }
 
-    private var headerCaption: String {
-        mode == .amrap ? "AMRAP · \(ClockText.compact(seconds: configuration.totalSeconds ?? 0)) cap" : mode.title
+    private var headerCaption: Text {
+        guard mode == .amrap else { return Text(mode.title) }
+        let cap = configuration.totalSeconds ?? 0
+        return Text("AMRAP · \(ClockText.compact(seconds: cap)) cap", comment: "AMRAP header with the time cap")
+            .accessibilityLabel(Text("AMRAP · \(ClockText.spoken(seconds: cap)) cap", comment: "AMRAP header"))
     }
 
-    private var headerSubtitle: String {
-        if session.status == .paused {
-            return "Paused"
-        }
+    private var headerSubtitle: Text {
+        guard session.status != .paused else { return Text(phaseTitle) }
         switch mode {
-        case .emom, .intervals: return "Round \(snapshot.round) of \(configuration.rounds)"
+        case .emom, .intervals: return Text("Round \(snapshot.round) of \(configuration.rounds)")
+        case .rest: return Text(phaseTitle)
         case .amrap:
             let elapsed = max(0, (configuration.totalSeconds ?? 0) - (snapshot.workoutRemainingSeconds ?? 0))
-            return "\(ClockText.compact(seconds: elapsed)) elapsed"
-        case .rest: return phaseTitle
+            return Text("\(ClockText.compact(seconds: elapsed)) elapsed", comment: "AMRAP time since the start")
+                .accessibilityLabel(Text("\(ClockText.spoken(seconds: elapsed)) elapsed", comment: "AMRAP time"))
         }
     }
 
@@ -148,6 +151,7 @@ struct RunningWorkoutView: View {
 
     private var mutedLabel: some View {
         Text("Sound muted")
+            .accessibilityIdentifier("timer.muted")
             .font(TimerTheme.body(14, strong: true))
             .padding(.horizontal, 16)
             .padding(.vertical, 8)
@@ -214,7 +218,7 @@ struct RunningWorkoutView: View {
                     Text("ROUNDS").font(TimerTheme.body(14, strong: true)).tracking(2)
                         .foregroundStyle(TimerTheme.secondary)
                 }
-                Text(String(session.countedRounds))
+                Text(ClockText.count(session.countedRounds))
                     .font(TimerTheme.digits(fontSize, bold: true))
                     .lineLimit(1).minimumScaleFactor(0.5)
                     .accessibilityIdentifier("round.count")
@@ -233,7 +237,7 @@ struct RunningWorkoutView: View {
         .buttonStyle(.plain)
         .foregroundStyle(TimerTheme.chalk)
         .accessibilityLabel("Add round")
-        .accessibilityValue(String(session.countedRounds))
+        .accessibilityValue(session.countedRounds.formatted())
         .accessibilityIdentifier("round.add")
     }
 
@@ -259,7 +263,7 @@ struct RunningWorkoutView: View {
 
     @ViewBuilder private var audioError: some View {
         if let error = session.audioError {
-            Label(error, systemImage: "speaker.slash")
+            Label { Text(error) } icon: { Image(systemName: "speaker.slash") }
                 .font(TimerTheme.body(14))
                 .accessibilityIdentifier("sound.error")
         }

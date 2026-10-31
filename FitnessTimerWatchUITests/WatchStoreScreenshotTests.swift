@@ -17,7 +17,7 @@ final class WatchStoreScreenshotTests: XCTestCase {
     @MainActor func testEmom() {
         let app = launch(elapsed: 201)
         start(app, mode: "emom", phase: "Work")
-        XCTAssertEqual(app.staticTexts["timer.remaining"].value as? String, "0:42")
+        XCTAssertEqual(app.staticTexts["timer.remaining"].value as? String, "42 seconds")
         capture(app, name: "store-watch-emom")
     }
 
@@ -28,7 +28,7 @@ final class WatchStoreScreenshotTests: XCTestCase {
             app.buttons["round.add"].tap()
         }
         XCTAssertEqual(app.buttons["round.add"].value as? String, "7")
-        XCTAssertEqual(app.staticTexts["timer.remaining"].value as? String, "7:24")
+        XCTAssertEqual(app.staticTexts["timer.remaining"].value as? String, "7 minutes, 24 seconds")
         // Let the numeric text transition on the round counter finish before the capture.
         _ = XCTWaiter.wait(for: [expectation(description: "animations settle")], timeout: 0.8)
         capture(app, name: "store-watch-amrap")
@@ -37,7 +37,7 @@ final class WatchStoreScreenshotTests: XCTestCase {
     @MainActor func testIntervalsRest() {
         let app = launch(elapsed: 162)
         start(app, mode: "intervals", phase: "Rest")
-        XCTAssertEqual(app.staticTexts["timer.remaining"].value as? String, "0:21")
+        XCTAssertEqual(app.staticTexts["timer.remaining"].value as? String, "21 seconds")
         capture(app, name: "store-watch-intervals")
     }
 

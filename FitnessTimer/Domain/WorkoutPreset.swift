@@ -1,15 +1,19 @@
 import Foundation
 
-nonisolated enum PresetNameError: LocalizedError, Equatable, Sendable {
+nonisolated enum PresetNameError: Error, Equatable, Sendable {
     case empty
     case tooLong
     case duplicate
 
-    var errorDescription: String? {
+    var message: LocalizedStringResource {
         switch self {
-        case .empty: "Enter a name."
-        case .tooLong: "Use \(WorkoutPreset.maximumNameLength) characters or fewer."
-        case .duplicate: "A preset with this name already exists."
+        case .empty: LocalizedStringResource("Enter a name.", bundle: .catalog, comment: "Preset name problem")
+        case .tooLong:
+            LocalizedStringResource("Use \(WorkoutPreset.maximumNameLength) characters or fewer.", bundle: .catalog,
+                                    comment: "Preset name problem")
+        case .duplicate:
+            LocalizedStringResource("A preset with this name already exists.", bundle: .catalog,
+                                    comment: "Preset name problem")
         }
     }
 }

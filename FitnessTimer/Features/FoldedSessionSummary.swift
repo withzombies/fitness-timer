@@ -17,24 +17,27 @@ struct FoldedSessionSummary: View {
                     .foregroundStyle(TimerTheme.secondary)
                 Text(mode.title).font(TimerTheme.digits(64, bold: true))
                 if session.status == .ready {
-                    Text(draft.summary).font(TimerTheme.digits(64))
+                    Text(draft.summary()).font(TimerTheme.digits(64))
+                        .accessibilityLabel(Text(configuration.spokenSummary))
                 } else {
                     Text(session.status == .paused ? "Paused" : session.snapshot.phase.title)
                         .font(TimerTheme.body(24, strong: true))
                     if mode == .amrap {
-                        LabeledContent("Completed rounds", value: String(session.countedRounds))
+                        LabeledContent("Completed rounds", value: session.countedRounds.formatted())
                     } else if mode.hasRounds {
-                        LabeledContent("Round", value: "\(session.snapshot.round) of \(configuration.rounds)")
+                        LabeledContent("Round") {
+                            Text("\(session.snapshot.round) of \(configuration.rounds)",
+                                 comment: "Current round of all rounds")
+                        }
                     }
                     if mode != .rest {
-                        LabeledContent("Remaining",
-                                       value: ClockText.compact(seconds: session.snapshot.workoutRemainingSeconds ?? 0))
+                        duration("Remaining", seconds: session.snapshot.workoutRemainingSeconds ?? 0)
                     }
                 }
                 if mode == .rest {
-                    LabeledContent("Rest duration", value: ClockText.compact(seconds: configuration.restSeconds))
+                    duration("Rest duration", seconds: configuration.restSeconds)
                 } else {
-                    LabeledContent("Workout time", value: ClockText.compact(seconds: configuration.totalSeconds ?? 0))
+                    duration("Workout time", seconds: configuration.totalSeconds ?? 0)
                 }
             }
             .padding(24)
@@ -42,5 +45,11 @@ struct FoldedSessionSummary: View {
         }
         .foregroundStyle(TimerTheme.chalk)
         .background(TimerTheme.surface)
+    }
+
+    private func duration(_ title: LocalizedStringKey, seconds: Int) -> some View {
+        LabeledContent(title) {
+            Text(ClockText.compact(seconds: seconds)).accessibilityLabel(ClockText.spoken(seconds: seconds))
+        }
     }
 }

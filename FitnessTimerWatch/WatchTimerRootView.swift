@@ -57,7 +57,7 @@ struct WatchWorkoutView: View {
             case .running, .paused: WatchRunningView(session: session)
             }
         }
-        .navigationTitle(mode.title)
+        .navigationTitle(Text(mode.title))
         .navigationBarTitleDisplayMode(.inline)
         .navigationBarBackButtonHidden(session.isLocked)
         .font(TimerTheme.body(16))
@@ -82,6 +82,8 @@ struct WatchWorkoutView: View {
                             .foregroundStyle(TimerTheme.secondary)
                     }
                 }
+                .accessibilityLabel(Text(field.title(for: mode)))
+                .accessibilityValue(WatchFieldEditor.spokenValue(draft, field: field))
                 .accessibilityIdentifier("edit.\(field.rawValue)")
             }
 
@@ -99,11 +101,14 @@ struct WatchWorkoutView: View {
         ScrollView {
             VStack(spacing: 12) {
                 Text("Done").font(TimerTheme.digits(64, bold: true)).foregroundStyle(TimerTheme.orange)
-                    .accessibilityIdentifier("timer.phase").accessibilityValue("Complete")
+                    .accessibilityIdentifier("timer.phase")
+                    .accessibilityValue(String(localized: TimerPhase.completed.title))
                 if mode == .amrap {
-                    Text("\(session.countedRounds) rounds")
+                    Text("\(session.countedRounds) rounds", comment: "A number of workout rounds")
                 } else {
-                    Text("\(ClockText.compact(seconds: session.configuration.totalSeconds ?? 0)) complete")
+                    let seconds = session.configuration.totalSeconds ?? 0
+                    Text("\(ClockText.compact(seconds: seconds)) complete")
+                        .accessibilityLabel(Text("\(ClockText.spoken(seconds: seconds)) complete"))
                 }
                 Button("Go again") { session.start(session.configuration) }
                     .accessibilityIdentifier("timer.restart")

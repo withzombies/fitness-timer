@@ -15,7 +15,7 @@ struct RoundSchedule: View {
                         HStack {
                             Text("Round \(round)")
                             Spacer()
-                            Text(scheduleValue(round))
+                            scheduleValue(round)
                         }
                         .font(TimerTheme.body(18, strong: round == snapshot.round))
                         .padding(12)
@@ -31,11 +31,11 @@ struct RoundSchedule: View {
         .background(TimerTheme.surface, in: RoundedRectangle(cornerRadius: 28))
     }
 
-    private func scheduleValue(_ round: Int) -> String {
+    private func scheduleValue(_ round: Int) -> Text {
         if round < snapshot.round {
-            return "Done"
+            return Text("Done", comment: "A finished round in the round list")
         }
         let seconds = round == snapshot.round ? (snapshot.remainingSeconds ?? 0) : configuration.workSeconds
-        return ClockText.compact(seconds: seconds)
+        return Text(ClockText.compact(seconds: seconds)).accessibilityLabel(ClockText.spoken(seconds: seconds))
     }
 }

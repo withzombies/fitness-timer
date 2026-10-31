@@ -20,8 +20,8 @@ struct WatchRunningView: View {
         colored ? TimerTheme.background : TimerTheme.chalk
     }
 
-    private var phase: String {
-        session.status == .paused ? "Paused" : snapshot.phase == .preparing ? "Get ready" : snapshot.phase.title
+    private var phase: LocalizedStringResource {
+        session.status == .paused ? "Paused" : snapshot.phase.title
     }
 
     var body: some View {
@@ -62,10 +62,11 @@ struct WatchRunningView: View {
     private func readout(size: CGSize) -> some View {
         let readout = TimerReadout(snapshot: snapshot, configuration: session.configuration, status: session.status)
         let preparing = snapshot.phase == .preparing
-        let time = preparing ? String(snapshot.remainingSeconds ?? 0) : readout.time
+        let time = preparing ? ClockText.count(snapshot.remainingSeconds ?? 0) : readout.time
+        let spokenTime = preparing ? ClockText.spoken(seconds: snapshot.remainingSeconds ?? 0) : readout.spokenTime
         return VStack(spacing: 3) {
-            Text(phase.uppercased()).font(TimerTheme.body(12, strong: true))
-                .accessibilityIdentifier("timer.phase").accessibilityValue(phase)
+            Text(phase).textCase(.uppercase).font(TimerTheme.body(12, strong: true))
+                .accessibilityIdentifier("timer.phase").accessibilityValue(String(localized: phase))
             Text(time)
                 .font(TimerTheme.digits(min(80, size.width * 0.42,
                                             size.height * (preparing ? 0.6 : 0.32)), bold: true))
@@ -73,9 +74,9 @@ struct WatchRunningView: View {
                 .foregroundStyle(preparing ? TimerTheme.orange : mode == .rest ? TimerTheme.blue : ink)
                 .opacity(session.status == .paused ? 0.5 : 1)
                 .accessibilityLabel(mode == .rest && snapshot.phase == .work
-                    ? "Work elapsed" : "Time remaining")
+                    ? Text("Work elapsed") : Text("Time remaining"))
                 .accessibilityIdentifier("timer.remaining")
-                .accessibilityValue(time)
+                .accessibilityValue(spokenTime)
                 .accessibilityAddTraits(.updatesFrequently)
             if let prompt = readout.countdownPrompt {
                 Text(prompt).font(TimerTheme.body(12, strong: true))
@@ -83,6 +84,7 @@ struct WatchRunningView: View {
             } else if mode.hasRounds, !preparing {
                 Text("Round \(snapshot.round) / \(session.configuration.rounds)")
                     .font(TimerTheme.body(12, strong: true))
+                    .accessibilityIdentifier("timer.round")
             }
             if !preparing, !(mode == .rest && snapshot.phase == .work) {
                 progress
@@ -112,7 +114,7 @@ struct WatchRunningView: View {
                 if mode == .amrap {
                     Button("\(session.countedRounds) rounds +", action: session.addRound)
                         .accessibilityLabel("Add round")
-                        .accessibilityValue(String(session.countedRounds))
+                        .accessibilityValue(session.countedRounds.formatted())
                         .accessibilityIdentifier("round.add")
                 } else if mode == .rest, snapshot.phase == .work {
                     Button("Start Rest", action: session.startRest)
@@ -130,7 +132,7 @@ struct WatchRunningView: View {
                 Image(systemName: session.status == .paused ? "play.fill" : "pause.fill")
                     .frame(minWidth: 44, minHeight: 44)
             }
-            .accessibilityLabel(session.status == .paused ? "Resume" : "Pause")
+            .accessibilityLabel(session.status == .paused ? Text("Resume") : Text("Pause"))
             .accessibilityIdentifier(session.status == .paused ? "timer.resume" : "timer.pause")
         }
         .buttonStyle(.bordered)

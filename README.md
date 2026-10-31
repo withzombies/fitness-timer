@@ -63,6 +63,27 @@ Apple Watch keeps its own settings. It has no preset screen, and the phone and t
 
 UI tests and App Store screenshot tests launch with `-inMemoryWorkoutStore`, so they start from the defaults and leave no stored values. `PersistenceTests` and `WatchPersistenceTests` use the real store on purpose to check a relaunch.
 
+## Languages
+
+FIT TMR runs in English (development language) and Spanish on iPhone, iPad and Apple Watch. Both apps share one
+String Catalog, `FitnessTimer/Resources/Localizable.xcstrings`. The name "FIT TMR" and the mode names EMOM and
+AMRAP are not translated. Counts use plural forms ("1 ronda", "2 rondas").
+
+Times follow the device locale. The large clock keeps positional `m:ss` digits from Foundation's
+`Duration.TimeFormatStyle`, with ASCII digits for the Barlow font. VoiceOver reads times in words
+("1 minuto y 30 segundos") from `Duration.UnitsFormatStyle`.
+
+To run in Spanish, select Spanish as the App Language in the scheme's Run options, or pass the launch arguments
+`-AppleLanguages (es) -AppleLocale es_ES`, for example:
+
+```sh
+xcrun simctl launch booted dev.aquilon.fitnesstimer -AppleLanguages "(es)" -AppleLocale es_ES
+```
+
+`SpanishLocalizationTests` and `WatchSpanishLocalizationTests` run the apps in Spanish. Other UI tests pin English
+through `XCUIApplication.withCleanStore()`, so they pass whatever the simulator language is.
+`Scripts/tests/test_string_catalog.py` fails when a catalog entry has no reviewed Spanish translation.
+
 ## Layout and device validation
 
 The supplied HTML and PNGs define the visual design: charcoal/chalk, orange and blue phase colors, large Barlow Condensed clocks, stepper setup, and wide workout panels. The bundled original fonts include their SIL Open Font License notices. Tap a stepper's center value to edit seconds or rounds directly; malformed and out-of-range text cannot start a workout.

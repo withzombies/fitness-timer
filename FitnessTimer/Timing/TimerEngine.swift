@@ -7,13 +7,14 @@ nonisolated enum TimerPhase: String, Sendable {
     case rest
     case completed
 
-    var title: String {
+    var title: LocalizedStringResource {
         switch self {
-        case .ready: "Ready"
-        case .preparing: "Get ready"
-        case .work: "Work"
-        case .rest: "Rest"
-        case .completed: "Complete"
+        case .ready: LocalizedStringResource("Ready", bundle: .catalog, comment: "Timer phase before a workout")
+        case .preparing:
+            LocalizedStringResource("Get ready", bundle: .catalog, comment: "Timer phase: the lead-in before work")
+        case .work: LocalizedStringResource("Work", bundle: .catalog, comment: "Work phase or work duration")
+        case .rest: LocalizedStringResource("Rest", bundle: .catalog, comment: "Rest phase or rest duration")
+        case .completed: LocalizedStringResource("Complete", bundle: .catalog, comment: "Timer phase: workout finished")
         }
     }
 }

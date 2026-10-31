@@ -2,6 +2,33 @@
 
 Localization gives FIT TMR translated text, locale-aware numbers and right-to-left layout. The app has no String Catalog, no `.lproj` folder and no `String(localized:)` call today. About 93 English literals live in SwiftUI views and about 28 in `accessibilityLabel`/`accessibilityValue` calls. Domain types return plain `String` values. Recommendation: **Do later**. Translate after the string count stabilizes. Do the String Catalog and accessibility-identifier groundwork now, because it is cheap and reduces later churn. No entitlement is needed.
 
+## Implemented (Spanish)
+
+Status: Spanish shipped on the `feature/localization-es` branch. German, French, Portuguese and Japanese are not
+done.
+
+- One `FitnessTimer/Resources/Localizable.xcstrings` serves the iOS app, the watch app and `swift test`.
+  `Package.swift` sets `defaultLocalization: "en"` and processes the catalog; `swift test` compiles it on macOS
+  (open question answered: yes). `project.yml` sets `developmentLanguage: en`, `SWIFT_EMIT_LOC_STRINGS`,
+  `LOCALIZED_STRING_SWIFTUI_SUPPORT` and `LOCALIZATION_PREFERS_STRING_CATALOGS`. XcodeGen 2.46 adds `es` to the
+  known regions from the catalog. `STRING_CATALOG_GENERATE_SYMBOLS` is not set: it only covers manually managed
+  keys, and every key here is extracted from source.
+- Both targets extract into the one catalog without conflicts (open question answered). A command-line build
+  does not write the catalog back; compare the `.stringsdata` files in DerivedData with the catalog after you add
+  strings. `Scripts/tests/test_string_catalog.py` checks that every entry has a reviewed `es` value with the same
+  format specifiers.
+- Domain text is `LocalizedStringResource` with `bundle: .catalog` (the app bundle, or `Bundle.module` under
+  SwiftPM). `String(localized:bundle:locale:)` does not select the language from `locale`; a resource with its
+  `locale` set does, so tests resolve resources in `en` and `es` explicitly.
+- `WorkoutMode.title` stays a resource: EMOM and AMRAP are marked "do not translate"; REST and INTERVALS translate.
+- The clock uses `Duration.TimeFormatStyle` (`.minuteSecond`, `.hourMinuteSecond` from one hour) with the
+  `latn` numbering system, so digits stay ASCII for Barlow and match the earlier hand-built text. VoiceOver values
+  use `Duration.UnitsFormatStyle` with `.wide` width. UI tests now expect "42 seconds", not "0:42".
+- Plurals: "%lld rounds", "%lld rounds +", and the preset name length messages use plural variants.
+- UI tests pin English through `XCUIApplication.withCleanStore()`; `SpanishLocalizationTests` and
+  `WatchSpanishLocalizationTests` run in `es_ES`.
+- The Spanish App Store listing is `Marketing/AppStore/listing-es.md`. Spanish screenshots are a follow-up.
+
 ## What
 
 - One `Localizable.xcstrings` String Catalog under `FitnessTimer/Resources` (new). That folder is compiled into the iOS and watchOS targets, so one catalog serves both apps.

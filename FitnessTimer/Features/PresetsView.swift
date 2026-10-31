@@ -24,7 +24,7 @@ struct PresetsView: View {
                     .disabled(current == nil)
                     .accessibilityIdentifier("presets.save")
                 } footer: {
-                    Text(current.map { "\($0.mode.title) · \($0.summary)" } ?? "Fix the setup to save it.")
+                    footer
                         .font(TimerTheme.body(14))
                         .foregroundStyle(TimerTheme.secondary)
                 }
@@ -63,12 +63,17 @@ struct PresetsView: View {
         .tint(TimerTheme.orange)
     }
 
+    private var footer: Text {
+        guard let current else { return Text("Fix the setup to save it.") }
+        return Text(verbatim: "\(String(localized: current.mode.title)) · \(current.summary())")
+    }
+
     @ViewBuilder
     private func nameForm(_ naming: PresetNaming) -> some View {
         switch naming {
         case .new:
             PresetNameForm(title: "Save Preset",
-                           initialName: current.map { "\($0.mode.title) \($0.summary)" } ?? "",
+                           initialName: current.map { "\(String(localized: $0.mode.title)) \($0.summary())" } ?? "",
                            problem: { library.presets.problem(naming: $0) },
                            save: { name in
                                if let current {
@@ -91,14 +96,14 @@ private enum PresetNaming: Hashable {
 private struct PresetNameForm: View {
     typealias Check = (String) -> PresetNameError?
 
-    let title: String
+    let title: LocalizedStringKey
     let check: Check
     let save: (String) -> Void
     @State private var name: String
     @FocusState private var focused: Bool
     @Environment(\.dismiss) private var dismiss
 
-    init(title: String, initialName: String, problem: @escaping Check, save: @escaping (String) -> Void) {
+    init(title: LocalizedStringKey, initialName: String, problem: @escaping Check, save: @escaping (String) -> Void) {
         self.title = title
         check = problem
         self.save = save
@@ -120,10 +125,16 @@ private struct PresetNameForm: View {
                     .onSubmit(submit)
                     .accessibilityIdentifier("preset.name")
             } footer: {
-                Text(problem?.localizedDescription
-                    ?? "Up to \(WorkoutPreset.maximumNameLength) characters.")
-                    .font(TimerTheme.body(14))
-                    .foregroundStyle(problem == nil ? TimerTheme.secondary : TimerTheme.orange)
+                Group {
+                    if let problem {
+                        Text(problem.message)
+                    } else {
+                        Text("Up to \(WorkoutPreset.maximumNameLength) characters.")
+                    }
+                }
+                .font(TimerTheme.body(14))
+                .foregroundStyle(problem == nil ? TimerTheme.secondary : TimerTheme.orange)
+                .accessibilityIdentifier("preset.problem")
             }
             .listRowBackground(TimerTheme.surface)
         }
@@ -163,7 +174,8 @@ private struct PresetRow: View {
             Button(action: load) {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(preset.name).font(TimerTheme.body(18, strong: true))
-                    Text("\(preset.configuration.mode.title) · \(preset.configuration.summary)")
+                    Text(verbatim: "\(String(localized: preset.configuration.mode.title)) · "
+                        + preset.configuration.summary())
                         .font(TimerTheme.body(15))
                         .foregroundStyle(TimerTheme.secondary)
                 }

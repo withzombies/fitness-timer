@@ -22,7 +22,7 @@ final class LaunchTests: XCTestCase {
         let prompt = app.staticTexts["timer.countdown"]
         XCTAssertTrue(prompt.waitForExistence(timeout: 10))
         XCTAssertEqual(prompt.label, "Rest starts in")
-        XCTAssertTrue(["3", "2", "1"].contains(remaining.value as? String ?? ""))
+        XCTAssertTrue(["3 seconds", "2 seconds", "1 second"].contains(remaining.value as? String ?? ""))
         expectation(for: NSPredicate(format: "value == %@", "Rest"),
                     evaluatedWith: app.staticTexts["timer.phase"])
         waitForExpectations(timeout: 5)
