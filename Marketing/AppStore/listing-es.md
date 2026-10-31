@@ -16,7 +16,7 @@ Temporizadores grandes y claros para EMOM, AMRAP, descanso e intervalos. Config�
 tabata,hiit,wod,intervalos,descanso,pesas,halterofilia,gimnasio,cronómetro,cuenta atrás,entreno
 ```
 
-## Description (1654 / 4000)
+## Description (1645 / 4000)
 
 FIT TMR es el temporizador de entrenamiento para quienes levantan pesas. Sin cuentas, sin feeds, sin distracciones. Solo los temporizadores que de verdad usas, con números tan grandes que se leen desde el otro lado del gimnasio.
 
@@ -31,4 +31,4 @@ Los avisos suenan por encima de tu música. En iPhone y Apple Watch, cada aviso 
 
 Guarda los entrenamientos que repites como preajustes con nombre en iPhone y iPad, y empieza uno con un solo toque. FIT TMR recuerda tu última configuración de cada temporizador y tus preferencias de sonido y vibración, en cada dispositivo.
 
-Funciona sin conexión en iPhone, iPad y Apple Watch, en español y en inglés. Tus ajustes se quedan en tu dispositivo. No hace falta registrarse y no se recopila ningún dato.
+Funciona sin conexión en iPhone, iPad y Apple Watch, en 11 idiomas. Tus ajustes se quedan en tu dispositivo. No hace falta registrarse y no se recopila ningún dato.

@@ -16,6 +16,9 @@ import subprocess
 import sys
 from typing import Dict, List, Optional, Sequence, Tuple
 
+sys.path.insert(0, str(Path(__file__).parent))
+from store_listings import LOCALIZED_LISTINGS  # noqa: E402
+
 Size = Tuple[int, int]
 
 COLORS = {"orange": "#FF6B1A", "blue": "#4DA3FF", "chalk": "#F4F2EE", "black": "#0B0B0C", "muted": "#A3A09A"}
@@ -95,7 +98,7 @@ Cues play over your music. On iPhone and Apple Watch, each cue also taps your wr
 
 Save the workouts you repeat as named presets on iPhone and iPad, then start one in a single tap. FIT TMR remembers your last setup for each timer and your sound and haptic choices, on each device.
 
-Works fully offline on iPhone, iPad and Apple Watch. Settings stay on your device. Nothing to sign up for, and no data collected.""",
+Works fully offline on iPhone, iPad and Apple Watch, in 11 languages. Settings stay on your device. Nothing to sign up for, and no data collected.""",
     "category": "Health & Fitness",
     "age_rating": "4+",
     "privacy": "Data Not Collected",
@@ -123,14 +126,18 @@ Los avisos suenan por encima de tu música. En iPhone y Apple Watch, cada aviso 
 
 Guarda los entrenamientos que repites como preajustes con nombre en iPhone y iPad, y empieza uno con un solo toque. FIT TMR recuerda tu última configuración de cada temporizador y tus preferencias de sonido y vibración, en cada dispositivo.
 
-Funciona sin conexión en iPhone, iPad y Apple Watch, en español y en inglés. Tus ajustes se quedan en tu dispositivo. No hace falta registrarse y no se recopila ningún dato.""",
+Funciona sin conexión en iPhone, iPad y Apple Watch, en 11 idiomas. Tus ajustes se quedan en tu dispositivo. No hace falta registrarse y no se recopila ningún dato.""",
     "category": "Health & Fitness (Salud y forma física)",
     "age_rating": "4+",
     "privacy": "Data Not Collected (No se recopilan datos)",
 }
 
 # Generated listing files in Marketing/AppStore/, one per App Store language.
-LISTING_FILES = {"listing.md": LISTING, "listing-es.md": LISTING_ES}
+LISTING_FILES = {
+    "listing.md": LISTING,
+    "listing-es.md": LISTING_ES,
+    **{f"listing-{language}.md": listing for language, listing in LOCALIZED_LISTINGS.items()},
+}
 
 _SHOT_FILE = re.compile(r"^store-([a-z0-9-]+?)(?:_\d+_[0-9A-Za-z-]+)?\.png$")
 

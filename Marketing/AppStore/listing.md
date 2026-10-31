@@ -16,7 +16,7 @@ Big, clear timers for EMOM, AMRAP, rest and intervals. Set it in seconds, start 
 tabata,hiit,wod,rest,barbell,lifting,weightlifting,powerlifting,gym,stopwatch,countdown,workout
 ```
 
-## Description (1329 / 4000)
+## Description (1346 / 4000)
 
 FIT TMR is the workout timer for people who lift. No accounts, no feeds, no clutter. Just the timers you actually use, with numbers big enough to read from across the gym.
 
@@ -31,4 +31,4 @@ Cues play over your music. On iPhone and Apple Watch, each cue also taps your wr
 
 Save the workouts you repeat as named presets on iPhone and iPad, then start one in a single tap. FIT TMR remembers your last setup for each timer and your sound and haptic choices, on each device.
 
-Works fully offline on iPhone, iPad and Apple Watch. Settings stay on your device. Nothing to sign up for, and no data collected.
+Works fully offline on iPhone, iPad and Apple Watch, in 11 languages. Settings stay on your device. Nothing to sign up for, and no data collected.

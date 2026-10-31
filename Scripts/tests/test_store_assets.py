@@ -3,6 +3,7 @@
 from pathlib import Path
 import struct
 import sys
+import re
 import unittest
 
 sys.path.insert(0, str(Path(__file__).parents[1]))
@@ -130,6 +131,22 @@ class CompositionTests(unittest.TestCase):
         self.assertIn("vibración", description)
         self.assertNotIn("sincroniz", description.lower())
         self.assertIn("no se recopila ningún dato", description)
+
+    def test_every_supported_language_has_a_listing_within_store_limits(self):
+        project = (REPO / "FitnessTimer.xcodeproj" / "project.pbxproj").read_text()
+        block = re.search(r"knownRegions = \((.*?)\);", project, re.S).group(1)
+        languages = {region.strip().strip('"') for region in block.split(",") if region.strip()} - {"Base", "en"}
+        listed = {name[len("listing-"):-len(".md")] for name in store_assets.LISTING_FILES if name != "listing.md"}
+        self.assertEqual(listed, languages)
+        for name, listing in store_assets.LISTING_FILES.items():
+            with self.subTest(name=name):
+                self.assertLessEqual(len(listing["subtitle"]), 30)
+                self.assertLessEqual(len(listing["promotional_text"]), 170)
+                self.assertLessEqual(len(listing["keywords"]), 100)
+                self.assertLessEqual(len(listing["description"]), 4000)
+                self.assertNotIn(", ", listing["keywords"])
+                # The app ships in many languages; copy written for two would now be wrong.
+                self.assertNotIn("en español y en inglés", listing["description"])
 
     def test_committed_listing_files_match_the_generator(self):
         for name, listing in store_assets.LISTING_FILES.items():
