@@ -36,3 +36,6 @@
   from the `PresetTests` result bundle.
 - Not validated: Duo hardware or Duo simulator, physical devices. `LayoutTests` and `PoseLayoutTests` cover
   the setup header in generic rotations only.
+- `Scripts/verify.sh` exit 0 on 2026-10-31 (SIMULATOR_ID iPhone 17, WATCH_SIMULATOR_ID Apple Watch SE 3 44mm):
+  swift test 63 tests; iOS 65 Swift Testing tests and UI tests; watch 65 Swift Testing tests and 9 UI tests;
+  no failures.

@@ -6,5 +6,5 @@
 - [x] Preset UI on iPhone/iPad with UI tests; relaunch restore UI tests (iOS and watch)
 - [x] Privacy manifest in both apps, verified in built bundles
 - [x] README, AGENTS.md test rule, research note, presets preview
-- [ ] Scripts/verify.sh passes (see context.md evidence)
+- [x] Scripts/verify.sh passes (2026-10-31, iPhone 17 + Apple Watch SE 3 44mm, exit 0)
 - [ ] Not in scope: Marketing/ listing copy (coordinator), docs/research/features/README.md status line
