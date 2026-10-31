@@ -27,6 +27,12 @@
             "value" : "Tempo totale: %@"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "合計時間 %@"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -66,6 +72,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Trascorso: %@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "経過 %@"
           }
         },
         "pt-BR" : {
@@ -109,6 +121,12 @@
             "value" : "%1$@ in %2$@"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%2$@で%1$@"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -148,6 +166,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$@: scegli un valore tra %2$@ e %3$@."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@は%2$@〜%3$@の範囲で指定してください。"
           }
         },
         "pt-BR" : {
@@ -191,6 +215,12 @@
             "value" : "%1$@: scegli un valore tra %2$lld e %3$lld."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@は%2$lld〜%3$lldの範囲で指定してください。"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -230,6 +260,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$@ da %2$@ di lavoro e %3$@ di recupero"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@、運動%2$@・休憩%3$@"
           }
         },
         "pt-BR" : {
@@ -273,6 +309,12 @@
             "value" : "%@ di recupero"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "休憩%@"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -312,6 +354,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%1$lld di %2$lld"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld/%2$lld"
           }
         },
         "pt-BR" : {
@@ -434,6 +482,18 @@
                 "stringUnit" : {
                   "state" : "translated",
                   "value" : "%lld round"
+                }
+              }
+            }
+          }
+        },
+        "ja" : {
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lldラウンド"
                 }
               }
             }
@@ -605,6 +665,18 @@
             }
           }
         },
+        "ja" : {
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lldラウンド +"
+                }
+              }
+            }
+          }
+        },
         "pt-BR" : {
           "variations" : {
             "plural" : {
@@ -691,6 +763,12 @@
             "value" : "Esiste già un preset con questo nome."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "同じ名前のプリセットがすでにあります。"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -736,6 +814,12 @@
             "value" : "AMRAP · limite %@"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AMRAP · 制限 %@"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -774,6 +858,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aggiungi round"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ラウンドを追加"
           }
         },
         "pt-BR" : {
@@ -816,6 +906,12 @@
             "value" : "Alterna lavoro e recupero"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "運動と休憩を交互に"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -854,6 +950,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Più round possibili"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "できるだけ多くのラウンドを"
           }
         },
         "pt-BR" : {
@@ -896,6 +998,12 @@
             "value" : "Torna al timer"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "タイマーに戻る"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -934,6 +1042,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Annulla"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "キャンセル"
           }
         },
         "pt-BR" : {
@@ -977,6 +1091,12 @@
             "value" : "Cancella nome"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "名前を消去"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1016,6 +1136,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Completato"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "完了"
           }
         },
         "pt-BR" : {
@@ -1058,6 +1184,12 @@
             "value" : "Round completati"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "完了したラウンド"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1096,6 +1228,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Controlli"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "操作"
           }
         },
         "pt-BR" : {
@@ -1138,6 +1276,12 @@
             "value" : "Riduci %@"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@を減らす"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1176,6 +1320,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Elimina"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "削除"
           }
         },
         "pt-BR" : {
@@ -1217,6 +1367,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fine"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "完了"
           }
         },
         "pt-BR" : {
@@ -1263,6 +1419,12 @@
             "value" : "Modifica %@"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@を編集"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1303,6 +1465,12 @@
             "value" : "Modifica allenamento"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ワークアウトを編集"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1341,6 +1509,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Attiva suono"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "サウンドをオン"
           }
         },
         "pt-BR" : {
@@ -1384,6 +1558,12 @@
             "value" : "Inserisci un nome."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "名前を入力してください。"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1424,6 +1604,12 @@
             "value" : "Inserisci un numero positivo di secondi per ogni intervallo."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "各インターバルの秒数を正の数で入力してください。"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1462,6 +1648,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Inserisci almeno un round."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1ラウンド以上を入力してください。"
           }
         },
         "pt-BR" : {
@@ -1505,6 +1697,12 @@
             "value" : "Intervallo"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "間隔"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1544,6 +1742,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ogni %1$@ per %2$@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ごと、%2$@"
           }
         },
         "pt-BR" : {
@@ -1587,6 +1791,12 @@
             "value" : "Fine tra"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "終了まで"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1625,6 +1835,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Timer fitness"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "フィットネスタイマー"
           }
         },
         "pt-BR" : {
@@ -1667,6 +1883,12 @@
             "value" : "Correggi le impostazioni per salvarle."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保存するには設定を修正してください。"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1705,6 +1927,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "RIPETI"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "もう一度"
           }
         },
         "pt-BR" : {
@@ -1748,6 +1976,12 @@
             "value" : "Preparati"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "準備"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1788,6 +2022,12 @@
             "value" : "Ripeti"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "もう一度"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1826,6 +2066,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vibrazione"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "振動"
           }
         },
         "pt-BR" : {
@@ -1869,6 +2115,12 @@
             "value" : "INTERVALLI"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "インターバル"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1907,6 +2159,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Aumenta %@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@を増やす"
           }
         },
         "pt-BR" : {
@@ -1949,6 +2207,12 @@
             "value" : "Avanzamento dell’intervallo"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "インターバルの進行状況"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1987,6 +2251,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Carica questo preset nelle impostazioni."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "このプリセットを設定に読み込みます。"
           }
         },
         "pt-BR" : {
@@ -2029,6 +2299,12 @@
             "value" : "Altre opzioni per %@"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@のその他の操作"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2069,6 +2345,12 @@
             "value" : "Disattiva suono"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "サウンドをオフ"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2107,6 +2389,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nome"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "名前"
           }
         },
         "pt-BR" : {
@@ -2150,6 +2438,12 @@
             "value" : "Prossimo round tra"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "次のラウンドまで"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2188,6 +2482,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ancora nessun preset."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "プリセットはまだありません。"
           }
         },
         "pt-BR" : {
@@ -2230,6 +2530,12 @@
             "value" : "Disattivata"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "オフ"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2268,6 +2574,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Attivata"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "オン"
           }
         },
         "pt-BR" : {
@@ -2310,6 +2622,12 @@
             "value" : "PAUSA"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一時停止"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2348,6 +2666,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pausa"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一時停止"
           }
         },
         "pt-BR" : {
@@ -2390,6 +2714,12 @@
             "value" : "In pausa"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "一時停止中"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2428,6 +2758,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Preset"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "プリセット"
           }
         },
         "pt-BR" : {
@@ -2471,6 +2807,12 @@
             "value" : "RECUPERO"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "休憩"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2509,6 +2851,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "RIPRENDI"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "再開"
           }
         },
         "pt-BR" : {
@@ -2551,6 +2899,12 @@
             "value" : "ROUND"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ラウンド"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2589,6 +2943,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "ROUND +"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ラウンド +"
           }
         },
         "pt-BR" : {
@@ -2632,6 +2992,12 @@
             "value" : "Pronto"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "待機中"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2670,6 +3036,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rimanente"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "残り"
           }
         },
         "pt-BR" : {
@@ -2712,6 +3084,12 @@
             "value" : "Togli un round"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ラウンドを1つ減らす"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2750,6 +3128,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Rinomina"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "名前を変更"
           }
         },
         "pt-BR" : {
@@ -2792,6 +3176,12 @@
             "value" : "Rinomina preset"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "プリセット名を変更"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2830,6 +3220,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Azzera"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "リセット"
           }
         },
         "pt-BR" : {
@@ -2873,6 +3269,12 @@
             "value" : "Recupero"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "休憩"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2911,6 +3313,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Durata del recupero"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "休憩時間"
           }
         },
         "pt-BR" : {
@@ -2954,6 +3362,12 @@
             "value" : "Recupero tra"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "休憩まで"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2992,6 +3406,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Riprendi"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "再開"
           }
         },
         "pt-BR" : {
@@ -3034,6 +3454,12 @@
             "value" : "Round"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ラウンド"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3072,6 +3498,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Round %lld"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ラウンド%lld"
           }
         },
         "pt-BR" : {
@@ -3114,6 +3546,12 @@
             "value" : "Round %1$lld / %2$lld"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ラウンド %1$lld / %2$lld"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3152,6 +3590,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Round %1$lld di %2$lld"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ラウンド %1$lld/%2$lld"
           }
         },
         "pt-BR" : {
@@ -3195,6 +3639,12 @@
             "value" : "Round"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ラウンド数"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3233,6 +3683,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "SESSIONE"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "セッション"
           }
         },
         "pt-BR" : {
@@ -3275,6 +3731,12 @@
             "value" : "AVVIA"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "スタート"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3313,6 +3775,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "AVVIA RECUPERO"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "休憩開始"
           }
         },
         "pt-BR" : {
@@ -3355,6 +3823,12 @@
             "value" : "Salva"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保存"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3393,6 +3867,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Salva preset"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "プリセットを保存"
           }
         },
         "pt-BR" : {
@@ -3435,6 +3915,12 @@
             "value" : "Salva impostazioni attuali"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "現在の設定を保存"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3473,6 +3959,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Salvati"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "保存済み"
           }
         },
         "pt-BR" : {
@@ -3515,6 +4007,12 @@
             "value" : "Secondi"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "秒"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3553,6 +4051,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Suono disattivato"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "サウンドオフ"
           }
         },
         "pt-BR" : {
@@ -3595,6 +4099,12 @@
             "value" : "Suono non disponibile. Il timer visivo continua."
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "サウンドを再生できません。画面のタイマーは動作中です。"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3633,6 +4143,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Avvia"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "スタート"
           }
         },
         "pt-BR" : {
@@ -3675,6 +4191,12 @@
             "value" : "Avvia %@"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@をスタート"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3713,6 +4235,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Avvia recupero"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "休憩開始"
           }
         },
         "pt-BR" : {
@@ -3755,6 +4283,12 @@
             "value" : "Inizia una serie a ogni intervallo"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "インターバルごとに1セットを開始"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3793,6 +4327,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Questo allenamento è troppo lungo. Riduci la durata o i round."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ワークアウトが長すぎます。時間かラウンド数を減らしてください。"
           }
         },
         "pt-BR" : {
@@ -3836,6 +4376,12 @@
             "value" : "Tempo limite"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "制限時間"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3875,6 +4421,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tempo limite di %@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "制限時間%@"
           }
         },
         "pt-BR" : {
@@ -3917,6 +4469,12 @@
             "value" : "Tempo rimanente"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "残り時間"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3957,6 +4515,12 @@
             "value" : "Disattiva vibrazione"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "振動をオフ"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3995,6 +4559,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Attiva vibrazione"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "振動をオン"
           }
         },
         "pt-BR" : {
@@ -4116,6 +4686,18 @@
                 "stringUnit" : {
                   "state" : "translated",
                   "value" : "Fino a %lld caratteri."
+                }
+              }
+            }
+          }
+        },
+        "ja" : {
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld文字まで入力できます。"
                 }
               }
             }
@@ -4288,6 +4870,18 @@
             }
           }
         },
+        "ja" : {
+          "variations" : {
+            "plural" : {
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld文字以内で入力してください。"
+                }
+              }
+            }
+          }
+        },
         "pt-BR" : {
           "variations" : {
             "plural" : {
@@ -4371,6 +4965,12 @@
             "value" : "Lavoro"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "運動"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4409,6 +5009,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tempo di lavoro"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "運動の経過時間"
           }
         },
         "pt-BR" : {
@@ -4452,6 +5058,12 @@
             "value" : "Lavoro tra"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "運動開始まで"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4492,6 +5104,12 @@
             "value" : "Lavora con un recupero fisso"
           }
         },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "決まった休憩時間でトレーニング"
+          }
+        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
@@ -4530,6 +5148,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Durata allenamento"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ワークアウト時間"
           }
         },
         "pt-BR" : {

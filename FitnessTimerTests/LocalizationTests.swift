@@ -97,6 +97,14 @@ struct LocalizationTests {
         #expect(PresetNameError.tooLong.message.resolved(russian) == "Не более 30 символов.")
     }
 
+    @Test func japaneseUsesCountersAndFoundationDurations() {
+        #expect(WorkoutConfiguration.defaults(for: .emom).spokenSummary.resolved(japanese) == "1分ごと、10ラウンド")
+        #expect(WorkoutConfiguration.defaults(for: .intervals).spokenSummary.resolved(japanese)
+            == "5ラウンド、運動30秒・休憩30秒")
+        #expect(ClockText.spoken(seconds: 90, locale: japanese) == "1分 30秒")
+        #expect(PresetNameError.tooLong.message.resolved(japanese) == "30文字以内で入力してください。")
+    }
+
     @Test func phaseTitlesTranslate() {
         #expect(TimerPhase.preparing.title.resolved(spanish) == "Prepárate")
         #expect(TimerPhase.work.title.resolved(spanish) == "Trabajo")

@@ -364,6 +364,7 @@
 				es,
 				fr,
 				it,
+				ja,
 				"pt-BR",
 				ru,
 			);
