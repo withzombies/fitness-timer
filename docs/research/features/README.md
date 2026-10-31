@@ -1,0 +1,41 @@
+# Platform feature research
+
+Each document describes one iPhone, iPad or Apple Watch platform feature that FIT TMR could use. Each has the same sections: What, Why, Why not, How, and Research (availability, entitlements, App Review notes, comparable implementations, sources). Written 2026-10-31 against iOS/watchOS 26 as the minimum and iOS/watchOS 27 as the current release.
+
+## Starting point
+
+The app is foreground only. It keeps all state in memory. It has no App Intents, no widget extension, no App Group, no persistence, no background cues and no haptics on iPhone. `TimerEngine` is pure, so every phase boundary of EMOM, AMRAP and Intervals can be computed up front from a `WorkoutConfiguration`. Most features below build on that.
+
+## Recommended order
+
+| Order | Document | Recommendation | Depends on |
+| --- | --- | --- | --- |
+| 1 | [Persistence and presets](persistence-presets.md) | Do first | — |
+| 2 | [App Intents, Siri, Shortcuts](app-intents-siri.md) | Do | 1 |
+| 3 | [Controls and Action button](controls-action-button.md) | Do | 2 |
+| 4 | [Live Activities and Dynamic Island](live-activities.md) | Do | 1, 2 |
+| 5 | [Background cues](background-cues.md) | Do | — |
+| 6 | [AlarmKit](alarmkit.md) | Do for Rest mode and completion | 4 |
+| 7 | [Haptics and spoken cues](haptics-spoken-cues.md) | Do | — |
+| 8 | [Watch Double Tap](watch-double-tap.md) | Do, small | — |
+| 9 | [Widgets and complications](widgets-complications.md) | Do later | 1, 2 |
+| 10 | [HealthKit workout session](healthkit-workout-session.md) | Needs product decision | — |
+| 11 | [External display](external-display.md) | Do later | — |
+| 12 | [WorkoutKit export](workoutkit-export.md) | Do later | — |
+| 13 | [Phone and watch sync](phone-watch-sync.md) | Presets: do later. Live session: not now | 1 |
+| 14 | [Foundation Models](foundation-models.md) | Not now | 2 |
+| 15 | [Localization](localization.md) | Do later; groundwork early | — |
+| 16 | [Not recommended](not-recommended.md) | Do not do | — |
+
+## Product constraints that some features change
+
+- README and AGENTS.md state: foreground only, no background alerts, no presets or history, no phone/watch sync, and the watch requests no HealthKit session or extended runtime.
+- Documents 1, 4, 5, 6, 10 and 13 change one or more of these. Each one says so in its summary. Update README and AGENTS.md in the same commit that changes the behavior.
+
+## Shared infrastructure
+
+Several features need the same three additions. Add them once, in document 1 and document 2.
+
+- An App Group, `group.dev.aquilon.fitnesstimer` (new), for state shared with extensions.
+- A widget extension target in `project.yml` (new) for Live Activities, controls and widgets.
+- App Intents in the app target, which also means removing `LM_SKIP_METADATA_EXTRACTION: YES` from `project.yml`.
