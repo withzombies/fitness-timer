@@ -76,6 +76,14 @@ struct WorkoutPresentationTests {
         #expect(ClockText.compact(seconds: 3600) == "1:00:00")
     }
 
+    @Test func savedConfigurationsSummarizeTheirActualValues() throws {
+        #expect(try WorkoutConfiguration(mode: .emom, workSeconds: 15, rounds: 1).summary == "1 × 0:15")
+        #expect(try WorkoutConfiguration(mode: .amrap, workSeconds: 120).summary == "2:00")
+        #expect(try WorkoutConfiguration(mode: .rest, workSeconds: 0, restSeconds: 75).summary == "1:15")
+        #expect(try WorkoutConfiguration(mode: .intervals, workSeconds: 45, restSeconds: 10, rounds: 3).summary
+            == "0:45 / 0:10")
+    }
+
     @Test func editorEnforcesStepperBounds() {
         var draft = WorkoutDraft(mode: .amrap)
         draft.workSecondsText = "59"

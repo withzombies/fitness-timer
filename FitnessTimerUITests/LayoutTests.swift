@@ -107,13 +107,16 @@ final class LayoutTests: XCTestCase {
         XCTAssertEqual(app.buttons["edit.work"].value as? String, "0:15")
         XCTAssertEqual(app.buttons["edit.rounds"].value as? String, "1")
         app.buttons["timer.start"].tap()
+        XCTAssertTrue(app.staticTexts["EMOM · 1 × 0:15"].waitForExistence(timeout: 2))
         let completed = XCTNSPredicateExpectation(predicate: NSPredicate(format: "value ==[c] %@", "Complete"),
                                                   object: app.staticTexts["timer.phase"])
         XCTAssertEqual(XCTWaiter.wait(for: [completed], timeout: 25), .completed, app.debugDescription)
+        XCTAssertTrue(app.staticTexts["EMOM · 1 × 0:15"].exists, app.debugDescription)
         for orientation in [UIDeviceOrientation.landscapeLeft, .landscapeRight, .portraitUpsideDown, .portrait] {
             rotate(orientation, in: app)
             assertVisible(app.buttons["timer.start"], in: app)
             assertVisible(app.buttons["timer.reset"], in: app)
+            XCTAssertTrue(app.staticTexts["EMOM · 1 × 0:15"].exists)
             let position = app.buttons["timer.reset"].frame
             app.swipeUp()
             XCTAssertEqual(app.buttons["timer.reset"].frame, position)

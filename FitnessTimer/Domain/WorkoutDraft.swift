@@ -31,14 +31,7 @@ struct WorkoutDraft: Sendable {
     }
 
     var summary: String {
-        guard let configuration = try? configuration() else { return "—" }
-        let work = ClockText.compact(seconds: configuration.workSeconds)
-        switch mode {
-        case .emom: return "\(configuration.rounds) × \(work)"
-        case .amrap: return work
-        case .rest: return ClockText.compact(seconds: configuration.restSeconds)
-        case .intervals: return "\(work) / \(ClockText.compact(seconds: configuration.restSeconds))"
-        }
+        (try? configuration())?.summary ?? "—"
     }
 
     func text(for field: WorkoutField) -> String {
@@ -83,6 +76,18 @@ struct WorkoutDraft: Sendable {
             return nil
         } catch {
             return error.localizedDescription
+        }
+    }
+}
+
+extension WorkoutConfiguration {
+    var summary: String {
+        let work = ClockText.compact(seconds: workSeconds)
+        switch mode {
+        case .emom: return "\(rounds) × \(work)"
+        case .amrap: return work
+        case .rest: return ClockText.compact(seconds: restSeconds)
+        case .intervals: return "\(work) / \(ClockText.compact(seconds: restSeconds))"
         }
     }
 }
