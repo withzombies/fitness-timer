@@ -13,5 +13,6 @@
 ## New requested build
 - [x] Fix setup and running AirPlay long-text overflows with focused RED–GREEN verification; retain existing checks.
 - [x] Fully verify the fix (481 tests); commit it before making the signed archive.
-- [ ] Export a fresh signed archive from byte-identical verified committed source.
-- [ ] Upload the exact new artifact and confirm internal plus external groups and automatic notification; record Apple review state.
+- [x] Export a fresh signed archive from byte-identical verified committed source.
+- [x] Upload50; confirm internal plus external groups, automatic notification and WAITING_FOR_REVIEW; preserve42 unexpired and synchronize Cloud counter51.
+- [x] Integrate parallel platform orchestration with six regression checks (89 Python tests); keep build50 provenance separate.

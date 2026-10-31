@@ -51,6 +51,10 @@ References: [Apple distribution](https://developer.apple.com/documentation/xcode
 
 ## Verified delivery
 
-On2026-10-31, these commands built revision `c3492fb` and uploaded **1.0.0 (42)** with all451 tests passing. Apple reports VALID and APP_STORE_ELIGIBLE, with non-exempt encryption=false. Internal Testers can access it; External Testers is assigned and Beta App Review is WAITING_FOR_REVIEW. The external group currently has no testers. No tag was required.
+On2026-10-31, **1.0.0 (50)** from revision `44445aa` was signed, validated, uploaded and read back as VALID and APP_STORE_ELIGIBLE. Internal Testers can install it now. Both Internal Testers and External Testers are assigned, automatic notification is enabled, and external Beta App Review is WAITING_FOR_REVIEW. External Testers currently has no members. Build42's pending beta review was withdrawn through “Remove from Review” so50 could be submitted;42 remains unexpired and selected on the App Store draft. No release tag or public App Review submission was created.
 
-The manifest is `.build/distribution/c3492fbfea38-42/manifest.json`. Retain the complete artifact directory. The minimum next Cloud build number is43; the last assigned run observed during this handoff was41.
+The manifest is `.build/distribution/44445aaad0b4-50/manifest.json`. Its source matches every tracked file of the fully verified tree byte-for-byte; the artifact directory retains that receipt, the source archive, verification log and both result bundles. Full checks passed481 tests (83 Python,110 portable Swift,159 native iOS,129 native watchOS), zero failures/skips and no compiler/linter warnings. This release reused those just-completed checks instead of repeating unchanged simulator tests during export. Both exported app bundles declare non-exempt encryption=false.
+
+Cloud Next Build Number was saved as51 and reloaded to verify persistence. Keep any higher subsequently assigned value. Future verification overlaps iOS/watchOS pipelines; the new orchestration suite passes89 Python tests, while native tests remain serial within each destination. A real parallel native duration has not yet been measured.
+
+Previous local delivery1.0.0(42), revision `c3492fb`, remains retained in `.build/distribution/c3492fbfea38-42/`. Its451-test evidence describes that earlier source, not the TV/AirPlay implementation in50.
