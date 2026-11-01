@@ -28,6 +28,26 @@
 - WWDC25 322: the iPhone will usually lock during a workout; a first-session prompt grants workout data access while locked; Live Activities are recommended; the system relaunches the app after a crash and restores the session.
 - Simulator runtimes installed: iOS 26.5, iOS 27.2, watchOS 27.2. The physical 15 Pro Max was offline during the earlier review.
 
+## Slice 1 simulator evidence (iPhone 17 Pro, iOS 26.5, real clock, 2026-11-01)
+
+Checked with a temporary UI test that started Intervals 30/30 × 5, left the app and saved screenshots; the test was not committed.
+
+- Compact island: mode symbol and workout countdown, moving. Expanded: "Work 0:22", Round 1 of 5, "Time remaining 4:22"; both clocks moved together and 240 s apart, as expected.
+- After the first boundary with the app suspended: the system did not redraw the card at its stale date. The first design therefore showed "Work" in orange as if current. Redesigned: the phase line now reads "Work 0:00", and the workout clock stays right (3:54).
+- Returning to the app updated the card to Rest at once.
+- `Text(timerInterval:pauseTime:)` did not stop at the pause time on the card (4:23 → 4:17 → 4:12 while paused). Paused clocks are now plain text from `WorkoutActivityDisplay.Clock.seconds(at:)`; they held at 4:25.
+- An unbounded `Text(timerInterval:)` (`fixedSize()` or an infinite frame) made the whole card draw nothing. Every timer now has a bounded width.
+- The locked simulator renders the Always-On display: timers show minutes and "--". The minutes did not match the unlocked clocks (for example "2:--" where about 4:1x was due). Not resolved; check on a physical iPhone. The phase countdown is hidden while `isLuminanceReduced`.
+- The first request shows the system "Allow Live Activities from FIT TMR?" prompt on the Lock Screen.
+- Not checked: StandBy, the Watch Smart Stack copy, CarPlay `.small`, landscape limited width, larger accessibility text, other languages on the card, the 5-minute completion summary, iOS 27.2.
+
+## Slice 1 verification
+
+- `swiftformat --lint .`, `swiftlint lint --strict`, 159 Swift package tests and 96 script tests pass.
+- `Scripts/verify.sh` with `SIMULATOR_ID` = iPhone 18 Pro (iOS 27.2) and `WATCH_SIMULATOR_ID` = Fitness Timer Watch Verification: Debug and Release builds pass; watch unit and UI tests pass; every iOS test passes except `PersistenceTests.testSetupAndSoundSurviveRelaunch`.
+- That test is flaky on `main` too: on base `35d1068` it failed 2 of 4 runs in a row (47 and 48 seconds instead of 45 and 50); on this branch it failed in most runs. The duration wheel stops one to two rows from the target. It is not caused by the Live Activity; it needs its own fix.
+- The default `SIMULATOR_NAME` "iPhone 17 Pro" exists here only on iOS 26.5, where the iOS 27 TV help section is absent, so `HelpLinksTests` fails there on any branch. Use an iOS 27.2 iPhone.
+
 ## Implementations studied
 
 - Apple, "Building a workout app for iPhone and iPad": read the Live Activity, widget view model, workout manager, app delegate, Info.plist and entitlements.

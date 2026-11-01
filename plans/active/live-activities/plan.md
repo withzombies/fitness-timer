@@ -39,16 +39,18 @@ Reuse `TimerTheme` colours and Barlow fonts. Show the phase as a word, never as 
 
 | Surface | Content |
 | --- | --- |
-| Lock Screen, StandBy, expanded Island | Mode · round (`Round 3 / 10`), phase word, large phase countdown, next phase, "Total left" countdown (not in REST), Pause/Resume. |
-| Compact Island | Leading: phase colour dot + phase word abbreviation through the catalog. Trailing: phase countdown. |
-| Minimal, limited width | Phase countdown; it must fit a 28 pt circle. |
+| Lock Screen, StandBy, expanded Island | Mode, phase word with its own countdown ("Work 0:22"), `Round 3 of 10`, large "Time remaining" workout countdown (REST: the phase clock), Pause/Resume (slice 3). No "next phase" line in version 1. |
+| Compact Island | Leading: mode symbol, or a pause symbol; never a phase colour, which cannot show that it is out of date. Trailing: workout countdown (REST: phase clock). |
+| Minimal, limited width | Workout countdown; it must fit a 28 pt circle. |
+
+The card is on screen only while the app is not in front, which means the app is suspended. In the iOS 26.5 simulator the system did not redraw the card at its stale date, so the design does not depend on it: the large clock is the one the system keeps right, and the phase countdown reads 0:00 after its boundary, which marks the phase line as ended. The stale state below is kept for systems that do redraw.
 | Smart Stack, CarPlay (`.small`) | Phase word and countdown. No controls in CarPlay. |
 
 | State | Display |
 | --- | --- |
 | Get ready | "Get ready" and the 3-second lead-in. |
 | Running, fresh | As above. Stale date = next boundary. |
-| Out of date (app suspended, not recording) | Hide the phase word, round and phase countdown. Show "Total left" and "Open FIT TMR for the round". For the last phase, show "Complete" instead. REST mode: show "Open FIT TMR". |
+| Out of date (app suspended, not recording) | Hide the phase word, round and phase countdown. Show "Open FIT TMR to update" and the workout countdown. For the last phase, show "Complete" instead. REST mode recovery: show Work counting up from the recovery end, which stays right until the athlete acts. |
 | Paused | "Paused", frozen times, Resume button. No stale date. |
 | Complete / Reset | As in product decisions. |
 | Over 8 hours | The system ends the card. The app cannot restart it from the background. The in-app timer is not affected. Document it; do not work around it. |

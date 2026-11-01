@@ -2,7 +2,7 @@
 
 | Status | Recommendation | Platforms | Effort | Depends on | Product constraint |
 | --- | --- | --- | --- | --- | --- |
-| Not started | Needs product decision | iPhone (also shown on iPad Lock Screen, Mac menu bar, Apple Watch Smart Stack, CarPlay) | Large | [App Intents](app-intents-siri.md), [Stored settings](stored-settings.md) (done) | Changes "foreground only" |
+| Display done; buttons and background runtime planned in [plans/active/live-activities](../../../plans/active/live-activities/plan.md) | Do | iPhone (also shown on iPad Lock Screen, Mac menu bar, Apple Watch Smart Stack, CarPlay) | Large | [App Intents](app-intents-siri.md), [Stored settings](stored-settings.md) (done) | Changes "foreground only" |
 
 ## Executive summary
 
