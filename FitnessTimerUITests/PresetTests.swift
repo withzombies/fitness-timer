@@ -13,7 +13,6 @@ final class PresetTests: XCTestCase {
         XCTAssertEqual(app.buttons["edit.work"].value as? String, "11 minutes")
         save(app, name: "Long AMRAP")
         XCTAssertTrue(app.buttons["preset.load.Long AMRAP"].label.contains("AMRAP · 11:00"))
-        capture(app, "presets-list")
         app.buttons["presets.done"].tap()
 
         app.buttons["mode.emom"].tap()
@@ -43,7 +42,6 @@ final class PresetTests: XCTestCase {
         app.buttons["presets.save"].tap()
         enterName(app, "cap 11 ")
         XCTAssertFalse(app.buttons["preset.saveName"].isEnabled)
-        capture(app, "presets-duplicate-name")
         XCTAssertEqual(app.staticTexts["preset.problem"].label, "A preset with this name already exists.")
         enterName(app, "Second")
         app.buttons["preset.saveName"].tap()
@@ -64,7 +62,6 @@ final class PresetTests: XCTestCase {
         app.launch()
         save(app, name: "Big")
         let start = app.buttons["preset.start.Big"]
-        capture(app, "presets-accessibility")
         XCTAssertTrue(start.isHittable)
         XCTAssertTrue(app.buttons["preset.menu.Big"].isHittable)
         start.tap()
@@ -79,16 +76,8 @@ final class PresetTests: XCTestCase {
         waitForStableFrame(of: app.buttons["presets.open"])
         save(app, name: "Sideways")
         XCTAssertTrue(app.buttons["preset.start.Sideways"].isHittable)
-        capture(app, "presets-landscape")
         app.buttons["preset.start.Sideways"].tap()
         XCTAssertTrue(app.buttons["timer.pause"].waitForExistence(timeout: 3))
-    }
-
-    @MainActor private func capture(_ app: XCUIApplication, _ name: String) {
-        let attachment = XCTAttachment(screenshot: app.screenshot())
-        attachment.name = name
-        attachment.lifetime = .keepAlways
-        add(attachment)
     }
 
     @MainActor private func open(_ app: XCUIApplication) {
@@ -123,6 +112,6 @@ final class PresetTests: XCTestCase {
             return element.frame.equalTo(previous) && element.isHittable
         }
         expectation(for: stable, evaluatedWith: element)
-        waitForExpectations(timeout: 5)
+        waitForExpectations(timeout: 15)
     }
 }

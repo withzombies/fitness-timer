@@ -1,5 +1,12 @@
 import XCTest
 
+/// The orientations the app supports on this device. iPhone apps do not rotate upside down
+/// (`UISupportedInterfaceOrientations`), so a rotation there would change nothing; iPad adds it.
+@MainActor var supportedRotations: [UIDeviceOrientation] {
+    let rotations: [UIDeviceOrientation] = [.landscapeLeft, .landscapeRight, .portrait]
+    return UIDevice.current.userInterfaceIdiom == .pad ? rotations + [.portraitUpsideDown] : rotations
+}
+
 extension XCTestCase {
     /// Accessibility frames can differ by fractions of a point after layout settles.
     /// Check every component so scrolling and resizing still fail the assertion.
@@ -21,7 +28,30 @@ extension XCTestCase {
                       file: file, line: line)
     }
 
-    /// Observe the actual viewport settling before inspecting rotated controls.
+    /// Scrolls until the element can be tapped. It first waits for the element to have a real frame, because asking
+    /// for hittability while a screen is still appearing fails with "Activation point invalid".
+    @MainActor @discardableResult
+    func reach(_ element: XCUIElement, in app: XCUIApplication,
+               file: StaticString = #filePath, line: UInt = #line) -> XCUIElement
+    {
+        let settled = NSPredicate { object, _ in
+            guard let element = object as? XCUIElement, element.exists else { return false }
+            return !element.frame.isEmpty
+        }
+        expectation(for: settled, evaluatedWith: element)
+        waitForExpectations(timeout: 15)
+        for _ in 0 ..< 4 where !element.isHittable {
+            app.swipeUp()
+        }
+        for _ in 0 ..< 8 where !element.isHittable {
+            app.swipeDown()
+        }
+        XCTAssertTrue(element.isHittable, "\(element.identifier) not reachable", file: file, line: line)
+        return element
+    }
+
+    /// Observe the actual viewport settling before inspecting rotated controls. Settling waits allow 15 s because
+    /// parallel simulators answer accessibility queries slowly; they return as soon as the layout is stable.
     @MainActor func rotateAndWaitForLayout(_ orientation: UIDeviceOrientation, in app: XCUIApplication) {
         XCUIDevice.shared.orientation = orientation
         var previousFrame = CGRect.null
@@ -36,6 +66,6 @@ extension XCTestCase {
             return stable && frame.minX > -0.01 && frame.minY > -0.01
         }
         expectation(for: predicate, evaluatedWith: app.scrollViews.firstMatch)
-        waitForExpectations(timeout: 5)
+        waitForExpectations(timeout: 15)
     }
 }

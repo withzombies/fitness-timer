@@ -1,123 +1,170 @@
-# Fitness Timer
+# FIT TMR
 
-An offline SwiftUI timer for CrossFit-style workouts and lifting recovery. EMOM, AMRAP, Rest, and work/rest Intervals share a three-second audible preparation countdown, large workout controls, and a deterministic monotonic timer engine.
+An offline workout timer for iPhone, iPad and Apple Watch. It has four modes (EMOM, AMRAP, Rest and work/rest
+Intervals), big numbers, an audible 3‑2‑1 countdown and haptic cues. It needs no account and collects no data.
+
+**Status:** version 1.0.0 (build 69) is waiting for App Review and is available in TestFlight.
+Support: <https://www.aquilon.dev/fittmr/>
+
+## Features
+
+- **Four modes:** EMOM, AMRAP (manual round counter), Rest (untimed work, then timed recovery) and Intervals.
+- **Cues:** a three-second lead-in and a 3‑2‑1 countdown with sounds and iPhone haptics. Sound and haptics have
+  separate switches.
+- **Timing:** a monotonic timer engine, so elapsed time stays correct after pause, rotation, resizing and app
+  switches.
+- **Presets** on iPhone and iPad. Each device remembers its last setup.
+- **Apple Watch app:** it runs its own workouts, and supports Double Tap on Series 9 / Ultra 2 or later.
+- **TV mode:** on iOS 27 or later, Screen Mirroring shows a full-screen timer while the phone stays the remote.
+- **11 languages**, Dynamic Type, VoiceOver, narrow windows, iPad multitasking and folding iPhone layouts.
+- **Help and Privacy** screen (the (i) button) with About, Send Feedback and the support, privacy and terms pages.
+
+Detailed behavior is in [docs/app-behavior.md](docs/app-behavior.md).
 
 ## Requirements
 
-- Xcode 27.2 RC (27B48) with Swift 6.4.2; iOS and watchOS 26+ simulator runtimes
-- SwiftLint 0.64.1, SwiftFormat 0.64.0
-- iOS/iPadOS/watchOS 26.0 or newer on devices
+| Tool | Version |
+| --- | --- |
+| Xcode | 27.2 RC (27B48), Swift 6.4.2 |
+| Simulator runtimes | iOS 27.2 and watchOS 27.2 (both are needed to verify) |
+| SwiftLint / SwiftFormat | 0.64.1 / 0.64.0 (`brew install swiftlint swiftformat`) |
+| Devices | iOS, iPadOS and watchOS 26.0 or later |
+| Distribution only | Python 3 with `PyJWT[crypto]==2.15.1`, an App Store Connect API key |
 
-Install command-line tools with `brew install swiftlint swiftformat` if needed. The installed Swift compiler uses Swift 6 language mode with complete concurrency checking, approachable concurrency and member import visibility. App targets default to MainActor; tests and pure domain/timer APIs are nonisolated. Compiler warnings fail the build.
-
-## Open and run
+## Getting started
 
 ```sh
+git clone https://github.com/withzombies/fitness-timer.git
+cd fitness-timer
 open FitnessTimer.xcodeproj
 ```
 
-The committed project, shared schemes, `TestPlans/`, and `Configuration/` inputs are ready at checkout. Common settings live in `Shared.xcconfig`, with Debug/Release overrides. Source folders use native filesystem synchronization; phone/watch sharing is controlled by target membership exceptions.
+Select the **FitnessTimer** scheme and an iPhone or iPad simulator, then run. Simulator builds need no signing team.
+**FitnessTimerWatch** runs the watch app. The project, shared schemes, `TestPlans/` and `Configuration/` are
+committed, so there is nothing to generate.
 
-Select the FitnessTimer scheme and an iPhone or iPad simulator. Simulator builds do not need a development team. Signing is configured for Aquilon Security, LLC (`ZHKQWG3G6W`), with bundle ID `dev.aquilon.fitnesstimer` and embedded `.watchkitapp` companion. See [Xcode Cloud setup](docs/xcode-cloud.md).
+## Development
 
-## Verify
+| Path | Contents |
+| --- | --- |
+| `FitnessTimer/` | iOS app: `App`, `Domain`, `Timing`, `Persistence`, `Services`, `Features`, `Resources` |
+| `FitnessTimerWatch/` | Watch app; it reuses the domain, timing, theme and audio sources |
+| `FitnessTimerTests/` | Swift Testing unit tests (shared by both platforms and the Swift package harness) |
+| `FitnessTimerUITests/`, `FitnessTimerWatchUITests/` | XCTest UI tests |
+| `Configuration/`, `TestPlans/` | Shared build settings, Info.plists and the four test plans |
+| `Scripts/` | Verification, distribution, icon and screenshot tools, with their Python tests |
+| `Design/`, `Marketing/AppStore/` | Design references and App Store assets and listing copy |
+| `docs/`, `plans/` | Guides, feature research and task records |
 
-```sh
-Scripts/verify.sh
-SIMULATOR_NAME='iPad mini (A17 Pro)' Scripts/verify.sh
-```
+The rules for contributors and agents (concurrency, localization, testing) are in [AGENTS.md](AGENTS.md).
+Previews are in `FitnessTimer/Features/TimerPreviews.swift` and `FitnessTimerWatch/WatchPreviews.swift`.
 
-Verification checks formatting and strict lint, runs portable unit tests, builds Debug and Release, and runs iOS and watchOS Swift Testing and XCTest UI tests. Build products live in ignored `.build/`. Set `SIMULATOR_ID` and `WATCH_SIMULATOR_ID` to select exact simulators; otherwise the script selects the newest available runtime for `SIMULATOR_NAME`. To format intentional changes, run `swiftformat .`; edit the committed native Xcode project directly.
-
-Native iOS and watchOS verification run concurrently, with separate simulators and derived data; UI tests remain serial within each platform. Each run prints the paths of its platform logs and result bundles under `.build/Results/Verification-*/`. App Store screenshots and icons are generated separately; see `Marketing/AppStore/README.md`. Keep each `xcodebuild` test invocation on one destination to avoid result-finalization issues with a combined simulator matrix.
-
-Console lines that the simulator shows when you run the app from Xcode are explained in [Simulator console lines](docs/troubleshooting/simulator-console.md). Read it before you investigate a console line.
-
-`swift test -Xswiftc -warnings-as-errors` also runs the domain/session tests directly on macOS. The tools-6.2 portable harness uses nonisolated defaults and compiles the same sources and resources; it adds no runtime dependency to the app. Python 3 bounds each complete platform test run, including simulator startup, to 30 minutes by default (override `XCODE_TEST_TIMEOUT_SECONDS`). Individual tests retain their 10-minute test-plan limit. A timeout fails verification rather than skipping tests.
-
-## Workout behavior
-
-- **EMOM:** choose an interval and rounds. The default is 60 seconds × 10.
-- **AMRAP:** choose a duration and count completed rounds manually. The default is 10 minutes.
-- **Rest:** repeat untimed work and timed recovery. Work counts up until you tap Start Rest; recovery counts down and automatically starts the next set. Default rest is 90 seconds. Reset ends the session.
-- **Intervals:** repeat work/rest phases, ending after the final work phase. The default is 30 seconds work / 30 seconds rest × 5.
-
-Start/restart adds a separate three-second lead-in. Every interval change shows a large **3, 2, 1** with a beep each second and a distinct start tone. These later warnings fall inside outgoing intervals, preserving workout duration. Resume continues immediately. Reset returns to the selected configuration. Sound is enabled on first launch and can be muted in the app; system output volume still applies. Sounds mix with music.
-
-On iPhone, each cue also plays a haptic: a light tap for each countdown second, a heavy tap when the phase changes and the system success pattern at the end. Haptics are on at first launch. The haptics button next to the sound button turns them off; sound and haptics are independent, so muting sound keeps haptics. The haptics button is not shown on hardware that cannot play haptics, such as most iPads. When the mode labels leave no room beside them, as on narrower phones, the haptics and sound buttons sit next to START. Haptics play only while a workout runs in the foreground.
-
-On iOS 27 and later the timer can fill a TV. Open Control Center, choose Screen Mirroring and pick an Apple TV or AirPlay TV, or connect a display by cable: the TV shows a full-screen timer with no controls, and the phone stays the remote. The cue sounds should play on the TV; this is not yet confirmed on a device. Keep the phone unlocked during the workout; the screen stays awake while a workout runs.
-
-The display stays awake only while a workout runs in the foreground. Switching apps or locking the screen suppresses cues, but elapsed time remains correct when you return. This version has no background alerts, account, or workout history.
-
-## Saved settings and presets
-
-The app stores these values on the device in its own `UserDefaults` and restores them at launch:
-
-- the selected mode (on Apple Watch, the mode that was open);
-- the last valid setup of each mode, so switching modes keeps each mode's values;
-- the sound and haptics settings;
-- on iPhone and iPad, the named presets.
-
-A running or paused workout is never stored. A relaunch always starts at setup. Stored values that are damaged or outside the setup ranges are ignored, and the built-in defaults are used. Nothing leaves the device: there is no account, no network access, no iCloud sync and no tracking. The privacy manifest (`FitnessTimer/Resources/PrivacyInfo.xcprivacy`, in both apps) declares UserDefaults use with reason `CA92.1`.
-
-On iPhone and iPad, tap the bookmark button next to START to open **Presets**. With large text or in a very narrow window, it sits next to the sound button instead. **Save current setup** saves the setup under a name of 1 to 30 characters; names must be unique without regard to case. Tap a preset to load it into setup, or tap **Start** to start it at once. Swipe a preset, or use its **…** menu, to rename or delete it. Presets are available only on the setup screen, not during a workout.
-
-Apple Watch keeps its own settings. It has no preset screen, and the phone and the watch do not share settings or presets.
-
-UI tests and App Store screenshot tests launch with `-inMemoryWorkoutStore`, so they start from the defaults and leave no stored values. `PersistenceTests` and `WatchPersistenceTests` use the real store on purpose to check a relaunch.
-
-## Languages
-
-FIT TMR runs in 11 languages on iPhone, iPad and Apple Watch: English (development language), Spanish, German,
-French, Italian, Brazilian Portuguese, Russian, Japanese, Korean, and Simplified and Traditional Chinese. The
-choice and its sources are in `docs/research/features/localization.md`. Both apps share one String Catalog,
-`FitnessTimer/Resources/Localizable.xcstrings`. The name "FIT TMR" and the mode names EMOM and AMRAP are not
-translated. Counts use each language's plural forms ("1 ronda", "2 rondas"; Russian "1 раунд", "2 раунда",
-"5 раундов").
-
-Times follow the device locale. The large clock keeps positional `m:ss` digits from Foundation's
-`Duration.TimeFormatStyle`, with ASCII digits for the Barlow font. VoiceOver reads times in words
-("1 minuto y 30 segundos") from `Duration.UnitsFormatStyle`. Barlow has Latin letters only, so Cyrillic and
-Chinese, Japanese and Korean text uses the system font.
-
-To run in another language, select it as the App Language in the scheme's Run options, or pass the launch
-arguments, for example:
+Format and lint before you commit:
 
 ```sh
-xcrun simctl launch booted dev.aquilon.fitnesstimer -AppleLanguages "(ru)" -AppleLocale ru_RU
+swiftformat .                # or: swiftformat --lint .
+swiftlint lint --strict
 ```
 
-`SpanishLocalizationTests` and `WatchSpanishLocalizationTests` check Spanish text. `LanguageLayoutTests`,
-`WatchLanguageLayoutTests` and `LongTextLayoutTests` run German, Russian, Japanese and double-length strings and
-require every control to stay on screen with button titles on one line. Other UI tests pin English through
-`XCUIApplication.withCleanStore()`, so they pass whatever the simulator language is.
-`Scripts/tests/test_string_catalog.py` fails when an entry lacks a reviewed translation in any language listed in
-the project's known regions, or lacks that language's plural forms. `Scripts/tests/test_source_strings.py` fails
-when a user-facing literal has no catalog entry.
+## Testing
 
-## Layout and device validation
+```sh
+Scripts/verify.sh                                   # the full gate
+swift test -Xswiftc -warnings-as-errors             # domain and session tests on macOS, in seconds
+python3 -m unittest discover -s Scripts/tests       # script tests
+```
 
-The supplied HTML and PNGs define the visual design: charcoal/chalk, orange and blue phase colors, large Barlow Condensed clocks, stepper setup, and wide workout panels. The bundled original fonts include their SIL Open Font License notices. Tap a stepper's center value to edit seconds or rounds directly; malformed and out-of-range text cannot start a workout.
+`Scripts/verify.sh` checks formatting and strict lint, and runs the Python and portable Swift tests. It then builds
+Release and runs every iOS and watchOS unit and UI test. The two platforms run at the same time, each with its own
+simulator and derived data. iOS test classes run in parallel on clones of the simulator, and xcodebuild chooses
+the number of workers. The watch uses one worker, and it still finishes before iOS. Logs and `.xcresult` bundles
+go to `.build/Results/Verification-*/`.
 
-Native navigation, safe areas and available-space layouts support iPhone/iPad portrait, landscape, and narrow multitasking windows. On iOS 27.1+, active fold regions use ArrangementView to keep workout controls in a usable region and show session context in the other region. Timer state belongs to the app session, not a particular layout.
+| Variable | Use |
+| --- | --- |
+| `SIMULATOR_NAME` / `SIMULATOR_ID` | iOS destination (default: iPhone 17 Pro) |
+| `WATCH_SIMULATOR_NAME` / `WATCH_SIMULATOR_ID` | watch destination (default: Apple Watch Series 12 (42mm)) |
+| `UI_TEST_WORKERS` / `WATCH_UI_TEST_WORKERS` | parallel workers per platform (default: automatic for iOS, 1 for the watch, whose UI taps miss under heavy load) |
+| `XCODE_TEST_TIMEOUT_SECONDS` | outer limit for each platform's test run (default 1800) |
 
-Full Duo validation needs the matching iOS 27.1+ runtime, including folding and display-transition checks. Generic size checks must not be reported as Duo validation. Physical-device sound routing and auto-lock checks are also recorded separately when hardware is available.
+UI tests start the app with `XCUIApplication.withCleanStore()`. It uses in-memory settings and runs the timer ten
+times faster (`-uiTestClockScale 10`), so tests do not wait out real lead-ins. Tests that check the lead-in itself
+pass `fastClock: false`. Each slow test is its own class, so workers can share the load. The Double Tap UI tests
+run only on a Series 9 or later watch, because the simulator cannot send Double Tap.
 
-## SwiftUI previews
+App Store screenshots are not part of verification. Make them on demand with `Scripts/store_screenshots.sh` (see
+[Marketing/AppStore/README.md](Marketing/AppStore/README.md)). Make icons with `Scripts/render_icons.sh`.
 
-Generate and open the project, select the FitnessTimer scheme with Debug configuration, and open `FitnessTimer/Features/TimerPreviews.swift`. Show the Xcode canvas and resume previews. The 25 previews cover setup, presets, preparation, all four timer modes, both work/rest phases, interval countdowns, pause, completion, small phone, phone landscape, iPad portrait/landscape, a Duo-sized wide window, accessibility text, and the TV timer at 1920 × 1080.
+## Distribution
 
-The watch target has 12 additional previews in `FitnessTimerWatch/WatchPreviews.swift`. Select the FitnessTimerWatch scheme and an Apple Watch destination to use them.
+FIT TMR is published by Aquilon Security, LLC (team `ZHKQWG3G6W`, bundle ID `dev.aquilon.fitnesstimer` and its
+`.watchkitapp` companion). App Store Connect app ID: `6828951924`.
 
-Previews run the real timer engine and session with silent audio, silent haptics and a screen-awake adapter that performs no device changes. Fixed-window previews exercise layout sizes; use the actual Duo simulator for hinge behavior.
+### TestFlight and App Store from this Mac
 
-See [AGENTS.md](AGENTS.md), [the approved contract](plans/archive/initialize-fitness-timer/plan.md), and [timer research](docs/research/timers.md) for development requirements and source references.
+Use `Scripts/distribute.py` with an App Store Connect API key: set `APPSTORE_CONNECT_API_KEY_ID` and
+`APPSTORE_CONNECT_ISSUER_ID`, and keep the `.p8` file under `~/.appstoreconnect/`. Commit first, because `build`
+refuses a dirty tree.
 
-## Apple Watch and Xcode Cloud
+```sh
+python3 Scripts/distribute.py build                                   # verify, archive, sign, export
+python3 Scripts/distribute.py upload    --manifest .build/distribution/<sha>-<build>/manifest.json
+python3 Scripts/distribute.py external  --manifest …                  # Beta App Review + both tester groups
+python3 Scripts/distribute.py app-store --manifest …                  # submit for App Review
+```
 
-The embedded watchOS app runs EMOM, AMRAP, Rest and Intervals independently. It shares the tested timer engine, has native setup/round controls, audible countdowns and haptic cues, and supports pause/resume/reset. Sound and haptics have separate on/off controls. On Apple Watch Series 9 and later and Ultra 2 and later, Double Tap presses the main control on each screen: Start, Pause or Resume, Add Round in AMRAP, Start Rest in Rest mode, and Edit workout at the finish. Every control also works by touch. Its colors, fonts and progress ring follow the supplied watch references. Workouts and saved settings are local to each device; there is no phone/watch syncing of sessions, settings or presets. watchOS controls display sleep; background/wrist-down time is reconciled silently when active again.
+- `build` runs `Scripts/verify.sh` on a snapshot of the commit. It chooses the next build number above every
+  uploaded build and every Xcode Cloud run.
+- `upload` validates the IPA, waits for processing, saves `TestFlight/WhatToTest.en-US.txt` as the tester notes and
+  adds the build to Internal Testers.
+- `external` sends the build to Beta App Review and adds it to Internal Testers and External Testers.
+- `app-store` attaches the build to the prepared version and submits it. The release is automatic after approval.
 
-`Scripts/verify.sh` checks both platforms and requires both simulator runtimes. To choose a watch, set `WATCH_SIMULATOR_NAME` (default `Apple Watch Series 12 (42mm)`) or `WATCH_SIMULATOR_ID`. Xcode Cloud uses `ci_scripts/ci_post_clone.sh` to run source checks; committed shared schemes expose all native tests. Follow [the exact cloud workflow configuration](docs/xcode-cloud.md) to complete account/repository onboarding and run the signed archive.
+Keep the whole `.build/distribution/<sha>-<build>/` folder: it is the record of the release. Details, resuming
+and troubleshooting are in [docs/local-distribution.md](docs/local-distribution.md).
 
-Local TestFlight and App Store delivery is available when Cloud compute is exhausted; see [local distribution](docs/local-distribution.md) for signing, commands, verification artifacts and the Cloud build-number handoff.
+### Tags
+
+After a release, tag the exact commit in the build manifest: `release-<version>` (for example `release-1.0.0`) and
+`build-<number>`. **Pushing a tag starts automation:** every tag starts the Xcode Cloud External TestFlight
+workflow, and `release-*` also starts the Cloud App Store Release workflow and
+`.github/workflows/app-store-release.yml`. While Cloud has no credits, these runs cancel themselves and submit
+nothing.
+
+### Xcode Cloud
+
+The Cloud workflows (Internal, External TestFlight and App Store Release) are described in
+[docs/xcode-cloud.md](docs/xcode-cloud.md). Before Cloud delivers again, set its **Next Build Number** above the
+highest local upload, which is now at least 70.
+
+### Store listing
+
+Listing copy, screenshots, the privacy policy and terms, and the release checklist are in `Marketing/AppStore/`
+(see `release-preparation.md`).
+
+## Localization
+
+FIT TMR is translated into English, Spanish, German, French, Italian, Brazilian Portuguese, Russian, Japanese,
+Korean, and Simplified and Traditional Chinese. Both apps share
+`FitnessTimer/Resources/Localizable.xcstrings`. Every user-visible string, including accessibility text, needs a
+reviewed, idiomatic translation in every language (and plural forms for counts).
+`Scripts/tests/test_string_catalog.py` and `test_source_strings.py` enforce this.
+
+## Privacy
+
+The app collects no data (App Store: **Data Not Collected**). Settings and presets stay in the app's
+`UserDefaults` on each device. There is no network access, sync or analytics. The privacy manifest is
+`FitnessTimer/Resources/PrivacyInfo.xcprivacy`.
+
+## Support and feedback
+
+- In the app: **(i) → Send Feedback**
+- Email: <ryan@aquilon.dev>
+- Web: <https://www.aquilon.dev/fittmr/> ([privacy](https://www.aquilon.dev/fittmr/privacy/),
+  [terms](https://www.aquilon.dev/fittmr/terms/))
+
+## License
+
+Copyright © 2026 Aquilon Security, LLC. All rights reserved.
+
+The bundled Barlow fonts are under the SIL Open Font License; see `FitnessTimer/Resources/Fonts/OFL-*.txt`.

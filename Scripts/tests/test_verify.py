@@ -27,7 +27,7 @@ if name != "xcodebuild":
     raise SystemExit(3 if name == os.environ.get("FAIL_TOOL") else 0)
 scheme = args[args.index("-scheme") + 1]
 other = "FitnessTimerWatch" if scheme == "FitnessTimer" else "FitnessTimer"
-if args[-1] == "build" and args[args.index("-configuration") + 1] == "Debug":
+if args[-1] == "build":
     (root / scheme).touch()
     deadline = time.monotonic() + 3
     while os.environ.get("REQUIRE_OVERLAP") and not (root / other).exists():
@@ -89,15 +89,21 @@ class VerificationOrchestrationTests(unittest.TestCase):
             calls = [event["args"] for event in events if event["tool"] == "xcodebuild"
                      and event["args"][event["args"].index("-scheme") + 1] == scheme]
             self.assertEqual([call[-1] for call in calls],
-                             ["build", "build", "build-for-testing", "test-without-building"])
+                             ["build", "build-for-testing", "test-without-building"])
             self.assertEqual([call[call.index("-configuration") + 1] for call in calls],
-                             ["Debug", "Release", "Debug", "Debug"])
+                             ["Release", "Debug", "Debug"])
             for call in calls:
                 self.assertEqual(call[call.index("-destination") + 1], "platform=" + destination)
                 self.assertIn("CODE_SIGNING_ALLOWED=NO", call)
-            for call in calls[2:]:
+            for call in calls[1:]:
                 self.assertEqual(call[call.index("-testPlan") + 1], scheme)
-            self.assertEqual(calls[-1][calls[-1].index("-parallel-testing-enabled") + 1], "NO")
+            # Parallel workers run test classes on simulator clones. xcodebuild picks the iOS count; watch UI taps
+            # miss under heavy load, so the watch defaults to one worker (it still finishes before iOS).
+            self.assertEqual(calls[-1][calls[-1].index("-parallel-testing-enabled") + 1], "YES")
+            if scheme == "FitnessTimer":
+                self.assertNotIn("-parallel-testing-worker-count", calls[-1])
+            else:
+                self.assertEqual(calls[-1][calls[-1].index("-parallel-testing-worker-count") + 1], "1")
             self.assertEqual(len([event for event in events if event["tool"] == "python3"
                                  and event["args"][0] == "Scripts/run_xcode_tests.py"
                                  and scheme in event["args"]]), 1)
@@ -110,6 +116,15 @@ class VerificationOrchestrationTests(unittest.TestCase):
         self.assertEqual(len(logs), 2)
         for scheme in jobs:
             self.assertTrue(any(scheme + " test-without-building" in path.read_text() for path in logs))
+
+    def test_worker_counts_can_be_set_per_platform(self):
+        result, events = self.run_verify(UI_TEST_WORKERS="3", WATCH_UI_TEST_WORKERS="2")
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        for scheme, workers in [("FitnessTimer", "3"), ("FitnessTimerWatch", "2")]:
+            test = [event["args"] for event in events if event["tool"] == "xcodebuild"
+                    and event["args"][-1] == "test-without-building"
+                    and event["args"][event["args"].index("-scheme") + 1] == scheme][0]
+            self.assertEqual(test[test.index("-parallel-testing-worker-count") + 1], workers)
 
     def test_both_platform_failures_are_reported_after_both_jobs_finish(self):
         result, events = self.run_verify(FAIL_SCHEMES="FitnessTimer,FitnessTimerWatch")

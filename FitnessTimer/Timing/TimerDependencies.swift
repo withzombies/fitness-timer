@@ -39,6 +39,50 @@ protocol ScreenAwakeControlling {
     func setKeepAwake(_ enabled: Bool)
 }
 
+/// The app's clock: a frozen moment for store screenshots, a faster clock for UI tests, otherwise real time.
+@MainActor
+func makeTimerClock(arguments: [String]) -> any TimerClock {
+    if let frozen = FrozenTimerClock.fromArguments(arguments) {
+        return frozen
+    }
+    if let scaled = ScaledTimerClock.fromArguments(arguments) {
+        return scaled
+    }
+    return ContinuousTimerClock()
+}
+
+/// Runs a base clock several times faster, so UI tests do not wait out real lead-ins and phases. Only the
+/// `-uiTestClockScale` launch argument selects it; a normal launch never does.
+@MainActor
+final class ScaledTimerClock: TimerClock {
+    static let launchArgument = "-uiTestClockScale"
+    static let scales = 2 ... 50
+
+    let scale: Int
+    private let base: any TimerClock
+
+    init(base: any TimerClock = ContinuousTimerClock(), scale: Int) {
+        self.base = base
+        self.scale = scale
+    }
+
+    static func fromArguments(_ arguments: [String]) -> ScaledTimerClock? {
+        guard
+            let index = arguments.firstIndex(of: launchArgument),
+            arguments.indices.contains(index + 1),
+            let scale = Int(arguments[index + 1]), scales.contains(scale) else { return nil }
+        return ScaledTimerClock(scale: scale)
+    }
+
+    var now: Duration {
+        base.now * scale
+    }
+
+    func waitForNextUpdate() async throws {
+        try await base.waitForNextUpdate()
+    }
+}
+
 /// Holds a running workout at one designed moment so App Store screenshots show exact digits.
 /// `now` stays at zero until the first update tick, then jumps to `elapsed` and never moves again.
 @MainActor

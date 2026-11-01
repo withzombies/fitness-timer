@@ -25,7 +25,6 @@ final class HelpLinksTests: XCTestCase {
             XCTAssertTrue(link.isHittable, "help.\(id) is not hittable")
             XCTAssertEqual(link.value as? String, address)
         }
-        capture(app, "help-en")
         app.buttons["help.done"].tap()
         XCTAssertTrue(app.buttons["timer.start"].waitForExistence(timeout: 3))
     }
@@ -47,7 +46,6 @@ final class HelpLinksTests: XCTestCase {
         XCTAssertTrue(television.label.contains("Kontrollzentrum"), television.label)
         XCTAssertTrue(television.label.contains("Bildschirmsynchronisierung"), television.label)
         XCTAssertEqual(app.descendants(matching: .any)["help.feedback"].label, "Feedback senden")
-        capture(app, "help-de")
     }
 
     @MainActor func testPresetsNoLongerHoldTheHelpButton() {
@@ -60,12 +58,5 @@ final class HelpLinksTests: XCTestCase {
         // button in a navigation bar would be the old Presets one.
         XCTAssertTrue(app.navigationBars.buttons["presets.done"].exists)
         XCTAssertFalse(app.navigationBars.buttons["help.open"].exists)
-    }
-
-    @MainActor private func capture(_ app: XCUIApplication, _ name: String) {
-        let attachment = XCTAttachment(screenshot: app.screenshot())
-        attachment.name = name
-        attachment.lifetime = .keepAlways
-        add(attachment)
     }
 }

@@ -2,13 +2,23 @@ import XCTest
 
 /// Runs the app in Spanish (Spain). Checks translated text, durations in words for VoiceOver and that the
 /// longer Spanish strings do not push controls off screen.
-final class SpanishLocalizationTests: XCTestCase {
-    private let modes = ["rest", "emom", "amrap", "intervals"]
+/// Shared helpers; each test is its own class so parallel workers can run them at the same time.
+class SpanishLocalizationTestCase: XCTestCase {
+    fileprivate let modes = ["rest", "emom", "amrap", "intervals"]
 
     override func setUp() {
         continueAfterFailure = false
     }
 
+    /// Long words must wrap, not run past the side of the window.
+    @MainActor fileprivate func assertInsideWindow(_ element: XCUIElement, in app: XCUIApplication) {
+        let window = app.windows.firstMatch.frame
+        XCTAssertGreaterThanOrEqual(element.frame.minX, window.minX - 0.5, element.identifier)
+        XCTAssertLessThanOrEqual(element.frame.maxX, window.maxX + 0.5, element.identifier)
+    }
+}
+
+final class SpanishTextAndDurationTests: SpanishLocalizationTestCase {
     @MainActor func testSetupAndRunningScreensShowSpanishTextAndDurations() {
         let app = XCUIApplication.withCleanStore(language: "es", locale: "es_ES")
         // Freezes the workout 201 seconds after the start: round 4 of 10 with 42 seconds left.
@@ -35,23 +45,25 @@ final class SpanishLocalizationTests: XCTestCase {
         XCTAssertEqual(phase.value as? String, "En pausa")
         XCTAssertEqual(app.buttons["timer.resume"].label, "REANUDAR")
     }
+}
 
+final class SpanishAccentedFontTests: SpanishLocalizationTestCase {
     /// Barlow covers Latin Extended, so accented Spanish letters render in the app font, not a fallback.
     @MainActor func testAccentedTextRendersInTheAppFont() {
-        let app = XCUIApplication.withCleanStore(language: "es", locale: "es_ES")
+        let app = XCUIApplication.withCleanStore(language: "es", locale: "es_ES", fastClock: false)
         app.launch()
         app.buttons["mode.intervals"].tap()
         let subtitle = app.staticTexts["setup.subtitle"]
         XCTAssertTrue(subtitle.waitForExistence(timeout: 5))
         XCTAssertEqual(subtitle.label, "Alterna trabajo y recuperación")
-        capture(app, "es-accented-setup")
         app.buttons["timer.start"].tap()
         let phase = app.staticTexts["timer.phase"]
         expectation(for: NSPredicate(format: "value == %@", "Prepárate"), evaluatedWith: phase)
         waitForExpectations(timeout: 3)
-        capture(app, "es-accented-get-ready")
     }
+}
 
+final class SpanishModeLayoutTests: SpanishLocalizationTestCase {
     @MainActor func testSpanishTextFitsEveryModeWithoutScrolling() {
         let app = XCUIApplication.withCleanStore(language: "es", locale: "es_ES")
         // Lay out the haptics control that real iPhones show.
@@ -79,11 +91,12 @@ final class SpanishLocalizationTests: XCTestCase {
             app.buttons["timer.pause"].tap()
             assertVisible(app.buttons["timer.resume"], in: app)
             assertVisible(app.buttons["timer.reset"], in: app)
-            capture(app, "es-\(mode)-paused")
             app.buttons["timer.reset"].tap()
         }
     }
+}
 
+final class SpanishAccessibilityLayoutTests: SpanishLocalizationTestCase {
     @MainActor func testSpanishTextStaysReachableAtAccessibilityTextSizes() {
         let app = XCUIApplication.withCleanStore(language: "es", locale: "es_ES")
         app.launchArguments += ["-assumeHapticHardware",
@@ -100,39 +113,8 @@ final class SpanishLocalizationTests: XCTestCase {
             start.tap()
             let pause = reach(app.buttons["timer.pause"], in: app)
             assertInsideWindow(pause, in: app)
-            if mode == "intervals" {
-                capture(app, "es-accessibility-running")
-            }
             pause.tap()
             reach(app.buttons["timer.reset"], in: app).tap()
         }
-    }
-
-    /// Scrolls until the element can be tapped. Accessibility text sizes may need a scroll; clipping may not.
-    @MainActor @discardableResult
-    private func reach(_ element: XCUIElement, in app: XCUIApplication) -> XCUIElement {
-        XCTAssertTrue(element.waitForExistence(timeout: 5), app.debugDescription)
-        for _ in 0 ..< 4 where !element.isHittable {
-            app.swipeUp()
-        }
-        for _ in 0 ..< 8 where !element.isHittable {
-            app.swipeDown()
-        }
-        XCTAssertTrue(element.isHittable, "\(element.identifier) not reachable")
-        return element
-    }
-
-    /// Long words must wrap, not run past the side of the window.
-    @MainActor private func assertInsideWindow(_ element: XCUIElement, in app: XCUIApplication) {
-        let window = app.windows.firstMatch.frame
-        XCTAssertGreaterThanOrEqual(element.frame.minX, window.minX - 0.5, element.identifier)
-        XCTAssertLessThanOrEqual(element.frame.maxX, window.maxX + 0.5, element.identifier)
-    }
-
-    @MainActor private func capture(_ app: XCUIApplication, _ name: String) {
-        let attachment = XCTAttachment(screenshot: app.screenshot())
-        attachment.name = name
-        attachment.lifetime = .keepAlways
-        add(attachment)
     }
 }

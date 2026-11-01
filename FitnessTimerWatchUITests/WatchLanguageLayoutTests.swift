@@ -3,8 +3,9 @@ import XCTest
 /// Runs the watch app once per script family: Latin with long words (German), Cyrillic (Russian) and CJK
 /// (Japanese). Barlow has no Cyrillic or CJK glyphs, so those labels use the system fallback font. The mode
 /// list, the setup and the running actions must stay on screen, hittable and clear of the timer.
-final class WatchLanguageLayoutTests: XCTestCase {
-    private struct Language {
+/// Shared helpers; each test is its own class so parallel workers can run them at the same time.
+class WatchLanguageLayoutTestCase: XCTestCase {
+    fileprivate struct Language {
         let code: String
         let locale: String
         let rest: String
@@ -15,19 +16,7 @@ final class WatchLanguageLayoutTests: XCTestCase {
         continueAfterFailure = false
     }
 
-    @MainActor func testGermanFitsTheWatch() {
-        exercise(Language(code: "de", locale: "de_DE", rest: "ERHOLUNG", work: "Belastung"))
-    }
-
-    @MainActor func testRussianFitsTheWatch() {
-        exercise(Language(code: "ru", locale: "ru_RU", rest: "ОТДЫХ", work: "Нагрузка"))
-    }
-
-    @MainActor func testJapaneseFitsTheWatch() {
-        exercise(Language(code: "ja", locale: "ja_JP", rest: "休憩", work: "運動"))
-    }
-
-    @MainActor private func exercise(_ language: Language) {
+    @MainActor fileprivate func exercise(_ language: Language) {
         for mode in ["amrap", "rest", "intervals"] {
             let app = XCUIApplication.withCleanStore(language: language.code, locale: language.locale)
             app.launch()
@@ -43,7 +32,6 @@ final class WatchLanguageLayoutTests: XCTestCase {
             XCTAssertTrue(modeButton.waitForExistence(timeout: 2), "\(mode) row not found")
             if mode == "amrap" {
                 XCTAssertTrue(app.buttons["mode.rest"].label.contains(language.rest), app.buttons["mode.rest"].label)
-                capture(app, name: "watch-\(language.code)-modes")
             }
             scrollIntoView(modeButton, in: app)
             assertInsideWindow(modeButton, in: app)
@@ -52,7 +40,6 @@ final class WatchLanguageLayoutTests: XCTestCase {
             XCTAssertTrue(start.waitForExistence(timeout: 3))
             scrollIntoView(start, in: app)
             assertInsideWindow(start, in: app)
-            capture(app, name: "watch-\(language.code)-\(mode)-setup")
             start.tap()
             expectation(for: NSPredicate(format: "value == %@", language.work),
                         evaluatedWith: app.staticTexts["timer.phase"])
@@ -67,26 +54,43 @@ final class WatchLanguageLayoutTests: XCTestCase {
                 // The action shares the bottom row with pause; a wrapped title would make it taller.
                 XCTAssertLessThanOrEqual(action.frame.height, pause.frame.height + 1, action.label)
             }
-            capture(app, name: "watch-\(language.code)-\(mode)-running")
             app.terminate()
         }
     }
 
     /// Four mode rows do not fit a small watch in any language, so the list scrolls. A row that is only partly
     /// visible is still hittable; scroll until the whole row is on screen, then check it.
-    @MainActor private func scrollIntoView(_ element: XCUIElement, in app: XCUIApplication) {
+    @MainActor fileprivate func scrollIntoView(_ element: XCUIElement, in app: XCUIApplication) {
         let window = app.windows.firstMatch.frame
         for _ in 0 ..< 3 where !window.contains(element.frame) {
             app.swipeUp()
         }
     }
 
-    @MainActor private func assertInsideWindow(_ element: XCUIElement, in app: XCUIApplication,
-                                               file: StaticString = #filePath, line: UInt = #line)
+    @MainActor fileprivate func assertInsideWindow(_ element: XCUIElement, in app: XCUIApplication,
+                                                   file: StaticString = #filePath, line: UInt = #line)
     {
         XCTAssertTrue(element.isHittable, "\(element.identifier) not hittable", file: file, line: line)
         let window = app.windows.firstMatch.frame
         XCTAssertTrue(window.contains(element.frame), "\(element.identifier): \(element.frame) outside \(window)",
                       file: file, line: line)
+    }
+}
+
+final class WatchGermanLayoutTests: WatchLanguageLayoutTestCase {
+    @MainActor func testGermanFitsTheWatch() {
+        exercise(Language(code: "de", locale: "de_DE", rest: "ERHOLUNG", work: "Belastung"))
+    }
+}
+
+final class WatchRussianLayoutTests: WatchLanguageLayoutTestCase {
+    @MainActor func testRussianFitsTheWatch() {
+        exercise(Language(code: "ru", locale: "ru_RU", rest: "ОТДЫХ", work: "Нагрузка"))
+    }
+}
+
+final class WatchJapaneseLayoutTests: WatchLanguageLayoutTestCase {
+    @MainActor func testJapaneseFitsTheWatch() {
+        exercise(Language(code: "ja", locale: "ja_JP", rest: "休憩", work: "運動"))
     }
 }

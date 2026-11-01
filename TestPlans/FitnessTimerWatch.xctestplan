@@ -7,7 +7,7 @@
     }
   ],
   "defaultOptions": {
-    "codeCoverage": true,
+    "codeCoverage": false,
     "testTimeoutsEnabled": true,
     "defaultTestExecutionTimeAllowance": 600,
     "maximumTestExecutionTimeAllowance": 600
@@ -19,7 +19,7 @@
         "identifier": "61B4BE791A11C73754611D2C",
         "name": "FitnessTimerWatchTests"
       },
-      "parallelizable": false
+      "parallelizable": true
     },
     {
       "target": {
@@ -27,7 +27,7 @@
         "identifier": "CC35EB7193ACC32CFDE6669C",
         "name": "FitnessTimerWatchUITests"
       },
-      "parallelizable": false,
+      "parallelizable": true,
       "skippedTests": [
         "WatchStoreScreenshotTests"
       ]

@@ -2,7 +2,7 @@ import XCTest
 
 final class LaunchTests: XCTestCase {
     @MainActor func testNewIntervalShowsCountdownBeforeStarting() {
-        let app = XCUIApplication.withCleanStore()
+        let app = XCUIApplication.withCleanStore(fastClock: false)
         app.launch()
         app.buttons["mode.intervals"].tap()
         for field in ["work", "rest"] {
@@ -49,54 +49,6 @@ final class LaunchTests: XCTestCase {
         XCTAssertTrue(app.buttons["timer.start"].exists)
     }
 
-    @MainActor func testEveryModeCanBeConfiguredStartedPausedAndReset() {
-        let app = XCUIApplication.withCleanStore()
-        app.launch()
-        for mode in ["emom", "amrap", "rest", "intervals"] {
-            app.buttons["mode.\(mode)"].tap()
-            app.buttons[mode == "rest" ? "edit.rest" : "edit.work"].tap()
-            let duration = app.textFields[mode == "rest" ? "setup.restSeconds" : "setup.workSeconds"]
-            XCTAssertTrue(duration.waitForExistence(timeout: 3))
-            duration.tap()
-            let current = duration.value as? String ?? ""
-            let seconds = mode == "rest" ? "15" : "60"
-            duration.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: current.count) + seconds)
-            app.buttons["setup.done"].tap()
-            let start = app.buttons["timer.start"]
-            if !start.isHittable {
-                app.swipeUp()
-            }
-            start.tap()
-            let pause = app.buttons["timer.pause"]
-            XCTAssertTrue(pause.waitForExistence(timeout: 3))
-            let phase = app.staticTexts["timer.phase"]
-            let expectedPhase = "Work"
-            expectation(for: NSPredicate(format: "value == %@", expectedPhase), evaluatedWith: phase)
-            waitForExpectations(timeout: 7)
-            if mode == "rest" {
-                let rest = app.buttons["timer.startRest"]
-                if !rest.isHittable {
-                    app.swipeUp()
-                }
-                rest.tap()
-                XCTAssertEqual(phase.value as? String, "Rest")
-                expectation(for: NSPredicate(format: "value == %@", "Work"), evaluatedWith: phase)
-                waitForExpectations(timeout: 20)
-                XCTAssertTrue(app.buttons["timer.startRest"].exists)
-            }
-            let screenshot = XCTAttachment(screenshot: app.screenshot())
-            screenshot.name = "\(mode)-running"
-            screenshot.lifetime = .keepAlways
-            add(screenshot)
-            pause.tap()
-            XCTAssertEqual((app.staticTexts["timer.phase"].value as? String)?.lowercased(), "paused")
-            app.buttons["timer.resume"].tap()
-            XCTAssertTrue(pause.exists)
-            app.buttons["timer.reset"].tap()
-            XCTAssertTrue(start.waitForExistence(timeout: 3))
-        }
-    }
-
     @MainActor func testAmrapRoundControls() {
         let app = XCUIApplication.withCleanStore()
         app.launch()
@@ -110,19 +62,74 @@ final class LaunchTests: XCTestCase {
         app.buttons["round.remove"].tap()
         XCTAssertEqual(app.buttons["round.add"].value as? String, "0")
     }
+}
 
-    @MainActor func testRotationPreservesPausedSession() {
+final class EmomLifecycleTests: XCTestCase {
+    @MainActor func testEmomCanBeConfiguredStartedPausedAndReset() {
+        assertModeLifecycle("emom")
+    }
+}
+
+final class AmrapLifecycleTests: XCTestCase {
+    @MainActor func testAmrapCanBeConfiguredStartedPausedAndReset() {
+        assertModeLifecycle("amrap")
+    }
+}
+
+final class RestLifecycleTests: XCTestCase {
+    @MainActor func testRestCanBeConfiguredStartedPausedAndReset() {
+        assertModeLifecycle("rest")
+    }
+}
+
+final class IntervalsLifecycleTests: XCTestCase {
+    @MainActor func testIntervalsCanBeConfiguredStartedPausedAndReset() {
+        assertModeLifecycle("intervals")
+    }
+}
+
+@MainActor
+private extension XCTestCase {
+    /// Edit the main duration, start, pause, resume and reset one mode; Rest also completes a recovery.
+    func assertModeLifecycle(_ mode: String) {
         let app = XCUIApplication.withCleanStore()
         app.launch()
-        app.buttons["timer.start"].tap()
-        app.buttons["timer.pause"].tap()
-        let remaining = app.staticTexts["timer.remaining"].value as? String
-        defer { XCUIDevice.shared.orientation = .portrait }
-        for orientation in [UIDeviceOrientation.landscapeLeft, .landscapeRight, .portraitUpsideDown, .portrait] {
-            rotateAndWaitForLayout(orientation, in: app)
-            XCTAssertEqual((app.staticTexts["timer.phase"].value as? String)?.lowercased(), "paused")
-            XCTAssertEqual(app.staticTexts["timer.remaining"].value as? String, remaining)
-            XCTAssertTrue(app.buttons["timer.resume"].isHittable)
+        app.buttons["mode.\(mode)"].tap()
+        app.buttons[mode == "rest" ? "edit.rest" : "edit.work"].tap()
+        let duration = app.textFields[mode == "rest" ? "setup.restSeconds" : "setup.workSeconds"]
+        XCTAssertTrue(duration.waitForExistence(timeout: 3))
+        duration.tap()
+        let current = duration.value as? String ?? ""
+        let seconds = mode == "rest" ? "15" : "60"
+        duration.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: current.count) + seconds)
+        app.buttons["setup.done"].tap()
+        let start = app.buttons["timer.start"]
+        if !start.isHittable {
+            app.swipeUp()
         }
+        start.tap()
+        let pause = app.buttons["timer.pause"]
+        XCTAssertTrue(pause.waitForExistence(timeout: 3))
+        let phase = app.staticTexts["timer.phase"]
+        let expectedPhase = "Work"
+        expectation(for: NSPredicate(format: "value == %@", expectedPhase), evaluatedWith: phase)
+        waitForExpectations(timeout: 7)
+        if mode == "rest" {
+            let rest = app.buttons["timer.startRest"]
+            if !rest.isHittable {
+                app.swipeUp()
+            }
+            rest.tap()
+            XCTAssertEqual(phase.value as? String, "Rest")
+            expectation(for: NSPredicate(format: "value == %@", "Work"), evaluatedWith: phase)
+            waitForExpectations(timeout: 20)
+            XCTAssertTrue(app.buttons["timer.startRest"].exists)
+        }
+        pause.tap()
+        XCTAssertEqual((app.staticTexts["timer.phase"].value as? String)?.lowercased(), "paused")
+        app.buttons["timer.resume"].tap()
+        XCTAssertTrue(pause.exists)
+        app.buttons["timer.reset"].tap()
+        XCTAssertTrue(start.waitForExistence(timeout: 3))
     }
 }

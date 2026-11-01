@@ -6,13 +6,7 @@ final class WatchHelpLinksTests: XCTestCase {
         let app = XCUIApplication.withCleanStore()
         app.launch()
         XCTAssertTrue(app.buttons["mode.emom"].waitForExistence(timeout: 5))
-        let help = app.buttons["help.open"]
-        for _ in 0 ..< 3 where !help.exists || !help.isHittable {
-            app.collectionViews.firstMatch.swipeUp()
-        }
-        XCTAssertTrue(help.waitForExistence(timeout: 3))
-        XCTAssertTrue(help.isHittable)
-        help.tap()
+        app.reveal(app.buttons["help.open"]).tap()
         XCTAssertTrue(app.descendants(matching: .any)["help.about"].waitForExistence(timeout: 3))
         // watchOS opens no mail: links, and a watch cannot mirror its screen.
         XCTAssertFalse(app.descendants(matching: .any)["help.feedback"].exists)

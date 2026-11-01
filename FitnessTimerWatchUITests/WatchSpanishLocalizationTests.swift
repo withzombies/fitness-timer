@@ -15,7 +15,6 @@ final class WatchSpanishLocalizationTests: XCTestCase {
         let emom = app.buttons["mode.emom"]
         XCTAssertTrue(emom.waitForExistence(timeout: 5))
         XCTAssertTrue(app.buttons["mode.rest"].label.contains("DESCANSO"), app.buttons["mode.rest"].label)
-        capture(app, name: "watch-es-modes")
         emom.tap()
         let work = app.buttons["edit.work"]
         XCTAssertTrue(work.waitForExistence(timeout: 3))
@@ -38,7 +37,6 @@ final class WatchSpanishLocalizationTests: XCTestCase {
         XCTAssertEqual(remaining.value as? String, "42 segundos")
         XCTAssertEqual(app.staticTexts["timer.round"].label, "Ronda 4 / 10")
         XCTAssertLessThanOrEqual(remaining.frame.maxY, app.buttons["timer.pause"].frame.minY)
-        capture(app, name: "watch-es-running")
         app.buttons["timer.pause"].tap()
         XCTAssertEqual(phase.value as? String, "En pausa")
         XCTAssertEqual(app.buttons["timer.resume"].label, "Reanudar")

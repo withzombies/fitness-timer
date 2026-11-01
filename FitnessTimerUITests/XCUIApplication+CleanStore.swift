@@ -3,10 +3,17 @@ import XCTest
 @MainActor
 extension XCUIApplication {
     /// An app that starts from built-in defaults and keeps no settings after the test.
-    /// The argument matches `InMemoryWorkoutStore.launchArgument` in the app.
-    static func withCleanStore(language: String = "en", locale: String = "en_US") -> XCUIApplication {
+    /// The argument matches `InMemoryWorkoutStore.launchArgument` in the app. The timer runs ten times faster
+    /// (`ScaledTimerClock`), so tests do not wait out real lead-ins and phases; pass `fastClock: false` for a test
+    /// that inspects the three-second lead-in itself.
+    static func withCleanStore(language: String = "en", locale: String = "en_US",
+                               fastClock: Bool = true) -> XCUIApplication
+    {
         let app = localized(language: language, locale: locale)
         app.launchArguments.append("-inMemoryWorkoutStore")
+        if fastClock {
+            app.launchArguments += ["-uiTestClockScale", "10"]
+        }
         return app
     }
 

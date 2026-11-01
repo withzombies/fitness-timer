@@ -10,21 +10,29 @@ watch_simulator_id="${WATCH_SIMULATOR_ID:-$(xcrun simctl list devices available 
 mkdir -p .build/Results
 result_root="$(mktemp -d ".build/Results/Verification-$(date -u +%Y%m%dT%H%M%SZ)-XXXXXX")"
 
-# Each job has its own build database and simulator; UI tests stay serial within that destination.
+# Each job has its own build database and simulator. Test classes run in parallel on clones of that simulator;
+# xcodebuild picks the iOS worker count; the watch uses one worker, because watch UI taps miss under heavy load
+# and the watch still finishes before iOS. UI_TEST_WORKERS / WATCH_UI_TEST_WORKERS override either count.
+# build-for-testing builds Debug, so only Release needs a separate build.
 verify_platform() (
     scheme="$1"
     if [ "$scheme" = FitnessTimer ]; then
         destination="platform=iOS Simulator,id=$simulator_id"
+        workers="${UI_TEST_WORKERS:-}"
     else
         destination="platform=watchOS Simulator,id=$watch_simulator_id"
+        workers="${WATCH_UI_TEST_WORKERS:-1}"
     fi
     common=(-project FitnessTimer.xcodeproj -scheme "$scheme" -destination "$destination"
         -derivedDataPath ".build/DerivedData/$scheme" CODE_SIGNING_ALLOWED=NO)
-    xcodebuild "${common[@]}" -configuration Debug build
+    parallel=(-parallel-testing-enabled YES)
+    if [ -n "$workers" ]; then
+        parallel+=(-parallel-testing-worker-count "$workers")
+    fi
     xcodebuild "${common[@]}" -configuration Release build
     xcodebuild "${common[@]}" -testPlan "$scheme" -configuration Debug build-for-testing
     python3 Scripts/run_xcode_tests.py xcodebuild "${common[@]}" -testPlan "$scheme" -configuration Debug \
-        -resultBundlePath "$result_root/$scheme.xcresult" -parallel-testing-enabled NO test-without-building
+        -resultBundlePath "$result_root/$scheme.xcresult" "${parallel[@]}" test-without-building
 )
 
 schemes=(FitnessTimer FitnessTimerWatch)

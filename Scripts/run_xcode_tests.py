@@ -5,7 +5,7 @@ import os
 import subprocess
 import sys
 
-# A complete platform plan includes the serial rotation and accessibility matrices.
+# A complete platform plan includes the rotation and accessibility matrices; workers run them in parallel.
 timeout = int(os.environ.get("XCODE_TEST_TIMEOUT_SECONDS", "1800"))
 try:
     result = subprocess.run(sys.argv[1:], check=False, timeout=timeout)

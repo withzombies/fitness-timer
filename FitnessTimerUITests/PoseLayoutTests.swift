@@ -22,7 +22,7 @@ final class PoseLayoutTests: XCTestCase {
         }
     }
 
-    @MainActor private func exerciseModes(in app: XCUIApplication, pose: Int) {
+    @MainActor private func exerciseModes(in app: XCUIApplication, pose _: Int) {
         for mode in ["intervals", "rest", "emom", "amrap"] {
             app.buttons["mode.\(mode)"].tap()
             let fields = mode == "intervals" ? ["work", "rest", "rounds"]
@@ -63,11 +63,6 @@ final class PoseLayoutTests: XCTestCase {
             visible(app.buttons["timer.resume"], in: app, anchor: "timer.resume")
             assertSameFrame(app.buttons["timer.resume"].frame, pausedPosition)
             XCTAssertEqual(app.staticTexts["timer.remaining"].value as? String, time)
-            let viewport = primary(in: app, anchor: "timer.resume").frame
-            let capture = XCTAttachment(string: "Viewport: \(viewport)\nResume: \(pausedPosition)\nTime: \(time ?? "")")
-            capture.name = "pose-\(pose)-\(mode)-layout"
-            capture.lifetime = .keepAlways
-            add(capture)
             app.buttons["timer.resume"].tap()
             XCTAssertTrue(app.buttons["timer.pause"].isHittable)
             app.buttons["timer.reset"].tap()
