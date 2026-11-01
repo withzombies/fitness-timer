@@ -1,4 +1,5 @@
 @testable import FitnessTimer
+import Foundation
 import Testing
 
 struct WorkoutPresentationTests {
@@ -8,13 +9,14 @@ struct WorkoutPresentationTests {
         #expect(try draft.configuration() == .defaults(for: mode))
     }
 
-    @Test func invalidDraftExplainsWhyItCannotStart() {
-        var draft = WorkoutDraft(mode: .intervals)
-        draft.restSecondsText = "0"
-        #expect(draft.validationMessage != nil)
-        #expect(throws: ConfigurationError.self) { try draft.configuration() }
-        draft.restSecondsText = "10"
-        #expect(draft.validationMessage == nil)
+    @Test func draftSnapsStoredValuesOntoTheEditorSteps() throws {
+        // Version 1.0 accepted any typed number, so a stored EMOM can hold 20 seconds and 100 rounds is decodable
+        // only through the initializer. The draft shows what its wheels and steppers can reach.
+        let typed = try WorkoutConfiguration(mode: .emom, workSeconds: 20, rounds: 100)
+        let draft = WorkoutDraft(configuration: typed)
+        #expect(draft.value(for: .work) == 15)
+        #expect(draft.value(for: .rounds) == 99)
+        #expect(try draft.configuration() == WorkoutConfiguration(mode: .emom, workSeconds: 15, rounds: 99))
     }
 
     @Test func clockTextHandlesSecondsMinutesAndHours() {
@@ -26,27 +28,26 @@ struct WorkoutPresentationTests {
         #expect(ClockText.compact(seconds: 86399, locale: english) == "23:59:59")
     }
 
-    @Test(arguments: ["", "abc", "3.5", "0", "-1", "999999999999999999999999999999"])
-    func invalidTextCannotReusePreviousDuration(text: String) {
-        var draft = WorkoutDraft(mode: .rest)
-        draft.restSecondsText = text
-        #expect(draft.validationMessage != nil)
-        #expect(throws: ConfigurationError.self) { try draft.configuration() }
+    @Test func secondWheelLabelsUseTwoLatinDigits() {
+        #expect(ClockText.twoDigits(0, locale: english) == "00")
+        #expect(ClockText.twoDigits(5, locale: english) == "05")
+        #expect(ClockText.twoDigits(45, locale: english) == "45")
+        #expect(ClockText.twoDigits(5, locale: Locale(identifier: "ar_EG")) == "05")
     }
 
     @Test func stepperUsesModeSpecificStepsAndBounds() {
         var draft = WorkoutDraft(mode: .emom)
         draft.adjust(.work, direction: 1)
-        #expect(draft.workSecondsText == "75")
-        draft.workSecondsText = "15"
+        #expect(draft.value(for: .work) == 75)
+        draft.set(15, for: .work)
         draft.adjust(.work, direction: -1)
-        #expect(draft.workSecondsText == "15")
-        draft.roundsText = "99"
+        #expect(draft.value(for: .work) == 15)
+        draft.set(99, for: .rounds)
         draft.adjust(.rounds, direction: 1)
-        #expect(draft.roundsText == "99")
+        #expect(draft.value(for: .rounds) == 99)
         var intervals = WorkoutDraft(mode: .intervals)
         intervals.adjust(.rest, direction: -1)
-        #expect(intervals.restSecondsText == "25")
+        #expect(intervals.value(for: .rest) == 25)
     }
 
     @Test(arguments: WorkoutMode.allCases)
@@ -55,17 +56,50 @@ struct WorkoutPresentationTests {
         for field in draft.fields {
             let range = field.range(for: mode)
             let step = field.step(for: mode)
-            draft.setText(String(range.lowerBound), for: field)
+            draft.set(range.lowerBound, for: field)
             draft.adjust(field, direction: -1)
-            #expect(draft.text(for: field) == String(range.lowerBound))
+            #expect(draft.value(for: field) == range.lowerBound)
             draft.adjust(field, direction: 1)
-            #expect(draft.text(for: field) == String(range.lowerBound + step))
+            #expect(draft.value(for: field) == range.lowerBound + step)
             draft.adjust(field, direction: -1)
-            #expect(draft.text(for: field) == String(range.lowerBound))
-            draft.setText(String(range.upperBound), for: field)
+            #expect(draft.value(for: field) == range.lowerBound)
+            draft.set(range.upperBound, for: field)
             draft.adjust(field, direction: 1)
-            #expect(draft.text(for: field) == String(range.upperBound))
+            #expect(draft.value(for: field) == range.upperBound)
         }
+    }
+
+    @Test func durationWheelsOfferEachFieldsStep() {
+        #expect(WorkoutField.work.minuteOptions(for: .emom) == 0 ... 10)
+        #expect(WorkoutField.work.secondOptions(for: .emom) == [0, 15, 30, 45])
+        #expect(WorkoutField.work.secondOptions(for: .intervals) == Array(stride(from: 0, to: 60, by: 5)))
+        #expect(WorkoutField.rest.minuteOptions(for: .rest) == 0 ... 15)
+        #expect(WorkoutField.work.minuteOptions(for: .amrap) == 1 ... 60)
+        #expect(WorkoutField.work.secondOptions(for: .amrap).isEmpty)
+    }
+
+    @Test(arguments: WorkoutMode.allCases)
+    func everyWheelValueClampsIntoItsField(mode: WorkoutMode) {
+        for field in mode.fields where field != .rounds {
+            let range = field.range(for: mode)
+            for minutes in field.minuteOptions(for: mode) {
+                for seconds in field.secondOptions(for: mode) + [0] {
+                    let value = field.clamped(minutes * 60 + seconds, for: mode)
+                    #expect(range.contains(value))
+                    #expect(value % field.step(for: mode) == 0)
+                }
+            }
+        }
+    }
+
+    @Test func clampingSnapsToTheNearestStepInsideTheLimits() {
+        #expect(WorkoutField.work.clamped(0, for: .emom) == 15)
+        #expect(WorkoutField.work.clamped(605, for: .intervals) == 600)
+        #expect(WorkoutField.work.clamped(23, for: .intervals) == 25)
+        #expect(WorkoutField.work.clamped(22, for: .intervals) == 20)
+        #expect(WorkoutField.work.clamped(90, for: .amrap) == 120)
+        #expect(WorkoutField.rounds.clamped(0, for: .emom) == 1)
+        #expect(WorkoutField.rounds.clamped(100, for: .emom) == 99)
     }
 
     @Test func summariesAndCompactClockMatchDesign() {
@@ -86,21 +120,22 @@ struct WorkoutPresentationTests {
             .summary(locale: english) == "0:45 / 0:10")
     }
 
-    @Test func editorEnforcesStepperBounds() {
+    @Test func editorEnforcesStepperBounds() throws {
         var draft = WorkoutDraft(mode: .amrap)
-        draft.workSecondsText = "59"
-        #expect(draft.validationMessage != nil)
-        draft.workSecondsText = "3600"
-        #expect(draft.validationMessage == nil)
+        draft.set(59, for: .work)
+        #expect(draft.value(for: .work) == 60)
+        draft.set(7200, for: .work)
+        #expect(draft.value(for: .work) == 3600)
+        #expect(try draft.configuration().workSeconds == 3600)
     }
 
     @Test func draftFromConfigurationShowsItsValues() throws {
         let configuration = try WorkoutConfiguration(mode: .intervals, workSeconds: 45, restSeconds: 15, rounds: 8)
         let draft = WorkoutDraft(configuration: configuration)
         #expect(draft.mode == .intervals)
-        #expect(draft.workSecondsText == "45")
-        #expect(draft.restSecondsText == "15")
-        #expect(draft.roundsText == "8")
+        #expect(draft.value(for: .work) == 45)
+        #expect(draft.value(for: .rest) == 15)
+        #expect(draft.value(for: .rounds) == 8)
         #expect(try draft.configuration() == configuration)
     }
 }

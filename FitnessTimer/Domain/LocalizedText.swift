@@ -38,6 +38,11 @@ nonisolated enum ClockText {
         value.formatted(.number.locale(digits(locale)))
     }
 
+    /// The seconds of a minute in two clock digits, such as "05" on the second wheel.
+    static func twoDigits(_ value: Int, locale: Locale = .autoupdatingCurrent) -> String {
+        value.formatted(.number.precision(.integerLength(2)).grouping(.never).locale(digits(locale)))
+    }
+
     private static func digits(_ locale: Locale) -> Locale {
         var components = Locale.Components(locale: locale)
         components.numberingSystem = "latn"

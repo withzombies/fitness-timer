@@ -25,9 +25,9 @@ private struct TimerCalculation: Sendable {
 private actor TimerCalculationWorker {
     func calculate() throws -> TimerCalculation {
         var draft = WorkoutDraft(mode: .intervals)
-        draft.setText("5", for: .work)
-        draft.setText("5", for: .rest)
-        draft.setText("2", for: .rounds)
+        draft.set(5, for: .work)
+        draft.set(5, for: .rest)
+        draft.set(2, for: .rounds)
         let configuration = try draft.configuration()
         let engine = TimerEngine(configuration: configuration)
         let snapshot = engine.snapshot(at: .seconds(8))

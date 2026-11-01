@@ -102,7 +102,6 @@ struct WatchWorkoutView: View {
             }
             .buttonStyle(.borderedProminent)
             .accessibilityIdentifier("timer.start")
-            .disabled(draft.validationMessage != nil)
             .handGestureShortcut(.primaryAction)
         }
     }

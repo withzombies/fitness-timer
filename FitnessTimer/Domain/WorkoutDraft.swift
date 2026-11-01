@@ -1,27 +1,27 @@
 import Foundation
 
+/// The setup being edited. Every value sits on its field's step and inside its limits, so a draft always starts.
 nonisolated struct WorkoutDraft: Equatable, Sendable {
     let mode: WorkoutMode
-    var workSecondsText: String
-    var restSecondsText: String
-    var roundsText: String
+    private var workSeconds: Int
+    private var restSeconds: Int
+    private var rounds: Int
 
     init(mode: WorkoutMode) {
         self.init(configuration: .defaults(for: mode))
     }
 
+    /// Stored values decode inside the limits but can be off-step (version 1.0 accepted typed seconds), so they snap
+    /// to what the wheels and steppers show.
     init(configuration: WorkoutConfiguration) {
         mode = configuration.mode
-        workSecondsText = String(configuration.workSeconds)
-        restSecondsText = String(configuration.restSeconds)
-        roundsText = String(configuration.rounds)
+        workSeconds = WorkoutField.work.clamped(configuration.workSeconds, for: mode)
+        restSeconds = WorkoutField.rest.clamped(configuration.restSeconds, for: mode)
+        rounds = WorkoutField.rounds.clamped(configuration.rounds, for: mode)
     }
 
     func configuration() throws(ConfigurationError) -> WorkoutConfiguration {
-        let work = mode == .rest ? 0 : try value(for: .work)
-        let rest = mode == .intervals || mode == .rest ? try value(for: .rest) : 0
-        let rounds = mode.hasRounds ? try value(for: .rounds) : 1
-        return try WorkoutConfiguration(mode: mode, workSeconds: work, restSeconds: rest, rounds: rounds)
+        try WorkoutConfiguration(mode: mode, workSeconds: workSeconds, restSeconds: restSeconds, rounds: rounds)
     }
 
     var fields: [WorkoutField] {
@@ -32,47 +32,25 @@ nonisolated struct WorkoutDraft: Equatable, Sendable {
         (try? configuration())?.summary(locale: locale) ?? "—"
     }
 
-    func text(for field: WorkoutField) -> String {
+    func value(for field: WorkoutField) -> Int {
         switch field {
-        case .work: workSecondsText
-        case .rest: restSecondsText
-        case .rounds: roundsText
+        case .work: workSeconds
+        case .rest: restSeconds
+        case .rounds: rounds
         }
     }
 
-    mutating func setText(_ text: String, for field: WorkoutField) {
+    mutating func set(_ value: Int, for field: WorkoutField) {
+        let value = field.clamped(value, for: mode)
         switch field {
-        case .work: workSecondsText = text
-        case .rest: restSecondsText = text
-        case .rounds: roundsText = text
+        case .work: workSeconds = value
+        case .rest: restSeconds = value
+        case .rounds: rounds = value
         }
     }
 
     mutating func adjust(_ field: WorkoutField, direction: Int) {
-        let range = field.range(for: mode)
-        let current = Int(text(for: field)) ?? range.lowerBound
-        let clamped = min(range.upperBound, max(range.lowerBound, current))
-        let next = clamped + (direction > 0 ? field.step(for: mode) : -field.step(for: mode))
-        setText(String(min(range.upperBound, max(range.lowerBound, next))), for: field)
-    }
-
-    private func value(for field: WorkoutField) throws(ConfigurationError) -> Int {
-        guard let number = Int(text(for: field)) else {
-            throw field == .rounds ? .invalidRounds : .invalidDuration
-        }
-        guard field.range(for: mode).contains(number) else {
-            throw .outOfRange(field, mode)
-        }
-        return number
-    }
-
-    var validationMessage: LocalizedStringResource? {
-        do {
-            _ = try configuration()
-            return nil
-        } catch {
-            return error.message
-        }
+        set(value(for: field) + (direction > 0 ? field.step(for: mode) : -field.step(for: mode)), for: field)
     }
 }
 
@@ -122,14 +100,6 @@ nonisolated enum WorkoutField: String, Identifiable, Sendable {
         rawValue
     }
 
-    var inputIdentifier: String {
-        switch self {
-        case .work: "setup.workSeconds"
-        case .rest: "setup.restSeconds"
-        case .rounds: "setup.rounds"
-        }
-    }
-
     func title(for mode: WorkoutMode) -> LocalizedStringResource {
         switch self {
         case .rounds: LocalizedStringResource("Rounds", bundle: .catalog, comment: "Setup field: number of rounds")
@@ -158,6 +128,26 @@ nonisolated enum WorkoutField: String, Identifiable, Sendable {
             return 5
         }
         return mode == .amrap ? 60 : 15
+    }
+
+    /// The minute wheel of the duration editor.
+    func minuteOptions(for mode: WorkoutMode) -> ClosedRange<Int> {
+        let range = range(for: mode)
+        return range.lowerBound / 60 ... range.upperBound / 60
+    }
+
+    /// The second wheel of the duration editor, in this field's step. Whole-minute fields have no second wheel.
+    func secondOptions(for mode: WorkoutMode) -> [Int] {
+        let step = step(for: mode)
+        return step < 60 ? Array(stride(from: 0, to: 60, by: step)) : []
+    }
+
+    /// The nearest step inside this field's limits, so every editor produces a value that can start.
+    func clamped(_ value: Int, for mode: WorkoutMode) -> Int {
+        let range = range(for: mode)
+        let step = step(for: mode)
+        let rounded = Int((Double(value) / Double(step)).rounded()) * step
+        return min(range.upperBound, max(range.lowerBound, rounded))
     }
 
     func range(for mode: WorkoutMode) -> ClosedRange<Int> {

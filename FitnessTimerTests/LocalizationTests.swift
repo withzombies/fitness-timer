@@ -57,10 +57,6 @@ struct LocalizationTests {
         #expect(one.spokenSummary.resolved(french) == "Intervalle de 15\u{00A0}secondes, 1 tour")
         #expect(WorkoutConfiguration.defaults(for: .emom).spokenSummary.resolved(french)
             == "Intervalle de 1 minute, 10 tours")
-        var draft = WorkoutDraft(mode: .amrap)
-        draft.workSecondsText = "59"
-        #expect(draft.validationMessage?.resolved(french)
-            == "Temps limite\u{00A0}: choisissez une valeur entre 1 minute et 1\u{00A0}heure.")
     }
 
     @Test func italianUsesInvariableRoundAndFoundationDurations() throws {
@@ -91,9 +87,6 @@ struct LocalizationTests {
             == "Интервал 1 минута, 10 раундов")
         #expect(WorkoutConfiguration.defaults(for: .intervals).spokenSummary.resolved(russian)
             == "5 раундов: нагрузка 30 секунд, отдых 30 секунд")
-        var rounds = WorkoutDraft(mode: .emom)
-        rounds.roundsText = "100"
-        #expect(rounds.validationMessage?.resolved(russian) == "Раунды: выберите значение от 1 до 99.")
         #expect(PresetNameError.tooLong.message.resolved(russian) == "Не более 30 символов.")
     }
 
@@ -178,19 +171,6 @@ struct LocalizationTests {
         let intervals = WorkoutConfiguration.defaults(for: .intervals)
         #expect(intervals.spokenSummary.resolved(spanish)
             == "5 rondas de 30 segundos de trabajo y 30 segundos de descanso")
-    }
-
-    @Test func validationMessagesTranslateAndFormatBounds() {
-        var draft = WorkoutDraft(mode: .amrap)
-        draft.workSecondsText = "59"
-        #expect(draft.validationMessage?.resolved(english) == "Time cap must be between 1 minute and 1 hour.")
-        #expect(draft.validationMessage?.resolved(spanish)
-            == "Tiempo límite: elige un valor entre 1 minuto y 1 hora.")
-        var rounds = WorkoutDraft(mode: .emom)
-        rounds.roundsText = "100"
-        #expect(rounds.validationMessage?.resolved(spanish) == "Rondas: elige un valor entre 1 y 99.")
-        rounds.roundsText = ""
-        #expect(rounds.validationMessage?.resolved(spanish) == "Indica al menos una ronda.")
     }
 
     @Test func presetNameProblemsTranslate() {

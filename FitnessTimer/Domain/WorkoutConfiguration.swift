@@ -53,37 +53,13 @@ nonisolated enum WorkoutMode: String, CaseIterable, Codable, Identifiable, Senda
     }
 }
 
+/// Why a configuration cannot exist. The editors cannot produce one, so these reject only bad stored data and
+/// callers that build a configuration directly.
 nonisolated enum ConfigurationError: Error, Sendable {
     case invalidDuration
     case invalidRounds
     case durationOverflow
     case outOfRange(WorkoutField, WorkoutMode)
-
-    /// Why the setup cannot start, as the setup screen shows it.
-    var message: LocalizedStringResource {
-        switch self {
-        case .invalidDuration:
-            LocalizedStringResource("Enter a positive number of seconds for each interval.", bundle: .catalog)
-        case .invalidRounds: LocalizedStringResource("Enter at least one round.", bundle: .catalog)
-        case .durationOverflow:
-            LocalizedStringResource("This workout is too long. Reduce its duration or rounds.", bundle: .catalog)
-        case let .outOfRange(field, mode): Self.rangeMessage(field, mode)
-        }
-    }
-
-    private static func rangeMessage(_ field: WorkoutField, _ mode: WorkoutMode) -> LocalizedStringResource {
-        let title = field.title(for: mode)
-        let range = field.range(for: mode)
-        if field == .rounds {
-            return LocalizedStringResource("\(title) must be between \(range.lowerBound) and \(range.upperBound).",
-                                           bundle: .catalog, comment: "Field name, then the lowest and highest count")
-        }
-        let lower = Duration.seconds(range.lowerBound)
-        let upper = Duration.seconds(range.upperBound)
-        return LocalizedStringResource(
-            "\(title) must be between \(lower, format: .spokenDuration) and \(upper, format: .spokenDuration).",
-            bundle: .catalog, comment: "Field name, then the shortest and longest duration")
-    }
 }
 
 nonisolated struct WorkoutConfiguration: Equatable, Sendable {

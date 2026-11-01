@@ -55,6 +55,7 @@ Status values: **Done** means merged to `main` and verified. **Set aside** means
 | 4 | [Controls](controls.md) | Start Rest or the last workout from Control Center and the Lock Screen | Do | Large | 3 |
 | 5 | [Watch controls](watch-controls.md) | The same controls in the watch Control Center and Smart Stack | Do | Large | 3, 4 |
 | 6 | [Action button](action-button.md) | One press on iPhone or Apple Watch Ultra starts the timer | Do | Small | 3, 4, 5 |
+| — | [Duration wheel](duration-picker.md) | Set a time with minute and second wheels instead of typing seconds (in progress on branch `worktree-duration-picker`) | Do | Small | — |
 
 ### Do later
 

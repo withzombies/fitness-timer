@@ -39,11 +39,6 @@ struct WorkoutSetupView: View {
             fieldLayout {
                 ForEach(draft.fields) { field in stepper(field) }
             }
-            if let message = draft.validationMessage {
-                Label { Text(message) } icon: { Image(systemName: "exclamationmark.circle") }
-                    .foregroundStyle(TimerTheme.orange)
-                    .accessibilityIdentifier("setup.error")
-            }
             startButton
         }
         .frame(maxWidth: 800)
@@ -90,7 +85,6 @@ struct WorkoutSetupView: View {
                 .minimumScaleFactor(0.4)
         }
         .buttonStyle(WorkoutButtonStyle(fill: TimerTheme.orange, compact: compact))
-        .disabled(draft.validationMessage != nil)
         .accessibilityIdentifier("timer.start")
     }
 
@@ -212,18 +206,18 @@ struct WorkoutSetupView: View {
     }
 
     private func fieldValue(_ field: WorkoutField) -> String {
-        guard let number = Int(draft.text(for: field)) else { return "—" }
+        let number = draft.value(for: field)
         return field == .rounds ? ClockText.count(number) : ClockText.compact(seconds: number)
     }
 
     private func spokenValue(_ field: WorkoutField) -> String {
-        guard let number = Int(draft.text(for: field)) else { return "—" }
+        let number = draft.value(for: field)
         return field == .rounds ? number.formatted() : ClockText.spoken(seconds: number)
     }
 
     private func adjustButton(_ field: WorkoutField, direction: Int) -> some View {
         let range = field.range(for: draft.mode)
-        let value = Int(draft.text(for: field)) ?? range.lowerBound
+        let value = draft.value(for: field)
         return Button { draft.adjust(field, direction: direction) } label: {
             Image(systemName: direction > 0 ? "plus" : "minus")
                 .font(.title2.weight(.semibold))
@@ -242,16 +236,14 @@ struct WorkoutSetupView: View {
 
     private func editor(_ field: WorkoutField) -> some View {
         NavigationStack {
-            Form {
-                TextField(field == .rounds ? "Rounds" : "Seconds", text: Binding(
-                    get: { draft.text(for: field) }, set: { draft.setText($0, for: field) }))
-                    .keyboardType(.numberPad)
-                    .accessibilityIdentifier(field.inputIdentifier)
-                if let message = draft.validationMessage {
-                    Text(message).accessibilityIdentifier("setup.error")
-                }
+            ScrollView {
+                DurationWheel(field: field, mode: draft.mode, value: Binding(
+                    get: { draft.value(for: field) }, set: { draft.set($0, for: field) }))
+                    .padding(.horizontal)
             }
+            .scrollBounceBehavior(.basedOnSize)
             .navigationTitle(Text(field.title(for: draft.mode)))
+            .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Done") { editingField = nil }.accessibilityIdentifier("setup.done")

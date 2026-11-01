@@ -6,12 +6,7 @@ final class LaunchTests: XCTestCase {
         app.launch()
         app.buttons["mode.intervals"].tap()
         for field in ["work", "rest"] {
-            app.buttons["edit.\(field)"].tap()
-            let duration = app.textFields[field == "work" ? "setup.workSeconds" : "setup.restSeconds"]
-            duration.tap()
-            let current = duration.value as? String ?? ""
-            duration.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: current.count) + "5")
-            app.buttons["setup.done"].tap()
+            app.setDuration(field, minutes: 0, seconds: 5)
         }
         let start = app.buttons["timer.start"]
         if !start.isHittable {
@@ -26,19 +21,6 @@ final class LaunchTests: XCTestCase {
         expectation(for: NSPredicate(format: "value == %@", "Rest"),
                     evaluatedWith: app.staticTexts["timer.phase"])
         waitForExpectations(timeout: 5)
-    }
-
-    @MainActor func testInvalidInputDisablesStart() {
-        let app = XCUIApplication.withCleanStore()
-        app.launch()
-        app.buttons["edit.work"].tap()
-        let duration = app.textFields["setup.workSeconds"]
-        duration.tap()
-        let current = duration.value as? String ?? ""
-        duration.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: current.count))
-        XCTAssertTrue(app.otherElements["setup.error"].exists || app.staticTexts["setup.error"].exists)
-        app.buttons["setup.done"].tap()
-        XCTAssertFalse(app.buttons["timer.start"].isEnabled)
     }
 
     @MainActor func testAppLaunches() {
@@ -95,14 +77,11 @@ private extension XCTestCase {
         let app = XCUIApplication.withCleanStore()
         app.launch()
         app.buttons["mode.\(mode)"].tap()
-        app.buttons[mode == "rest" ? "edit.rest" : "edit.work"].tap()
-        let duration = app.textFields[mode == "rest" ? "setup.restSeconds" : "setup.workSeconds"]
-        XCTAssertTrue(duration.waitForExistence(timeout: 3))
-        duration.tap()
-        let current = duration.value as? String ?? ""
-        let seconds = mode == "rest" ? "15" : "60"
-        duration.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: current.count) + seconds)
-        app.buttons["setup.done"].tap()
+        if mode == "rest" {
+            app.setDuration("rest", minutes: 0, seconds: 15)
+        } else {
+            app.setDuration("work", minutes: 1, seconds: mode == "amrap" ? nil : 0)
+        }
         let start = app.buttons["timer.start"]
         if !start.isHittable {
             app.swipeUp()

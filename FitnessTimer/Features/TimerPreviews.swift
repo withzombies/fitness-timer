@@ -196,4 +196,26 @@ private final class PreviewServices: CuePlaying, HapticPlaying, ScreenAwakeContr
 #Preview("Accessibility text") {
     TimerPreviewScene().environment(\.dynamicTypeSize, .accessibility3)
 }
+
+private struct DurationWheelPreview: View {
+    let field: WorkoutField
+    let mode: WorkoutMode
+    @State var value: Int
+
+    var body: some View {
+        DurationWheel(field: field, mode: mode, value: $value).preferredColorScheme(.dark)
+    }
+}
+
+#Preview("Duration wheel · Intervals work") {
+    DurationWheelPreview(field: .work, mode: .intervals, value: 20)
+}
+
+#Preview("Duration wheel · AMRAP minutes only") {
+    DurationWheelPreview(field: .work, mode: .amrap, value: 1200)
+}
+
+#Preview("Duration wheel · rounds") {
+    DurationWheelPreview(field: .rounds, mode: .emom, value: 10)
+}
 #endif

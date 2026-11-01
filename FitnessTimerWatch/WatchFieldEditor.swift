@@ -7,25 +7,20 @@ struct WatchFieldEditor: View {
     @FocusState private var crownFocused: Bool
 
     private var number: Int {
-        Int(draft.text(for: field)) ?? field.range(for: draft.mode).lowerBound
+        draft.value(for: field)
     }
 
     private var crownValue: Binding<Double> {
-        Binding(get: { Double(number) }, set: { value in
-            let range = field.range(for: draft.mode)
-            let step = field.step(for: draft.mode)
-            let rounded = Int((value / Double(step)).rounded()) * step
-            draft.setText(String(min(range.upperBound, max(range.lowerBound, rounded))), for: field)
-        })
+        Binding(get: { Double(number) }, set: { draft.set(Int($0.rounded()), for: field) })
     }
 
     static func value(_ draft: WorkoutDraft, field: WorkoutField) -> String {
-        guard let number = Int(draft.text(for: field)) else { return "—" }
+        let number = draft.value(for: field)
         return field == .rounds ? ClockText.count(number) : ClockText.compact(seconds: number)
     }
 
     static func spokenValue(_ draft: WorkoutDraft, field: WorkoutField) -> String {
-        guard let number = Int(draft.text(for: field)) else { return "—" }
+        let number = draft.value(for: field)
         return field == .rounds ? number.formatted() : ClockText.spoken(seconds: number)
     }
 

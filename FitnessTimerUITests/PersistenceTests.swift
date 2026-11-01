@@ -9,13 +9,8 @@ final class PersistenceTests: XCTestCase {
         app.launch()
         app.buttons["mode.intervals"].tap()
         let work = app.buttons["edit.work"]
-        let seconds = work.value as? String == "45 seconds" ? "50" : "45"
-        work.tap()
-        let field = app.textFields["setup.workSeconds"]
-        field.tap()
-        let current = field.value as? String ?? ""
-        field.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: current.count) + seconds)
-        app.buttons["setup.done"].tap()
+        let seconds = work.value as? String == "45 seconds" ? 50 : 45
+        app.setDuration("work", minutes: 0, seconds: seconds)
         app.buttons["mode.emom"].tap()
         app.buttons["mode.intervals"].tap()
         XCTAssertEqual(work.value as? String, "\(seconds) seconds")

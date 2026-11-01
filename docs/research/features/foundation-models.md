@@ -78,7 +78,7 @@ This feature is not built. The guidance below is for a future design.
 
 ### How it fits FIT TMR today
 
-- `FitnessTimer/Domain/WorkoutDraft.swift` holds the setup text fields. `WorkoutDraft.setText(_:for:)` writes a field, `configuration()` validates it, and `validationMessage` gives the error text.
+- `FitnessTimer/Domain/WorkoutDraft.swift` holds the setup values as whole numbers. `WorkoutDraft.set(_:for:)` writes a field and snaps it onto the field's step and limits with `WorkoutField.clamped(_:for:)`, so a draft can always start. The setup screen has no error text.
 - `WorkoutField.range(for:)` in the same file holds the ranges (for example rounds 1–99, AMRAP time cap 60–3600 seconds).
 - `FitnessTimer/Domain/WorkoutConfiguration.swift` has the throwing `WorkoutConfiguration` initializer and `ConfigurationError.outOfRange`.
 - Any model output would go through this same path. No Foundation Models code exists.
@@ -100,11 +100,11 @@ If the product decision changes, this is the minimal path.
 
 ### Steps
 
-1. RED: in `FitnessTimerTests/WorkoutPhraseTests.swift`, build `WorkoutPhraseResult(mode: .amrap, workSeconds: 1200, restSeconds: nil, rounds: nil)`. Assert `draft().configuration()` equals `try WorkoutConfiguration(mode: .amrap, workSeconds: 1200)`. Assert that `workSeconds: 4000` for AMRAP throws `ConfigurationError.outOfRange`.
-2. GREEN: implement `WorkoutPhraseResult.draft()` with `WorkoutDraft.setText(_:for:)`. Missing values keep the mode defaults.
+1. RED: in `FitnessTimerTests/WorkoutPhraseTests.swift`, build `WorkoutPhraseResult(mode: .amrap, workSeconds: 1200, restSeconds: nil, rounds: nil)`. Assert `draft().configuration()` equals `try WorkoutConfiguration(mode: .amrap, workSeconds: 1200)`. Assert that `workSeconds: 4000` for AMRAP is reported as out of range before it reaches the draft, because `WorkoutDraft.set(_:for:)` would silently clamp it to 3600.
+2. GREEN: implement `WorkoutPhraseResult.draft()` with `WorkoutDraft.set(_:for:)`, after a `WorkoutField.range(for:)` check. Missing values keep the mode defaults.
 3. RED: add a setup view-model test with a fake `WorkoutPhraseParsing`. Assert that a successful parse replaces the draft, that undo restores it, and that a thrown error sets the validation message.
 4. GREEN: wire the parser call behind the protocol. The fake is the only parser in unit tests.
-5. REFACTOR: share the message path with `WorkoutDraft.validationMessage`.
+5. REFACTOR: keep the phrase error text next to the phrase field; the setup screen has no other error path.
 6. Implement `FoundationModelsPhraseParser`. Switch on `availability`: for `.unavailable(.deviceNotEligible)` hide the feature; for `.modelNotReady` allow a retry. Turn generation errors for guardrail violation, unsupported language and exceeded context window into a user-facing error.
 7. Commit after each green step.
 
