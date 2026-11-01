@@ -1,43 +1,123 @@
-# Platform feature research
+# Feature research
 
-Each document describes one iPhone, iPad or Apple Watch platform feature that FIT TMR could use. Each has the same sections: What, Why, Why not, How, and Research (availability, entitlements, App Review notes, comparable implementations, sources). Written 2026-10-31 against iOS/watchOS 26 as the minimum and iOS/watchOS 27 as the current release.
+This folder holds one document for each iPhone, iPad, Apple Watch or Apple TV feature that FIT TMR has built, could build, or set aside. Use it to decide what to build next and to brief the designer and the engineer who build it. Written 2026-10-31 against iOS/watchOS 26 as the minimum and iOS/watchOS 27 as the current release.
 
-## Starting point
+## Executive overview
 
-The app is foreground only. It stores the selected mode, each mode's setup, the sound and haptics settings and, on iPhone and iPad, named presets in `UserDefaults` (no App Group yet). It plays haptic cues on iPhone and Apple Watch, and both apps are localized into 11 languages with locale-aware times. It has no App Intents, no widget extension, no App Group and no background cues. `TimerEngine` is pure, so every phase boundary of EMOM, AMRAP and Intervals can be computed up front from a `WorkoutConfiguration`. Most features below build on that.
+FIT TMR is an offline workout timer. It works only while it is on the screen. Today it remembers each mode's setup and the cue settings, keeps named presets on iPhone and iPad, taps the wrist and the iPhone with haptics, shows a full-screen timer on a TV (iOS 27 and later), and speaks 11 languages.
 
-## Recommended order
+**What to build next.** These features make the timer easier to use mid-workout and do not change any product promise:
 
-Status values: **Done** means merged and verified with `Scripts/verify.sh`. Everything else is not started.
+1. **VoiceOver announcements** (small): blind and low-vision athletes hear each phase change.
+2. **Spoken cues** (medium): the phone says "Rest" or "Round 3", so nobody has to look at it.
+3. **App Intents, Siri and Shortcuts** (medium): "Start my EMOM" by voice. This is the base for items 4 to 6.
+4. **Controls** (large, adds the first extension): start a workout from Control Center or the Lock Screen.
+5. **Watch controls** (large): the same controls on Apple Watch.
+6. **Action button** (small after 4 and 5): one press on iPhone or Apple Watch Ultra starts the timer.
 
-| Order | Document | Recommendation | Depends on |
+**The largest open decision is the background.** The app is silent when the phone locks. Three features fix this in different ways: [Background cues](background-cues.md) (notification sounds at each phase change), [Live Activities](live-activities.md) (a countdown on the Lock Screen and in the Dynamic Island) and [AlarmKit](alarmkit.md) (a loud system alarm at the end of rest). All three break the "foreground only" promise, so the product owner must decide first. The watch has the same problem; its answer is a [HealthKit workout session](healthkit-workout-session.md), which also records workouts in Apple Health.
+
+## Decisions needed
+
+| Decision | Documents | Notes |
+| --- | --- | --- |
+| Allow cues and a countdown when the phone is locked? | [Background cues](background-cues.md), [Live Activities](live-activities.md), [AlarmKit](alarmkit.md) | Changes "foreground only" and "no background alerts". |
+| Record watch workouts in Apple Health and keep the watch app awake? | [HealthKit workout session](healthkit-workout-session.md) | Changes "no HealthKit session or extended runtime". Adds a privacy surface. |
+| Keep a workout log? | [Session history](session-history.md) | Changes "no history". Open: the rule for Rest mode, the maximum number of entries. |
+| Copy presets or a running workout between phone and watch? | [Preset sync](preset-sync.md), [Live session sync](live-session-sync.md) | Changes "no phone/watch sync". Open: opt-in or not. |
+| What does "Start Rest" do from Siri, a control or the Action button? | [App Intents](app-intents-siri.md), [Controls](controls.md), [Action button](action-button.md) | The documents recommend the recovery countdown at once. |
+| Spoken cues on or off at first launch, and do they follow the sound button? | [Spoken cues](spoken-cues.md) | The document proposes off, and independent of sound. |
+| Keep the app available on Apple Vision Pro and Mac? | [Apple Vision Pro and Mac](vision-pro-and-mac.md) | Decide before the first App Store release. Test once, or turn availability off. |
+| How to test Double Tap, which the simulator cannot deliver? | [Watch Double Tap](watch-double-tap.md) | Its branch skips a UI test on the simulator, and AGENTS.md forbids skipped tests. Resolve before merge. |
+
+## Status and recommended order
+
+Status values: **Done** means merged to `main` and verified. **Built on branch** means the work exists but is not merged. **Set aside** means reviewed and not planned. Effort: Small is one or two days, Medium about a week, Large more than a week or a new target.
+
+### Shipped
+
+| Document | What a person gets | Status | Platforms |
 | --- | --- | --- | --- |
-| 1 | [Persistence and presets](persistence-presets.md) | **Done** 2026-10-31. History not started | — |
-| 2 | [App Intents, Siri, Shortcuts](app-intents-siri.md) | Do | 1 |
-| 3 | [Controls and Action button](controls-action-button.md) | Do | 2 |
-| 4 | [Live Activities and Dynamic Island](live-activities.md) | Do | 1, 2 |
-| 5 | [Background cues](background-cues.md) | Do | — |
-| 6 | [AlarmKit](alarmkit.md) | Do for Rest mode and completion | 4 |
-| 7 | [Haptics and spoken cues](haptics-spoken-cues.md) | Haptics **Done** 2026-10-31. Spoken cues and VoiceOver announcements: do | — |
-| 8 | [Watch Double Tap](watch-double-tap.md) | Do, small | — |
-| 9 | [Widgets and complications](widgets-complications.md) | Do later | 1, 2 |
-| 10 | [HealthKit workout session](healthkit-workout-session.md) | Needs product decision | — |
-| 11 | [External display](external-display.md) | **Done** 2026-10-31 (iOS 27+), on `main`: TV timer through AirPlay mirroring or a cable; Apple TV check and a long-text hint fix open | — |
-| 12 | [WorkoutKit export](workoutkit-export.md) | Do later | — |
-| 13 | [Phone and watch sync](phone-watch-sync.md) | Presets: do later. Live session: not now | 1 |
-| 14 | [Foundation Models](foundation-models.md) | Not now | 2 |
-| 15 | [Localization](localization.md) | **Done** 2026-10-31: 11 languages, with App Store screenshots in each. Native review: do later | — |
-| 16 | [Not recommended](not-recommended.md) | Do not do | — |
+| [Stored settings](stored-settings.md) | The app remembers the mode, each mode's setup and the cue settings | **Done** 2026-10-31 | iPhone, iPad, Apple Watch |
+| [Presets](presets.md) | Save, load, start, rename and delete named setups | **Done** 2026-10-31 | iPhone, iPad |
+| [iPhone haptics](iphone-haptics.md) | A tap with each countdown second, phase change and finish | **Done** 2026-10-31 | iPhone, Apple Watch |
+| [External display](external-display.md) | A full-screen timer on a TV through AirPlay or a cable; the phone is the remote | **Done** 2026-10-31 (iOS 27+). Apple TV device checks open | iPhone, iPad |
+| [Localization](localization.md) | 11 languages, with App Store screenshots in each | **Done** 2026-10-31. Native-speaker review open | iPhone, iPad, Apple Watch |
+| [Watch Double Tap](watch-double-tap.md) | Pinch twice to press the main watch button | **Built on branch** `feature/watch-double-tap`, not merged | Apple Watch |
+
+### Recommended: do next
+
+| Order | Document | What a person gets | Recommendation | Effort | Depends on |
+| --- | --- | --- | --- | --- | --- |
+| 1 | [VoiceOver announcements](voiceover-announcements.md) | VoiceOver says each phase change | Do | Small | — |
+| 2 | [Spoken cues](spoken-cues.md) | The phone says "Rest", "Round 3", "Complete" | Do | Medium | — |
+| 3 | [App Intents, Siri, Shortcuts and Spotlight](app-intents-siri.md) | Start, pause and resume by voice or a shortcut | Do | Medium | Stored settings |
+| 4 | [Controls](controls.md) | Start Rest or the last workout from Control Center and the Lock Screen | Do | Large | 3 |
+| 5 | [Watch controls](watch-controls.md) | The same controls in the watch Control Center and Smart Stack | Do | Large | 3, 4 |
+| 6 | [Action button](action-button.md) | One press on iPhone or Apple Watch Ultra starts the timer | Do | Small | 3, 4, 5 |
+
+### Do later
+
+| Document | What a person gets | Recommendation | Effort | Depends on |
+| --- | --- | --- | --- | --- |
+| [Widgets](widgets.md) | Preset launchers on the Home Screen, Lock Screen and StandBy | Do later | Medium (Large without an extension) | App Intents, Presets, Controls |
+| [Watch complications](watch-complications.md) | Mode launchers on the watch face and in the Smart Stack | Do later | Medium | Widgets, Watch controls |
+| [WorkoutKit export](workoutkit-export.md) | Send a workout to Apple's Workout app on the watch | Do later | Medium | — |
+
+### Needs a product decision
+
+| Document | What a person gets | Effort | Constraint it changes |
+| --- | --- | --- | --- |
+| [Background cues](background-cues.md) | Phase-change sounds while the phone is locked | Medium | Foreground only; no background alerts |
+| [Live Activities and Dynamic Island](live-activities.md) | The running countdown on the Lock Screen and in the Dynamic Island | Large | Foreground only |
+| [AlarmKit](alarmkit.md) | A loud system alarm at the end of rest, through Silent mode and Focus | Large | Foreground only; no background alerts |
+| [HealthKit workout session](healthkit-workout-session.md) | Watch workouts recorded in Health; the watch app stays awake | Large | No HealthKit session or extended runtime |
+| [Session history](session-history.md) | A log of finished workouts | Medium | No history |
+| [Preset sync](preset-sync.md) | Presets copied between iPhone and Apple Watch | Large | No phone/watch sync |
+| [Live session sync](live-session-sync.md) | One running workout shown and controlled on both devices | Large | No phone/watch sync; no HealthKit session |
+
+### Not now
+
+| Document | What a person gets | Why not now |
+| --- | --- | --- |
+| [Foundation Models workout parsing](foundation-models.md) | Type "20 minute AMRAP" to set up a workout | The steppers already take two or three numbers; App Intents covers voice |
+| [Handoff](handoff.md) | Continue a setup from iPhone on iPad | Presets remove most re-entry; needs one Apple Account on both devices |
+
+### Set aside
+
+| Document | Idea | Reason |
+| --- | --- | --- |
+| [Camera rep counting](camera-rep-counting.md) | Count reps with the camera | The app counts time, not reps; accuracy on CrossFit movements is low |
+| [tvOS app](tvos-app.md) | A native Apple TV app | The phone already drives a TV timer on iOS 27+ |
+| [Apple Vision Pro and Mac](vision-pro-and-mac.md) | Native or "Designed for iPad" apps | No demand; one availability decision is open before release |
+| [Now Playing](now-playing.md) | Pause with a headphone press | Takes the media controls from the athlete's music |
+| [Silent audio keep-alive](silent-audio-keep-alive.md) | Play silence to keep the app running | App Review rejects it; drains the battery. Never |
+| [Watch extended runtime](watch-extended-runtime.md) | Keep the watch app awake without a workout session | Apple reserves it for non-workout uses |
+| [App Clips](app-clips.md) | Open a timer from a gym QR code | No URL route yet and no gym channel |
+| [Picture in Picture](picture-in-picture.md) | A floating timer over other apps | Approved case by case; needs background audio |
 
 ## Product constraints that some features change
 
-- README and AGENTS.md state: foreground only, no background alerts, no history, no phone/watch sync, and the watch requests no HealthKit session or extended runtime. Presets and stored settings now exist (document 1).
-- Documents 1, 4, 5, 6, 10 and 13 change one or more of these. Each one says so in its summary. Update README and AGENTS.md in the same commit that changes the behavior.
+- README and AGENTS.md state: foreground only, no background alerts, no history, no phone/watch sync, and the watch requests no HealthKit session or extended runtime. Stored settings and presets already exist.
+- Each document names the constraint it changes in its status table. Update README and AGENTS.md in the same commit that changes the behavior.
 
 ## Shared infrastructure
 
-Several features need the same three additions. Add them once, in document 1 and document 2.
+Several features need the same three additions. Add each one once, with the first feature that needs it.
 
-- An App Group, `group.dev.aquilon.fitnesstimer` (new), for state shared with extensions. Document 1 deferred it: the store uses `UserDefaults.standard` until the first extension needs shared data.
-- A widget extension target in `FitnessTimer.xcodeproj/project.pbxproj` (new) for Live Activities, controls and widgets.
-- App Intents in the app target, which also means removing `LM_SKIP_METADATA_EXTRACTION = YES` from `FitnessTimer.xcodeproj/project.pbxproj`.
+- An App Group, `group.dev.aquilon.fitnesstimer` (new), for data shared with extensions. The store uses `UserDefaults.standard` until the first extension needs shared data.
+- A widget extension target (new) in `FitnessTimer.xcodeproj/project.pbxproj` for controls, Live Activities and widgets, and a matching watch extension for watch controls and complications.
+- App Intents in the app target. This also means removing `LM_SKIP_METADATA_EXTRACTION = YES` from `Configuration/Shared.xcconfig`.
+
+## Document format
+
+Every document has the same parts, in this order:
+
+1. A status table: status, recommendation, platforms, effort, dependencies and the product constraint it changes.
+2. **Executive summary** for a product owner: what a person gets, the gym problem, the recommendation and the largest risk. No code.
+3. **Design guidance** for a designer: where the feature appears, every state, copy, FIT TMR's visual language, accessibility, platform differences and a link to the Human Interface Guidelines.
+4. **Background**: what the feature enables, how other apps do it (at least three public examples and the lessons for FIT TMR), why we would do it, why we might not, and how it fits the code today.
+5. **Technical plan** for an engineer: repository changes, RED–GREEN–REFACTOR steps and verification. For set-aside features: what it would take and when to revisit.
+6. **Research**: platform availability, entitlements, App Review notes, open questions and the sources that were read.
+
+To propose a new feature, add a document in this format and a row in the matching table above. Draft translations in design guidance are proposals; every new string still needs a reviewed translation in `FitnessTimer/Resources/Localizable.xcstrings` before it ships.
