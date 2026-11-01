@@ -20,7 +20,7 @@ struct WorkoutSetupView: View {
     }
 
     var body: some View {
-        VStack(spacing: compact ? 8 : 20) {
+        VStack(spacing: compact ? 8 : 14) {
             if sharesHeaderRow {
                 HStack(spacing: 10) {
                     presetsButton
