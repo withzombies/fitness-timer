@@ -8,6 +8,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 
 TOOL = r'''import json, os
@@ -47,6 +48,11 @@ if args[-1] == "test-without-building":
 '''
 
 
+# Settings that verify.sh or the fake tools read. Each test sets the ones it needs; none come from the caller.
+CONTROLLED = {"SIMULATOR_ID", "SIMULATOR_NAME", "WATCH_SIMULATOR_ID", "WATCH_SIMULATOR_NAME", "UI_TEST_WORKERS",
+              "WATCH_UI_TEST_WORKERS", "FAIL_TOOL", "FAIL_BUILD_SCHEME", "FAIL_SCHEMES", "REQUIRE_OVERLAP"}
+
+
 class VerificationOrchestrationTests(unittest.TestCase):
     def setUp(self):
         self.temporary = tempfile.TemporaryDirectory()
@@ -63,7 +69,8 @@ class VerificationOrchestrationTests(unittest.TestCase):
             path = commands / name
             path.write_text("#!" + sys.executable + "\n" + TOOL)
             path.chmod(0o755)
-        self.environment = dict(os.environ, PATH=str(commands) + os.pathsep + os.environ["PATH"],
+        inherited = {key: value for key, value in os.environ.items() if key not in CONTROLLED}
+        self.environment = dict(inherited, PATH=str(commands) + os.pathsep + os.environ["PATH"],
                                 FAKE_STATE=str(self.root), REAL_PYTHON=sys.executable,
                                 SIMULATOR_ID="phone-destination", WATCH_SIMULATOR_ID="watch-destination")
 
@@ -116,6 +123,21 @@ class VerificationOrchestrationTests(unittest.TestCase):
         self.assertEqual(len(logs), 2)
         for scheme in jobs:
             self.assertTrue(any(scheme + " test-without-building" in path.read_text() for path in logs))
+
+    def test_settings_of_the_calling_shell_do_not_change_the_run(self):
+        # distribute.py runs these tests inside a real verification, so a caller's UI_TEST_WORKERS (or a fake-tool
+        # switch) must not reach the shell under test.
+        inherited = {"UI_TEST_WORKERS": "4", "WATCH_UI_TEST_WORKERS": "3", "SIMULATOR_NAME": "Other phone",
+                     "WATCH_SIMULATOR_NAME": "Other watch", "FAIL_SCHEMES": "FitnessTimer", "FAIL_TOOL": "swiftlint"}
+        with mock.patch.dict(os.environ, inherited):
+            self.setUp()
+        result, events = self.run_verify()
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        tests = {event["args"][event["args"].index("-scheme") + 1]: event["args"] for event in events
+                 if event["tool"] == "xcodebuild" and event["args"][-1] == "test-without-building"}
+        self.assertNotIn("-parallel-testing-worker-count", tests["FitnessTimer"])
+        watch = tests["FitnessTimerWatch"]
+        self.assertEqual(watch[watch.index("-parallel-testing-worker-count") + 1], "1")
 
     def test_worker_counts_can_be_set_per_platform(self):
         result, events = self.run_verify(UI_TEST_WORKERS="3", WATCH_UI_TEST_WORKERS="2")
