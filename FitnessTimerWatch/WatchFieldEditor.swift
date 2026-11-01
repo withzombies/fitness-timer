@@ -36,8 +36,8 @@ struct WatchFieldEditor: View {
                 .focusable()
                 .focused($crownFocused)
                 .digitalCrownRotation(crownValue,
-                                      from: Double(field.range(for: draft.mode).lowerBound),
-                                      through: Double(field.range(for: draft.mode).upperBound),
+                                      from: Double(field.crownRange(for: draft.mode).lowerBound),
+                                      through: Double(field.crownRange(for: draft.mode).upperBound),
                                       by: Double(field.step(for: draft.mode)),
                                       sensitivity: .low, isContinuous: false,
                                       isHapticFeedbackEnabled: true)

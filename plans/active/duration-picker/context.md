@@ -16,6 +16,9 @@ Design and sources are in `docs/research/features/duration-picker.md`. Read for 
   mode". Chosen: a 00–59 seconds wheel in every mode, AMRAP included. The ± buttons keep `step(for:)` and move to the
   next step in their direction with `stepped(_:direction:for:)` (0:23 → 0:25 or 0:20).
 - Out-of-range combinations snap with `clamped(_:for:)`, which keeps any second inside the limits; no error text.
+- 2026-11-01 owner feedback on build 82: in Rest mode the wheel showed 0:13 while the app kept 0:15. Decision: every
+  time field starts at 5 seconds, and the seconds wheel lists only `secondOptions(minute:for:)`, so it cannot show a
+  value the draft would change. The watch Crown turns on `crownRange(for:)` to keep the ± grid (0, 15, 30 …).
 - The watch keeps its Crown editor in ± steps; its ± buttons use `stepped`.
 - "Seconds" already has reviewed translations; "Minutes" is new.
 - The draft stores whole numbers and keeps every second of a stored value inside the limits (a 1.0 EMOM of 0:20

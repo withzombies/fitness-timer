@@ -135,6 +135,23 @@ nonisolated enum WorkoutField: String, Identifiable, Sendable {
         return range.lowerBound / 60 ... range.upperBound / 60
     }
 
+    /// The second wheel for the selected minute: only seconds inside the limits, so the wheel never shows a value
+    /// the draft would change (0:05–0:59 at minute 0 in Rest mode, 15:00 alone at its last minute).
+    func secondOptions(minute: Int, for mode: WorkoutMode) -> ClosedRange<Int> {
+        let range = range(for: mode)
+        let first = minute == range.lowerBound / 60 ? range.lowerBound % 60 : 0
+        let last = minute == range.upperBound / 60 ? range.upperBound % 60 : 59
+        return first ... last
+    }
+
+    /// The watch Crown turns on the ± grid (0:00, 0:15, 0:30 …; 0:00 clamps to the 5-second floor) rather than on
+    /// a grid that starts at the floor (0:05, 0:20 …).
+    func crownRange(for mode: WorkoutMode) -> ClosedRange<Int> {
+        let range = range(for: mode)
+        let step = step(for: mode)
+        return range.lowerBound / step * step ... range.upperBound
+    }
+
     /// The value inside this field's limits, to the second, so every editor produces a value that can start.
     func clamped(_ value: Int, for mode: WorkoutMode) -> Int {
         let range = range(for: mode)
@@ -150,21 +167,15 @@ nonisolated enum WorkoutField: String, Identifiable, Sendable {
         return clamped(next, for: mode)
     }
 
+    /// Every time field starts at 5 seconds; the longest time depends on the mode.
     func range(for mode: WorkoutMode) -> ClosedRange<Int> {
         if self == .rounds {
             return 1 ... 99
         }
-        if mode == .rest {
-            return 15 ... 900
-        }
-        if self == .rest || mode == .intervals {
-            return 5 ... 600
-        }
         switch mode {
-        case .emom: return 15 ... 600
-        case .amrap: return 60 ... 3600
-        case .rest: return 15 ... 900
-        case .intervals: return 5 ... 600
+        case .rest: return 5 ... 900
+        case .amrap: return 5 ... 3600
+        case .emom, .intervals: return 5 ... 600
         }
     }
 }

@@ -41,11 +41,11 @@ struct WorkoutConfigurationTests {
     }
 
     static let unreachableConfigurations = [#"{"mode":"emom","workSeconds":0,"restSeconds":0,"rounds":10}"#,
-                                            #"{"mode":"emom","workSeconds":5,"restSeconds":0,"rounds":10}"#,
+                                            #"{"mode":"emom","workSeconds":4,"restSeconds":0,"rounds":10}"#,
                                             #"{"mode":"emom","workSeconds":60,"restSeconds":0,"rounds":100}"#,
                                             #"{"mode":"amrap","workSeconds":7200,"restSeconds":0,"rounds":1}"#,
                                             #"{"mode":"intervals","workSeconds":30,"restSeconds":0,"rounds":5}"#,
-                                            #"{"mode":"rest","workSeconds":0,"restSeconds":5,"rounds":1}"#,
+                                            #"{"mode":"rest","workSeconds":0,"restSeconds":4,"rounds":1}"#,
                                             #"{"mode":"sprint","workSeconds":30,"restSeconds":0,"rounds":1}"#,
                                             #"{"mode":"emom","workSeconds":60}"#]
 

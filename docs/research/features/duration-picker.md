@@ -22,14 +22,14 @@ The largest risk is that wheels do not grow with large accessibility text. The �
 
 | Field | Minute wheel | Second wheel | Limits |
 | --- | --- | --- | --- |
-| EMOM Every | 0–10 | 00–59 | 0:15 to 10:00 |
-| AMRAP Time cap | 1–60 | 00–59 | 1:00 to 60:00 |
-| Intervals Work and Rest | 0–10 | 00–59 | 0:05 to 10:00 |
-| Rest mode Rest | 0–15 | 00–59 | 0:15 to 15:00 |
+| EMOM Every | 0–10 | 05–59 at minute 0, 00 at 10 | 0:05 to 10:00 |
+| AMRAP Time cap | 0–60 | 05–59 at minute 0, 00 at 60 | 0:05 to 60:00 |
+| Intervals Work and Rest | 0–10 | 05–59 at minute 0, 00 at 10 | 0:05 to 10:00 |
+| Rest mode Rest | 0–15 | 05–59 at minute 0, 00 at 15 | 0:05 to 15:00 |
 | Rounds (EMOM, Intervals) | one wheel, 1–99 | — | 1 to 99 |
 
 - **± after a wheel edit.** A value between steps goes to the next step in the button's direction: from 0:23 in Intervals, + gives 0:25 and − gives 0:20.
-- **Values outside the limits.** If the two wheels make a value below the minimum (EMOM 0:00) or above the maximum (Intervals 10:05), the value snaps to the nearest limit and the wheel moves back. There is no error text.
+- **Values outside the limits.** Every time starts at 0:05 (owner decision, 2026-11-01). The second wheel lists only the seconds inside the limits for the selected minute, so a person cannot pick 0:04 or 10:05, and the wheels always show the stored value. If a minute change leaves the limits (1:03 turned to minute 0), the value moves to the nearest limit (0:05). There is no error text. On build 82 the wheel offered every second and the app silently kept 0:15, which looked broken.
 - **Copy.** Two captions. "Seconds" already has a reviewed translation. "Minutes" is new:
 
 | English | de | es | fr | it | ja | ko | pt-BR | ru | zh-Hans | zh-Hant |
@@ -93,7 +93,7 @@ The largest risk is that wheels do not grow with large accessibility text. The �
 ### Verification
 
 - `swiftformat --lint .`, `swiftlint lint --strict`, `Scripts/tests/test_source_strings.py`, and `Scripts/verify.sh`.
-- In the simulator: open each mode's editor; EMOM 0:00 snaps to 0:15; AMRAP shows only minutes; VoiceOver adjusts each wheel; the ± buttons work at the largest accessibility text size.
+- In the simulator: open each mode's editor; Rest at minute 0 starts at 05; 1:03 turned to minute 0 shows 0:05; VoiceOver adjusts each wheel; the ± buttons work at the largest accessibility text size.
 
 ## Research
 

@@ -68,7 +68,9 @@ final class PausedRotationTests: XCTestCase {
                 }
             }
             app.buttons["timer.resume"].tap()
-            XCTAssertTrue(app.buttons["timer.pause"].isHittable)
+            // Under parallel load Pause replaces Resume a moment after the tap.
+            expectation(for: NSPredicate(format: "hittable == true"), evaluatedWith: app.buttons["timer.pause"])
+            waitForExpectations(timeout: 5)
             app.buttons["timer.reset"].tap()
         }
     }

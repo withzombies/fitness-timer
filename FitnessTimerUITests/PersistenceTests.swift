@@ -1,7 +1,8 @@
 import XCTest
 
 /// Uses the real store on purpose: the test needs values to survive a relaunch.
-/// It sets absolute values, so the outcome does not depend on what an earlier run stored.
+/// It changes whatever an earlier run stored, so the outcome does not depend on it. The ± buttons set the value
+/// because XCUITest can stop a wheel a row off under parallel load; `DurationWheelTests` covers the wheels.
 final class PersistenceTests: XCTestCase {
     @MainActor func testSetupAndSoundSurviveRelaunch() {
         continueAfterFailure = false
@@ -9,11 +10,14 @@ final class PersistenceTests: XCTestCase {
         app.launch()
         app.buttons["mode.intervals"].tap()
         let work = app.buttons["edit.work"]
-        let seconds = work.value as? String == "45 seconds" ? 50 : 45
-        app.setDuration("work", minutes: 0, seconds: seconds)
+        let before = work.value as? String
+        let increase = app.buttons["work.increase"]
+        (increase.isEnabled ? increase : app.buttons["work.decrease"]).tap()
+        let stored = work.value as? String
+        XCTAssertNotEqual(stored, before)
         app.buttons["mode.emom"].tap()
         app.buttons["mode.intervals"].tap()
-        XCTAssertEqual(work.value as? String, "\(seconds) seconds")
+        XCTAssertEqual(work.value as? String, stored)
         let sound = app.buttons["sound.toggle"]
         sound.tap()
         let soundLabel = sound.label
@@ -23,7 +27,7 @@ final class PersistenceTests: XCTestCase {
         XCTAssertTrue(app.staticTexts["setup.title"].waitForExistence(timeout: 5))
         XCTAssertEqual(app.staticTexts["setup.title"].label, "INTERVALS")
         XCTAssertTrue(app.buttons["mode.intervals"].isSelected)
-        XCTAssertEqual(app.buttons["edit.work"].value as? String, "\(seconds) seconds")
+        XCTAssertEqual(app.buttons["edit.work"].value as? String, stored)
         XCTAssertEqual(app.buttons["sound.toggle"].label, soundLabel)
     }
 

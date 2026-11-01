@@ -1,8 +1,8 @@
 import SwiftUI
 
-/// Minute and second wheels to the second in every mode, finer than the ± buttons, or one wheel for rounds. A
-/// combination outside the field's limits snaps back with `WorkoutField.clamped`, so the editor cannot produce a
-/// workout that cannot start.
+/// Minute and second wheels to the second in every mode, finer than the ± buttons, or one wheel for rounds. The
+/// second wheel lists only the seconds inside the field's limits for the selected minute, so the wheels always show
+/// the stored value; a minute change that leaves the limits is clamped with `WorkoutField.clamped`.
 struct DurationWheel: View {
     let field: WorkoutField
     let mode: WorkoutMode
@@ -48,8 +48,12 @@ struct DurationWheel: View {
                 .accessibilityHidden(true)
             column {
                 Picker("Seconds", selection: seconds) {
-                    ForEach(0 ..< 60, id: \.self) { Text(ClockText.twoDigits($0)).tag($0) }
+                    ForEach(Array(field.secondOptions(minute: value / 60, for: mode)), id: \.self) {
+                        Text(ClockText.twoDigits($0)).tag($0)
+                    }
                 }
+                // A new minute can change the valid seconds; rebuild the wheel so it shows the stored value.
+                .id(value / 60)
                 .accessibilityIdentifier("setup.\(field.rawValue).seconds")
             } caption: {
                 Text("Seconds")

@@ -79,7 +79,7 @@ This feature is not built. The guidance below is for a future design.
 ### How it fits FIT TMR today
 
 - `FitnessTimer/Domain/WorkoutDraft.swift` holds the setup values as whole numbers. `WorkoutDraft.set(_:for:)` writes a field and snaps it onto the field's step and limits with `WorkoutField.clamped(_:for:)`, so a draft can always start. The setup screen has no error text.
-- `WorkoutField.range(for:)` in the same file holds the ranges (for example rounds 1–99, AMRAP time cap 60–3600 seconds).
+- `WorkoutField.range(for:)` in the same file holds the ranges (for example rounds 1–99, AMRAP time cap 5–3600 seconds).
 - `FitnessTimer/Domain/WorkoutConfiguration.swift` has the throwing `WorkoutConfiguration` initializer and `ConfigurationError.outOfRange`.
 - Any model output would go through this same path. No Foundation Models code exists.
 

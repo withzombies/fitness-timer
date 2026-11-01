@@ -9,12 +9,22 @@ final class DurationWheelTests: XCTestCase {
         XCTAssertEqual(app.staticTexts["setup.summary"].label, "Every 1 minute, 30 seconds for 10 rounds")
     }
 
-    @MainActor func testWheelsSnapIntoTheFieldLimits() {
+    /// Rest can be as short as 5 seconds. The second wheel offers nothing shorter, so turning 1:03 to minute 0 lands
+    /// on 0:05 and the wheel shows exactly what the app stores.
+    @MainActor func testRestStopsAtFiveSecondsAndTheWheelShowsIt() {
         let app = XCUIApplication.withCleanStore()
         app.launch()
-        // EMOM cannot be shorter than 15 seconds, so 0:00 snaps back to 0:15 and START stays enabled.
-        app.setDuration("work", minutes: 0, seconds: 0)
-        XCTAssertEqual(app.buttons["edit.work"].value as? String, "15 seconds")
+        app.buttons["mode.rest"].tap()
+        app.setDuration("rest", minutes: 1, seconds: 3)
+        XCTAssertEqual(app.buttons["edit.rest"].value as? String, "1 minute, 3 seconds")
+        app.buttons["edit.rest"].tap()
+        let minutes = app.wheel("setup.rest.minutes")
+        XCTAssertTrue(minutes.waitForExistence(timeout: 3))
+        XCTAssertTrue(XCUIApplication.turn(minutes, to: "0"))
+        XCTAssertEqual(XCUIApplication.restingValue(of: app.wheel("setup.rest.seconds")), "05")
+        app.buttons["setup.done"].tap()
+        XCTAssertEqual(app.buttons["edit.rest"].value as? String, "5 seconds")
+        XCTAssertFalse(app.buttons["rest.decrease"].isEnabled)
         XCTAssertTrue(app.buttons["timer.start"].isEnabled)
     }
 
@@ -45,25 +55,38 @@ extension XCUIApplication {
         let minuteWheel = wheel("setup.\(field).minutes")
         XCTAssertTrue(minuteWheel.waitForExistence(timeout: 3))
         XCTAssertTrue(Self.turn(minuteWheel, to: String(minutes)), "minute wheel did not reach \(minutes)")
-        // A new minute can snap the value and redraw the second wheel; under parallel load XCUITest then fails to
-        // read its values. Wait until the second wheel is ready. A target outside the limits snaps back, so the
-        // callers check the resulting value rather than the wheel.
+        // A new minute rebuilds the second wheel with that minute's valid seconds; under parallel load XCUITest then
+        // fails to read its values. Wait until the second wheel is ready. It offers only seconds inside the limits.
         let secondWheel = wheel("setup.\(field).seconds")
         XCTAssertTrue(Self.becomes(secondWheel, "exists == true AND hittable == true", timeout: 5))
-        Self.turn(secondWheel, to: String(format: "%02d", seconds))
+        let target = String(format: "%02d", seconds)
+        XCTAssertTrue(Self.turn(secondWheel, to: target), "second wheel did not reach \(target)")
         buttons["setup.done"].tap()
     }
 
-    /// XCUITest can stop a 60-row wheel one row away from the target under load, so it tries again.
-    @discardableResult
-    private static func turn(_ wheel: XCUIElement, to target: String) -> Bool {
+    /// Under load XCUITest can leave a 60-row wheel coasting past the target and stop a row or two away, so it
+    /// trusts only a resting value and tries again.
+    fileprivate static func turn(_ wheel: XCUIElement, to target: String) -> Bool {
         for _ in 0 ..< 3 {
             wheel.adjust(toPickerWheelValue: target)
-            if becomes(wheel, "value == %@", target, timeout: 2) {
+            if restingValue(of: wheel) == target {
                 return true
             }
         }
         return false
+    }
+
+    /// The wheel's value once two reads in a row agree, so a wheel still moving past the target does not count.
+    fileprivate static func restingValue(of wheel: XCUIElement) -> String? {
+        var previous: String?
+        let predicate = NSPredicate { object, _ in
+            let value = (object as? XCUIElement)?.value as? String
+            defer { previous = value }
+            return value != nil && value == previous
+        }
+        let expectation = XCTNSPredicateExpectation(predicate: predicate, object: wheel)
+        guard XCTWaiter.wait(for: [expectation], timeout: 5) == .completed else { return nil }
+        return wheel.value as? String
     }
 
     private static func becomes(_ element: XCUIElement, _ format: String, _ arguments: any CVarArg...,
