@@ -17,7 +17,7 @@ struct FitnessTimerApp: App {
             cues: AudioCuePlayer(),
             haptics: HapticFeedbackPlayer(
                 isAvailable: HapticFeedbackPlayer.hardwareSupportsHaptics(arguments: arguments)),
-            screen: ScreenAwakeController(), store: store))
+            screen: ScreenAwakeController(), store: store, activity: LiveActivityController()))
         _library = State(initialValue: WorkoutLibrary(store: store))
     }
 

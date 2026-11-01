@@ -16,6 +16,8 @@ nonisolated struct WorkoutActivityState: Codable, Hashable, Sendable {
     let phase: TimerPhase
     let round: Int
     let totalRounds: Int
+    /// When the lead-in began, with pauses removed.
+    let workoutStart: Date
     let phaseStart: Date
     /// Nil when the phase has no end: Rest mode work counts up until the athlete starts the recovery.
     let phaseEnd: Date?
@@ -34,6 +36,7 @@ nonisolated struct WorkoutActivityState: Codable, Hashable, Sendable {
         phase = snapshot.phase
         round = snapshot.round
         totalRounds = snapshot.totalRounds
+        workoutStart = now.adding(.zero - progress.elapsed)
         phaseStart = now.adding(.zero - snapshot.phaseElapsed)
         pausedAt = progress.isPaused ? now : nil
         let phaseRemaining = Self.length(of: snapshot.phase, in: configuration).map { $0 - snapshot.phaseElapsed }

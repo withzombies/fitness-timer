@@ -11,7 +11,7 @@ import unittest
 
 ROOT = Path(__file__).parents[2]
 CATALOG = ROOT / "FitnessTimer" / "Resources" / "Localizable.xcstrings"
-SOURCES = ("FitnessTimer", "FitnessTimerWatch")
+SOURCES = ("FitnessTimer", "FitnessTimerWatch", "FitnessTimerWidgets")
 CALLS = (
     r"(?:Text|Button|Label|LabeledContent|TextField|Toggle|Section|navigationTitle|accessibilityLabel"
     r"|accessibilityValue|accessibilityHint|String\(localized:|LocalizedStringResource|ContentUnavailableView"
