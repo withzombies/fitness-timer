@@ -132,7 +132,52 @@ class CompositionTests(unittest.TestCase):
         self.assertIn(Path("iphone-6.9") / "01-modes.png", english)
         self.assertIn(Path("de") / "iphone-6.9" / "01-modes.png", german)
         self.assertIn(Path("de") / "watch-46mm" / "04-intervals.png", german)
-        self.assertEqual(len(english), len(german))
+        self.assertIn(Path("de") / "search" / "01-modes.png", german)
+        # The text-free header is one file for every language; only English lists it.
+        self.assertEqual(len(english), len(german) + 1)
+
+    def test_creative_assets_use_the_app_store_connect_sizes(self):
+        # Product page header: 21:9 at exactly 3840 x 1646. Search results: 3:2, 1920 x 1280 to 3840 x 2560.
+        header = store_assets.CREATIVES["header"]
+        search = store_assets.CREATIVES["search"]
+        self.assertEqual(header.canvas, (3840, 1646))
+        self.assertEqual(search.canvas, (3840, 2560))
+        self.assertEqual(store_assets.expected_outputs("en")[Path("header") / "01-header.png"], (3840, 1646))
+        self.assertEqual(store_assets.expected_outputs("en")[Path("search") / "01-modes.png"], (3840, 2560))
+        self.assertNotIn(Path("de") / "header" / "01-header.png", store_assets.expected_outputs("de"))
+
+    def test_header_is_the_text_free_running_timer(self):
+        html = store_assets.render_creative_html("header", {}, REPO, "ja")
+        self.assertIn("width: 3840px; height: 1646px", html)
+        self.assertIn("0:42", html)
+        self.assertIn("BarlowCondensed-Bold.ttf", html)
+        self.assertEqual(len(re.findall(r'class="round[ "]', html)), 10)
+        # No caption in any language: the same file fits every localization.
+        for language in store_assets.languages():
+            for line in store_assets.caption("modes", language).headline:
+                for text, _ in line:
+                    self.assertNotIn(store_assets.escape_caption(text.strip()), html)
+
+    def test_search_result_shows_four_running_modes_under_the_localized_modes_caption(self):
+        images = {name: f"/raw/{name}.png" for name in store_assets.CREATIVES["search"].captures}
+        self.assertEqual(list(images), ["emom", "amrap", "intervals", "rest"])
+        english = store_assets.render_creative_html("search", images, REPO)
+        self.assertIn("width: 3840px; height: 2560px", english)
+        # The two caption lines share one line: a space between them, except in Japanese and Chinese.
+        self.assertIn(">Every timer. </span>", english)
+        self.assertIn(">Zero fuss.</span>", english)
+        self.assertIn("width: 760px; height: 1651px", english)
+        for name in images:
+            self.assertIn(f"file:///raw/{name}.png", english)
+        japanese = store_assets.render_creative_html("search", images, REPO, "ja")
+        self.assertIn('<html lang="ja">', japanese)
+        self.assertNotIn("Every timer.", japanese)
+        self.assertIn(">どのタイマーも</span>", japanese)
+        korean = store_assets.render_creative_html("search", images, REPO, "ko")
+        self.assertIn(">모든 타이머를 </span>", korean)
+        for line in store_assets.caption("modes", "ja").headline:
+            for text, _ in line:
+                self.assertIn(store_assets.escape_caption(text), japanese)
 
     def test_chrome_command_sets_window_output_and_private_profile(self):
         command = store_assets.chrome_command("/chrome", Path("/html/a.html"), Path("/out/a.png"), (1320, 2868), Path("/profile"))

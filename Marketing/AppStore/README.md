@@ -13,6 +13,8 @@ Upload each set to its localization in App Store Connect; Spanish (`es/`) goes t
 | `iphone-6.9/` | iPhone 6.9" (1320 × 2868), upload in file order | iPhone 17 Pro Max captures framed with captions; shot 06 frames four Apple Watch captures |
 | `ipad-13/` | iPad 13" landscape (2752 × 2064) | iPad Pro 13-inch (M5) capture |
 | `watch-46mm/` | Apple Watch Series 12/11/10 (416 × 496) | Apple Watch Series 12 (46mm) captures, unframed as Apple requires |
+| `header/` | Header and Search Results › Header (21:9, 3840 × 1646) | Text-free running EMOM timer; English only, the same file for every language |
+| `search/` | Header and Search Results › Search Results (3:2, 3840 × 2560) | "Every timer. Zero fuss." caption over the four running iPhone captures |
 | `listing.md` | Subtitle, promotional text, keywords, description | `LISTING` in `Scripts/store_assets.py` |
 | `listing-<language>.md` | The same fields for es (Spain and Mexico), de, fr, it, pt-BR, ru, ja, ko, zh-Hans and zh-Hant | `LOCALIZED_LISTINGS` in `Scripts/store_listings.py` |
 | `support.md` | Support URL (required): `https://www.aquilon.dev/fittmr/` | Hand-written; live |
@@ -25,6 +27,30 @@ without screenshots; `Scripts/tests/test_store_assets.py` fails when a committed
 
 Every PNG is opaque RGB; `Scripts/tests/test_store_outputs.py` fails if a file is missing, has the wrong size
 or carries an alpha channel.
+
+## Header and Search Results
+
+These creative assets show on iOS 27 and iPadOS 27 and later, and are optional. Without a search results asset, the
+App Store shows the screenshots in search. In App Store Connect, open the app version, then Product Page Information ›
+Header and Search Results, and drop each file into its well (or upload through Asset Library to submit them for review
+alone).
+
+- **Header** (`header/01-header.png`): one clear idea, the huge digits people read from across the gym. It has no text,
+  so it needs no translation; use the same file in every localization. Apple crops the header for each device and
+  orientation, so the digits, progress bar and round squares stay inside the centre half of the width.
+- **Search results** (`search/01-modes.png`, `<language>/search/01-modes.png`): states the purpose at a glance with
+  all four timers as they really look. Upload each language's file to its localization; Spanish goes to both Spain
+  and Mexico. These are dedicated assets, not one universal 16:9 file, so leave "Use header asset in search results"
+  off.
+- Check both in the Preview sheet on iPhone and iPad in both orientations before you submit. Apple's templates hold
+  the exact safe areas; the centre-half rule above is a conservative guess.
+
+Change the layout in `Design/Store/creative.html` and `CREATIVES` in `Scripts/store_assets.py`. `Scripts/store_screenshots.sh`
+renders them with the screenshots. To render only these assets from the captures of an earlier run:
+
+```sh
+python3 Scripts/store_assets.py creatives --language en --raw .build/store/raw/en
+```
 
 ## Languages
 

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<title>{{title}}</title>
+<style>
+@font-face { font-family: "Barlow Condensed"; font-weight: 800; src: url("{{fonts}}/BarlowCondensed-ExtraBold.ttf") format("truetype"); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 700; src: url("{{bundled_fonts}}/BarlowCondensed-Bold.ttf") format("truetype"); }
+@font-face { font-family: "Barlow"; font-weight: 500; src: url("{{fonts}}/Barlow-Medium.ttf") format("truetype"); }
+html, body { margin: 0; padding: 0; }
+body { width: {{width}}px; height: {{height}}px; overflow: hidden; background: #0B0B0C; color: #F4F2EE; font-family: "Barlow", system-ui, sans-serif; }
+.page { width: {{width}}px; height: {{height}}px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; }
+
+/* Header: the running EMOM timer and nothing else. Apple crops the header differently on each device and
+   orientation, so every key element stays inside the centre half of the width; only the glow reaches the edges. */
+.page.header { justify-content: center; gap: 72px; padding-bottom: 120px;
+  background: radial-gradient(ellipse 52% 78% at 50% 46%, #1C1A19 0%, #0B0B0C 100%); }
+.digits { font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 1060px; line-height: 0.74;
+  letter-spacing: -8px; font-variant-numeric: tabular-nums; }
+.track { width: 1840px; height: 30px; border-radius: 15px; background: #26262A; overflow: hidden; }
+.track div { width: 30%; height: 100%; background: #FF6B1A; }
+.rounds { width: 1840px; display: grid; grid-template-columns: repeat(10, 1fr); gap: 24px; }
+.round { height: 92px; border-radius: 16px; background: #26262A; }
+.round.done { background: #F4F2EE; }
+.round.now { background: #FF6B1A; }
+
+/* Search results: the purpose at a glance. One headline line above all four timers as they really look. */
+.page.search { padding: 150px 240px 0; gap: 40px; }
+.headline { max-width: 100%; font-family: "Barlow Condensed", "Helvetica Neue", sans-serif; font-size: 240px;
+  font-weight: 800; line-height: 0.92; text-transform: uppercase; white-space: pre; }
+:lang(ja) .headline, :lang(ko) .headline, :lang(zh) .headline { font-size: 210px; line-height: 1.06; }
+.sub { max-width: 100%; font-size: 84px; font-weight: 500; line-height: 1.3; color: #A3A09A; text-align: center; white-space: nowrap; }
+.phones { display: flex; gap: 100px; margin-top: 90px; }
+.frame { overflow: hidden; box-shadow: 0 0 0 12px #26262A; flex-shrink: 0; background: #0B0B0C; }
+.frame img { display: block; width: 100%; height: 100%; }
+</style>
+</head>
+<body>
+<div class="page {{kind}}">
+{{content}}
+</div>
+<script>
+// Translations can be longer than the English copy: shrink a line that is wider than the page until it fits.
+document.fonts.ready.then(() => {
+  for (const line of document.querySelectorAll(".headline, .sub")) {
+    let size = parseFloat(getComputedStyle(line).fontSize);
+    while (line.scrollWidth > line.clientWidth && size > 40) {
+      size -= 2;
+      line.style.fontSize = size + "px";
+    }
+  }
+});
+</script>
+</body>
+</html>

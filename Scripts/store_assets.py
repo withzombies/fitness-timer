@@ -63,6 +63,18 @@ SHOTS: Dict[str, Shot] = {
                  canvas=(2752, 2064), pad="100px 182px 100px"),
 }
 
+# Creative assets for the iOS 27 product page header (21:9, exactly 3840 x 1646) and search results (3:2, at most
+# 3840 x 2560). The header carries no text, so one English file serves every language; search results reuse the
+# localized "modes" caption above the four running timers.
+CREATIVES: Dict[str, Shot] = {
+    "header": Shot(slot="header", output="01-header", device="header", theme="black", captures=[],
+                   canvas=(3840, 1646), pad="0"),
+    "search": Shot(slot="search", output="01-modes", device="search", theme="black",
+                   captures=["emom", "amrap", "intervals", "rest"], canvas=(3840, 2560), pad="0"),
+}
+HEADER_DIGITS = "0:42"
+HEADER_ROUND = 4
+
 LISTING = {
     "name": "FIT TMR",
     "subtitle": "EMOM, AMRAP & Interval Timer",
@@ -207,6 +219,44 @@ def render_html(shot_key: str, images: Dict[str, str], repo: Path, language: str
     return html
 
 
+def creatives(language: str) -> Dict[str, Shot]:
+    """The creative assets to render in `language`: the text-free header only once, in English."""
+    return {key: shot for key, shot in CREATIVES.items() if language == "en" or key != "header"}
+
+
+def render_creative_html(key: str, images: Dict[str, str], repo: Path, language: str = "en") -> str:
+    shot = CREATIVES[key]
+    if key == "header":
+        states = {index: " done" if index < HEADER_ROUND else " now" if index == HEADER_ROUND else "" for index in range(1, 11)}
+        rounds = "".join(f'<div class="round{state}"></div>' for state in states.values())
+        content = (f'<div class="digits">{HEADER_DIGITS}</div><div class="track"><div></div></div>'
+                   f'<div class="rounds">{rounds}</div>')
+    else:
+        text = caption("modes", language)
+        last = len(text.headline) - 1
+        # The caption's two lines become one; Japanese and Chinese do not put a space between sentences.
+        gap = "" if language.split("-")[0] in ("ja", "zh") else " "
+        spans = "".join(
+            f'<span style="color: {COLORS[color or ("orange" if index == last else "chalk")]}">'
+            f'{escape_caption(part + (gap if index < last else ""))}</span>'
+            for index, line in enumerate(text.headline) for part, color in line)
+        frames = "".join(_frame(images[name], fit(CAPTURE_SIZES[name], (760, 1660)), 86) for name in shot.captures)
+        content = (f'<div class="headline">{spans}</div><div class="sub">{escape_caption(text.sub)}</div>'
+                   f'<div class="phones">{frames}</div>')
+    values = {
+        "title": f"FIT TMR App Store {key} ({language})",
+        "lang": language,
+        "fonts": _uri(repo / "Design" / "Fonts"),
+        "bundled_fonts": _uri(repo / "FitnessTimer" / "Resources" / "Fonts"),
+        "width": str(shot.canvas[0]), "height": str(shot.canvas[1]),
+        "kind": key, "content": content,
+    }
+    html = (repo / "Design" / "Store" / "creative.html").read_text()
+    for name, value in values.items():
+        html = html.replace("{{" + name + "}}", value)
+    return html
+
+
 def chrome_command(chrome: str, html: Path, png: Path, size: Size, profile: Path) -> List[str]:
     return [
         chrome, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--no-first-run", "--disable-extensions",
@@ -248,7 +298,8 @@ def language_folder(language: str) -> Path:
 
 def expected_outputs(language: str = "en") -> Dict[Path, Size]:
     folder = language_folder(language)
-    outputs = {folder / shot.slot / f"{shot.output}.png": shot.canvas for shot in SHOTS.values()}
+    outputs = {folder / shot.slot / f"{shot.output}.png": shot.canvas
+               for shot in [*SHOTS.values(), *creatives(language).values()]}
     for index, capture in enumerate(WATCH_OUTPUTS, start=1):
         outputs[folder / WATCH_SLOT / f"{index:02d}-{capture[len('watch-'):]}.png"] = CAPTURE_SIZES[capture]
     return outputs
@@ -283,7 +334,7 @@ def _strip_alpha(source: Path, destination: Path) -> None:
     subprocess.run(["magick", str(source), "-alpha", "off", f"PNG24:{destination}"], check=True)
 
 
-def compose(raw: Path, out: Path, chrome: str, repo: Path, language: str) -> None:
+def _upright_captures(raw: Path, work: Path) -> Dict[str, Path]:
     images: Dict[str, Path] = {}
     for manifest in raw.glob("*/manifest.json"):
         for capture, name in select_captures(json.loads(manifest.read_text())).items():
@@ -291,11 +342,9 @@ def compose(raw: Path, out: Path, chrome: str, repo: Path, language: str) -> Non
     missing = sorted(set(CAPTURE_SIZES) - set(images))
     if missing:
         raise SystemExit(f"captures missing from {raw}: {', '.join(missing)}")
-    work = repo / ".build" / "store" / "compose" / language
-    captures_dir, html_dir, render_dir, profile = work / "captures", work / "html", work / "render", work / "chrome-profile"
-    for folder in (captures_dir, html_dir, render_dir, profile):
-        shutil.rmtree(folder, ignore_errors=True)
-        folder.mkdir(parents=True)
+    captures_dir = work / "captures"
+    shutil.rmtree(captures_dir, ignore_errors=True)
+    captures_dir.mkdir(parents=True)
     for capture, path in list(images.items()):
         # Landscape iPad captures store portrait pixels plus an orientation tag; bake it into the pixels.
         upright = captures_dir / f"{capture}.png"
@@ -304,13 +353,34 @@ def compose(raw: Path, out: Path, chrome: str, repo: Path, language: str) -> Non
         actual = png_size(upright.read_bytes())
         if actual != CAPTURE_SIZES[capture]:
             raise SystemExit(f"{path.name} is {actual[0]}x{actual[1]}; expected {CAPTURE_SIZES[capture]} for {capture}")
-    for key, shot in SHOTS.items():
+    return images
+
+
+def _render_pages(pages: Dict[str, Tuple[str, Shot]], work: Path, chrome: str, out: Path, language: str) -> None:
+    html_dir, render_dir, profile = work / "html", work / "render", work / "chrome-profile"
+    for folder in (html_dir, render_dir, profile):
+        shutil.rmtree(folder, ignore_errors=True)
+        folder.mkdir(parents=True)
+    for key, (page, shot) in pages.items():
         html = html_dir / f"{key}.html"
-        html.write_text(render_html(key, {name: str(images[name]) for name in shot.captures}, repo, language))
+        html.write_text(page)
         rendered = render_dir / f"{key}.png"
         subprocess.run(chrome_command(chrome, html, rendered, shot.canvas, profile), check=True,
                        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         _strip_alpha(rendered, out / language_folder(language) / shot.slot / f"{shot.output}.png")
+
+
+def _creative_pages(images: Dict[str, Path], repo: Path, language: str) -> Dict[str, Tuple[str, Shot]]:
+    return {key: (render_creative_html(key, {name: str(images[name]) for name in shot.captures}, repo, language), shot)
+            for key, shot in creatives(language).items()}
+
+
+def compose(raw: Path, out: Path, chrome: str, repo: Path, language: str) -> None:
+    work = repo / ".build" / "store" / "compose" / language
+    images = _upright_captures(raw, work)
+    pages = {key: (render_html(key, {name: str(images[name]) for name in shot.captures}, repo, language), shot)
+             for key, shot in SHOTS.items()}
+    _render_pages({**pages, **_creative_pages(images, repo, language)}, work, chrome, out, language)
     for index, capture in enumerate(WATCH_OUTPUTS, start=1):
         name = f"{index:02d}-{capture[len('watch-'):]}.png"
         _strip_alpha(images[capture], out / language_folder(language) / WATCH_SLOT / name)
@@ -318,7 +388,15 @@ def compose(raw: Path, out: Path, chrome: str, repo: Path, language: str) -> Non
     problems = check_outputs(out, language)
     if problems:
         raise SystemExit("\n".join(problems))
-    print(f"Wrote {len(expected_outputs(language))} {language} screenshots and the listing copy to {out}")
+    print(f"Wrote {len(expected_outputs(language))} {language} store assets and the listing copy to {out}")
+
+
+def compose_creatives(raw: Path, out: Path, chrome: str, repo: Path, language: str) -> None:
+    """Render only the header and search results assets, for example after a creative-only design change."""
+    work = repo / ".build" / "store" / "creative" / language
+    images = _upright_captures(raw, work)
+    _render_pages(_creative_pages(images, repo, language), work, chrome, out, language)
+    print(f"Wrote {len(creatives(language))} {language} creative assets to {out}")
 
 
 def write_listings(out: Path) -> None:
@@ -335,6 +413,11 @@ def main(argv: Optional[Sequence[str]] = None) -> None:
     build.add_argument("--language", choices=languages(), default="en")
     build.add_argument("--out", type=Path, default=repo / "Marketing" / "AppStore")
     build.add_argument("--chrome", default="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")
+    creative = commands.add_parser("creatives", help="render only the header and search results assets")
+    creative.add_argument("--raw", type=Path, required=True, help="folder holding one xcresulttool export per device")
+    creative.add_argument("--language", choices=languages(), default="en")
+    creative.add_argument("--out", type=Path, default=repo / "Marketing" / "AppStore")
+    creative.add_argument("--chrome", default="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")
     copy = commands.add_parser("listing", help="write the listing copy files only")
     copy.add_argument("--out", type=Path, default=repo / "Marketing" / "AppStore")
     commands.add_parser("languages", help="print the screenshot languages, English first")
@@ -343,6 +426,8 @@ def main(argv: Optional[Sequence[str]] = None) -> None:
     args = parser.parse_args(argv)
     if args.command == "compose":
         compose(args.raw, args.out, args.chrome, repo, args.language)
+    elif args.command == "creatives":
+        compose_creatives(args.raw, args.out, args.chrome, repo, args.language)
     elif args.command == "listing":
         write_listings(args.out)
     elif args.command == "languages":
@@ -352,7 +437,7 @@ def main(argv: Optional[Sequence[str]] = None) -> None:
         if problems:
             raise SystemExit("\n".join(problems))
         count = sum(len(expected_outputs(language)) for language in languages())
-        print(f"{count} screenshots in {len(languages())} languages match their App Store slots")
+        print(f"{count} store assets in {len(languages())} languages match their App Store slots")
 
 
 if __name__ == "__main__":
