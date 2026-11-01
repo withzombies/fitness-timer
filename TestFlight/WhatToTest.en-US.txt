@@ -4,8 +4,10 @@ Adjust durations and rounds, start a workout, pause and resume, and reset. In AM
 
 On iPhone and iPad, rotate the device and try the largest accessibility text size. Check that time and rounds survive rotation and that the primary controls remain reachable. On supported folding devices, check the closed, partially open, and open displays.
 
-The Apple Watch companion runs its own independent workout. Please check setup, playback, adjustments, and controls on the watch. Phone and watch workouts do not synchronize. The watch app uses foreground execution; wrist-down and display sleep remain controlled by watchOS.
+New: tap the (i) button next to Presets on the setup screen. Check the About text, Send Feedback (it opens Mail with the app and iOS versions filled in), Copy Email Address (touch and hold the address), and the Support, Privacy Policy, and Terms of Use links.
 
-On iOS 27 or later, try an Apple TV or connected display using Control Center → Screen Mirroring or a cable. Check that the TV follows the workout, pause/resume and reset, and that cue sounds play correctly.
+The Apple Watch companion runs its own independent workout. Please check setup, playback, adjustments, and controls on the watch. Phone and watch workouts do not synchronize. The watch app uses foreground execution; wrist-down and display sleep remain controlled by watchOS. New: on Apple Watch Series 9, Ultra 2, or later, Double Tap presses the main control on each screen: start, pause, resume, add an AMRAP round, or start rest.
 
-No account or sign-in is required. Send issues through TestFlight feedback, including the workout mode, device, and steps to reproduce.
+On iOS 27 or later, try an Apple TV or connected display using Control Center → Screen Mirroring or a cable. The same steps are in the (i) Help screen. Check that the TV follows the workout, pause/resume and reset, and that cue sounds play correctly.
+
+No account or sign-in is required. Send issues through TestFlight feedback or Send Feedback in the app, including the workout mode, device, and steps to reproduce.
