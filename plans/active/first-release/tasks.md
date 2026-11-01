@@ -16,6 +16,15 @@
 - [ ] Both final Cloud Defaults as separate migration evidence (quota blocker).
 - [x] User chose Worldwide; all175 territories and future territories configured. Free Apps Agreement is Active; DSA verification remains owner-only.
 
+## Submitted 2026-11-01
+- [x] Build 1.0.0 (69) from `31f1ce8`: full local gate, upload, Beta App Review APPROVED, both tester groups.
+- [x] 66 iPhone 6.9" frames re-uploaded and placed; 132 placements verified; review notes point to the setup Help button.
+- [x] Read-only readiness check passed; App Review submission `b30aac2a…` WAITING_FOR_REVIEW, AFTER_APPROVAL.
+- [x] Record tags `release-1.0.0` and `build-69` pushed; the Cloud run canceled, and the GitHub job stopped without submitting.
+- [ ] Apple's review decision, then the automatic release.
+- [ ] Owner device checks: Mail draft, Copy Email Address, Apple TV Screen Mirroring, watch Double Tap on a Series 9 or later.
+- [ ] Set the Xcode Cloud Next Build Number to at least 70 before Cloud delivers again.
+
 ## Done
 - [x] Non-medical-device declaration saved; truthful content questionnaire has no recommendation/medical content and no age override.
 - [x] Inspect existing ASC draft, builds and localizations, source behavior and live pages.

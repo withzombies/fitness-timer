@@ -57,3 +57,16 @@ User reports every screenshot and marketing detail was regenerated with idiomati
 
 
 Local fallback completed: verified eligible1.0.0(42) fromc3492fb is selected on the App Store draft and submitted for external TestFlight review (WAITING_FOR_REVIEW), with Internal TestFlight IN_BETA_TESTING. Both final IPA Info.plists and ASC encryption metadata are false. Detailed evidence and Cloud counter handoff (minimum43) are in `plans/active/local-distribution/context.md`. The store draft remains PREPARE_FOR_SUBMISSION /AFTER_APPROVAL; no public review submission occurred.
+
+
+## Build 69 and App Review submission (2026-11-01)
+
+The owner asked for an external TestFlight build, then preparation and submission of the first release, with tags as records. DSA is confirmed complete by the owner. Live state before the work: build 65 (`49c8d72`) was approved externally; the draft selected 42; the review notes pointed to Presets → Help; and the 66 iPhone frames regenerated in `098e6da` were not uploaded (hash comparison against all upload manifests).
+
+- `distribute.py build` chose 69, above the Cloud run numbers (up to 68). The full gate passed against the `31f1ce8` snapshot: `verification.log` and the `.xcresult` bundles are in `.build/distribution/31f1ce872430-69/`.
+- `upload`, then `external`: Beta App Review APPROVED; Internal and External Testers.
+- Images: `upload_help_images.py`, `place_help_images.py` and `verify_help_images.py` in `.build/cloud-distribution/`, with manifests `listing-help-*.json` and logs `upload-help.log` and `place-help.log`. Placement backups were kept, and no asset was deleted.
+- Notes: `update_review_notes.py`; the previous text is in `review-notes-before-help.json`, and the read-back is in `review-notes-help-verified.json`.
+- Readiness: `readiness-69.json` (all checks OK). Then `distribute.py app-store` created review submission `b30aac2a-6284-494b-a97d-56dc0b6c73b3`, which reads back as WAITING_FOR_REVIEW with build 69.
+- Tags: GitHub run 41329720415 stopped because the Cloud release workflow was CANCELED. After that, the uploaded builds were still 12–69, with no new build, and the version still had build 69.
+
