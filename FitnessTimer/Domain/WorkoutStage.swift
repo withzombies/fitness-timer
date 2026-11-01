@@ -1,5 +1,12 @@
 import Foundation
 
+nonisolated enum SessionStatus: Sendable {
+    case ready
+    case running
+    case paused
+    case completed
+}
+
 /// Which screen a workout shows. The phone and the external display both draw from it.
 nonisolated enum WorkoutStage: Equatable, Sendable {
     case ready

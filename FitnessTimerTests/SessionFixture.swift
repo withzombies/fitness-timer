@@ -7,10 +7,12 @@ struct SessionFixture {
     let audio = RecordingCuePlayer()
     let haptics = RecordingHapticPlayer()
     let screen = RecordingScreenController()
+    let activity = RecordingWorkoutActivity()
     let session: TimerSession
 
     init(store: any WorkoutStore = InMemoryWorkoutStore()) {
-        session = TimerSession(clock: clock, cues: audio, haptics: haptics, screen: screen, store: store)
+        session = TimerSession(clock: clock, cues: audio, haptics: haptics, screen: screen, store: store,
+                               activity: activity)
     }
 }
 
@@ -76,5 +78,30 @@ final class RecordingHapticPlayer: HapticPlaying {
 
     func play(_ feedback: HapticFeedback) {
         events.append(.play(feedback))
+    }
+}
+
+@MainActor
+final class RecordingWorkoutActivity: WorkoutActivityControlling {
+    enum Event: Equatable {
+        case show(phase: TimerPhase, elapsed: Duration, isPaused: Bool)
+        case finish(elapsed: Duration)
+        case remove
+    }
+
+    private(set) var events: [Event] = []
+
+    func show(_ progress: WorkoutProgress) {
+        let engine = TimerEngine(configuration: progress.configuration, restStartedAt: progress.restStartedAt)
+        events.append(.show(phase: engine.snapshot(at: progress.elapsed).phase, elapsed: progress.elapsed,
+                            isPaused: progress.isPaused))
+    }
+
+    func finish(_ progress: WorkoutProgress) {
+        events.append(.finish(elapsed: progress.elapsed))
+    }
+
+    func remove() {
+        events.append(.remove)
     }
 }

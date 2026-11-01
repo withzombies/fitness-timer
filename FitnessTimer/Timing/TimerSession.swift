@@ -1,13 +1,6 @@
 import Foundation
 import Observation
 
-nonisolated enum SessionStatus: Sendable {
-    case ready
-    case running
-    case paused
-    case completed
-}
-
 @MainActor
 @Observable
 final class TimerSession {
@@ -36,12 +29,15 @@ final class TimerSession {
     @ObservationIgnored private let haptics: any HapticPlaying
     @ObservationIgnored private let screen: any ScreenAwakeControlling
     @ObservationIgnored private let store: any WorkoutStore
+    @ObservationIgnored private let activity: any WorkoutActivityControlling
     @ObservationIgnored private var updateTask: Task<Void, Never>?
     private var isForeground = true
     private var anchor: Duration?
     private var accumulated: Duration = .zero
     private var previousElapsed: Duration?
     private var restStartedAt: Duration?
+    /// What the Live Activity last showed, so a display refresh inside one phase does not update it.
+    private var shownActivity: ShownActivity?
 
     var isLocked: Bool {
         status == .running || status == .paused
@@ -52,13 +48,15 @@ final class TimerSession {
     }
 
     init(clock: any TimerClock, cues: any CuePlaying, haptics: any HapticPlaying,
-         screen: any ScreenAwakeControlling, store: any WorkoutStore)
+         screen: any ScreenAwakeControlling, store: any WorkoutStore,
+         activity: any WorkoutActivityControlling = NoWorkoutActivity())
     {
         self.clock = clock
         self.cues = cues
         self.haptics = haptics
         self.screen = screen
         self.store = store
+        self.activity = activity
         isSoundEnabled = store.isSoundEnabled
         isHapticsEnabled = store.isHapticsEnabled
     }
@@ -87,6 +85,7 @@ final class TimerSession {
         status = .paused
         cancelUpdates()
         updateScreenAwake()
+        updateActivity()
     }
 
     func resume() {
@@ -94,6 +93,7 @@ final class TimerSession {
         anchor = clock.now
         status = .running
         updateScreenAwake()
+        updateActivity()
         beginUpdates()
     }
 
@@ -108,6 +108,7 @@ final class TimerSession {
         audioError = nil
         snapshot = .ready(configuration: configuration)
         updateScreenAwake()
+        updateActivity()
     }
 
     func refresh() {
@@ -179,11 +180,13 @@ final class TimerSession {
         }
         if snapshot.phase == .completed {
             status = .completed
+            accumulated = currentElapsed
             anchor = nil
             updateTask?.cancel()
             updateTask = nil
         }
         updateScreenAwake()
+        updateActivity()
     }
 
     private func beginUpdates() {
@@ -211,4 +214,32 @@ final class TimerSession {
     private func updateScreenAwake() {
         screen.setKeepAwake(isForeground && status == .running)
     }
+
+    private func updateActivity() {
+        let progress = WorkoutProgress(configuration: configuration, restStartedAt: restStartedAt, elapsed: elapsed,
+                                       isPaused: status == .paused)
+        switch status {
+        case .ready:
+            guard let shown = shownActivity else { return }
+            if shown != .finished {
+                activity.remove()
+            }
+            shownActivity = nil
+        case .completed:
+            guard shownActivity != .finished else { return }
+            activity.finish(progress)
+            shownActivity = .finished
+        case .running, .paused:
+            let shown = ShownActivity.phase(snapshot.phaseIndex, snapshot.phase, isPaused: status == .paused,
+                                            restStartedAt: restStartedAt)
+            guard shown != shownActivity else { return }
+            activity.show(progress)
+            shownActivity = shown
+        }
+    }
+}
+
+private nonisolated enum ShownActivity: Equatable {
+    case phase(Int, TimerPhase, isPaused: Bool, restStartedAt: Duration?)
+    case finished
 }
