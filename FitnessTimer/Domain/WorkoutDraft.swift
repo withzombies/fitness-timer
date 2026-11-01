@@ -1,6 +1,6 @@
 import Foundation
 
-/// The setup being edited. Every value sits on its field's step and inside its limits, so a draft always starts.
+/// The setup being edited. Every value sits inside its field's limits, so a draft always starts.
 nonisolated struct WorkoutDraft: Equatable, Sendable {
     let mode: WorkoutMode
     private var workSeconds: Int
@@ -11,8 +11,7 @@ nonisolated struct WorkoutDraft: Equatable, Sendable {
         self.init(configuration: .defaults(for: mode))
     }
 
-    /// Stored values decode inside the limits but can be off-step (version 1.0 accepted typed seconds), so they snap
-    /// to what the wheels and steppers show.
+    /// Stored values decode inside the limits; clamping also covers configurations that callers build directly.
     init(configuration: WorkoutConfiguration) {
         mode = configuration.mode
         workSeconds = WorkoutField.work.clamped(configuration.workSeconds, for: mode)
@@ -50,7 +49,7 @@ nonisolated struct WorkoutDraft: Equatable, Sendable {
     }
 
     mutating func adjust(_ field: WorkoutField, direction: Int) {
-        set(value(for: field) + (direction > 0 ? field.step(for: mode) : -field.step(for: mode)), for: field)
+        set(field.stepped(value(for: field), direction: direction, for: mode), for: field)
     }
 }
 
@@ -136,18 +135,19 @@ nonisolated enum WorkoutField: String, Identifiable, Sendable {
         return range.lowerBound / 60 ... range.upperBound / 60
     }
 
-    /// The second wheel of the duration editor, in this field's step. Whole-minute fields have no second wheel.
-    func secondOptions(for mode: WorkoutMode) -> [Int] {
-        let step = step(for: mode)
-        return step < 60 ? Array(stride(from: 0, to: 60, by: step)) : []
-    }
-
-    /// The nearest step inside this field's limits, so every editor produces a value that can start.
+    /// The value inside this field's limits, to the second, so every editor produces a value that can start.
     func clamped(_ value: Int, for mode: WorkoutMode) -> Int {
         let range = range(for: mode)
+        return min(range.upperBound, max(range.lowerBound, value))
+    }
+
+    /// The ± buttons move to the next step in their direction, so a value the wheels set between steps (0:23) goes
+    /// to 0:25 or 0:20, never 0:28.
+    func stepped(_ value: Int, direction: Int, for mode: WorkoutMode) -> Int {
         let step = step(for: mode)
-        let rounded = Int((Double(value) / Double(step)).rounded()) * step
-        return min(range.upperBound, max(range.lowerBound, rounded))
+        let below = value / step * step
+        let next = direction > 0 ? below + step : (value == below ? below - step : below)
+        return clamped(next, for: mode)
     }
 
     func range(for mode: WorkoutMode) -> ClosedRange<Int> {

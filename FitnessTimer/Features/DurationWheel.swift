@@ -1,7 +1,8 @@
 import SwiftUI
 
-/// Minute and second wheels in a field's step, or one wheel for rounds. Every combination snaps into the field's
-/// limits with `WorkoutField.clamped`, so the editor cannot produce a workout that cannot start.
+/// Minute and second wheels to the second in every mode, finer than the ± buttons, or one wheel for rounds. A
+/// combination outside the field's limits snaps back with `WorkoutField.clamped`, so the editor cannot produce a
+/// workout that cannot start.
 struct DurationWheel: View {
     let field: WorkoutField
     let mode: WorkoutMode
@@ -42,19 +43,16 @@ struct DurationWheel: View {
             } caption: {
                 Text("Minutes")
             }
-            let seconds = field.secondOptions(for: mode)
-            if !seconds.isEmpty {
-                Text(verbatim: ":")
-                    .font(TimerTheme.digits(32))
-                    .accessibilityHidden(true)
-                column {
-                    Picker("Seconds", selection: self.seconds) {
-                        ForEach(seconds, id: \.self) { Text(ClockText.twoDigits($0)).tag($0) }
-                    }
-                    .accessibilityIdentifier("setup.\(field.rawValue).seconds")
-                } caption: {
-                    Text("Seconds")
+            Text(verbatim: ":")
+                .font(TimerTheme.digits(32))
+                .accessibilityHidden(true)
+            column {
+                Picker("Seconds", selection: seconds) {
+                    ForEach(0 ..< 60, id: \.self) { Text(ClockText.twoDigits($0)).tag($0) }
                 }
+                .accessibilityIdentifier("setup.\(field.rawValue).seconds")
+            } caption: {
+                Text("Seconds")
             }
         }
     }

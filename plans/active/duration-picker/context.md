@@ -12,12 +12,15 @@ Design and sources are in `docs/research/features/duration-picker.md`. Read for 
 
 ## Decisions
 - Wheels, not a slider: Intervals has 120 positions (~3 pt each on a phone track).
-- Seconds column uses `WorkoutField.step(for:)`; AMRAP (step 60) has no seconds column.
-- Out-of-range combinations snap with `clamped(_:for:)`; no error text.
-- The watch keeps its Crown editor; it adopts the shared `clamped`.
+- 2026-11-01 owner feedback on build 79: the editor must be finer than the ± buttons, "1 or 5 seconds always in every
+  mode". Chosen: a 00–59 seconds wheel in every mode, AMRAP included. The ± buttons keep `step(for:)` and move to the
+  next step in their direction with `stepped(_:direction:for:)` (0:23 → 0:25 or 0:20).
+- Out-of-range combinations snap with `clamped(_:for:)`, which keeps any second inside the limits; no error text.
+- The watch keeps its Crown editor in ± steps; its ± buttons use `stepped`.
 - "Seconds" already has reviewed translations; "Minutes" is new.
-- The draft stores whole numbers and snaps stored values onto the step. Version 1.0 accepted typed seconds, so a
-  stored EMOM of 0:20 now loads as 0:15 (no backward compatibility, per AGENTS.md).
+- The draft stores whole numbers and keeps every second of a stored value inside the limits (a 1.0 EMOM of 0:20
+  stays 0:20).
+- XCUITest can stop a 60-row wheel one row off under load; `setDuration` retries until the wheel reads the target.
 - `ConfigurationError.outOfRange` stays: `WorkoutConfiguration` decoding throws it for bad stored data. Its message
   text and the other error messages are deleted; nothing shows them.
 

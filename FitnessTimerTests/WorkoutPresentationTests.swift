@@ -9,14 +9,13 @@ struct WorkoutPresentationTests {
         #expect(try draft.configuration() == .defaults(for: mode))
     }
 
-    @Test func draftSnapsStoredValuesOntoTheEditorSteps() throws {
-        // Version 1.0 accepted any typed number, so a stored EMOM can hold 20 seconds and 100 rounds is decodable
-        // only through the initializer. The draft shows what its wheels and steppers can reach.
+    @Test func draftKeepsEverySecondButClampsToTheLimits() throws {
+        // The wheels edit to the second, so a 0:20 EMOM stays 0:20; only values outside the limits change.
         let typed = try WorkoutConfiguration(mode: .emom, workSeconds: 20, rounds: 100)
         let draft = WorkoutDraft(configuration: typed)
-        #expect(draft.value(for: .work) == 15)
+        #expect(draft.value(for: .work) == 20)
         #expect(draft.value(for: .rounds) == 99)
-        #expect(try draft.configuration() == WorkoutConfiguration(mode: .emom, workSeconds: 15, rounds: 99))
+        #expect(try draft.configuration() == WorkoutConfiguration(mode: .emom, workSeconds: 20, rounds: 99))
     }
 
     @Test func clockTextHandlesSecondsMinutesAndHours() {
@@ -69,37 +68,58 @@ struct WorkoutPresentationTests {
         }
     }
 
-    @Test func durationWheelsOfferEachFieldsStep() {
+    @Test func minuteWheelsCoverEachFieldsLimits() {
         #expect(WorkoutField.work.minuteOptions(for: .emom) == 0 ... 10)
-        #expect(WorkoutField.work.secondOptions(for: .emom) == [0, 15, 30, 45])
-        #expect(WorkoutField.work.secondOptions(for: .intervals) == Array(stride(from: 0, to: 60, by: 5)))
         #expect(WorkoutField.rest.minuteOptions(for: .rest) == 0 ... 15)
         #expect(WorkoutField.work.minuteOptions(for: .amrap) == 1 ... 60)
-        #expect(WorkoutField.work.secondOptions(for: .amrap).isEmpty)
     }
 
     @Test(arguments: WorkoutMode.allCases)
-    func everyWheelValueClampsIntoItsField(mode: WorkoutMode) {
+    func everyWheelSecondReachesTheDraftInsideTheLimits(mode: WorkoutMode) {
         for field in mode.fields where field != .rounds {
             let range = field.range(for: mode)
             for minutes in field.minuteOptions(for: mode) {
-                for seconds in field.secondOptions(for: mode) + [0] {
+                for seconds in 0 ..< 60 {
                     let value = field.clamped(minutes * 60 + seconds, for: mode)
                     #expect(range.contains(value))
-                    #expect(value % field.step(for: mode) == 0)
+                    if range.contains(minutes * 60 + seconds) {
+                        #expect(value == minutes * 60 + seconds)
+                    }
                 }
             }
         }
     }
 
-    @Test func clampingSnapsToTheNearestStepInsideTheLimits() {
+    @Test func clampingKeepsEverySecondInsideTheLimits() {
         #expect(WorkoutField.work.clamped(0, for: .emom) == 15)
         #expect(WorkoutField.work.clamped(605, for: .intervals) == 600)
-        #expect(WorkoutField.work.clamped(23, for: .intervals) == 25)
-        #expect(WorkoutField.work.clamped(22, for: .intervals) == 20)
-        #expect(WorkoutField.work.clamped(90, for: .amrap) == 120)
+        #expect(WorkoutField.work.clamped(23, for: .intervals) == 23)
+        #expect(WorkoutField.work.clamped(90, for: .amrap) == 90)
+        #expect(WorkoutField.work.clamped(3601, for: .amrap) == 3600)
         #expect(WorkoutField.rounds.clamped(0, for: .emom) == 1)
         #expect(WorkoutField.rounds.clamped(100, for: .emom) == 99)
+    }
+
+    @Test func plusAndMinusMoveFromAnySecondToTheNextStep() {
+        #expect(WorkoutField.work.stepped(23, direction: 1, for: .intervals) == 25)
+        #expect(WorkoutField.work.stepped(23, direction: -1, for: .intervals) == 20)
+        #expect(WorkoutField.work.stepped(25, direction: 1, for: .intervals) == 30)
+        #expect(WorkoutField.work.stepped(25, direction: -1, for: .intervals) == 20)
+        #expect(WorkoutField.work.stepped(90, direction: 1, for: .amrap) == 120)
+        #expect(WorkoutField.work.stepped(90, direction: -1, for: .amrap) == 60)
+        #expect(WorkoutField.work.stepped(20, direction: -1, for: .emom) == 15)
+        #expect(WorkoutField.work.stepped(595, direction: 1, for: .intervals) == 600)
+        #expect(WorkoutField.work.stepped(600, direction: 1, for: .intervals) == 600)
+    }
+
+    @Test func plusAndMinusLeaveAnOffStepDraftOnTheStepGrid() {
+        var draft = WorkoutDraft(mode: .intervals)
+        draft.set(23, for: .work)
+        draft.adjust(.work, direction: 1)
+        #expect(draft.value(for: .work) == 25)
+        draft.set(23, for: .work)
+        draft.adjust(.work, direction: -1)
+        #expect(draft.value(for: .work) == 20)
     }
 
     @Test func summariesAndCompactClockMatchDesign() {

@@ -80,7 +80,7 @@ private extension XCTestCase {
         if mode == "rest" {
             app.setDuration("rest", minutes: 0, seconds: 15)
         } else {
-            app.setDuration("work", minutes: 1, seconds: mode == "amrap" ? nil : 0)
+            app.setDuration("work", minutes: 1, seconds: 0)
         }
         let start = app.buttons["timer.start"]
         if !start.isHittable {

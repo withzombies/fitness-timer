@@ -10,24 +10,25 @@ An athlete taps the work time and turns two wheels, minutes and seconds, to 1:30
 
 Today the setup sheet asks for a number of seconds on a number pad. A coach who wants a 1:30 EMOM must convert it. A typing mistake or an empty field blocks START with an error. The ± buttons are fast for small changes, but slow for a large one, such as a 20-minute AMRAP from the 10-minute default. Every iPhone and iPad user who edits a time has this problem.
 
-We recommend this change. It is small, needs no new permission or target, and uses the standard iOS wheel that people already know from the Clock app. The wheels move only in each field's step (5 or 15 seconds, or whole minutes for AMRAP) and cannot go outside its limits, so a setup can never be invalid. That lets us delete the error messages and the disabled START state.
+We recommend this change. It is small, needs no new permission or target, and uses the standard iOS wheel that people already know from the Clock app. The wheels set any second in every mode, finer than the ± buttons, and cannot go outside the field's limits, so a setup can never be invalid. That lets us delete the error messages and the disabled START state.
 
 The largest risk is that wheels do not grow with large accessibility text. The ± buttons on each card stay, and they work at every text size.
 
 ## Design guidance
 
-- **Where it appears.** In the sheet that opens when a person taps a value on the setup screen (Every, Time cap, Work, Rest, Rounds). The ± buttons on the cards do not change. The sheet keeps the half-height size, so the setup stays visible behind it.
+- **Where it appears.** In the sheet that opens when a person taps a value on the setup screen (Every, Time cap, Work, Rest, Rounds). The ± buttons on the cards keep their coarser step (5 or 15 seconds, or 1 minute for AMRAP) for quick changes; the wheels are for exact values. The sheet keeps the half-height size, so the setup stays visible behind it.
 - **Layout.** A large readout of the value at the top, in Barlow Condensed digits, chalk `#F4F2EE` on the near-black `#0B0B0C` sheet. Under it, the wheels. A colon between the minute and second wheels. A caption under each wheel: "Minutes", "Seconds". **Done** at the top right, as today.
 - **States, by field:**
 
 | Field | Minute wheel | Second wheel | Limits |
 | --- | --- | --- | --- |
-| EMOM Every | 0–10 | 00, 15, 30, 45 | 0:15 to 10:00 |
-| AMRAP Time cap | 1–60 | none (whole minutes only) | 1 to 60 minutes |
-| Intervals Work and Rest | 0–10 | 00, 05, 10 … 55 | 0:05 to 10:00 |
-| Rest mode Rest | 0–15 | 00, 15, 30, 45 | 0:15 to 15:00 |
+| EMOM Every | 0–10 | 00–59 | 0:15 to 10:00 |
+| AMRAP Time cap | 1–60 | 00–59 | 1:00 to 60:00 |
+| Intervals Work and Rest | 0–10 | 00–59 | 0:05 to 10:00 |
+| Rest mode Rest | 0–15 | 00–59 | 0:15 to 15:00 |
 | Rounds (EMOM, Intervals) | one wheel, 1–99 | — | 1 to 99 |
 
+- **± after a wheel edit.** A value between steps goes to the next step in the button's direction: from 0:23 in Intervals, + gives 0:25 and − gives 0:20.
 - **Values outside the limits.** If the two wheels make a value below the minimum (EMOM 0:00) or above the maximum (Intervals 10:05), the value snaps to the nearest limit and the wheel moves back. There is no error text.
 - **Copy.** Two captions. "Seconds" already has a reviewed translation. "Minutes" is new:
 
@@ -37,8 +38,8 @@ The largest risk is that wheels do not grow with large accessibility text. The �
 | Seconds (existing) | Sekunden | Segundos | Secondes | Secondi | 秒 | 초 | Segundos | Секунды | 秒数 | 秒數 |
 
 - **Accessibility.** Each wheel has a VoiceOver label ("Minutes", "Seconds", or the field name for rounds). VoiceOver users swipe up or down to change it. The readout speaks the value in words ("1 minute, 30 seconds"), not "1:30". Large accessibility text: the ± buttons on the setup cards stay reachable. Hardware keyboards can type into a wheel.
-- **iPhone, iPad and Apple Watch.** iPhone and iPad use the wheel sheet. Apple Watch keeps its Digital Crown editor, which already steps in the same increments with a haptic tick.
-- **What not to do.** Do not use a slider: Intervals has 120 positions, about 3 points for each step on a phone, and a sweaty thumb cannot hit 0:20. Do not show every second from 0 to 59 when the step is 15. Do not add an hours wheel. Do not remove the ± buttons.
+- **iPhone, iPad and Apple Watch.** iPhone and iPad use the wheel sheet. Apple Watch keeps its Digital Crown editor, which steps in the ± increments with a haptic tick.
+- **What not to do.** Do not use a slider: Intervals has 120 positions, about 3 points for each step on a phone, and a sweaty thumb cannot hit 0:20. Do not give the wheels the ± step: the owner wants the editor finer than the buttons. Do not add an hours wheel. Do not remove the ± buttons.
 - **Human Interface Guidelines:** [Pickers](https://developer.apple.com/design/human-interface-guidelines/pickers).
 
 ## Background
@@ -47,7 +48,7 @@ The largest risk is that wheels do not grow with large accessibility text. The �
 
 - A coach sets up a 1:30 EMOM for a class. They tap Every, turn the minute wheel to 1 and the second wheel to 30, and tap Done.
 - An athlete sets a 20-minute AMRAP. They turn one wheel from 10 to 20 instead of pressing + ten times.
-- A Tabata athlete sets 0:20 work and 0:10 rest. Each wheel lands exactly on the value, in steps of 5 seconds.
+- A Tabata athlete sets 0:20 work and 0:10 rest. Each wheel lands exactly on the value.
 
 **How the Apple technology works.** A *wheel picker* is a scrolling column of values. iOS shows several values and highlights the one in the middle. A duration needs two wheels side by side. Apple's countdown picker shows only hours and minutes, so FIT TMR puts two standard SwiftUI wheels next to each other.
 
@@ -61,7 +62,7 @@ The largest risk is that wheels do not grow with large accessibility text. The �
 
 **Lessons for FIT TMR**
 
-- Use two wheels with each field's step, not 60 seconds.
+- Use two wheels; the owner chose 1-second seconds in every mode so the editor is finer than the ± buttons.
 - Clamp to the limits in the control, so no error message is needed.
 - Keep a fast small-change control (the ± buttons).
 
@@ -75,17 +76,17 @@ The largest risk is that wheels do not grow with large accessibility text. The �
 
 - Wheels do not grow with Dynamic Type. The ± buttons cover this.
 - A person who typed fast on the number pad loses that. A hardware keyboard can still type into a wheel.
-- Version 1.0 accepted any typed number. A stored setup or preset that is not on a step (for example a 0:20 EMOM) loads at the nearest step (0:15).
+- A 60-row seconds wheel needs a longer flick than a 4-row one; the ± buttons stay for coarse changes.
 
 ### How it fits FIT TMR today
 
 - `FitnessTimer/Features/WorkoutSetupView.swift` shows the setup cards with ± buttons and the editor sheet with a number-pad text field.
 - `FitnessTimer/Domain/WorkoutDraft.swift` keeps the values as text, and `WorkoutField.range(for:)` and `step(for:)` set each field's limits and step.
-- `FitnessTimerWatch/WatchFieldEditor.swift` already edits with the Digital Crown, in the same steps.
+- `FitnessTimerWatch/WatchFieldEditor.swift` already edits with the Digital Crown, in the ± steps.
 
 ## Technical plan
 
-1. Add shared helpers on `WorkoutField`: the minute choices, the second choices (none when the step is a whole minute), and `clamped(_:for:)` that rounds to the step and clamps to the range. Test them first for every mode. The ± buttons and the watch Crown use `clamped`.
+1. Add shared helpers on `WorkoutField`: the minute choices, `clamped(_:for:)` that keeps any second inside the range, and `stepped(_:direction:for:)` that moves the ± buttons to the next step in their direction. Test them first for every mode.
 2. Add `FitnessTimer/Features/DurationWheel.swift` (iPhone and iPad only; listed in the watch target's membership exceptions). Use it in the editor sheet instead of the text field. Add "Minutes" to the String Catalog. Change the UI tests from typing to `adjust(toPickerWheelValue:)`, and delete the test for an empty field, which can no longer happen.
 3. Store the draft as whole numbers and clamp values that come from storage. Delete the text accessors, the range error messages and the disabled START state on iPhone and Apple Watch.
 
@@ -111,7 +112,7 @@ The largest risk is that wheels do not grow with large accessibility text. The �
 
 ### Open questions
 
-- Should the seconds column use 1-second steps for Intervals when a person wants 0:07? Today the step is 5 seconds, the same as the ± buttons.
+- Resolved 2026-11-01: the seconds wheel uses 1-second steps in every mode; the ± buttons keep their step.
 
 ### Sources
 
