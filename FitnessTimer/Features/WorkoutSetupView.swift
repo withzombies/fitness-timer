@@ -8,9 +8,6 @@ struct WorkoutSetupView: View {
     let availableSize: CGSize
     @State private var editingField: WorkoutField?
     @State private var showsPresets = false
-    @State private var headerWidth: CGFloat = 0
-    @State private var pickerIdealWidth: CGFloat = 0
-    @State private var cueButtonsWidth: CGFloat = 0
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     private var compact: Bool {
@@ -24,41 +21,19 @@ struct WorkoutSetupView: View {
 
     var body: some View {
         VStack(spacing: compact ? 8 : 20) {
-            if stacksHeader {
-                VStack(alignment: .trailing, spacing: 12) {
+            if sharesHeaderRow {
+                HStack(spacing: 10) {
+                    presetsButton
                     modePicker
-                    HStack(spacing: 10) { presetsButton; CueButtons(session: session, filled: true) }
+                    CueButtons(session: session)
                 }
             } else {
-                HStack(spacing: 10) {
-                    modePicker
-                    if cuesFitInHeader {
-                        CueButtons(session: session, filled: true)
-                    }
-                }
-                .frame(maxWidth: .infinity)
-                .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { headerWidth = $0 }
-                .background {
-                    // Measures the labels at full size, so the decision follows the language and text size.
-                    ZStack {
-                        modePicker
-                            .fixedSize()
-                            .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { pickerIdealWidth = $0 }
-                        CueButtons(session: session, filled: true)
-                            .fixedSize()
-                            .onGeometryChange(for: CGFloat.self) { $0.size.width } action: { cueButtonsWidth = $0 }
-                    }
-                    .hidden()
-                    .accessibilityHidden(true)
-                }
+                toolbar
+                modePicker
             }
-            if !compact {
-                Spacer(minLength: 0)
-            }
+            Spacer(minLength: 0)
             summary
-            if !compact {
-                Spacer(minLength: 0)
-            }
+            Spacer(minLength: 0)
             fieldLayout {
                 ForEach(draft.fields) { field in stepper(field) }
             }
@@ -67,18 +42,7 @@ struct WorkoutSetupView: View {
                     .foregroundStyle(TimerTheme.orange)
                     .accessibilityIdentifier("setup.error")
             }
-            if stacksHeader {
-                startButton
-            } else {
-                // Beside START, these buttons keep the header to one row on narrow phones.
-                HStack(spacing: 10) {
-                    if !cuesFitInHeader {
-                        CueButtons(session: session, filled: true)
-                    }
-                    presetsButton
-                    startButton
-                }
-            }
+            startButton
         }
         .frame(maxWidth: 800)
         .frame(maxWidth: .infinity)
@@ -91,14 +55,20 @@ struct WorkoutSetupView: View {
         }
     }
 
-    /// Large text and very narrow windows stack the header, which leaves room for the presets button there.
-    private var stacksHeader: Bool {
-        dynamicTypeSize.isAccessibilitySize || availableSize.width < 340
+    /// Wide, short windows such as a phone in landscape have no height for a separate toolbar row, but have the
+    /// width to put it beside the mode picker.
+    private var sharesHeaderRow: Bool {
+        compact && availableSize.width >= 600 && !dynamicTypeSize.isAccessibilitySize
     }
 
-    /// The header buttons share the header row only when every mode label fits there at full size.
-    private var cuesFitInHeader: Bool {
-        headerWidth == 0 || pickerIdealWidth + 10 + cueButtonsWidth <= headerWidth
+    /// Presets lead and the cue toggles trail, as on the running screen, so the mode picker and START each get
+    /// the full width.
+    private var toolbar: some View {
+        HStack(spacing: 10) {
+            presetsButton
+            Spacer(minLength: 0)
+            CueButtons(session: session)
+        }
     }
 
     private var startButton: some View {
@@ -122,10 +92,14 @@ struct WorkoutSetupView: View {
         Button { showsPresets = true } label: {
             Image(systemName: "bookmark.fill")
                 .font(.title3)
+                .fixedButtonIcon()
                 .frame(width: 56, height: 56)
-                .background(TimerTheme.surface, in: RoundedRectangle(cornerRadius: 16))
+                .overlay {
+                    RoundedRectangle(cornerRadius: 16).strokeBorder(TimerTheme.chalk.opacity(0.3), lineWidth: 2)
+                }
         }
         .buttonStyle(.plain)
+        .accessibilityShowsLargeContentViewer()
         .accessibilityLabel("Presets")
         .accessibilityIdentifier("presets.open")
     }
@@ -236,10 +210,12 @@ struct WorkoutSetupView: View {
         return Button { draft.adjust(field, direction: direction) } label: {
             Image(systemName: direction > 0 ? "plus" : "minus")
                 .font(.title2.weight(.semibold))
+                .fixedButtonIcon()
                 .frame(width: compact ? 44 : 56, height: compact ? 44 : 64)
                 .background(TimerTheme.raised, in: RoundedRectangle(cornerRadius: 16))
         }
         .buttonStyle(.plain)
+        .accessibilityShowsLargeContentViewer()
         .disabled(direction > 0 ? value >= range.upperBound : value <= range.lowerBound)
         .opacity((direction > 0 ? value >= range.upperBound : value <= range.lowerBound) ? 0.35 : 1)
         .accessibilityLabel(direction > 0 ? Text("Increase \(field.title(for: draft.mode))")

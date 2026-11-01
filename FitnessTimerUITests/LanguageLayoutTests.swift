@@ -68,6 +68,9 @@ final class LanguageLayoutTests: XCTestCase {
             assertVisible(app.staticTexts["setup.subtitle"], in: app)
             capture(app, "\(language.code)-\(mode)-setup")
             app.buttons["timer.start"].tap()
+            // The lead-in's Cancel and Pause shrink to one line ("Отмени / ть" wrapped on a 375-point phone).
+            XCTAssertTrue(app.buttons["timer.reset"].waitForExistence(timeout: 2))
+            assertOneLine(app.buttons["timer.reset"], like: app.buttons["timer.pause"])
             expectation(for: NSPredicate(format: "value == %@", language.work),
                         evaluatedWith: app.staticTexts["timer.phase"])
             waitForExpectations(timeout: 8)

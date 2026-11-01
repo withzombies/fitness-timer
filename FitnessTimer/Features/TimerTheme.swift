@@ -50,6 +50,10 @@ struct WorkoutButtonStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .font(TimerTheme.digits(compact ? 24 : 30, bold: true))
+            // A long word ("Отменить") shrinks to fit rather than breaking across lines.
+            .lineLimit(1)
+            .allowsTightening(true)
+            .minimumScaleFactor(0.5)
             .padding(.horizontal, 20)
             .padding(.vertical, compact ? 10 : 18)
             .frame(maxWidth: .infinity, minHeight: compact ? 52 : 72)
@@ -68,7 +72,6 @@ struct WorkoutButtonStyle: ButtonStyle {
 struct CueButtons: View {
     @Bindable var session: TimerSession
     var ink = TimerTheme.chalk
-    var filled = false
 
     var body: some View {
         HStack(spacing: 10) {
@@ -92,15 +95,20 @@ struct CueButtons: View {
         Button(action: action) {
             Image(systemName: systemImage)
                 .font(.title3)
+                .fixedButtonIcon()
                 .frame(width: 56, height: 56)
-                .background(filled ? TimerTheme.surface : .clear, in: RoundedRectangle(cornerRadius: 16))
-                .overlay {
-                    if !filled {
-                        RoundedRectangle(cornerRadius: 16).strokeBorder(ink.opacity(0.3), lineWidth: 2)
-                    }
-                }
+                .overlay { RoundedRectangle(cornerRadius: 16).strokeBorder(ink.opacity(0.3), lineWidth: 2) }
         }
         .buttonStyle(.plain)
         .foregroundStyle(ink)
+        .accessibilityShowsLargeContentViewer()
+    }
+}
+
+extension View {
+    /// An icon in a fixed-size button stops growing at the largest standard text size, as system bar icons do, so it
+    /// stays inside the button. Pair the button with `accessibilityShowsLargeContentViewer()` for a large preview.
+    func fixedButtonIcon() -> some View {
+        dynamicTypeSize(...DynamicTypeSize.xxxLarge)
     }
 }

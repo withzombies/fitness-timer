@@ -15,6 +15,8 @@
 - [x] Show each phase name once: no repeated REST or PAUSED line on the phone or the TV.
 - [x] Scale the TV phase label and countdown prompt with the screen; larger TV caption and round line.
 - [x] Larger setup subtitle on the phone.
+- [x] Setup toolbar above the mode picker; full-width START; setup fills the iPhone 13 mini height.
+- [x] Regenerate the store screenshots for the new setup layout.
 - [ ] TestFlight "What to Test" note for TV mode (drafted in `TestFlight/WhatToTest.en-US.txt`, not committed).
 
 ## Needs an Apple TV (owner)

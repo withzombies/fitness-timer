@@ -57,3 +57,21 @@ see `plans/active/local-distribution/`. The build-48 snapshot that failed must n
   and `LaunchTests` on iPhone 17 (`testCompletedWorkoutFitsEveryRotation` timed out once in a rotation wait and passed
   alone). TV stages rendered at 1920×1080 with `ImageRenderer` and reviewed. Full `Scripts/verify.sh` runs in Xcode
   Cloud; the TV sizes still need a check on a real TV.
+
+## Setup toolbar and full-width START (2026-10-31)
+- Study: Apple HIG Toolbars ("Prioritize only the most important items… Create a More menu"; "Only specify one
+  primary action"), Pull-down buttons ("Avoid putting all of a view's actions in one pull-down button"; a menu needs
+  about three items), Menus, and Buttons (full-width primary buttons, stated in the watchOS section). Hamburger menus
+  are not an HIG component; third-party summaries call them an iOS anti-pattern. Comparable timer apps' setup
+  layouts could not be confirmed from their App Store text.
+- Decision (owner chose option A): presets lead and the haptics and sound toggles trail in a row above the mode
+  picker, matching the running header; START takes the full width. No More menu: sound and haptics stay one tap.
+- The iPhone 13 mini (375×812) did not fill its height: below 700 points the setup dropped its spacers. The spacers
+  now always stay. Compact sizes still start below 700 points: full-size Intervals fields push START off the mini.
+  Wide, short windows (phone landscape) put the toolbar beside the mode picker, because a separate row pushed START
+  off a 375-point-tall window.
+- Accessibility sizes: icons in fixed 56-point buttons grew past their buttons at AX5; they now stop at xxxLarge
+  with the Large Content Viewer, like system bar icons. Workout button labels shrink to one line ("Отменить"
+  wrapped on the 375-point lead-in screen).
+- Store screenshots regenerated; only `01-modes` and `05-rest` changed meaningfully. Other frames differed only
+  by rendering noise or the unfixed watch clock time and were left as they were.
