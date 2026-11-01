@@ -62,7 +62,9 @@ final class LanguageLayoutTests: XCTestCase {
         XCTAssertEqual(app.buttons["timer.start"].label, language.start)
         for mode in modes {
             app.buttons["mode.\(mode)"].tap()
-            for id in modes.map({ "mode.\($0)" }) + ["presets.open", "haptics.toggle", "sound.toggle", "timer.start"] {
+            let controls = modes.map { "mode.\($0)" }
+                + ["presets.open", "help.open", "haptics.toggle", "sound.toggle", "timer.start"]
+            for id in controls {
                 assertVisible(app.buttons[id], in: app)
             }
             assertVisible(app.staticTexts["setup.subtitle"], in: app)
@@ -105,7 +107,9 @@ final class LanguageLayoutTests: XCTestCase {
         XCTAssertTrue(intervals.waitForExistence(timeout: 5))
         XCTAssertGreaterThan(intervals.frame.width, emom.frame.width + 8,
                              "\(intervals.label) has no more room than \(emom.label)")
-        for id in modes.map({ "mode.\($0)" }) + ["presets.open", "haptics.toggle", "sound.toggle", "timer.start"] {
+        let controls = modes.map { "mode.\($0)" }
+            + ["presets.open", "help.open", "haptics.toggle", "sound.toggle", "timer.start"]
+        for id in controls {
             assertVisible(app.buttons[id], in: app)
         }
         capture(app, "\(language.code)-mode-picker")

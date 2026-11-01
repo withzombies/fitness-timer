@@ -59,7 +59,7 @@ final class SpanishLocalizationTests: XCTestCase {
         app.launch()
         for mode in modes {
             app.buttons["mode.\(mode)"].tap()
-            for id in ["mode.\(mode)", "presets.open", "haptics.toggle", "sound.toggle"] {
+            for id in ["mode.\(mode)", "presets.open", "help.open", "haptics.toggle", "sound.toggle"] {
                 assertVisible(app.buttons[id], in: app)
             }
             assertVisible(app.staticTexts["setup.subtitle"], in: app)

@@ -52,15 +52,6 @@ struct PresetsView: View {
             .navigationTitle("Presets")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .topBarLeading) {
-                    NavigationLink {
-                        AppInformationView()
-                    } label: {
-                        Label("Help and Privacy", systemImage: "info.circle")
-                            .labelStyle(.iconOnly)
-                    }
-                    .accessibilityIdentifier("help.open")
-                }
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Done") { dismiss() }.accessibilityIdentifier("presets.done")
                 }

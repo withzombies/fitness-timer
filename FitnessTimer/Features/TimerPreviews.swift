@@ -183,6 +183,16 @@ private final class PreviewServices: CuePlaying, HapticPlaying, ScreenAwakeContr
         .preferredColorScheme(.dark)
 }
 
+#Preview("Help and Privacy") {
+    NavigationStack { AppInformationView() }.preferredColorScheme(.dark)
+}
+
+#Preview("Help and Privacy, Japanese") {
+    NavigationStack { AppInformationView() }
+        .preferredColorScheme(.dark)
+        .environment(\.locale, Locale(identifier: "ja"))
+}
+
 #Preview("Accessibility text") {
     TimerPreviewScene().environment(\.dynamicTypeSize, .accessibility3)
 }

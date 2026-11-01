@@ -85,6 +85,10 @@ private final class WatchPreviewServices: CuePlaying, HapticPlaying, ScreenAwake
     }
 }
 
+#Preview("Help and Privacy") {
+    NavigationStack { AppInformationView() }
+}
+
 #Preview("Accessibility") {
     WatchPreviewScene(mode: .emom).environment(\.dynamicTypeSize, .accessibility3)
 }

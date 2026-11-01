@@ -47,7 +47,9 @@ final class LongTextLayoutTests: XCTestCase {
         app.launch()
         for mode in modes {
             app.buttons["mode.\(mode)"].tap()
-            for identifier in ["mode.\(mode)", "presets.open", "sound.toggle", "haptics.toggle", "timer.start"] {
+            let controls = ["mode.\(mode)", "presets.open", "help.open", "sound.toggle", "haptics.toggle",
+                            "timer.start"]
+            for identifier in controls {
                 assertOnScreen(app.buttons[identifier], in: app)
             }
             // The AirPlay picker only moved the sound, and the Screen Mirroring hint crowded START.

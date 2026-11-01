@@ -1017,6 +1017,71 @@
         }
       }
     },
+    "About FIT TMR" : {
+      "comment" : "Section title. FIT TMR is the app name; do not translate it.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Über FIT TMR"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Acerca de FIT TMR"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "À propos de FIT TMR"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Info su FIT TMR"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FIT TMRについて"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FIT TMR 정보"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sobre o FIT TMR"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "О FIT TMR"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "关于 FIT TMR"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "關於 FIT TMR"
+          }
+        }
+      }
+    },
     "Add round" : {
       "localizations" : {
         "de" : {
@@ -1660,6 +1725,71 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "控制項"
+          }
+        }
+      }
+    },
+    "Copy Email Address" : {
+      "comment" : "Context menu action that copies the feedback email address",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "E-Mail-Adresse kopieren"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copiar dirección de correo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copier l’adresse e-mail"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copia indirizzo email"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "メールアドレスをコピー"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "이메일 주소 복사"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copiar endereço de e-mail"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Скопировать адрес почты"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "拷贝电子邮件地址"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "拷貝電子郵件地址"
           }
         }
       }
@@ -2958,6 +3088,148 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "說明與隱私權"
+          }
+        }
+      }
+    },
+    "help.about" : {
+      "comment" : "About FIT TMR: what the app is for. FIT TMR is the app name; keep it and the mode names as they are.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FIT TMR ist ein schlichter Timer für EMOM, AMRAP, Intervalle und Erholung. Große Zahlen und klare Signale – so trainierst du, ohne die Augen zusammenzukneifen. Deine Einstellungen bleiben auf diesem Gerät: kein Konto, keine Werbung, kein Tracking."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FIT TMR is a simple timer for EMOM, AMRAP, interval and rest workouts. Big numbers and clear cues let you train without squinting. Your settings stay on this device: no account, no ads, no tracking."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FIT TMR es un temporizador sencillo para EMOM, AMRAP, intervalos y descansos. Números grandes y avisos claros para que entrenes sin forzar la vista. Tu configuración se queda en este dispositivo: sin cuenta, sin anuncios y sin rastreo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FIT TMR est un minuteur simple pour l’EMOM, l’AMRAP, les intervalles et le repos. De grands chiffres et des signaux clairs pour vous entraîner sans plisser les yeux. Vos réglages restent sur cet appareil : pas de compte, pas de pub, aucun pistage."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FIT TMR è un timer semplice per EMOM, AMRAP, intervalli e recupero. Numeri grandi e segnali chiari per allenarti senza strizzare gli occhi. Le tue impostazioni restano su questo dispositivo: niente account, niente pubblicità, nessun tracciamento."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FIT TMRは、EMOM・AMRAP・インターバル・休憩に使えるシンプルなタイマーです。大きな数字とわかりやすい合図で、目を凝らさずにトレーニングできます。設定はこのデバイスだけに保存され、アカウント登録も広告もトラッキングもありません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FIT TMR은 EMOM, AMRAP, 인터벌, 휴식 운동을 위한 간단한 타이머입니다. 큰 숫자와 분명한 신호 덕분에 화면을 들여다보지 않고도 운동에 집중할 수 있습니다. 설정은 이 기기에만 저장되며 계정, 광고, 추적이 없습니다."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O FIT TMR é um timer simples para EMOM, AMRAP, intervalos e descanso. Números grandes e sinais claros para você treinar sem forçar a vista. Seus ajustes ficam neste dispositivo: sem conta, sem anúncios, sem rastreamento."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FIT TMR — простой таймер для EMOM, AMRAP, интервалов и отдыха. Крупные цифры и понятные сигналы: тренируйтесь, не вглядываясь в экран. Настройки хранятся только на этом устройстве — без аккаунта, рекламы и отслеживания."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FIT TMR 是一款简洁的计时器，适用于 EMOM、AMRAP、间歇和休息训练。数字够大、提示清晰，训练时一眼就能看清。设置只保存在本设备上：无需账户，没有广告，也不追踪。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FIT TMR 是一款簡潔的計時器，適用於 EMOM、AMRAP、間歇和休息訓練。數字夠大、提示清楚，訓練時一眼就能看清。設定只會儲存在這部裝置上：不需帳號、沒有廣告，也不追蹤。"
+          }
+        }
+      }
+    },
+    "help.tv" : {
+      "comment" : "How to show the timer on a TV. Use Apple's own names for Control Center and Screen Mirroring.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öffne das Kontrollzentrum, tippe auf „Bildschirmsynchronisierung“ und wähle dein Apple TV oder deinen AirPlay-Fernseher. Der Fernseher zeigt einen großen Timer, und du steuerst alles weiter von hier aus."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Control Center, tap Screen Mirroring and choose your Apple TV or AirPlay TV. The TV shows a large timer while you control it from here."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abre el Centro de Control, toca Duplicar Pantalla y elige tu Apple TV o tu tele compatible con AirPlay. La tele mostrará un temporizador grande y lo seguirás controlando desde aquí."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvrez le centre de contrôle, touchez Recopie de l’écran, puis choisissez votre Apple TV ou votre téléviseur compatible AirPlay. Le minuteur s’affiche en grand sur la TV, et vous le pilotez d’ici."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apri Centro di Controllo, tocca Duplica schermo e scegli la tua Apple TV o la tua smart TV compatibile con AirPlay. La TV mostra il timer in grande e tu continui a controllarlo da qui."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "コントロールセンターを開いて「画面ミラーリング」をタップし、Apple TVまたはAirPlay対応テレビを選びます。テレビに大きなタイマーが表示され、操作はここから続けられます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "제어 센터를 열고 화면 미러링을 탭한 다음 Apple TV 또는 AirPlay 호환 TV를 선택하세요. TV에 큰 타이머가 표시되며, 조작은 여기서 계속할 수 있습니다."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abra a Central de Controle, toque em Espelhamento de Tela e escolha sua Apple TV ou smart TV compatível com AirPlay. A TV mostra o timer em tamanho grande, e você continua no controle por aqui."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Откройте Пункт управления, коснитесь «Повтор экрана» и выберите Apple TV или телевизор с AirPlay. На телевизоре появится крупный таймер, а управлять им можно прямо отсюда."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "打开控制中心，轻点“屏幕镜像”，然后选择你的 Apple TV 或兼容隔空播放的电视。电视上会显示大号计时器，你仍可在这里操控。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "打開控制中心，點一下「螢幕鏡像輸出」，然後選擇你的 Apple TV 或 AirPlay 相容電視。電視會顯示大型計時器，你仍可在這裡操作。"
           }
         }
       }
@@ -5602,6 +5874,71 @@
         }
       }
     },
+    "Send Feedback" : {
+      "comment" : "Link that opens an email to the developer",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Feedback senden"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enviar comentarios"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Envoyer un commentaire"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Invia feedback"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "フィードバックを送信"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "피드백 보내기"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enviar feedback"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Отправить отзыв"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "发送反馈"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "傳送意見回饋"
+          }
+        }
+      }
+    },
     "SESSION" : {
       "localizations" : {
         "de" : {
@@ -5662,6 +5999,71 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "本次訓練"
+          }
+        }
+      }
+    },
+    "Show on a TV" : {
+      "comment" : "Section title for showing the timer on a TV with AirPlay",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auf dem Fernseher zeigen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ver en la tele"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Afficher sur la TV"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostra sulla TV"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "テレビに表示"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "TV에서 보기"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ver na TV"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Показать на телевизоре"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在电视上显示"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在電視上顯示"
           }
         }
       }
@@ -7117,6 +7519,71 @@
                 }
               }
             }
+          }
+        }
+      }
+    },
+    "Version %@" : {
+      "comment" : "App version and build number, for example 1.2 (34)",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Version %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Versión %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Version %@"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Versione %@"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "バージョン %@"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "버전 %@"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Versão %@"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Версия %@"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "版本 %@"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "版本 %@"
           }
         }
       }

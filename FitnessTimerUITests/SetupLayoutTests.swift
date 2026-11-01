@@ -21,7 +21,7 @@ final class SetupLayoutTests: XCTestCase {
             let last = app.buttons["mode.intervals"].frame
             XCTAssertLessThanOrEqual(start.frame.minX, first.minX, "START \(start.frame) is narrower than the picker")
             XCTAssertGreaterThanOrEqual(start.frame.maxX, last.maxX, "START \(start.frame) is narrower than the picker")
-            for identifier in ["presets.open", "haptics.toggle", "sound.toggle"] {
+            for identifier in ["presets.open", "help.open", "haptics.toggle", "sound.toggle"] {
                 let button = app.buttons[identifier]
                 assertVisible(button, in: app)
                 XCTAssertLessThanOrEqual(button.frame.maxY, first.minY, "\(identifier) is not above the mode picker")

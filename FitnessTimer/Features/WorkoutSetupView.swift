@@ -8,6 +8,7 @@ struct WorkoutSetupView: View {
     let availableSize: CGSize
     @State private var editingField: WorkoutField?
     @State private var showsPresets = false
+    @State private var showsInformation = false
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     private var compact: Bool {
@@ -24,6 +25,7 @@ struct WorkoutSetupView: View {
             if sharesHeaderRow {
                 HStack(spacing: 10) {
                     presetsButton
+                    infoButton
                     modePicker
                     CueButtons(session: session)
                 }
@@ -53,6 +55,9 @@ struct WorkoutSetupView: View {
                 session.start(preset.configuration)
             }
         }
+        .sheet(isPresented: $showsInformation) {
+            NavigationStack { AppInformationView() }
+        }
     }
 
     /// Wide, short windows such as a phone in landscape have no height for a separate toolbar row, but have the
@@ -61,11 +66,12 @@ struct WorkoutSetupView: View {
         compact && availableSize.width >= 600 && !dynamicTypeSize.isAccessibilitySize
     }
 
-    /// Presets lead and the cue toggles trail, as on the running screen, so the mode picker and START each get
+    /// Presets and Help lead and the cue toggles trail, as on the running screen, so the mode picker and START each get
     /// the full width.
     private var toolbar: some View {
         HStack(spacing: 10) {
             presetsButton
+            infoButton
             Spacer(minLength: 0)
             CueButtons(session: session)
         }
@@ -89,8 +95,21 @@ struct WorkoutSetupView: View {
     }
 
     private var presetsButton: some View {
-        Button { showsPresets = true } label: {
-            Image(systemName: "bookmark.fill")
+        toolbarButton(systemImage: "bookmark.fill") { showsPresets = true }
+            .accessibilityLabel("Presets")
+            .accessibilityIdentifier("presets.open")
+    }
+
+    /// About FIT TMR, feedback, the TV hint and the public pages.
+    private var infoButton: some View {
+        toolbarButton(systemImage: "info.circle") { showsInformation = true }
+            .accessibilityLabel("Help and Privacy")
+            .accessibilityIdentifier("help.open")
+    }
+
+    private func toolbarButton(systemImage: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            Image(systemName: systemImage)
                 .font(.title3)
                 .fixedButtonIcon()
                 .frame(width: 56, height: 56)
@@ -100,8 +119,6 @@ struct WorkoutSetupView: View {
         }
         .buttonStyle(.plain)
         .accessibilityShowsLargeContentViewer()
-        .accessibilityLabel("Presets")
-        .accessibilityIdentifier("presets.open")
     }
 
     /// Fills the setup from a preset. Another mode's preset is stored first, then that mode is selected.
