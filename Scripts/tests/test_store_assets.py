@@ -64,7 +64,7 @@ class GeometryTests(unittest.TestCase):
 class CompositionTests(unittest.TestCase):
     def test_every_shot_names_its_slot_captures_and_canvas(self):
         slots = {shot.slot for shot in store_assets.SHOTS.values()}
-        self.assertEqual(slots, {"iphone-6.9", "ipad-13"})
+        self.assertEqual(slots, {"iphone-6.9", "ipad-13", "iphone-duo"})
         self.assertEqual(store_assets.SHOTS["emom"].canvas, (1320, 2868))
         self.assertEqual(store_assets.SHOTS["ipad"].canvas, (2752, 2064))
         self.assertEqual(store_assets.SHOTS["watch"].captures, ["watch-emom", "watch-amrap", "watch-setup", "watch-intervals"])
@@ -135,6 +135,41 @@ class CompositionTests(unittest.TestCase):
         self.assertIn(Path("de") / "search" / "01-modes.png", german)
         # The text-free header is one file for every language; only English lists it.
         self.assertEqual(len(english), len(german) + 1)
+
+    def test_duo_shots_frame_open_inner_display_captures_under_the_phone_captions(self):
+        # App Store Connect's iPhone Duo slot takes 2853 x 2007, the open inner display at 3x, in landscape.
+        duo = [key for key, shot in store_assets.SHOTS.items() if shot.slot == "iphone-duo"]
+        self.assertEqual(duo, ["duo-amrap", "duo-emom", "duo-intervals"])
+        for key in duo:
+            self.assertEqual(store_assets.SHOTS[key].canvas, (2853, 2007))
+            self.assertEqual(store_assets.CAPTURE_SIZES[key], (2853, 2007))
+            self.assertEqual(store_assets.caption(key, "de"), store_assets.caption(key[len("duo-"):], "de"))
+        self.assertEqual(store_assets.expected_outputs("ja")[Path("ja") / "iphone-duo" / "01-amrap.png"], (2853, 2007))
+        html = store_assets.render_html("duo-amrap", {"duo-amrap": "/raw/duo.png"}, REPO)
+        self.assertIn('class="page duo"', html)
+        self.assertIn("width: 2853px; height: 2007px", html)
+        self.assertIn("Tap to count", html)
+        self.assertIn("file:///raw/duo.png", html)
+
+    def test_capture_one_pixel_short_from_fractional_points_is_filled_but_others_fail(self):
+        # The inner display is 950.67 x 668.67 points, so XCTest saves 2852 x 2006 pixels.
+        self.assertTrue(store_assets.fills_to((2852, 2006), (2853, 2007)))
+        self.assertTrue(store_assets.fills_to((2853, 2007), (2853, 2007)))
+        self.assertFalse(store_assets.fills_to((2006, 2852), (2853, 2007)))
+        self.assertFalse(store_assets.fills_to((2850, 2007), (2853, 2007)))
+        self.assertFalse(store_assets.fills_to((2854, 2007), (2853, 2007)))
+
+    def test_slot_filter_selects_only_those_outputs_and_their_captures(self):
+        duo = store_assets.expected_outputs("de", {"iphone-duo"})
+        names = ("01-amrap", "02-emom", "03-intervals")
+        self.assertEqual(set(duo), {Path("de") / "iphone-duo" / f"{name}.png" for name in names})
+        self.assertEqual(store_assets.required_captures({"iphone-duo"}), {"duo-amrap", "duo-emom", "duo-intervals"})
+        self.assertEqual(store_assets.required_captures({"header"}), set())
+        self.assertEqual(store_assets.required_captures({"watch-46mm"}), set(store_assets.WATCH_OUTPUTS))
+        self.assertEqual(store_assets.required_captures(None), set(store_assets.CAPTURE_SIZES))
+        self.assertEqual(store_assets.expected_outputs("en", None), store_assets.expected_outputs("en"))
+        self.assertIn("iphone-duo", store_assets.slots())
+        self.assertIn("header", store_assets.slots())
 
     def test_creative_assets_use_the_app_store_connect_sizes(self):
         # Product page header: 21:9 at exactly 3840 x 1646. Search results: 3:2, 1920 x 1280 to 3840 x 2560.

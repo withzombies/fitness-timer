@@ -10,7 +10,7 @@
 html, body { margin: 0; padding: 0; }
 body { width: {{width}}px; height: {{height}}px; overflow: hidden; background: {{bg}}; color: {{ink}}; font-family: "Barlow", system-ui, sans-serif; }
 .page { width: {{width}}px; height: {{height}}px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: {{pad}}; }
-.page.ipad { align-items: stretch; }
+.page.ipad, .page.duo { align-items: stretch; }
 .copy { max-width: 100%; display: flex; flex-direction: column; align-items: center; gap: 36px; text-align: center; }
 .copy.row { flex-direction: row; justify-content: space-between; align-items: flex-end; gap: 80px; text-align: left; }
 .headline { min-width: 0; max-width: 100%; font-family: "Barlow Condensed", "Helvetica Neue", sans-serif; font-size: 150px; font-weight: 800; line-height: 0.92; text-transform: uppercase; }
@@ -20,10 +20,11 @@ body { width: {{width}}px; height: {{height}}px; overflow: hidden; background: {
 :lang(ja) .headline, :lang(ko) .headline, :lang(zh) .headline { font-size: 130px; line-height: 1.06; }
 :lang(ja) .sub, :lang(ja) .tagline { word-break: auto-phrase; }
 :lang(ko) .sub, :lang(ko) .tagline { word-break: keep-all; }
-/* About 196px stay above the iPad frame. Latin capitals fit in two lines; Cyrillic descenders and CJK glyphs fill
+/* About 196px stay above the iPad and iPhone Duo frames. Latin capitals fit in two lines; Cyrillic descenders and CJK glyphs fill
    their line boxes, so they need a size whose two lines fit. */
-:lang(ru) .ipad .headline { font-size: 90px; }
-:lang(ja) .ipad .headline, :lang(ko) .ipad .headline, :lang(zh) .ipad .headline { font-size: 80px; }
+:lang(ru) .ipad .headline, :lang(ru) .duo .headline { font-size: 90px; }
+:lang(ja) :is(.ipad, .duo) .headline, :lang(ko) :is(.ipad, .duo) .headline,
+:lang(zh) :is(.ipad, .duo) .headline { font-size: 80px; }
 .copy.row .sub { max-width: 760px; text-align: right; }
 .frame { overflow: hidden; box-shadow: 0 0 0 {{ring_width}}px {{ring}}; flex-shrink: 0; background: #0B0B0C; }
 .frame img { display: block; width: 100%; height: 100%; }

@@ -12,6 +12,7 @@ Upload each set to its localization in App Store Connect; Spanish (`es/`) goes t
 | --- | --- | --- |
 | `iphone-6.9/` | iPhone 6.9" (1320 × 2868), upload in file order | iPhone 17 Pro Max captures framed with captions; shot 06 frames four Apple Watch captures |
 | `ipad-13/` | iPad 13" landscape (2752 × 2064) | iPad Pro 13-inch (M5) capture |
+| `iphone-duo/` | iPhone Duo landscape (2853 × 2007), upload in file order | Open iPhone Duo inner-display captures framed with the phone captions |
 | `watch-46mm/` | Apple Watch Series 12/11/10 (416 × 496) | Apple Watch Series 12 (46mm) captures, unframed as Apple requires |
 | `header/` | Header and Search Results › Header (21:9, 3840 × 1646) | Text-free running EMOM timer; English only, the same file for every language |
 | `search/` | Header and Search Results › Search Results (3:2, 3840 × 2560) | "Every timer. Zero fuss." caption over the four running iPhone captures |
@@ -49,7 +50,25 @@ Change the layout in `Design/Store/creative.html` and `CREATIVES` in `Scripts/st
 renders them with the screenshots. To render only these assets from the captures of an earlier run:
 
 ```sh
-python3 Scripts/store_assets.py creatives --language en --raw .build/store/raw/en
+python3 Scripts/store_assets.py compose --language en --raw .build/store/raw/en --slot header --slot search
+```
+
+## iPhone Duo
+
+The iPhone Duo slot shows the open inner display in landscape: the AMRAP split (clock beside the round counter),
+EMOM and Intervals at the same frozen moments as the iPhone set, with the same captions. App Store Connect scales
+these down for smaller sizes, so the closed outer display (2034 × 1398) needs no set of its own.
+
+`simctl` cannot fold a simulator, so the script shows the Duo in Device Hub and presses its Open control through
+`Scripts/duo_pose.applescript`; the terminal needs Accessibility access. `StoreScreenshotTests` then saves the
+largest `XCUIScreen`, because `XCUIScreen.main` is the outer display and is black while the Duo is open. The inner
+display is 950.67 × 668.67 points, so XCTest saves 2852 × 2006 pixels; the composer repeats the edge pixels into the
+missing row and column. A closed Duo saves the 2034 × 1398 outer display, and the composer stops on its size.
+
+To capture and compose only the Duo set:
+
+```sh
+STORE_DEVICES=duo STORE_SLOTS=iphone-duo Scripts/store_screenshots.sh
 ```
 
 ## Languages
@@ -77,10 +96,11 @@ Scripts/store_screenshots.sh
 ```
 
 Requirements: Xcode with the iOS and watchOS simulators named in the script (override with
-`STORE_IPHONE_NAME`, `STORE_IPAD_NAME`, `STORE_WATCH_NAME` or the `_ID` variants), Google Chrome
+`STORE_IPHONE_NAME`, `STORE_IPAD_NAME`, `STORE_DUO_NAME`, `STORE_WATCH_NAME` or the `_ID` variants), Google Chrome
 (`CHROME` overrides the path) and ImageMagick (`magick`). Intermediate files land in `.build/store/`.
-A full run captures 11 languages on three simulators; set `STORE_LANGUAGES` (for example `"de ja"`) to capture
-only some of them.
+A full run captures 11 languages on four simulators; set `STORE_LANGUAGES` (for example `"de ja"`) to capture
+only some of them, `STORE_DEVICES` (any of `iphone ipad duo watch`) to use only some simulators, and `STORE_SLOTS`
+(for example `iphone-duo`) to compose only those folders.
 
 App icons are rendered separately by `Scripts/render_icons.sh` from `Design/Icons/*.svg`.
 

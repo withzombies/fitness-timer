@@ -1,15 +1,27 @@
 #!/bin/bash
 # Capture real screens on the App Store reference simulators in every App Store language and compose the
 # marketing screenshots into Marketing/AppStore. Needs Xcode, Google Chrome (headless) and ImageMagick.
-# Set STORE_OUTPUT_DIR to validate compositions outside Marketing/AppStore, and STORE_LANGUAGES
-# (for example "de ja") to capture only some languages.
-# Override STORE_IPHONE_NAME/ID, STORE_IPAD_NAME/ID, STORE_WATCH_NAME/ID and CHROME as needed.
+# Set STORE_OUTPUT_DIR to validate compositions outside Marketing/AppStore, STORE_LANGUAGES
+# (for example "de ja") to capture only some languages, STORE_DEVICES (any of "iphone ipad duo watch")
+# to capture only some devices, and STORE_SLOTS (for example "iphone-duo") to compose only those App Store slots.
+# Override STORE_IPHONE_NAME/ID, STORE_IPAD_NAME/ID, STORE_DUO_NAME/ID, STORE_WATCH_NAME/ID and CHROME as needed.
+# The iPhone Duo run opens the device through Device Hub's Open control (Scripts/duo_pose.applescript), so the
+# terminal needs Accessibility access; set STORE_DUO_NAME to the simulator's name when you set STORE_DUO_ID.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 inventory="$(xcrun simctl list devices available --json)"
-phone="${STORE_IPHONE_ID:-$(printf '%s' "$inventory" | python3 Scripts/select_simulator.py "${STORE_IPHONE_NAME:-iPhone 17 Pro Max}")}"
-ipad="${STORE_IPAD_ID:-$(printf '%s' "$inventory" | python3 Scripts/select_simulator.py "${STORE_IPAD_NAME:-iPad Pro 13-inch (M5)}")}"
-watch="${STORE_WATCH_ID:-$(printf '%s' "$inventory" | python3 Scripts/select_simulator.py "${STORE_WATCH_NAME:-Apple Watch Series 12 (46mm)}" watchOS)}"
+devices="${STORE_DEVICES:-iphone ipad duo watch}"
+wants() { # device
+    [[ " $devices " == *" $1 "* ]]
+}
+simulator() { # name [platform]
+    printf '%s' "$inventory" | python3 Scripts/select_simulator.py "$@"
+}
+duo_name="${STORE_DUO_NAME:-iPhone Duo}"
+if wants iphone; then phone="${STORE_IPHONE_ID:-$(simulator "${STORE_IPHONE_NAME:-iPhone 17 Pro Max}")}"; fi
+if wants ipad; then ipad="${STORE_IPAD_ID:-$(simulator "${STORE_IPAD_NAME:-iPad Pro 13-inch (M5)}")}"; fi
+if wants duo; then duo="${STORE_DUO_ID:-$(simulator "$duo_name")}"; fi
+if wants watch; then watch="${STORE_WATCH_ID:-$(simulator "${STORE_WATCH_NAME:-Apple Watch Series 12 (46mm)}" watchOS)}"; fi
 languages="${STORE_LANGUAGES:-$(python3 Scripts/store_assets.py languages)}"
 work=.build/store
 rm -rf "$work"
@@ -21,6 +33,14 @@ build() { # scheme platform udid
     xcodebuild -project FitnessTimer.xcodeproj -scheme "$1" -testPlan "$1" -destination "$(destination "$2" "$3")" \
         -derivedDataPath .build/DerivedData -configuration Debug CODE_SIGNING_ALLOWED=NO build-for-testing
 }
+open_duo() { # udid
+    # Show the device in Device Hub, unfold it, and wait for the inner display to take over.
+    xcrun simctl bootstatus "$1" -b
+    open -a "$(xcode-select -p)/../Applications/DeviceHub.app" --args -CurrentDeviceUDID "$1"
+    sleep 3
+    osascript Scripts/duo_pose.applescript "$duo_name" Open
+    sleep 5
+}
 capture() { # label scheme platform udid
     local common=(-project FitnessTimer.xcodeproj -scheme "$2" -testPlan "$2" -destination "$(destination "$3" "$4")"
         -derivedDataPath .build/DerivedData -configuration Debug CODE_SIGNING_ALLOWED=NO)
@@ -30,7 +50,9 @@ capture() { # label scheme platform udid
     fi
     for language in $languages; do
         # xcodebuild gives TEST_RUNNER_ variables to the test runner without the prefix (STORE_LANGUAGE).
-        TEST_RUNNER_STORE_LANGUAGE="$language" python3 Scripts/run_xcode_tests.py xcodebuild "${common[@]}" \
+        # STORE_DEVICE selects the iPhone Duo tests on the Duo and skips the phone tests there.
+        TEST_RUNNER_STORE_LANGUAGE="$language" TEST_RUNNER_STORE_DEVICE="${STORE_DEVICE:-}" \
+            python3 Scripts/run_xcode_tests.py xcodebuild "${common[@]}" \
             -resultBundlePath "$work/results/$language-$1.xcresult" -parallel-testing-enabled NO test-without-building
         mkdir -p "$work/raw/$language"
         xcrun xcresulttool export attachments --path "$work/results/$language-$1.xcresult" \
@@ -40,25 +62,35 @@ capture() { # label scheme platform udid
         xcrun simctl status_bar "$4" clear
     fi
 }
-# Build each scheme once, then capture the three devices at the same time; each has its own simulator.
-build FitnessTimerStore iOS "$phone"
-build FitnessTimerWatchStore watchOS "$watch"
-capture iphone FitnessTimerStore iOS "$phone" > "$work/iphone.log" 2>&1 &
-iphone_job=$!
-capture ipad FitnessTimerStore iOS "$ipad" > "$work/ipad.log" 2>&1 &
-ipad_job=$!
-capture watch FitnessTimerWatchStore watchOS "$watch" > "$work/watch.log" 2>&1 &
-watch_job=$!
+# Build each scheme once, then capture the devices at the same time; each has its own simulator.
+if wants iphone || wants ipad || wants duo; then build FitnessTimerStore iOS "${phone:-${ipad:-$duo}}"; fi
+if wants watch; then build FitnessTimerWatchStore watchOS "$watch"; fi
+if wants duo; then open_duo "$duo"; fi
+jobs_started=()
+logs=()
+start() { # label scheme platform udid [store device]
+    STORE_DEVICE="${5:-}" capture "$1" "$2" "$3" "$4" > "$work/$1.log" 2>&1 &
+    jobs_started+=("$!")
+    logs+=("$work/$1.log")
+}
+if wants iphone; then start iphone FitnessTimerStore iOS "$phone"; fi
+if wants ipad; then start ipad FitnessTimerStore iOS "$ipad"; fi
+if wants duo; then start duo FitnessTimerStore iOS "$duo" duo; fi
+if wants watch; then start watch FitnessTimerWatchStore watchOS "$watch"; fi
 failed=0
-for job in "$iphone_job" "$ipad_job" "$watch_job"; do
+for job in "${jobs_started[@]}"; do
     wait "$job" || failed=1
 done
 if [ "$failed" -ne 0 ]; then
-    tail -n 40 "$work"/iphone.log "$work"/ipad.log "$work"/watch.log >&2
+    tail -n 40 "${logs[@]}" >&2
     exit 1
 fi
+slots=()
+for slot in ${STORE_SLOTS:-}; do
+    slots+=(--slot "$slot")
+done
 for language in $languages; do
     python3 Scripts/store_assets.py compose --language "$language" --raw "$work/raw/$language" \
-        --out "${STORE_OUTPUT_DIR:-Marketing/AppStore}" \
+        --out "${STORE_OUTPUT_DIR:-Marketing/AppStore}" ${slots[@]+"${slots[@]}"} \
         --chrome "${CHROME:-/Applications/Google Chrome.app/Contents/MacOS/Google Chrome}"
 done
