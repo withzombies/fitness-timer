@@ -285,6 +285,9 @@ def group(api, name):
 
 def add_to_group(api, build_id, name):
     g = group(api, name)
+    if g["attributes"].get("hasAccessToAllBuilds"):
+        # The group already gets every build, and App Store Connect refuses to add one to it (HTTP 422).
+        return
     path = f"/v1/betaGroups/{g['id']}/relationships/builds"
     if build_id not in {b["id"] for b in api(path)["data"]}:
         api(path, "POST", {"data": [{"type": "builds", "id": build_id}]})

@@ -326,6 +326,18 @@ class AppleResponseTests(unittest.TestCase):
             self.assertTrue(submitted)
             self.assertEqual(assigned, {"internal", "external"})
 
+    def test_a_group_with_every_build_needs_no_assignment(self):
+        # App Store Connect refuses to add a build to a group that already gets every build (HTTP 422).
+        calls = []
+        def api(endpoint, method="GET", body=None):
+            calls.append((method, endpoint))
+            if endpoint.endswith("/betaGroups?limit=200"):
+                return {"data": [{"id": "internal",
+                                  "attributes": {"name": "Internal Testers", "hasAccessToAllBuilds": True}}]}
+            self.fail("Unexpected API call: " + method + " " + endpoint)
+        distribute.add_to_group(api, "exact", "Internal Testers")
+        self.assertEqual(calls, [("GET", "/v1/apps/6828951924/betaGroups?limit=200")])
+
 
 if __name__ == "__main__":
     unittest.main()
