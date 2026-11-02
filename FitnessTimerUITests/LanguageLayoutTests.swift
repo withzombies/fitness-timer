@@ -1,7 +1,8 @@
 import XCTest
 
-/// Runs the iPhone app in one language per layout risk: German (long words), Russian (Cyrillic, long) and
-/// Japanese (CJK). Barlow draws only Latin letters, so Russian and Japanese labels use the system fallback font.
+/// Runs the iPhone app in one language per layout risk: German (long words), Spanish (long phrases),
+/// Russian (Cyrillic, long) and Japanese (CJK). Barlow draws only Latin letters, so Russian and Japanese labels
+/// use the system fallback font.
 /// Every control must stay on screen and hittable, and the big button titles must stay on one line.
 /// Shared helpers; each test is its own class so parallel workers can run them at the same time.
 class LanguageLayoutTestCase: XCTestCase {
@@ -13,6 +14,7 @@ class LanguageLayoutTestCase: XCTestCase {
     }
 
     fileprivate let german = Language(code: "de", locale: "de_DE", start: "START", work: "Belastung")
+    fileprivate let spanish = Language(code: "es", locale: "es_ES", start: "EMPEZAR", work: "Trabajo")
     fileprivate let russian = Language(code: "ru", locale: "ru_RU", start: "СТАРТ", work: "Нагрузка")
     fileprivate let japanese = Language(code: "ja", locale: "ja_JP", start: "スタート", work: "運動")
     fileprivate let french = Language(code: "fr", locale: "fr_FR", start: "DÉMARRER", work: "Effort")
@@ -90,6 +92,7 @@ class LanguageLayoutTestCase: XCTestCase {
             reach(app.buttons["mode.\(mode)"], in: app).tap()
             let subtitle = reach(app.staticTexts["setup.subtitle"], in: app)
             assertInsideWindow(subtitle, in: app)
+            XCTAssertGreaterThan(subtitle.frame.height, 20, subtitle.identifier)
             let start = reach(app.buttons["timer.start"], in: app)
             assertInsideWindow(start, in: app)
             start.tap()
@@ -122,6 +125,12 @@ final class GermanModeLayoutTests: LanguageLayoutTestCase {
     }
 }
 
+final class SpanishModeLayoutTests: LanguageLayoutTestCase {
+    @MainActor func testSpanishKeepsEveryModeOnScreen() {
+        exerciseModes(spanish)
+    }
+}
+
 final class RussianModeLayoutTests: LanguageLayoutTestCase {
     @MainActor func testRussianKeepsEveryModeOnScreen() {
         exerciseModes(russian)
@@ -149,6 +158,12 @@ final class RussianModeLabelWidthTests: LanguageLayoutTestCase {
 final class GermanAccessibilityLayoutTests: LanguageLayoutTestCase {
     @MainActor func testGermanStaysReachableAtAccessibilityTextSizes() {
         exerciseAccessibilitySizes(german)
+    }
+}
+
+final class SpanishAccessibilityLayoutTests: LanguageLayoutTestCase {
+    @MainActor func testSpanishStaysReachableAtAccessibilityTextSizes() {
+        exerciseAccessibilitySizes(spanish)
     }
 }
 

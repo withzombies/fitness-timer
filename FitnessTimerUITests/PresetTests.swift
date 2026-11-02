@@ -72,8 +72,7 @@ final class PresetTests: XCTestCase {
         defer { XCUIDevice.shared.orientation = .portrait }
         let app = XCUIApplication.withCleanStore()
         app.launch()
-        XCUIDevice.shared.orientation = .landscapeLeft
-        waitForStableFrame(of: app.buttons["presets.open"])
+        rotateAndWaitForLayout(.landscapeLeft, in: app)
         save(app, name: "Sideways")
         XCTAssertTrue(app.buttons["preset.start.Sideways"].isHittable)
         app.buttons["preset.start.Sideways"].tap()
@@ -102,16 +101,5 @@ final class PresetTests: XCTestCase {
         field.tap()
         field.typeText(name)
         XCTAssertEqual(field.value as? String, name)
-    }
-
-    @MainActor private func waitForStableFrame(of element: XCUIElement) {
-        var previous = CGRect.null
-        let stable = NSPredicate { object, _ in
-            guard let element = object as? XCUIElement, element.exists else { return false }
-            defer { previous = element.frame }
-            return element.frame.equalTo(previous) && element.isHittable
-        }
-        expectation(for: stable, evaluatedWith: element)
-        waitForExpectations(timeout: 15)
     }
 }

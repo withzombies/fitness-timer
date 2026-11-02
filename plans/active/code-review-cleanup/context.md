@@ -47,3 +47,12 @@
 - `store_assets.py`: `check` is gone (`test_store_outputs.py` still calls `check_all`); `compose` no longer writes the listing files; `listing` is the only writer. `store_listings.py` lost the unused `"name"` field.
 - `PYT`: 98 tests pass. `store_assets.py listing --out <empty dir>` output equals the committed listing files. `swiftformat --lint .` and `swiftlint lint --strict` are clean.
 - Not done here: a real `distribute.py build` and upload; they need signing keys and a release.
+
+## Item 21 evidence
+
+- Spanish layout checks now use the shared `exerciseModes` and `exerciseAccessibilitySizes` helpers (the mode check now also asserts one-line buttons, both round buttons and runs the real lead-in). The accessibility helper checks `subtitle.frame.height > 20` for every language. No real line wrap was found.
+- `StoreScreenshotTests`: the three Duo tests are gone; the phone EMOM, AMRAP and Intervals tests also run on the Duo and name their attachments `duo-…`. `store(_ id:)` has one parameter. The iPad landscape test and `PresetTests` use `rotateAndWaitForLayout`, which now also waits until the viewport shape matches the orientation.
+- Phone UI tests on the iOS 27.2 verification iPhone (12 tests) and on iPad Air 11-inch (M4) iOS 27.2 (10 tests, rotation classes included): all pass. `PresetTests.testPresetsWorkInLandscape` took 135 s on the iPhone because of two 60 s "wait to idle" stalls after typing, not the rotation wait (2 s); on iPad it took 17 s.
+- Store attachment names: the Store plan on the verification iPhone gives `store-modes/emom/amrap/intervals/rest`; with `TEST_RUNNER_STORE_DEVICE=duo` on the iPhone Duo simulator it gives `store-duo-emom/amrap/intervals` and skips the rest. `STORE_DEVICES="ipad watch" STORE_LANGUAGES=en` with `STORE_OUTPUT_DIR` in a temp folder composed 5 assets.
+- Not done: the full `STORE_DEVICES=duo` script run. `Scripts/duo_pose.applescript` fails with "osascript is not allowed assistive access", so the Duo was not unfolded and no Duo composition was made.
+- `PYT` 98 pass, `SWT` 174 pass, build-for-testing of both schemes 0 warnings, `swiftformat --lint .` and `swiftlint lint --strict` clean.

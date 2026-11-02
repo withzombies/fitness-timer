@@ -15,14 +15,14 @@ final class WatchStoreScreenshotTests: XCTestCase {
         let app = launch(elapsed: nil)
         app.buttons["mode.emom"].tap()
         XCTAssertTrue(app.buttons["timer.start"].waitForExistence(timeout: 3))
-        capture(app, name: "store-watch-setup")
+        capture(app, "store-watch-setup")
     }
 
     @MainActor func testEmom() {
         let app = launch(elapsed: 201)
         start(app, mode: "emom", phase: language.work)
         XCTAssertEqual(app.staticTexts["timer.remaining"].value as? String, language.spoken(seconds: 42))
-        capture(app, name: "store-watch-emom")
+        capture(app, "store-watch-emom")
     }
 
     @MainActor func testAmrap() {
@@ -35,14 +35,14 @@ final class WatchStoreScreenshotTests: XCTestCase {
         XCTAssertEqual(app.staticTexts["timer.remaining"].value as? String, language.spoken(seconds: 444))
         // Let the numeric text transition on the round counter finish before the capture.
         _ = XCTWaiter.wait(for: [expectation(description: "animations settle")], timeout: 0.8)
-        capture(app, name: "store-watch-amrap")
+        capture(app, "store-watch-amrap")
     }
 
     @MainActor func testIntervalsRest() {
         let app = launch(elapsed: 162)
         start(app, mode: "intervals", phase: language.rest)
         XCTAssertEqual(app.staticTexts["timer.remaining"].value as? String, language.spoken(seconds: 21))
-        capture(app, name: "store-watch-intervals")
+        capture(app, "store-watch-intervals")
     }
 
     @MainActor private func launch(elapsed: Int?) -> XCUIApplication {
@@ -67,5 +67,13 @@ final class WatchStoreScreenshotTests: XCTestCase {
         start.tap()
         expectation(for: NSPredicate(format: "value == %@", phase), evaluatedWith: app.staticTexts["timer.phase"])
         waitForExpectations(timeout: 8)
+    }
+
+    /// Keeps a named screenshot in the result bundle for Scripts/store_screenshots.sh to export.
+    @MainActor private func capture(_ app: XCUIApplication, _ name: String) {
+        let attachment = XCTAttachment(screenshot: app.screenshot())
+        attachment.name = name
+        attachment.lifetime = .keepAlways
+        add(attachment)
     }
 }

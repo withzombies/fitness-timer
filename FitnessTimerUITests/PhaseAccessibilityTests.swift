@@ -1,10 +1,6 @@
 import XCTest
 
 final class PhaseAccessibilityTests: XCTestCase {
-    @MainActor func testEnglishPhaseValuesKeepTheirSemanticCase() {
-        assertPhaseValues(language: "en", locale: "en_US", work: "Work", paused: "Paused")
-    }
-
     @MainActor func testSpanishPhaseValuesKeepTheirSemanticCase() {
         assertPhaseValues(language: "es", locale: "es_ES", work: "Trabajo", paused: "En pausa")
     }

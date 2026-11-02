@@ -50,7 +50,7 @@ capture() { # label scheme platform udid
     fi
     for language in $languages; do
         # xcodebuild gives TEST_RUNNER_ variables to the test runner without the prefix (STORE_LANGUAGE).
-        # STORE_DEVICE selects the iPhone Duo tests on the Duo and skips the phone tests there.
+        # STORE_DEVICE gives the iPhone Duo captures their "duo-" names and skips the phone-only tests there.
         TEST_RUNNER_STORE_LANGUAGE="$language" TEST_RUNNER_STORE_DEVICE="${STORE_DEVICE:-}" \
             python3 Scripts/run_xcode_tests.py xcodebuild "${common[@]}" \
             -resultBundlePath "$work/results/$language-$1.xcresult" -parallel-testing-enabled NO test-without-building

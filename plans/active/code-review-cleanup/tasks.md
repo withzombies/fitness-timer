@@ -25,7 +25,7 @@ Each item is one commit. Details and verification are in plan.md.
 - [x] 18. Delete the two Store schemes
 - [x] 19. Remove redundant lint and ignore configuration
 - [x] 20. Delete dead parts of the release and store scripts
-- [ ] 21. Delete duplicate UI tests and unused helper parameters
+- [x] 21. Delete duplicate UI tests and unused helper parameters
 
 ## B. Simplifications
 

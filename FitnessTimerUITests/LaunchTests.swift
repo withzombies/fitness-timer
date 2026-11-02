@@ -105,7 +105,7 @@ private extension XCTestCase {
             XCTAssertTrue(app.buttons["timer.startRest"].exists)
         }
         pause.tap()
-        XCTAssertEqual((app.staticTexts["timer.phase"].value as? String)?.lowercased(), "paused")
+        XCTAssertEqual(app.staticTexts["timer.phase"].value as? String, "Paused")
         app.buttons["timer.resume"].tap()
         XCTAssertTrue(pause.exists)
         app.buttons["timer.reset"].tap()

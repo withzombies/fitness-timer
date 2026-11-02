@@ -64,6 +64,7 @@ extension XCTestCase {
                 && abs(frame.width - previousFrame.width) < 0.01
                 && abs(frame.height - previousFrame.height) < 0.01
             return stable && frame.minX > -0.01 && frame.minY > -0.01
+                && orientation.isLandscape == (frame.width > frame.height)
         }
         expectation(for: predicate, evaluatedWith: app.scrollViews.firstMatch)
         waitForExpectations(timeout: 15)

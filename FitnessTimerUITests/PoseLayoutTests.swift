@@ -18,11 +18,11 @@ final class PoseLayoutTests: XCTestCase {
                 expectation(for: selected, evaluatedWith: app.buttons["mode.intervals"])
                 waitForExpectations(timeout: 120)
             }
-            exerciseModes(in: app, pose: pose)
+            exerciseModes(in: app)
         }
     }
 
-    @MainActor private func exerciseModes(in app: XCUIApplication, pose _: Int) {
+    @MainActor private func exerciseModes(in app: XCUIApplication) {
         for mode in ["intervals", "rest", "emom", "amrap"] {
             app.buttons["mode.\(mode)"].tap()
             let fields = mode == "intervals" ? ["work", "rest", "rounds"]

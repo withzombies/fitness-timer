@@ -1,24 +1,12 @@
 import XCTest
 
-/// Runs the app in Spanish (Spain). Checks translated text, durations in words for VoiceOver and that the
-/// longer Spanish strings do not push controls off screen.
-/// Shared helpers; each test is its own class so parallel workers can run them at the same time.
-class SpanishLocalizationTestCase: XCTestCase {
-    fileprivate let modes = ["rest", "emom", "amrap", "intervals"]
-
+/// Runs the app in Spanish (Spain). Checks translated text and durations in words for VoiceOver.
+/// `LanguageLayoutTests` checks that the longer Spanish strings do not push controls off screen.
+final class SpanishTextAndDurationTests: XCTestCase {
     override func setUp() {
         continueAfterFailure = false
     }
 
-    /// Long words must wrap, not run past the side of the window.
-    @MainActor fileprivate func assertInsideWindow(_ element: XCUIElement, in app: XCUIApplication) {
-        let window = app.windows.firstMatch.frame
-        XCTAssertGreaterThanOrEqual(element.frame.minX, window.minX - 0.5, element.identifier)
-        XCTAssertLessThanOrEqual(element.frame.maxX, window.maxX + 0.5, element.identifier)
-    }
-}
-
-final class SpanishTextAndDurationTests: SpanishLocalizationTestCase {
     @MainActor func testSetupAndRunningScreensShowSpanishTextAndDurations() {
         let app = XCUIApplication.withCleanStore(language: "es", locale: "es_ES")
         // Freezes the workout 201 seconds after the start: round 4 of 10 with 42 seconds left.
@@ -47,7 +35,11 @@ final class SpanishTextAndDurationTests: SpanishLocalizationTestCase {
     }
 }
 
-final class SpanishAccentedFontTests: SpanishLocalizationTestCase {
+final class SpanishAccentedFontTests: XCTestCase {
+    override func setUp() {
+        continueAfterFailure = false
+    }
+
     /// Barlow covers Latin Extended, so accented Spanish letters render in the app font, not a fallback.
     @MainActor func testAccentedTextRendersInTheAppFont() {
         let app = XCUIApplication.withCleanStore(language: "es", locale: "es_ES", fastClock: false)
@@ -60,61 +52,5 @@ final class SpanishAccentedFontTests: SpanishLocalizationTestCase {
         let phase = app.staticTexts["timer.phase"]
         expectation(for: NSPredicate(format: "value == %@", "Prepárate"), evaluatedWith: phase)
         waitForExpectations(timeout: 3)
-    }
-}
-
-final class SpanishModeLayoutTests: SpanishLocalizationTestCase {
-    @MainActor func testSpanishTextFitsEveryModeWithoutScrolling() {
-        let app = XCUIApplication.withCleanStore(language: "es", locale: "es_ES")
-        // Lay out the haptics control that real iPhones show.
-        app.launchArguments.append("-assumeHapticHardware")
-        app.launch()
-        for mode in modes {
-            app.buttons["mode.\(mode)"].tap()
-            for id in ["mode.\(mode)", "presets.open", "help.open", "haptics.toggle", "sound.toggle"] {
-                assertVisible(app.buttons[id], in: app)
-            }
-            assertVisible(app.staticTexts["setup.subtitle"], in: app)
-            assertVisible(app.buttons["timer.start"], in: app)
-            app.buttons["timer.start"].tap()
-            expectation(for: NSPredicate(format: "value == %@", "Trabajo"),
-                        evaluatedWith: app.staticTexts["timer.phase"])
-            waitForExpectations(timeout: 8)
-            assertVisible(app.staticTexts["timer.remaining"], in: app)
-            assertVisible(app.buttons["timer.pause"], in: app)
-            if mode == "rest" {
-                assertVisible(app.buttons["timer.startRest"], in: app)
-            }
-            if mode == "amrap" {
-                assertVisible(app.buttons["round.add"], in: app)
-            }
-            app.buttons["timer.pause"].tap()
-            assertVisible(app.buttons["timer.resume"], in: app)
-            assertVisible(app.buttons["timer.reset"], in: app)
-            app.buttons["timer.reset"].tap()
-        }
-    }
-}
-
-final class SpanishAccessibilityLayoutTests: SpanishLocalizationTestCase {
-    @MainActor func testSpanishTextStaysReachableAtAccessibilityTextSizes() {
-        let app = XCUIApplication.withCleanStore(language: "es", locale: "es_ES")
-        app.launchArguments += ["-assumeHapticHardware",
-                                "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"]
-        app.launch()
-        for mode in modes {
-            reach(app.buttons["mode.\(mode)"], in: app).tap()
-            let subtitle = app.staticTexts["setup.subtitle"]
-            reach(subtitle, in: app)
-            assertInsideWindow(subtitle, in: app)
-            XCTAssertGreaterThan(subtitle.frame.height, 20)
-            let start = reach(app.buttons["timer.start"], in: app)
-            assertInsideWindow(start, in: app)
-            start.tap()
-            let pause = reach(app.buttons["timer.pause"], in: app)
-            assertInsideWindow(pause, in: app)
-            pause.tap()
-            reach(app.buttons["timer.reset"], in: app).tap()
-        }
     }
 }
