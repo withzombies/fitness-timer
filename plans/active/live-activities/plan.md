@@ -36,7 +36,7 @@ The iPhone workout appears on the Lock Screen, in StandBy, in the Dynamic Island
 - `FitnessTimer/Domain/WorkoutActivityDisplay.swift`: what each presentation shows; pure and tested.
 - `TimerSession` reports phase, pause, completion and reset once each to `WorkoutActivityControlling`, and starts or ends `BackgroundRunning`.
 - `FitnessTimer/Services/LiveActivityController.swift`: ActivityKit requests, timestamped updates and ends.
-- `FitnessTimer/Services/WorkoutKeepAlive.swift`, `HealthWorkoutAccess.swift`, `AudioCuePlayer.hold(_:)`: background runtime and access.
+- `FitnessTimer/Services/WorkoutKeepAlive.swift`, `HealthWorkoutAccess.swift`, `AudioCuePlayer.hold()` and `release()`: background runtime and access.
 - `FitnessTimer/Timing/BackgroundAccessPrompt.swift`, `Features/BackgroundAccessSheet.swift`: launch sheet.
 - `FitnessTimerWidgets/`: the extension; it compiles only the files listed in its exception set.
 - Configuration: `NSSupportsLiveActivities`, `UIBackgroundModes` `audio`, the HealthKit entitlement and the Health usage texts (`InfoPlist.xcstrings`).

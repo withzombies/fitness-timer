@@ -63,3 +63,8 @@
 - Each failure passed when run alone. Then the full iPhone plan ran in parallel on a booted simulator: TEST SUCCEEDED, 297 test cases passed, 0 failed.
 - Follow-up: `verify.sh` does not boot the simulators before it runs the tests, so a cold simulator can fail to launch the unit-test host.
 - Not checked by hand: the item 15 VoiceOver label on a paused Lock Screen card, and the item 21 Duo screenshot run (osascript needs Accessibility access).
+
+## Item 33 evidence
+
+- `hold(_:onHeld:)` became `hold()` and `release()`; `onHeld` and its test are gone. `play`, `stop`, `release` and `queueHold` share `enqueue(cancellingCue:_:)`: only `play` and `stop` cancel a pending cue, as before.
+- `AudioCuePlayerTests` 9 pass with unchanged `calls` arrays; build-for-testing of both schemes 0 warnings; format and lint clean.

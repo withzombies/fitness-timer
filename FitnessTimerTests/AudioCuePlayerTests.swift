@@ -64,14 +64,14 @@ struct AudioCuePlayerTests {
     @Test func aHeldSessionStaysOnAcrossCuesAndStops() async {
         let controller = RecordingAudioSession()
         let player = AudioCuePlayer(isMuted: true, audioSession: controller)
-        player.hold(true)
+        player.hold()
         player.play(.countdown(3))
         await player.playbackTask?.value
         player.stop()
         player.play(.transition)
         await player.playbackTask?.value
         #expect(await controller.calls == [true])
-        player.hold(false)
+        player.release()
         await player.playbackTask?.value
         #expect(await controller.calls == [true, false])
     }
@@ -81,42 +81,23 @@ struct AudioCuePlayerTests {
         let controller = RecordingAudioSession()
         let player = AudioCuePlayer(isMuted: true, audioSession: controller)
         player.resumeHold()
-        player.hold(true)
+        player.hold()
         player.resumeHold()
         await player.playbackTask?.value
-        player.hold(false)
+        player.release()
         await player.playbackTask?.value
         #expect(await controller.calls == [true, true, false])
-    }
-
-    /// The keep-alive ends its short background task once the silence plays; it keeps it only if the hold fails.
-    @Test func holdReportsWhetherTheSessionIsOn() async {
-        let working = AudioCuePlayer(isMuted: true, audioSession: RecordingAudioSession())
-        var heldWorking: Bool?
-        working.hold(true) { heldWorking = $0 }
-        await working.playbackTask?.value
-        #expect(heldWorking == true)
-        working.hold(false)
-        await working.playbackTask?.value
-
-        let refusing = AudioCuePlayer(isMuted: true, audioSession: RefusingOnceAudioSession())
-        var heldRefusing: Bool?
-        refusing.hold(true) { heldRefusing = $0 }
-        await refusing.playbackTask?.value
-        #expect(heldRefusing == false)
-        refusing.hold(false)
-        await refusing.playbackTask?.value
     }
 
     @Test func holdingTwiceOrReleasingWithoutAHoldDoesNothing() async {
         let controller = RecordingAudioSession()
         let player = AudioCuePlayer(isMuted: true, audioSession: controller)
-        player.hold(false)
-        player.hold(true)
-        player.hold(true)
+        player.release()
+        player.hold()
+        player.hold()
         await player.playbackTask?.value
-        player.hold(false)
-        player.hold(false)
+        player.release()
+        player.release()
         await player.playbackTask?.value
         #expect(await controller.calls == [true, false])
     }

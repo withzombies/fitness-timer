@@ -41,9 +41,7 @@ final class WorkoutKeepAlive: BackgroundRunning {
             backgroundLog.notice("Background bridge expired")
             self?.endBridge()
         }
-        cues.hold(true) { held in
-            backgroundLog.notice("Audio hold \(held ? "on" : "failed", privacy: .public)")
-        }
+        cues.hold()
         startWorkoutSession()
         observe(AVAudioSession.interruptionNotification) { [weak self] notification in
             let type = (notification.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt)
@@ -61,7 +59,7 @@ final class WorkoutKeepAlive: BackgroundRunning {
     func end() {
         guard isRunning else { return }
         isRunning = false
-        cues.hold(false)
+        cues.release()
         workout?.end()
         workout = nil
         for observer in observers {
