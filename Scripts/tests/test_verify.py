@@ -65,7 +65,7 @@ class VerificationOrchestrationTests(unittest.TestCase):
             shutil.copyfile(original / name, scripts / name)
         commands = self.root / "commands"
         commands.mkdir()
-        for name in ["swiftformat", "swiftlint", "swift", "python3", "xcodebuild"]:
+        for name in ["swiftformat", "swiftlint", "swift", "python3", "xcodebuild", "xcrun"]:
             path = commands / name
             path.write_text("#!" + sys.executable + "\n" + TOOL)
             path.chmod(0o755)
@@ -179,6 +179,24 @@ class VerificationOrchestrationTests(unittest.TestCase):
         ios = [event for event in events if event["tool"] == "xcodebuild" and "FitnessTimer" in event["args"]]
         self.assertEqual(len(ios), 1)
         self.assertEqual(ios[0]["args"][-1], "build")
+
+    def test_each_simulator_is_booted_before_its_tests_run(self):
+        # A shut-down simulator can fail to launch the unit-test host ("No such process"), so each job boots its
+        # simulator and waits for it before the tests start.
+        result, events = self.run_verify()
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        for scheme, device in [("FitnessTimer", "phone-destination"), ("FitnessTimerWatch", "watch-destination")]:
+            boot = events.index({"tool": "xcrun", "args": ["simctl", "bootstatus", device, "-b"]})
+            test = next(index for index, event in enumerate(events) if event["tool"] == "xcodebuild"
+                        and event["args"][-1] == "test-without-building" and scheme in event["args"])
+            self.assertLess(boot, test, scheme)
+
+    def test_failed_boot_stops_the_tests(self):
+        result, events = self.run_verify(FAIL_TOOL="xcrun")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("FitnessTimer failed (exit 3)", result.stdout + result.stderr)
+        self.assertIn("FitnessTimerWatch failed (exit 3)", result.stdout + result.stderr)
+        self.assertFalse(any(event["tool"] == "xcodebuild" for event in events))
 
     def test_source_gate_failure_prevents_native_jobs(self):
         result, events = self.run_verify(FAIL_TOOL="swiftlint")
