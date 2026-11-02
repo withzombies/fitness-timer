@@ -100,7 +100,7 @@ The largest limits come from the system, not from us. The Ring/Silent switch mut
 - `FitnessTimer/App/FitnessTimerApp.swift` calls `session.setForeground(phase == .active)` on every `scenePhase` change. In `FitnessTimer/Timing/TimerSession.swift`, `setForeground(false)` calls `cancelUpdates()`, which cancels the update task and calls `cues.stop()`. No code runs until the app returns. On return the session reconciles elapsed time without cues.
 - `TimerEngine.cue(from:to:)` (`FitnessTimer/Timing/TimerEngine.swift`) returns one `TimerCue` (`.countdown(Int)`, `.transition`, `.completion`) per boundary. The engine is pure, so all future cue times can be computed up front.
 - Sound files are in `FitnessTimer/Resources/Sounds` (`beep.wav`, `transition.wav`, `completion.wav`). `SoundAsset` (`FitnessTimer/Domain/SoundAsset.swift`) maps cues to files. `AudioCuePlayer` (`FitnessTimer/Services/AudioCuePlayer.swift`) plays them in the foreground.
-- The watch app (`FitnessTimerWatch/WatchTimerRootView.swift`) uses the same `setForeground` rule and stays foreground only.
+- The watch app (`FitnessTimerWatch/FitnessTimerWatchApp.swift`) reads the aggregate scene phase, as `FitnessTimerApp` does, and uses the same `setForeground` rule and stays foreground only.
 - No notification code, no entitlements file and no `UIBackgroundModes` exist.
 
 ## Technical plan

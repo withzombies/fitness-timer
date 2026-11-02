@@ -76,7 +76,7 @@ These are the reasons the feature was set aside.
 ### How it fits FIT TMR today
 
 - `FitnessTimer/Services/AudioCuePlayer.swift` sets the audio session to playback with the mix-with-others option and releases it with "notify others on deactivation". Activation runs off the main actor.
-- `FitnessTimer/Features/TimerRootView.swift` stops cue audio when the system sends an audio interruption.
+- `FitnessTimer/Services/AudioCuePlayer.swift` observes `AVAudioSession.interruptionNotification`: the cue stops when an interruption begins, and a held session switches on again when it ends or after a media services reset.
 - `FitnessTimer/Timing/TimerSession.swift` stops updates in `setForeground(false)` and reconciles time on return. There is no background mode.
 - `Configuration/FitnessTimer-Info.plist` declares no `UIBackgroundModes`.
 - The app imports no Media Player or NowPlaying framework.

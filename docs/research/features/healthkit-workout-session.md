@@ -87,7 +87,7 @@ The largest risk is App Review. Apple's engineers say a workout session used onl
 ### How it fits FIT TMR today
 
 - The watch app (`FitnessTimerWatch/`) owns an independent `TimerSession` and asks for no HealthKit session or extended runtime. AGENTS.md and README.md state this.
-- `FitnessTimerWatch/WatchTimerRootView.swift` calls `session.setForeground(phase == .active)` on scene changes. Time comes from an injected clock, so elapsed time is correct after the wrist comes up, but cues stop while the app is in the background.
+- `FitnessTimerWatch/FitnessTimerWatchApp.swift` calls `session.setForeground(phase == .active)` on scene changes. Time comes from an injected clock, so elapsed time is correct after the wrist comes up, but cues stop while the app is in the background.
 - `FitnessTimer/Timing/TimerDependencies.swift` holds the injected interfaces (`TimerClock`, `CuePlaying`, `HapticPlaying`, `ScreenAwakeControlling`). A recorder would follow the same pattern.
 - The watch setup screen is `WatchWorkoutView.setup` in `FitnessTimerWatch/WatchTimerRootView.swift`. The iPhone setup screen is `FitnessTimer/Features/WorkoutSetupView.swift`.
 - There are no entitlements files and no Health usage strings in `Configuration/FitnessTimerWatch-Info.plist` or `Configuration/FitnessTimer-Info.plist`. `FitnessTimer/Resources/PrivacyInfo.xcprivacy` declares only UserDefaults use.

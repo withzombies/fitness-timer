@@ -89,7 +89,7 @@ These risks were accepted when the feature shipped.
 - `TimerEngine.cue(from:to:)` (`FitnessTimer/Timing/TimerEngine.swift`) returns one `TimerCue` per boundary.
 - `HapticFeedback(cue:)` (`FitnessTimer/Domain/HapticFeedback.swift`) maps `.countdown` to `.lightImpact`, `.transition` to `.heavyImpact` and `.completion` to `.success`.
 - `TimerSession` (`FitnessTimer/Timing/TimerSession.swift`) calls the injected `HapticPlaying` (`FitnessTimer/Timing/TimerDependencies.swift`). It has `isSoundEnabled` and `isHapticsEnabled` as two independent settings and `supportsHaptics` for the button.
-- iPhone adapter: `HapticFeedbackPlayer` (`FitnessTimer/Services/HapticFeedbackPlayer.swift`). `hardwareSupportsHaptics(arguments:)` checks `CHHapticEngine.capabilitiesForHardware().supportsHaptics`; UI tests pass `-assumeHapticHardware` on simulators.
+- iPhone adapter: `HapticFeedbackPlayer` (`FitnessTimer/Services/HapticFeedbackPlayer.swift`). `FitnessTimerApp.init` checks `LaunchOptions.assumesHapticHardware` first and then `CHHapticEngine.capabilitiesForHardware().supportsHaptics`; UI tests pass `-assumeHapticHardware` on simulators.
 - Watch adapter: `WatchHapticPlayer` (`FitnessTimerWatch/WatchPlatformServices.swift`) maps to `WKHapticType` `.click`, `.start` and `.success`.
 - Buttons: `CueButtons` in `FitnessTimer/Features/TimerTheme.swift` (identifier `haptics.toggle`); watch rows in `FitnessTimerWatch/WatchControlsView.swift`.
 - Storage: `WorkoutStore` (`FitnessTimer/Persistence/WorkoutStore.swift`), key `workout.hapticsEnabled`, default on (see [stored settings](stored-settings.md)).
@@ -109,7 +109,7 @@ Built on branch `feature/iphone-haptics` and merged into `main` on 2026-10-31. T
 
 Tests that cover it:
 
-- `FitnessTimerTests/HapticFeedbackPlayerTests.swift`: the hardware check and the `-assumeHapticHardware` argument.
+- `FitnessTimerTests/LaunchOptionsTests.swift`: the `-assumeHapticHardware` argument.
 - `FitnessTimerTests/TimerSessionHapticsTests.swift`: the cue-to-pattern mapping, storage, independence from sound, foreground-only taps, completion, preparation timing and hardware reporting.
 - `FitnessTimerUITests/CueControlTests.swift`: the two buttons toggle independently, stay reachable at accessibility text sizes, and the haptics button is hidden without haptic hardware.
 - `FitnessTimerUITests/SetupLayoutTests.swift` and `LanguageLayoutTests.swift` include `haptics.toggle`.

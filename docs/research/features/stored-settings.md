@@ -76,7 +76,7 @@ Stored settings have no screen of their own. The design rule is: the app opens e
 
 ### How it fits FIT TMR today
 
-- `FitnessTimer/Persistence/WorkoutStore.swift` defines `WorkoutStoreKey`, the `WorkoutStore` protocol, `UserDefaultsWorkoutStore` (on `UserDefaults.standard`), `InMemoryWorkoutStore` and `makeWorkoutStore(arguments:)`.
+- `FitnessTimer/Persistence/WorkoutStore.swift` defines `WorkoutStoreKey`, the `WorkoutStore` protocol, `UserDefaultsWorkoutStore` (on `UserDefaults.standard`), `InMemoryWorkoutStore` and `makeWorkoutStore(_:)`.
 - `FitnessTimer/Persistence/WorkoutLibrary.swift` keeps the selected mode, each mode's configuration and the presets.
 - `TimerSession` (`FitnessTimer/Timing/TimerSession.swift`) stores the sound and haptics settings through the store.
 - `FitnessTimer/App/FitnessTimerApp.swift` and `FitnessTimerWatch/FitnessTimerWatchApp.swift` create the store and the library.

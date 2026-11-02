@@ -82,7 +82,7 @@ The largest limit is content. The watch app has no presets, so a complication ca
 
 ### How it fits FIT TMR today
 
-- The watch app is in `FitnessTimerWatch/`. `FitnessTimerWatch/FitnessTimerWatchApp.swift` creates a `TimerSession` and a `WorkoutLibrary` from `makeWorkoutStore(arguments:)` in `FitnessTimer/Persistence/WorkoutStore.swift`.
+- The watch app is in `FitnessTimerWatch/`. `FitnessTimerWatch/FitnessTimerWatchApp.swift` creates a `TimerSession` and a `WorkoutLibrary` from `makeWorkoutStore(_:)` in `FitnessTimer/Persistence/WorkoutStore.swift`.
 - `WorkoutLibrary` (`FitnessTimer/Persistence/WorkoutLibrary.swift`) stores the open mode and each mode's last setup. The watch has no preset screen and no sync.
 - `FitnessTimerWatch/WatchTimerRootView.swift` owns the watch navigation: the mode list, then `WatchWorkoutView` with setup, the running screen and the completed screen.
 - The mode symbols are in `WorkoutMode.symbol` in `FitnessTimer/Domain/WorkoutConfiguration.swift`.

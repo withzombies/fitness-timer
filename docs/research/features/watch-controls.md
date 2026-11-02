@@ -78,7 +78,7 @@ The largest risk is confusion between the phone and the watch. If FIT TMR offers
 
 ### How it fits FIT TMR today
 
-- The watch app (`FitnessTimerWatch/`) creates its own `TimerSession` and `WorkoutLibrary` in `FitnessTimerWatch/FitnessTimerWatchApp.swift`. Its settings live in its own `UserDefaults` through `makeWorkoutStore(arguments:)` in `FitnessTimer/Persistence/WorkoutStore.swift`.
+- The watch app (`FitnessTimerWatch/`) creates its own `TimerSession` and `WorkoutLibrary` in `FitnessTimerWatch/FitnessTimerWatchApp.swift`. Its settings live in its own `UserDefaults` through `makeWorkoutStore(_:)` in `FitnessTimer/Persistence/WorkoutStore.swift`.
 - The watch target compiles the shared sources under `FitnessTimer/` except the files listed as membership exceptions in `FitnessTimer.xcodeproj/project.pbxproj`.
 - No extension, no App Group and no App Intents. `Configuration/FitnessTimerWatch-Info.plist` sets `WKRunsIndependentlyOfCompanionApp`.
 - The phone and the watch do not share sessions, settings or presets.

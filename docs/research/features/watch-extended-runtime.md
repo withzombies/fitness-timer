@@ -97,7 +97,7 @@ These are the reasons the feature was set aside.
 
 ### How it fits FIT TMR today
 
-- `FitnessTimerWatch/WatchTimerRootView.swift` calls `session.setForeground(phase == .active)` on every scene phase change and stops audio on an audio interruption.
+- `FitnessTimerWatch/FitnessTimerWatchApp.swift` calls `session.setForeground(phase == .active)` on every change of the app's aggregate scene phase. The shared `AudioCuePlayer` stops cue audio on an audio interruption.
 - `FitnessTimerWatch/FitnessTimerWatchApp.swift` builds the watch `TimerSession` with `AudioCuePlayer`, `WatchHapticPlayer` and `WatchScreenController`.
 - `FitnessTimerWatch/WatchPlatformServices.swift` holds the watch haptic and screen adapters. A session adapter would follow the same pattern.
 - `Configuration/FitnessTimerWatch-Info.plist` declares no `WKBackgroundModes`.

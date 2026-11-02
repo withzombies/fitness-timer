@@ -124,7 +124,7 @@ Recorded after the commit (e693832) from the implementer's report; the commit it
 - Applied: `FitnessTimer/Timing/LaunchOptions.swift` is `nonisolated`/`Sendable` and portable. `makeTimerClock(_:)` and `makeWorkoutStore(_:)` take it. `fromArguments`, `makeCuePlayer`, `makeBackgroundAccess`, `hardwareSupportsHaptics`, `AudioCuePlayer.isMuted`/`muteArgument` and the per-type argument constants are gone. The app inits now choose the cue mute, the haptics hardware and the Health access directly.
 - RED: `LaunchOptionsTests` (new) did not compile ("cannot find 'LaunchOptions' in scope"). GREEN: `SWT` 187 tests pass. Both schemes pass build-for-testing. On the iOS 27.2 verification simulator, `LaunchOptionsTests` (7) and `CueControlTests` (3) pass.
 - Deleted the parse tests in `ScaledTimerClockTests`, `FrozenTimerClockTests`, `AudioCuePlayerTests` and `WorkoutStoreTests`. `HapticFeedbackPlayerTests.swift` contained only parse tests, so the whole file is gone. The clock behavior tests remain.
-- Not changed: `docs/research/features/*.md` still name `makeWorkoutStore(arguments:)`, `hardwareSupportsHaptics(arguments:)` and `HapticFeedbackPlayerTests.swift`. This is left for the section D docs pass.
+- Follow-up (review): the research docs now name `makeWorkoutStore(_:)`, the `LaunchOptions.assumesHapticHardware` check in `FitnessTimerApp.init` and `LaunchOptionsTests.swift`.
 
 ## Item 46 research
 
