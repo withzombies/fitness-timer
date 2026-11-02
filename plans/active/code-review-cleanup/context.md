@@ -34,3 +34,9 @@
 - `xcodebuild -showTestPlans`: `FitnessTimer` has `FitnessTimer` (default) and `FitnessTimerStore`. `FitnessTimerWatch` has `FitnessTimerWatch` (default) and `FitnessTimerWatchStore`. The default plans did not change, so Cloud Test actions that use the default plan do not change. A Cloud run was not done for this item.
 - `PYT` passes. `build-for-testing -scheme FitnessTimer -testPlan FitnessTimerStore` on the iOS 27.2 verification simulator has 0 warnings.
 - Store captures went to `STORE_OUTPUT_DIR=/tmp/store18/out`, so the committed PNGs did not change. On iPhone 17 Pro Max (iOS 26.5), 4 `StoreScreenshotTests` failed with "not hittable". This is the known iOS 26.5 problem, not the scheme change. The iPhone run passed on the iOS 27.2 verification simulator (`STORE_IPHONE_ID`). The watch run passed with `STORE_DEVICES=watch STORE_SLOTS=watch-46mm`.
+
+## Item 19 evidence
+
+- `.gitignore` lost `DerivedData/`, `*.xcresult/`, `*.py[cod]`, `*.xcuserstate` and `*.xcscmblueprint`. Scripts write derived data and result bundles under `.build/`, Python 3 writes bytecode in `__pycache__/`, and `*.xcuserstate` lives in `xcuserdata/`. `git status --ignored --porcelain` lists the same ignored paths before and after.
+- `.swiftformat`: `--indent 4` and `--self remove` are the defaults; `--exclude .build` only. `swiftformat --lint .`: 0/109 files need formatting, the same 109 Swift files as before.
+- `.swiftlint.yml`: `FitnessTimerWidgets` is now linted (108 files, was 106); `reporter: xcode` is the default. `swiftlint lint --strict`: 0 violations.
