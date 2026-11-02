@@ -68,3 +68,10 @@
 
 - `hold(_:onHeld:)` became `hold()` and `release()`; `onHeld` and its test are gone. `play`, `stop`, `release` and `queueHold` share `enqueue(cancellingCue:_:)`: only `play` and `stop` cancel a pending cue, as before.
 - `AudioCuePlayerTests` 9 pass with unchanged `calls` arrays; build-for-testing of both schemes 0 warnings; format and lint clean.
+
+## Item 36 evidence
+
+- `submit_release.get_or_none(api, path)` returns None for HTTP 404 and raises other statuses; it replaces the three try/except sites (release hydration, `resolve_build`, the Beta App Review lookup in `promote`).
+- `wait_until(check, deadline, message, …)` checks before it reads the clock, so a zero timeout still makes one check. `resolve_build` and `wait_internal` use it with their own deadlines and resume text; the `time.monotonic` patches in `test_distribute.py` are gone (the tests pass a timeout of 0).
+- `checked_build` returns `b if build_ready(b) else None`: INVALID and FAILED now raise RuntimeError ("Apple rejected build processing"), which `distribute.main` still reports.
+- RED: the new `get_or_none` and check-first `wait_until` tests failed with AttributeError/TypeError before the change. `PYT` 102 pass. `swiftformat --lint .` and `swiftlint lint --strict` clean (no Swift changed).

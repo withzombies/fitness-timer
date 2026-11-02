@@ -126,9 +126,12 @@ class LocalDistributionTests(unittest.TestCase):
     def test_only_exact_processed_eligible_build_is_accepted(self):
         self.assertEqual(distribute.checked_build(build(), self.manifest)["id"], "exact")
         for changes in [{"number": "43"}, {"version": "2.0.0"}, {"app": "other"},
-                        {"audience": "INTERNAL_ONLY"}, {"expired": True}, {"state": "INVALID"}, {"state": "FAILED"}]:
+                        {"audience": "INTERNAL_ONLY"}, {"expired": True}]:
             with self.subTest(changes=changes), self.assertRaises(ValueError):
                 distribute.checked_build(build(**changes), self.manifest)
+        for state in ["INVALID", "FAILED"]:
+            with self.subTest(state=state), self.assertRaisesRegex(RuntimeError, "Apple rejected"):
+                distribute.checked_build(build(state=state), self.manifest)
         self.assertIsNone(distribute.checked_build(build(state="PROCESSING"), self.manifest))
 
     def test_pending_registration_metadata_keeps_waiting(self):
@@ -167,9 +170,8 @@ class LocalDistributionTests(unittest.TestCase):
             return {"data": {"attributes": {"internalBuildState": "IN_BETA_TESTING"}}}
         distribute.wait_internal(api, "exact", 1)
         self.assertEqual(calls, ["/v1/builds/exact/buildBetaDetail"])
-        with patch.object(distribute.time, "monotonic", side_effect=[0, 2]):
-            with self.assertRaises(TimeoutError):
-                distribute.wait_internal(lambda p: {"data": {"attributes": {"internalBuildState": "PROCESSING"}}}, "exact", 1)
+        with self.assertRaisesRegex(TimeoutError, "resume the same manifest"):
+            distribute.wait_internal(lambda p: {"data": {"attributes": {"internalBuildState": "PROCESSING"}}}, "exact", 0)
 
     def test_internal_blockers_fail_without_waiting(self):
         for state in ["PROCESSING_EXCEPTION", "MISSING_EXPORT_COMPLIANCE", "EXPIRED"]:
@@ -201,9 +203,8 @@ class LocalDistributionTests(unittest.TestCase):
     def test_registration_placeholder_keeps_waiting_but_auth_failure_does_not(self):
         from submit_release import AppStoreAPIError
         self.manifest["build_id"] = "exact"
-        with patch.object(distribute.time, "monotonic", side_effect=[0, 2]):
-            with self.assertRaises(TimeoutError):
-                distribute.resolve_build(lambda p: (_ for _ in ()).throw(AppStoreAPIError(404, "registering")), self.manifest, 1)
+        with self.assertRaisesRegex(TimeoutError, "resume with the same manifest"):
+            distribute.resolve_build(lambda p: (_ for _ in ()).throw(AppStoreAPIError(404, "registering")), self.manifest, 0)
         with self.assertRaises(AppStoreAPIError):
             distribute.resolve_build(lambda p: (_ for _ in ()).throw(AppStoreAPIError(403, "denied")), self.manifest, 1)
 

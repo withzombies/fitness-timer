@@ -55,8 +55,23 @@ class ReleaseSelectionTests(unittest.TestCase):
 
     def test_wait_is_bounded_without_sleeping(self):
         clock = iter([0, 0, 2])
-        with self.assertRaises(TimeoutError):
-            release.wait_until(lambda: None, deadline=1, now=lambda: next(clock), sleep=lambda _: None)
+        with self.assertRaisesRegex(TimeoutError, "^m$"):
+            release.wait_until(lambda: None, deadline=1, message="m", now=lambda: next(clock), sleep=lambda _: None)
+
+    def test_wait_checks_once_even_after_the_deadline(self):
+        self.assertEqual(release.wait_until(lambda: "x", deadline=0, message="m", now=lambda: 1,
+                                            sleep=lambda _: self.fail("Must not sleep")), "x")
+
+    def test_get_or_none_treats_only_404_as_missing(self):
+        def api(status):
+            def call(path):
+                raise release.AppStoreAPIError(status, path)
+            return call
+        self.assertIsNone(release.get_or_none(api(404), "/v1/builds/x"))
+        self.assertEqual(release.get_or_none(lambda path: {"data": path}, "/v1/builds/x"), {"data": "/v1/builds/x"})
+        with self.assertRaises(release.AppStoreAPIError) as error:
+            release.get_or_none(api(403), "/v1/builds/x")
+        self.assertEqual(error.exception.status, 403)
 
 
 class CloudBuildTests(unittest.TestCase):
@@ -87,7 +102,7 @@ class CloudBuildTests(unittest.TestCase):
                 return {"data": [{"id": "build", "attributes": {"processingState": None},
                                   "relationships": {"app": {"data": None}}}]}
             return self.api(path)
-        with patch.object(release, "wait_until", side_effect=lambda check, deadline: check()):
+        with patch.object(release, "wait_until", side_effect=lambda check, deadline, message: check()):
             self.assertEqual(release.release_build(api, "a" * 40, "1.2.3", 1)["id"], "build")
 
     def test_exact_linked_build_not_registered_yet_keeps_waiting(self):
@@ -95,7 +110,7 @@ class CloudBuildTests(unittest.TestCase):
             if path.startswith("/v1/builds/"):
                 raise release.AppStoreAPIError(404, "Upload is not registered yet")
             return self.api(path)
-        with patch.object(release, "wait_until", side_effect=lambda check, deadline: check()):
+        with patch.object(release, "wait_until", side_effect=lambda check, deadline, message: check()):
             self.assertIsNone(release.release_build(api, "a" * 40, "1.2.3", 1))
 
     def test_linked_build_authorization_failure_is_not_treated_as_pending(self):
@@ -103,7 +118,7 @@ class CloudBuildTests(unittest.TestCase):
             if path.startswith("/v1/builds/"):
                 raise release.AppStoreAPIError(403, "Not authorized")
             return self.api(path)
-        with patch.object(release, "wait_until", side_effect=lambda check, deadline: check()):
+        with patch.object(release, "wait_until", side_effect=lambda check, deadline, message: check()):
             with self.assertRaises(release.AppStoreAPIError) as error:
                 release.release_build(api, "a" * 40, "1.2.3", 1)
         self.assertEqual(error.exception.status, 403)
@@ -111,7 +126,7 @@ class CloudBuildTests(unittest.TestCase):
     def test_missing_workflow_resource_is_not_treated_as_pending_upload(self):
         def api(path):
             raise release.AppStoreAPIError(404, "Workflow no longer exists")
-        with patch.object(release, "wait_until", side_effect=lambda check, deadline: check()):
+        with patch.object(release, "wait_until", side_effect=lambda check, deadline, message: check()):
             with self.assertRaises(release.AppStoreAPIError) as error:
                 release.release_build(api, "a" * 40, "1.2.3", 1)
         self.assertEqual(error.exception.status, 404)

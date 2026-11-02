@@ -15,7 +15,7 @@ import time
 from urllib.parse import urlencode
 import zipfile
 
-from submit_release import AppStoreAPI, AppStoreAPIError, APP_ID, submit_for_review
+from submit_release import AppStoreAPI, APP_ID, build_ready, get_or_none, submit_for_review, wait_until
 
 TEAM = "ZHKQWG3G6W"
 BUNDLE = "dev.aquilon.fitnesstimer"
@@ -115,11 +115,9 @@ def checked_build(result, manifest):
         raise ValueError("Apple build does not match the recorded app, marketing version and build number")
     if a.get("expired"):
         raise ValueError("Apple build has expired; upload a new verified build")
-    if a["processingState"] in ("FAILED", "INVALID"):
-        raise ValueError("Apple rejected processing: " + a["processingState"])
     if a.get("buildAudienceType") not in (None, "APP_STORE_ELIGIBLE"):
         raise ValueError("Build is not App Store eligible")
-    return b if a["processingState"] == "VALID" and a.get("buildAudienceType") == "APP_STORE_ELIGIBLE" else None
+    return b if build_ready(b) else None
 
 
 def check_bundle_metadata(phone, watch, version, number):
@@ -240,26 +238,17 @@ def build_query(m):
 
 
 def resolve_build(api, m, timeout):
-    deadline = time.monotonic() + timeout
-    while True:
+    def check():
         identifier = m.get("build_id")
         if not identifier:
             candidates = api(build_query(m))["data"]
             if len(candidates) > 1:
                 raise ValueError("Ambiguous build number; refuse unrelated build selection")
             identifier = candidates[0]["id"] if candidates else None
-        if identifier:
-            try:
-                result = checked_build(api(f"/v1/builds/{identifier}?include=app,preReleaseVersion"), m)
-            except AppStoreAPIError as error:
-                if error.status != 404:
-                    raise
-                result = None
-            if result:
-                return result
-        if time.monotonic() >= deadline:
-            raise TimeoutError("Apple build is still pending; resume with the same manifest, without reuploading")
-        time.sleep(min(30, max(0, deadline - time.monotonic())))
+        result = identifier and get_or_none(api, f"/v1/builds/{identifier}?include=app,preReleaseVersion")
+        return checked_build(result, m) if result else None
+    return wait_until(check, time.monotonic() + timeout,
+                      "Apple build is still pending; resume with the same manifest, without reuploading")
 
 
 def group(api, name):
@@ -298,17 +287,12 @@ def tester_notes(api, identifier):
 
 
 def wait_internal(api, identifier, timeout):
-    deadline = time.monotonic() + timeout
-    while True:
-        details = api(f"/v1/builds/{identifier}/buildBetaDetail")["data"]
-        state = details["attributes"]["internalBuildState"]
-        if state == "IN_BETA_TESTING":
-            return
+    def check():
+        state = api(f"/v1/builds/{identifier}/buildBetaDetail")["data"]["attributes"]["internalBuildState"]
         if state in {"PROCESSING_EXCEPTION", "MISSING_EXPORT_COMPLIANCE", "EXPIRED"}:
             raise ValueError("Resolve Internal TestFlight status before retrying: " + state)
-        if time.monotonic() >= deadline:
-            raise TimeoutError("Internal TestFlight is not available yet (" + state + "); resume the same manifest")
-        time.sleep(min(30, max(0, deadline - time.monotonic())))
+        return state == "IN_BETA_TESTING"
+    wait_until(check, time.monotonic() + timeout, "Internal TestFlight is not available yet; resume the same manifest")
 
 
 def enable_auto_notify(api, identifier):
@@ -360,13 +344,7 @@ def promote(path, api, destination, timeout):
         raise ValueError("Upload and verify Internal TestFlight delivery before promotion")
     b = resolve_build(api, m, timeout)
     if destination == "external":
-        try:
-            details = api(f"/v1/builds/{b['id']}/betaAppReviewSubmission")["data"]
-        except AppStoreAPIError as error:
-            if error.status != 404:
-                raise
-            details = None
-        if not details:
+        if not (get_or_none(api, f"/v1/builds/{b['id']}/betaAppReviewSubmission") or {}).get("data"):
             api("/v1/betaAppReviewSubmissions", "POST", {"data": {"type": "betaAppReviewSubmissions",
                 "relationships": {"build": {"data": {"type": "builds", "id": b["id"]}}}}})
         review = api(f"/v1/builds/{b['id']}/betaAppReviewSubmission")["data"]

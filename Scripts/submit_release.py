@@ -41,13 +41,14 @@ def build_ready(build):
     return attrs["processingState"] == "VALID" and attrs.get("buildAudienceType") == "APP_STORE_ELIGIBLE"
 
 
-def wait_until(check, deadline, now=time.monotonic, sleep=time.sleep):
-    while now() < deadline:
+def wait_until(check, deadline, message, now=time.monotonic, sleep=time.sleep):
+    while True:
         value = check()
         if value:
             return value
+        if now() >= deadline:
+            raise TimeoutError(message)
         sleep(min(30, max(0, deadline - now())))
-    raise TimeoutError("Timed out waiting for the release Cloud run and its processed App Store eligible build")
 
 
 def relation(kind, identifier):
@@ -112,6 +113,16 @@ class AppStoreAPIError(RuntimeError):
     def __init__(self, status, message):
         self.status = status
         super().__init__(f"App Store Connect HTTP {status}: {message}")
+
+
+def get_or_none(api, path):
+    """Return None when Apple has not registered the resource yet (HTTP 404)."""
+    try:
+        return api(path)
+    except AppStoreAPIError as error:
+        if error.status == 404:
+            return None
+        raise
 
 
 class AppStoreAPI:
@@ -183,16 +194,14 @@ def release_build(api, sha, version, deadline):
         # Cloud's related-build endpoint can retain empty upload placeholders.
         # Hydrate those exact IDs; never fall back to an app's latest global build.
         for build in linked["data"]:
-            try:
-                hydrated = api(f"/v1/builds/{build['id']}?include=app,preReleaseVersion")
-            except AppStoreAPIError as error:
-                if error.status == 404:
-                    return None  # The exact Cloud-linked upload may not be registered yet.
-                raise
+            hydrated = get_or_none(api, f"/v1/builds/{build['id']}?include=app,preReleaseVersion")
+            if hydrated is None:
+                return None  # The exact Cloud-linked upload may not be registered yet.
             result["data"].append(hydrated["data"])
             result["included"].extend(hydrated.get("included", []))
         return release_candidate(result, version)
-    return wait_until(check, deadline)
+    return wait_until(check, deadline,
+                      "Timed out waiting for the release Cloud run and its processed App Store eligible build")
 
 
 def main():
