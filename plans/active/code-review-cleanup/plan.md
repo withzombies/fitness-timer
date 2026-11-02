@@ -843,7 +843,7 @@
   - `Scripts/tests/test_generate_sounds.py` (new).
   - `Scripts/tests/test_store_outputs.py`: add an icon test (1024×1024, color type 2).
   - `Scripts/tests/test_string_catalog.py`: check the StoreLanguage codes, work and rest words against the catalog.
-  - `Scripts/render_icons.sh:18`: delete the identify line.
+  - `Scripts/store_assets.py` `_strip_alpha`: add `-define png:exclude-chunks=date,time`, then commit the icons again once. ImageMagick writes date/time chunks, so today every icon render changes the bytes; without them the icon guard test and a `git diff --stat` icon check are stable.
 - Test (RED):
   - The import test fails until `main` exists.
   - Point the icon test at an RGBA PNG and see it fail.

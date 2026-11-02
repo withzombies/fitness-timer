@@ -82,3 +82,20 @@
 - RED: `CompletionRestartTests` (new) finished a short Intervals workout and timed out looking for `timer.restart`. GREEN after the id change. The test keeps the default 5 rounds: one 5 + 5 second round ends again within about a second on the 10x clock, before the restart can be seen.
 - `CompletedRotationTests` checked `timer.start` on the completion screen; it now checks `timer.restart`. Its first run failed earlier, at line 89 (one of three `work.decrease` taps was lost: 50 seconds, not 15); a rerun passed. That flake is in code this item did not change.
 - Checks: `swiftformat --lint .`, `swiftlint lint --strict`, FitnessTimer build-for-testing, `CompletionRestartTests` and `CompletedRotationTests` on the iOS 27.2 verification simulator.
+
+## Item 37 evidence
+
+Recorded after the commit (723f734); the commit itself added no evidence.
+- RED, reconstructed: the 723f734 tests run against the 723f734^ scripts fail on the new names only: `AttributeError` for `LISTINGS` (5 tests) and `WATCH_FILES` (1, including `test_watch_slot_lists_the_four_raw_captures_in_upload_order`). The old behavior was already correct; the change renames and merges tables. (The other errors in that run came from the temp copy, which had no Design/, project or catalog files.)
+- `PYT` after the change: 103 tests pass.
+- `python3 Scripts/store_assets.py listing --out <empty dir>` writes 11 files; `cmp` shows each is byte-identical to `Marketing/AppStore/listing*.md`.
+- `swiftformat --lint .` and `swiftlint lint --strict` clean (no Swift changed).
+
+## Item 43 evidence
+
+Recorded after the commit (e693832) from the implementer's report; the commit itself added no evidence and these runs were not repeated.
+- `bash -n Scripts/store_screenshots.sh` passed.
+- `STORE_DEVICES=watch STORE_LANGUAGES=en STORE_OUTPUT_DIR=$(mktemp -d) Scripts/store_screenshots.sh` captured on the 42mm watch. Compose was not checked for that run.
+- `python3 Scripts/store_assets.py icons` rendered the icons; a pixel comparison with the committed PNGs matched. The rendered icons were then restored, because ImageMagick writes PNG date/time chunks and the bytes change on every run. This replaced the planned `git diff --stat` icon check. Follow-up recorded in item 61 (`png:exclude-chunks=date,time`).
+- `CHROME` now also sets the compose default Chrome binary.
+- Deviation: item 43 started before item 61 was done, although item 61's step for `render_icons.sh` depended on it; that step is now gone from item 61.
