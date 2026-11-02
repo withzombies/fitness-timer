@@ -1,6 +1,7 @@
 import ActivityKit
 import Foundation
 import os
+import UIKit
 
 /// Shows the iPhone workout on the Lock Screen and in the Dynamic Island.
 ///
@@ -15,6 +16,7 @@ final class LiveActivityController: WorkoutActivityControlling {
     /// `Activity` is not `Sendable`, so the main actor keeps only its identifier and each system call finds the
     /// activity again off the main actor.
     private var activityID: String?
+    private var terminationObserver: (any NSObjectProtocol)?
 
     init() {
         // A card left by an earlier launch belongs to a workout this process does not have.
@@ -22,6 +24,26 @@ final class LiveActivityController: WorkoutActivityControlling {
         for id in leftovers {
             Task { await Self.end(id, content: nil, dismissalPolicy: .immediate, timestamp: .now) }
         }
+        // Swiping the app away during a workout ends the process; without this the card stays on the Lock Screen
+        // until the next launch. iOS sends the notification only to an app that is running, which a workout keeps.
+        terminationObserver = NotificationCenter.default.addObserver(
+            forName: UIApplication.willTerminateNotification, object: nil, queue: .main,
+            using: { _ in Self.endAllBeforeTermination() })
+    }
+
+    /// A terminating app has only moments, so this waits up to two seconds for the system to take the end.
+    private nonisolated static func endAllBeforeTermination() {
+        let ids = Activity<WorkoutActivityAttributes>.activities.map(\.id)
+        guard !ids.isEmpty else { return }
+        let ended = DispatchSemaphore(value: 0)
+        Task.detached {
+            for id in ids {
+                await end(id, content: nil, dismissalPolicy: .immediate, timestamp: .now)
+            }
+            ended.signal()
+        }
+        let outcome = ended.wait(timeout: .now() + 2) == .success ? "yes" : "timed out"
+        backgroundLog.notice("Cards ended before termination: \(outcome, privacy: .public)")
     }
 
     func show(_ progress: WorkoutProgress) {

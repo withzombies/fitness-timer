@@ -1535,6 +1535,71 @@
         }
       }
     },
+    "Continue" : {
+      "comment" : "Launch sheet button that opens the Health permission prompt",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fortfahren"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continuar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continuer"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continua"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "続ける"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "계속"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continuar"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Продолжить"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "继续"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "繼續"
+          }
+        }
+      }
+    },
     "Controls" : {
       "localizations" : {
         "de" : {
@@ -2384,6 +2449,71 @@
         }
       }
     },
+    "FIT TMR runs a workout session so the timer, its cues and the Lock Screen keep going while your iPhone is locked. It never saves a workout to Health." : {
+      "comment" : "Launch sheet text: why FIT TMR asks for Health access, and that it saves nothing",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FIT TMR startet eine Trainingssitzung, damit Timer, Signale und Sperrbildschirm weiterlaufen, während dein iPhone gesperrt ist. Es sichert nie ein Training in Health."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FIT TMR inicia una sesión de entrenamiento para que el temporizador, sus avisos y la pantalla bloqueada sigan funcionando con el iPhone bloqueado. Nunca guarda entrenamientos en Salud."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FIT TMR lance une séance d’entraînement pour que le minuteur, ses signaux et l’écran verrouillé continuent pendant que votre iPhone est verrouillé. Il n’enregistre jamais de séance dans Santé."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FIT TMR avvia una sessione di allenamento perché timer, segnali e schermata di blocco continuino mentre l’iPhone è bloccato. Non salva mai allenamenti in Salute."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iPhoneがロックされていても、タイマー、合図、ロック画面が動き続けるように、FIT TMRはワークアウトセッションを実行します。ヘルスケアにワークアウトを保存することはありません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iPhone이 잠겨 있어도 타이머, 신호, 잠금 화면이 계속 작동하도록 FIT TMR이 운동 세션을 실행합니다. 건강 앱에 운동을 저장하지 않습니다."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O FIT TMR inicia uma sessão de treino para que o timer, os sinais e a Tela Bloqueada continuem com o iPhone bloqueado. Ele nunca salva treinos no Saúde."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FIT TMR запускает тренировочную сессию, чтобы таймер, сигналы и экран блокировки работали, пока iPhone заблокирован. Тренировки никогда не сохраняются в «Здоровье»."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FIT TMR 会运行体能训练会话，让计时器、提示音和锁定屏幕在 iPhone 锁定时继续工作。它从不将体能训练存储到“健康”。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FIT TMR 會執行體能訓練工作階段，讓計時器、提示音和鎖定畫面在 iPhone 鎖定時繼續運作。它絕不會將體能訓練儲存到「健康」。"
+          }
+        }
+      }
+    },
     "Fitness Timer" : {
       "comment" : "Watch app title; keep it to one short line",
       "localizations" : {
@@ -3165,6 +3295,71 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "間歇"
+          }
+        }
+      }
+    },
+    "Keep the timer running when locked" : {
+      "comment" : "Launch sheet title before the Health permission prompt",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Timer bei gesperrtem iPhone weiterlaufen lassen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mantén el temporizador en marcha con el iPhone bloqueado"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Garder le minuteur actif quand l’iPhone est verrouillé"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mantieni il timer attivo con l’iPhone bloccato"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ロック中もタイマーを動かし続ける"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "잠금 상태에서도 타이머 계속 실행"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Manter o timer funcionando com o iPhone bloqueado"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Таймер работает, когда iPhone заблокирован"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "锁定时保持计时器运行"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "鎖定時保持計時器運作"
           }
         }
       }

@@ -25,8 +25,14 @@ final class WorkoutKeepAlive: BackgroundRunning {
     private var generation = 0
     private(set) var isRunning = false
 
+    private var terminationObserver: (any NSObjectProtocol)?
+
     init(cues: AudioCuePlayer) {
         self.cues = cues
+        // Swiping the app away during a workout ends the workout session and the held audio with the process.
+        terminationObserver = NotificationCenter.default.addObserver(
+            forName: UIApplication.willTerminateNotification, object: nil, queue: .main,
+            using: { [weak self] _ in MainActor.assumeIsolated { self?.end() } })
     }
 
     func begin() {

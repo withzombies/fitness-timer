@@ -57,6 +57,22 @@ protocol BackgroundRunning {
     func end()
 }
 
+/// The system permission behind the background run (Health access for a workout session on iPhone).
+@MainActor
+protocol BackgroundAccess {
+    var isUndecided: Bool { get }
+    func request() async
+}
+
+/// UI tests, screenshots, previews and the watch never ask.
+struct NoBackgroundAccess: BackgroundAccess {
+    var isUndecided: Bool {
+        false
+    }
+
+    func request() async {}
+}
+
 /// The watch and previews never run in the background.
 struct NoBackgroundRunning: BackgroundRunning {
     var isRunning: Bool {
