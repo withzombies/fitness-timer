@@ -99,3 +99,11 @@ Recorded after the commit (e693832) from the implementer's report; the commit it
 - `python3 Scripts/store_assets.py icons` rendered the icons; a pixel comparison with the committed PNGs matched. The rendered icons were then restored, because ImageMagick writes PNG date/time chunks and the bytes change on every run. This replaced the planned `git diff --stat` icon check. Follow-up recorded in item 61 (`png:exclude-chunks=date,time`).
 - `CHROME` now also sets the compose default Chrome binary.
 - Deviation: item 43 started before item 61 was done, although item 61's step for `render_icons.sh` depended on it; that step is now gone from item 61.
+
+## Section B gate
+
+- 2026-11-02, branch `code-review-cleanup` at 721de1d. One complete run: `SIMULATOR_ID=2CA18573-9D71-42A3-AD12-277AA33103D9 WATCH_SIMULATOR_ID=07868512-1648-4CC5-B2E1-C8EC242BA565 Scripts/verify.sh` exited 0 in 10:08 wall time. No fix commits were needed.
+- SwiftFormat lint, SwiftLint strict, Debug and Release builds and the tools harness (184 tests in 25 suites) passed.
+- FitnessTimer (iOS 27.2 verification simulator): passed, 305 test cases. Results: `.build/Results/Verification-20261102T212911Z-bwHngw/FitnessTimer.xcresult`.
+- FitnessTimerWatch (watch verification simulator): passed. 181 Swift Testing tests in 23 suites, and 19 XCTest cases with 4 skipped and 0 failures. The 4 skips are the existing `WatchDoubleTapTests` skip ("The watchOS simulator does not deliver Double Tap to apps; run on a Series 9 or later"). Double Tap is not verified on a device.
+- Speed: test jobs started at 16:29:11. iOS finished at 16:36:15, the watch at 16:39:12. With one watch worker (`WATCH_UI_TEST_WORKERS` default 1) the watch UI tests ran one after another (588 s), so the watch, not iOS, set the wall time. That is the opposite of the comment in `Scripts/verify.sh` ("the watch still finishes before iOS"). Slowest watch tests: `WatchModeLifecycleTests` 115 s, `WatchCountdownTests` 85 s, `WatchIntervalEditorTests` 57 s. Slowest iOS tests: `PresetTests.testPresetsRemainReachableAtAccessibilityTextSizes` 109 s, `SpanishAccessibilityLayoutTests` 104 s. Not changed here; a follow-up can try 2 watch workers or split the slow watch classes, and must then correct the script comment.
