@@ -82,7 +82,7 @@ struct ExternalTimerView: View {
                          height: size.height - (amrap ? 410 : 260) * scale, maxClock: .infinity,
                          textScale: 2.5 * scale, promptScale: 4 * scale)
             if amrap {
-                Text("\(session.countedRounds) rounds", comment: "A number of workout rounds")
+                Text(.rounds(session.countedRounds))
                     .font(TimerTheme.digits(120 * scale, bold: true))
                     .foregroundStyle(TimerTheme.orange)
                     .lineLimit(1)
@@ -101,8 +101,10 @@ struct ExternalTimerView: View {
                 .foregroundStyle(TimerTheme.orange)
                 .lineLimit(1)
                 .minimumScaleFactor(0.4)
-            CompletionSummary(session: session)
+            let line = CompletionLine(configuration: session.configuration, countedRounds: session.countedRounds)
+            Text(line.text)
                 .font(TimerTheme.body(72 * scale, strong: true))
+                .accessibilityLabel(Text(line.spoken))
             Spacer(minLength: 0)
         }
     }

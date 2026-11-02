@@ -2,6 +2,7 @@
   "sourceLanguage" : "en",
   "strings" : {
     "%@ complete" : {
+      "comment" : "Timed workout result: the total time",
       "localizations" : {
         "de" : {
           "stringUnit" : {

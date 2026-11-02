@@ -155,3 +155,11 @@ Recorded after the commit (e693832) from the implementer's report; the commit it
 - Added haptics expectations (empty, corrupt, round trip), `select(nil)` persistence and a duplicate rename that leaves stored presets unchanged.
 - Mutation check: `?? false` for haptics failed `emptyStoreUsesDefaults` and `corruptValuesFallBackToDefaults`; removing `store.selectedMode = mode` failed `remembersValidConfigurationsAndSelection`; skipping only the nil write failed the new `select(nil)` expectation. Both mutations undone.
 - `SWT` passed.
+
+## Item 51 research
+
+- Apple, "Preparing your app's text for translation" (developer.apple.com/documentation/xcode/preparing-your-apps-text-for-translation): use `LocalizedStringResource` "as the type for passing strings", in views and in general Swift code. Lesson: the domain builds the result line as resources, and each view only draws `Text(line.text)`.
+- Apple, `LocalizedStringResource` reference (developer.apple.com/documentation/foundation/localizedstringresource): the resource keeps its key, bundle and `locale`, and resolves late. Lesson: tests set `locale` and resolve with `String(localized:)`; `.catalog` finds the strings in the app and in the Swift package.
+- Apple Developer Forums 776458, "Custom SwiftUI view with localization support similar to the SwiftUI Text view": a resource given to `Text` resolves in the environment locale at render time. Lesson: keep passing resources, not `String`s, so the views follow the app language.
+- Applied: `CompletionLine` (text and spoken) and `LocalizedStringResource.rounds(_:)` in `WorkoutStage.swift`; `CompletionSummary` is gone; the phone, the external display, the watch and `spokenSummary` use them. The watch still shows only the round count for AMRAP. The catalog entry "%@ complete" now has a comment.
+- RED: `CompletionLineTests` (EMOM and AMRAP, English and Spanish, plural rounds) failed to compile (`cannot find 'CompletionLine' in scope`, `no member 'rounds'`). GREEN: `SWT` 197 tests pass; `test_source_strings.py` passes; SwiftFormat and SwiftLint strict are clean; both schemes pass build-for-testing on the verification simulators with no warnings. No UI test was run: the strings are the same, and the unit tests cover them.

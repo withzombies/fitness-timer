@@ -130,8 +130,10 @@ struct WorkoutView: View {
                 .foregroundStyle(TimerTheme.orange)
                 .accessibilityIdentifier("timer.phase")
                 .accessibilityValue(String(localized: TimerPhase.completed.title))
-            CompletionSummary(session: session)
+            let line = CompletionLine(configuration: session.configuration, countedRounds: session.countedRounds)
+            Text(line.text)
                 .font(TimerTheme.body(20, strong: true))
+                .accessibilityLabel(Text(line.spoken))
             Spacer(minLength: compact ? 0 : 20)
             Button("GO AGAIN") { session.start(session.configuration) }
                 .buttonStyle(WorkoutButtonStyle.filled(TimerTheme.orange, compact: compact))
@@ -153,25 +155,5 @@ struct WorkoutView: View {
             .tracking(2)
             .foregroundStyle(TimerTheme.secondary)
             .accessibilityIdentifier("timer.caption")
-    }
-}
-
-/// "10:00 complete", or "7 rounds in 10:00" for AMRAP, on the phone and on an external display. VoiceOver reads
-/// the time in words.
-struct CompletionSummary: View {
-    let session: TimerSession
-
-    var body: some View {
-        let seconds = session.configuration.totalSeconds ?? 0
-        let time = ClockText.compact(seconds: seconds)
-        let spoken = ClockText.spoken(seconds: seconds)
-        if session.configuration.mode == .amrap {
-            let rounds = LocalizedStringResource("\(session.countedRounds) rounds",
-                                                 comment: "A number of workout rounds")
-            Text("\(rounds) in \(time)", comment: "AMRAP result: rounds, then the time cap")
-                .accessibilityLabel(Text("\(rounds) in \(spoken)", comment: "AMRAP result: rounds, then the time cap"))
-        } else {
-            Text("\(time) complete").accessibilityLabel(Text("\(spoken) complete"))
-        }
     }
 }

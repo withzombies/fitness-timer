@@ -98,3 +98,31 @@ struct RoundSubtitleTests {
                       status: fixture.session.status, locale: english)
     }
 }
+
+/// The phone, the external display and the watch draw the same result line when a workout ends.
+struct CompletionLineTests {
+    @Test func timedWorkoutsShowTheTotalTime() {
+        let emom = WorkoutConfiguration.defaults(for: .emom)
+        let inEnglish = CompletionLine(configuration: emom, countedRounds: 0, locale: english)
+        #expect(inEnglish.text.resolved(english) == "10:00 complete")
+        #expect(inEnglish.spoken.resolved(english) == "10 minutes complete")
+        let inSpanish = CompletionLine(configuration: emom, countedRounds: 0, locale: spanish)
+        #expect(inSpanish.text.resolved(spanish) == "Tiempo total: 10:00")
+        #expect(inSpanish.spoken.resolved(spanish) == "Tiempo total: 10 minutos")
+    }
+
+    @Test func amrapShowsTheRoundsInTheTimeCap() {
+        let amrap = WorkoutConfiguration.defaults(for: .amrap)
+        let inEnglish = CompletionLine(configuration: amrap, countedRounds: 7, locale: english)
+        #expect(inEnglish.text.resolved(english) == "7 rounds in 10:00")
+        #expect(inEnglish.spoken.resolved(english) == "7 rounds in 10 minutes")
+        let inSpanish = CompletionLine(configuration: amrap, countedRounds: 1, locale: spanish)
+        #expect(inSpanish.text.resolved(spanish) == "1 ronda en 10:00")
+        #expect(inSpanish.spoken.resolved(spanish) == "1 ronda en 10 minutos")
+    }
+
+    @Test func roundsUseThePluralForms() {
+        #expect(LocalizedStringResource.rounds(1).resolved(english) == "1 round")
+        #expect(LocalizedStringResource.rounds(7).resolved(spanish) == "7 rondas")
+    }
+}

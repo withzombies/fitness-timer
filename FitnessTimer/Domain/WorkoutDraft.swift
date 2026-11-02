@@ -85,8 +85,7 @@ nonisolated extension WorkoutConfiguration {
     var spokenSummary: LocalizedStringResource {
         let work = Duration.seconds(workSeconds)
         let rest = Duration.seconds(restSeconds)
-        let rounds = LocalizedStringResource("\(rounds) rounds", bundle: .catalog,
-                                             comment: "A number of workout rounds")
+        let rounds = LocalizedStringResource.rounds(rounds)
         switch mode {
         case .emom:
             return LocalizedStringResource("Every \(work, format: .spokenDuration) for \(rounds)", bundle: .catalog,

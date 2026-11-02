@@ -76,3 +76,35 @@ nonisolated struct RoundSubtitle: Sendable {
                                 comment: "The current round and the number of rounds")
     }
 }
+
+/// The result line of a finished workout: "10:00 complete", or "7 rounds in 10:00" for AMRAP, with the time in
+/// words for VoiceOver.
+nonisolated struct CompletionLine: Sendable {
+    let text: LocalizedStringResource
+    let spoken: LocalizedStringResource
+
+    init(configuration: WorkoutConfiguration, countedRounds: Int, locale: Locale = .autoupdatingCurrent) {
+        let seconds = configuration.totalSeconds ?? 0
+        let time = ClockText.compact(seconds: seconds, locale: locale)
+        let words = ClockText.spoken(seconds: seconds, locale: locale)
+        if configuration.mode == .amrap {
+            let rounds = LocalizedStringResource.rounds(countedRounds)
+            text = LocalizedStringResource("\(rounds) in \(time)", bundle: .catalog,
+                                           comment: "AMRAP result: rounds, then the time cap")
+            spoken = LocalizedStringResource("\(rounds) in \(words)", bundle: .catalog,
+                                             comment: "AMRAP result: rounds, then the time cap")
+        } else {
+            text = LocalizedStringResource("\(time) complete", bundle: .catalog,
+                                           comment: "Timed workout result: the total time")
+            spoken = LocalizedStringResource("\(words) complete", bundle: .catalog,
+                                             comment: "Timed workout result: the total time")
+        }
+    }
+}
+
+nonisolated extension LocalizedStringResource {
+    /// "7 rounds", with the plural forms of each language.
+    static func rounds(_ count: Int) -> Self {
+        Self("\(count) rounds", bundle: .catalog, comment: "A number of workout rounds")
+    }
+}

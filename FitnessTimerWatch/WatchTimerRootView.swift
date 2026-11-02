@@ -109,11 +109,10 @@ struct WatchWorkoutView: View {
                     .accessibilityIdentifier("timer.phase")
                     .accessibilityValue(String(localized: TimerPhase.completed.title))
                 if session.configuration.mode == .amrap {
-                    Text("\(session.countedRounds) rounds", comment: "A number of workout rounds")
+                    Text(.rounds(session.countedRounds))
                 } else {
-                    let seconds = session.configuration.totalSeconds ?? 0
-                    Text("\(ClockText.compact(seconds: seconds)) complete")
-                        .accessibilityLabel(Text("\(ClockText.spoken(seconds: seconds)) complete"))
+                    let line = CompletionLine(configuration: session.configuration, countedRounds: 0)
+                    Text(line.text).accessibilityLabel(Text(line.spoken))
                 }
                 Button("Go again") { session.start(session.configuration) }
                     .accessibilityIdentifier("timer.restart")
