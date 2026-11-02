@@ -197,7 +197,7 @@ final class AudioCuePlayer: CuePlaying {
                 await playback.stopSilence()
                 await playback.stop()
                 try? await audioSession.setActive(false)
-                backgroundLog.info("Audio released")
+                backgroundLog.notice("Audio released")
             }
         }
     }
@@ -218,7 +218,7 @@ final class AudioCuePlayer: CuePlaying {
             do {
                 try await audioSession.setActive(true)
                 try await playback.startSilence()
-                backgroundLog.info("Audio held with silence playing")
+                backgroundLog.notice("Audio held with silence playing")
                 onHeld?(true)
             } catch {
                 backgroundLog.error("Audio hold failed: \(String(describing: error), privacy: .public)")

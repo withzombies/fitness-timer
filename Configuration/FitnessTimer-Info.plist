@@ -20,6 +20,10 @@
 	<string>$(CURRENT_PROJECT_VERSION)</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
+	<key>NSHealthShareUsageDescription</key>
+	<string>FIT TMR reads nothing from Health.</string>
+	<key>NSHealthUpdateUsageDescription</key>
+	<string>FIT TMR runs a workout session so the timer, its cues and the Lock Screen keep going while your iPhone is locked. It never saves a workout to Health.</string>
 	<key>NSSupportsLiveActivities</key>
 	<true/>
 	<key>UIAppFonts</key>

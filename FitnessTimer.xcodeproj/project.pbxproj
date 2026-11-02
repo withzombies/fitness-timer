@@ -119,10 +119,11 @@
 				Features/WorkoutSetupView.swift,
 				Features/WorkoutView.swift,
 				LiveActivity/WorkoutActivityAttributes.swift,
-				Services/AudioKeepAlive.swift,
+				Resources/InfoPlist.xcstrings,
 				Services/HapticFeedbackPlayer.swift,
 				Services/LiveActivityController.swift,
 				Services/ScreenAwakeController.swift,
+				Services/WorkoutKeepAlive.swift,
 			);
 			target = 311F8D5F4F8D442CFB919E21 /* FitnessTimerWatch */;
 		};
@@ -652,6 +653,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_ENTITLEMENTS = Configuration/FitnessTimer.entitlements;
 				INFOPLIST_FILE = "Configuration/FitnessTimer-Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = "FIT TMR";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
@@ -725,6 +727,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_ENTITLEMENTS = Configuration/FitnessTimer.entitlements;
 				INFOPLIST_FILE = "Configuration/FitnessTimer-Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = "FIT TMR";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
