@@ -19,3 +19,11 @@
 ## Studied implementations
 
 (Add the sources here as you do the items.)
+
+## Item 17 evidence
+
+- Saved `xcodebuild -showBuildSettings` (both schemes, the widget target and all targets, Debug and Release) and the built Release Info.plists (app, embedded appex, embedded watch app) before and after.
+- Settings diff: only the deleted keys left. Keys that fell back to Xcode defaults: `ALWAYS_SEARCH_USER_PATHS` (YES), `GCC_TREAT_WARNINGS_AS_ERRORS` and `GCC_WARN_64_TO_32_BIT_CONVERSION` (NO), and `CODE_SIGN_IDENTITY` ("Apple Development", the current name for "iPhone Developer"). The repo has no C, ObjC, C++ or Metal sources, so none of these change a build. `BUNDLE_LOADER` on UI tests was empty, and `SKIP_INSTALL` on test bundles defaults to YES, so both resolved values are unchanged. The widget gains `INFOPLIST_KEY_CFBundleDisplayName`.
+- Built Info.plists: identical before and after for all three bundles.
+- The Release build, and build-for-testing for both schemes, finish with 0 warnings.
+- Not done here: the signed archive before the next release (the plan's archive check for signing).

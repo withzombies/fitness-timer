@@ -206,16 +206,6 @@
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
-/* Begin PBXFrameworksBuildPhase section */
-		89884FA571C7954E9DFEE8C8 /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-/* End PBXFrameworksBuildPhase section */
-
 /* Begin PBXGroup section */
 		0E8C4BA655028B0474FF62C5 = {
 			isa = PBXGroup;
@@ -346,7 +336,6 @@
 			buildConfigurationList = 06CA6D3883A1C6297C4EF534 /* Build configuration list for PBXNativeTarget "FitnessTimerWidgets" */;
 			buildPhases = (
 				415BC9BF188DC7EB30728B82 /* Sources */,
-				89884FA571C7954E9DFEE8C8 /* Frameworks */,
 				E1CC8CC58A54C449741437E1 /* Resources */,
 			);
 			buildRules = (
@@ -633,7 +622,6 @@
 		21778DE636177787D28E627D /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				BUNDLE_LOADER = "$(TEST_HOST)";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -641,7 +629,6 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = dev.aquilon.fitnesstimer.watchkitapp.uitests;
 				SDKROOT = watchos;
-				SKIP_INSTALL = YES;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = nonisolated;
 				TARGETED_DEVICE_FAMILY = 4;
 				TEST_TARGET_NAME = FitnessTimerWatch;
@@ -671,7 +658,6 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = Configuration/FitnessTimer.entitlements;
-				CODE_SIGN_IDENTITY = "iPhone Developer";
 				INFOPLIST_FILE = "Configuration/FitnessTimer-Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = "FIT TMR";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
@@ -707,8 +693,8 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				APPLICATION_EXTENSION_API_ONLY = YES;
-				CODE_SIGN_IDENTITY = "iPhone Developer";
 				INFOPLIST_FILE = "Configuration/FitnessTimerWidgets-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "FIT TMR";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -725,7 +711,6 @@
 		66B0E8D3FE0CBE8603BDE2B9 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				BUNDLE_LOADER = "$(TEST_HOST)";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -745,7 +730,6 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = Configuration/FitnessTimer.entitlements;
-				CODE_SIGN_IDENTITY = "iPhone Developer";
 				INFOPLIST_FILE = "Configuration/FitnessTimer-Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = "FIT TMR";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
@@ -764,7 +748,6 @@
 		848CEBF0BC01758054797793 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				BUNDLE_LOADER = "$(TEST_HOST)";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -789,7 +772,6 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = dev.aquilon.fitnesstimer.watchkitapp.tests;
 				SDKROOT = watchos;
-				SKIP_INSTALL = YES;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = nonisolated;
 				TARGETED_DEVICE_FAMILY = 4;
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/FitnessTimerWatch.app/FitnessTimerWatch";
@@ -800,8 +782,8 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				APPLICATION_EXTENSION_API_ONLY = YES;
-				CODE_SIGN_IDENTITY = "iPhone Developer";
 				INFOPLIST_FILE = "Configuration/FitnessTimerWidgets-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "FIT TMR";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -818,7 +800,6 @@
 		D385222A122E56698FEEF817 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				BUNDLE_LOADER = "$(TEST_HOST)";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -826,7 +807,6 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = dev.aquilon.fitnesstimer.watchkitapp.uitests;
 				SDKROOT = watchos;
-				SKIP_INSTALL = YES;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = nonisolated;
 				TARGETED_DEVICE_FAMILY = 4;
 				TEST_TARGET_NAME = FitnessTimerWatch;
@@ -858,7 +838,6 @@
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = dev.aquilon.fitnesstimer.watchkitapp.tests;
 				SDKROOT = watchos;
-				SKIP_INSTALL = YES;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = nonisolated;
 				TARGETED_DEVICE_FAMILY = 4;
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/FitnessTimerWatch.app/FitnessTimerWatch";

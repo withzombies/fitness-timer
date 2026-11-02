@@ -21,7 +21,7 @@ Each item is one commit. Details and verification are in plan.md.
 - [x] 14. Stop compiling iPhone-only files into the watch
 - [x] 15. Simplify ActivityClock and add the paused spoken label
 - [x] 16. Delete `unsafeFlags` and `.defaultIsolation(nil)` from Package.swift
-- [ ] 17. Delete build settings that do nothing
+- [x] 17. Delete build settings that do nothing
 - [ ] 18. Delete the two Store schemes
 - [ ] 19. Remove redundant lint and ignore configuration
 - [ ] 20. Delete dead parts of the release and store scripts
