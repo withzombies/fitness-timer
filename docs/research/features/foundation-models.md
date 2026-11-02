@@ -89,7 +89,7 @@ If the product decision changes, this is the minimal path.
 
 ### Changes to this repository
 
-- `FitnessTimer/Domain/WorkoutPhrase.swift` (new): a pure `struct WorkoutPhraseResult: Sendable, Equatable` with `mode: WorkoutMode`, `workSeconds: Int?`, `restSeconds: Int?`, `rounds: Int?`, and `func draft() -> WorkoutDraft` that writes the values into a `WorkoutDraft` so `draft.configuration()` validates the ranges. Keep this file free of `FoundationModels`, so `swift test` on macOS and the watch target compile it.
+- `FitnessTimer/Domain/WorkoutPhrase.swift` (new): a pure `struct WorkoutPhraseResult: Sendable, Equatable` with `mode: WorkoutMode`, `workSeconds: Int?`, `restSeconds: Int?`, `rounds: Int?`, and `func draft() -> WorkoutDraft` that writes the values into a `WorkoutDraft`. The draft clamps each value to its field's limits, so check the ranges before the values reach it. Keep this file free of `FoundationModels`, so `swift test` on macOS and the watch target compile it.
 - `FitnessTimer/Timing/WorkoutPhraseParsing.swift` (new): `@MainActor protocol WorkoutPhraseParsing { var isAvailable: Bool { get }; func parse(_ phrase: String) async throws -> WorkoutPhraseResult }`.
 - `FitnessTimer/Services/FoundationModelsPhraseParser.swift` (new, iOS target only): `import FoundationModels`; a `@Generable` struct with `@Guide(description:)` on each field and `@Guide(.range(1...99))` on rounds; one `LanguageModelSession(instructions:)`; `respond(to:generating:)` with `GenerationOptions(sampling: .greedy)`; map the result to `WorkoutPhraseResult`. Exclude this file from `FitnessTimerWatch` with a synchronized-folder membership exception in `FitnessTimer.xcodeproj/project.pbxproj`.
 - `FitnessTimer/Features/WorkoutSetupView.swift`: add the phrase field and a progress indicator while the session responds. Show nothing when `isAvailable` is false.
@@ -100,7 +100,7 @@ If the product decision changes, this is the minimal path.
 
 ### Steps
 
-1. RED: in `FitnessTimerTests/WorkoutPhraseTests.swift`, build `WorkoutPhraseResult(mode: .amrap, workSeconds: 1200, restSeconds: nil, rounds: nil)`. Assert `draft().configuration()` equals `try WorkoutConfiguration(mode: .amrap, workSeconds: 1200)`. Assert that `workSeconds: 4000` for AMRAP is reported as out of range before it reaches the draft, because `WorkoutDraft.set(_:for:)` would silently clamp it to 3600.
+1. RED: in `FitnessTimerTests/WorkoutPhraseTests.swift`, build `WorkoutPhraseResult(mode: .amrap, workSeconds: 1200, restSeconds: nil, rounds: nil)`. Assert `draft().configuration` equals `try WorkoutConfiguration(mode: .amrap, workSeconds: 1200)`. Assert that `workSeconds: 4000` for AMRAP is reported as out of range before it reaches the draft, because `WorkoutDraft.set(_:for:)` would silently clamp it to 3600.
 2. GREEN: implement `WorkoutPhraseResult.draft()` with `WorkoutDraft.set(_:for:)`, after a `WorkoutField.range(for:)` check. Missing values keep the mode defaults.
 3. RED: add a setup view-model test with a fake `WorkoutPhraseParsing`. Assert that a successful parse replaces the draft, that undo restores it, and that a thrown error sets the validation message.
 4. GREEN: wire the parser call behind the protocol. The fake is the only parser in unit tests.

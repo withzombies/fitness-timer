@@ -112,8 +112,6 @@ nonisolated struct WorkoutConfiguration: Equatable, Sendable {
     }
 }
 
-/// Stored configurations decode through the same checks as the setup screen, so stored data can never
-/// produce a workout that the steppers and the throwing initializer would reject.
 private nonisolated extension WorkoutField {
     /// The value the mode uses; a mode ignores the fields it does not show.
     func used(_ value: Int, for mode: WorkoutMode) -> Int {
@@ -125,6 +123,8 @@ private nonisolated extension WorkoutField {
     }
 }
 
+/// Stored configurations decode through the same checks as the setup screen, so stored data can never
+/// produce a workout that the steppers and the throwing initializer would reject.
 nonisolated extension WorkoutConfiguration: Codable {
     private enum CodingKeys: String, CodingKey {
         case mode, workSeconds, restSeconds, rounds
