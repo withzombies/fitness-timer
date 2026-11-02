@@ -16,8 +16,8 @@ Upload each set to its localization in App Store Connect; Spanish (`es/`) goes t
 | `watch-46mm/` | Apple Watch Series 12/11/10 (416 × 496) | Apple Watch Series 12 (46mm) captures, unframed as Apple requires |
 | `header/` | Header and Search Results › Header (21:9, 3840 × 1646) | Text-free running EMOM timer; English only, the same file for every language |
 | `search/` | Header and Search Results › Search Results (3:2, 3840 × 2560) | "Every timer. Zero fuss." caption over the four running iPhone captures |
-| `listing.md` | Subtitle, promotional text, keywords, description | `LISTING` in `Scripts/store_assets.py` |
-| `listing-<language>.md` | The same fields for es (Spain and Mexico), de, fr, it, pt-BR, ru, ja, ko, zh-Hans and zh-Hant | `LOCALIZED_LISTINGS` in `Scripts/store_listings.py` |
+| `listing.md` | Subtitle, promotional text, keywords, description | `LISTINGS["en"]` in `Scripts/store_listings.py` |
+| `listing-<language>.md` | The same fields for es (Spain and Mexico), de, fr, it, pt-BR, ru, ja, ko, zh-Hans and zh-Hant | The other `LISTINGS` entries in `Scripts/store_listings.py` |
 | `support.md` | Support URL (required): `https://www.aquilon.dev/fittmr/` | Hand-written; live |
 | `privacy-policy.md` | Privacy Policy URL (required): `https://www.aquilon.dev/fittmr/privacy/` | Hand-written; live |
 | `terms-of-use.md` | License agreement link: `https://www.aquilon.dev/fittmr/terms/` | Hand-written; live |

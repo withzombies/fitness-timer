@@ -44,7 +44,7 @@ Each item is one commit. Details and verification are in plan.md.
 - [x] 34. Share the preview adapters
 - [x] 35. Share one source-checks script
 - [x] 36. Simplify the release scripts
-- [ ] 37. Simplify the store scripts
+- [x] 37. Simplify the store scripts
 - [ ] 38. Remove duplication from the Python test modules
 - [ ] 39. Share one UI-test support folder
 - [ ] 40. Use the shared UI-test helpers everywhere

@@ -19,7 +19,7 @@ from typing import Dict, List, Optional, Sequence, Set, Tuple
 
 sys.path.insert(0, str(Path(__file__).parent))
 from store_captions import CAPTIONS, Caption  # noqa: E402
-from store_listings import LOCALIZED_LISTINGS  # noqa: E402
+from store_listings import LISTINGS  # noqa: E402
 
 Size = Tuple[int, int]
 
@@ -37,7 +37,9 @@ CAPTURE_SIZES: Dict[str, Size] = {
     "watch-setup": (416, 496), "watch-emom": (416, 496), "watch-amrap": (416, 496), "watch-intervals": (416, 496),
 }
 WATCH_SLOT = "watch-46mm"
-WATCH_OUTPUTS = ["watch-setup", "watch-emom", "watch-amrap", "watch-intervals"]
+# The watch slot takes the raw captures unframed, so each output file is a plain copy of one capture.
+WATCH_FILES = {"01-setup.png": "watch-setup", "02-emom.png": "watch-emom", "03-amrap.png": "watch-amrap",
+               "04-intervals.png": "watch-intervals"}
 
 
 @dataclass(frozen=True)
@@ -83,35 +85,9 @@ CREATIVES: Dict[str, Shot] = {
 HEADER_DIGITS = "0:42"
 HEADER_ROUND = 4
 
-LISTING = {
-    "subtitle": "EMOM, AMRAP & Interval Timer",
-    "promotional_text": "Big, clear timers for EMOM, AMRAP, rest and intervals. "
-                        "Set it in seconds, start in one tap, and read it from across the gym.",
-    "keywords": "tabata,hiit,wod,rest,barbell,lifting,weightlifting,powerlifting,gym,stopwatch,countdown,workout",
-    "description": """FIT TMR is the workout timer for people who lift. No accounts, no feeds, no clutter. Just the timers you actually use, with numbers big enough to read from across the gym.
+# App Store Connect's length limits for the listing fields.
+LIMITS = {"subtitle": 30, "promotional_text": 170, "keywords": 100, "description": 4000}
 
-EMOM: Pick an interval and a number of rounds. Defaults to 60 seconds × 10.
-AMRAP: Set a time cap and tap one giant button to count each round. No keeping score in your head.
-REST: A recovery countdown between heavy sets. Defaults to 90 seconds.
-INTERVALS: Work and rest phases that repeat, with the whole screen changing color so you always know where you are.
-
-Every workout starts with a 3-second get-ready count. Beeps on 3, 2, 1 land inside each interval, so your workout is exactly as long as you set it. Pause and resume instantly, or reset back to your settings.
-
-Cues play over your music. On iPhone and Apple Watch, each cue also taps your wrist or pocket with a haptic. Sound and haptics have separate switches, so you can mute the beeps and still feel the count. Your screen stays awake while a workout is running.
-
-Save the workouts you repeat as named presets on iPhone and iPad, then start one in a single tap. FIT TMR remembers your last setup for each timer and your sound and haptic choices, on each device.
-
-Works fully offline on iPhone, iPad and Apple Watch, in 11 languages. Settings stay on your device. Nothing to sign up for, and no data collected.""",
-    "category": "Health & Fitness",
-    "age_rating": "4+",
-    "privacy": "Data Not Collected",
-}
-
-# Generated listing files in Marketing/AppStore/, one per App Store language.
-LISTING_FILES = {
-    "listing.md": LISTING,
-    **{f"listing-{language}.md": listing for language, listing in LOCALIZED_LISTINGS.items()},
-}
 
 def languages() -> List[str]:
     """English first, then the other app languages in a fixed order."""
@@ -188,6 +164,29 @@ def _frame(image: str, size: Size, radius: int) -> str:
             f'<img src="{_uri(image)}" alt=""></div>')
 
 
+@dataclass(frozen=True)
+class Layout:
+    box: Size
+    radius: int
+
+
+# The box each single-capture device frame fits into, and its corner radius; the watch grid fits each of its cells.
+LAYOUTS: Dict[str, Layout] = {
+    "phone": Layout(box=(1014, 2210), radius=114),
+    "ipad": Layout(box=(2388, 1668), radius=48),
+    "duo": Layout(box=(2453, 1640), radius=72),
+    "watch": Layout(box=(541, 645), radius=125),
+}
+
+
+def _fill(template: Path, values: Dict[str, str]) -> str:
+    """Replace each {{key}} in the template file with its value."""
+    html = template.read_text()
+    for key, value in values.items():
+        html = html.replace("{{" + key + "}}", value)
+    return html
+
+
 def render_html(shot_key: str, images: Dict[str, str], repo: Path, language: str = "en") -> str:
     shot = SHOTS[shot_key]
     theme = THEMES[shot.theme]
@@ -195,18 +194,9 @@ def render_html(shot_key: str, images: Dict[str, str], repo: Path, language: str
     copy = (f'<div class="copy{" row" if shot.device in ("ipad", "duo") else ""}">'
             f'<div class="headline">{_headline(text, theme["ink"])}</div>'
             f'<div class="sub">{escape_caption(text.sub)}</div></div>')
-    if shot.device == "phone":
-        capture = shot.captures[0]
-        body = _frame(images[capture], fit(CAPTURE_SIZES[capture], (1014, 2210)), 114)
-    elif shot.device == "ipad":
-        capture = shot.captures[0]
-        body = _frame(images[capture], fit(CAPTURE_SIZES[capture], (2388, 1668)), 48)
-    elif shot.device == "duo":
-        capture = shot.captures[0]
-        body = _frame(images[capture], fit(CAPTURE_SIZES[capture], (2453, 1640)), 72)
-    else:
-        cells = "".join(_frame(images[name], fit(CAPTURE_SIZES[name], (541, 645)), 125) for name in shot.captures)
-        body = f'<div class="grid">{cells}</div>'
+    layout = LAYOUTS[shot.device]
+    frames = "".join(_frame(images[name], fit(CAPTURE_SIZES[name], layout.box), layout.radius) for name in shot.captures)
+    body = f'<div class="grid">{frames}</div>' if shot.device == "watch" else frames
     footer = ""
     if text.footer:
         icon = repo / "FitnessTimer" / "Assets.xcassets" / "AppIcon.appiconset" / "AppIcon-1024.png"
@@ -223,10 +213,7 @@ def render_html(shot_key: str, images: Dict[str, str], repo: Path, language: str
         "pad": shot.pad, "device": shot.device,
         "content": copy + body + footer,
     }
-    html = (repo / "Design" / "Store" / "template.html").read_text()
-    for key, value in values.items():
-        html = html.replace("{{" + key + "}}", value)
-    return html
+    return _fill(repo / "Design" / "Store" / "template.html", values)
 
 
 def fills_to(actual: Size, expected: Size) -> bool:
@@ -243,7 +230,7 @@ def required_captures(selected: Optional[Set[str]]) -> Set[str]:
     if selected is None:
         return set(CAPTURE_SIZES)
     needed = {name for shot in [*SHOTS.values(), *CREATIVES.values()] if shot.slot in selected for name in shot.captures}
-    return needed | (set(WATCH_OUTPUTS) if WATCH_SLOT in selected else set())
+    return needed | (set(WATCH_FILES.values()) if WATCH_SLOT in selected else set())
 
 
 def creatives(language: str) -> Dict[str, Shot]:
@@ -278,10 +265,7 @@ def render_creative_html(key: str, images: Dict[str, str], repo: Path, language:
         "width": str(shot.canvas[0]), "height": str(shot.canvas[1]),
         "kind": key, "content": content,
     }
-    html = (repo / "Design" / "Store" / "creative.html").read_text()
-    for name, value in values.items():
-        html = html.replace("{{" + name + "}}", value)
-    return html
+    return _fill(repo / "Design" / "Store" / "creative.html", values)
 
 
 def chrome_command(chrome: str, html: Path, png: Path, size: Size, profile: Path) -> List[str]:
@@ -292,27 +276,32 @@ def chrome_command(chrome: str, html: Path, png: Path, size: Size, profile: Path
     ]
 
 
-def listing_markdown(listing: Dict[str, str] = LISTING) -> str:
+def listing_file(language: str) -> str:
+    """The listing file name in Marketing/AppStore/: English keeps the plain name."""
+    return "listing.md" if language == "en" else f"listing-{language}.md"
+
+
+def listing_markdown(listing: Dict[str, str]) -> str:
     language = f" ({listing['language']})" if "language" in listing else ""
     return f"""# FIT TMR App Store listing copy{language}
 
 Category {listing["category"]} · Age rating {listing["age_rating"]} · App privacy: {listing["privacy"]}
 
-## Subtitle ({len(listing["subtitle"])} / 30)
+## Subtitle ({len(listing["subtitle"])} / {LIMITS["subtitle"]})
 
 {listing["subtitle"]}
 
-## Promotional text ({len(listing["promotional_text"])} / 170)
+## Promotional text ({len(listing["promotional_text"])} / {LIMITS["promotional_text"]})
 
 {listing["promotional_text"]}
 
-## Keywords ({len(listing["keywords"])} / 100)
+## Keywords ({len(listing["keywords"])} / {LIMITS["keywords"]})
 
 ```
 {listing["keywords"]}
 ```
 
-## Description ({len(listing["description"])} / 4000)
+## Description ({len(listing["description"])} / {LIMITS["description"]})
 
 {listing["description"]}
 """
@@ -328,8 +317,8 @@ def expected_outputs(language: str = "en", selected: Optional[Set[str]] = None) 
     folder = language_folder(language)
     outputs = {folder / shot.slot / f"{shot.output}.png": shot.canvas
                for shot in [*SHOTS.values(), *creatives(language).values()]}
-    for index, capture in enumerate(WATCH_OUTPUTS, start=1):
-        outputs[folder / WATCH_SLOT / f"{index:02d}-{capture[len('watch-'):]}.png"] = CAPTURE_SIZES[capture]
+    for name, capture in WATCH_FILES.items():
+        outputs[folder / WATCH_SLOT / name] = CAPTURE_SIZES[capture]
     return {path: size for path, size in outputs.items()
             if selected is None or path.relative_to(folder).parts[0] in selected}
 
@@ -417,8 +406,7 @@ def compose(raw: Path, out: Path, chrome: str, repo: Path, language: str, select
                         shot) for key, shot in creative.items()})
     _render_pages(pages, work, chrome, out, language)
     if selected is None or WATCH_SLOT in selected:
-        for index, capture in enumerate(WATCH_OUTPUTS, start=1):
-            name = f"{index:02d}-{capture[len('watch-'):]}.png"
+        for name, capture in WATCH_FILES.items():
             _strip_alpha(images[capture], out / language_folder(language) / WATCH_SLOT / name)
     problems = check_outputs(out, language, selected)
     if problems:
@@ -427,8 +415,8 @@ def compose(raw: Path, out: Path, chrome: str, repo: Path, language: str, select
 
 
 def write_listings(out: Path) -> None:
-    for name, listing in LISTING_FILES.items():
-        (out / name).write_text(listing_markdown(listing))
+    for language, listing in LISTINGS.items():
+        (out / listing_file(language)).write_text(listing_markdown(listing))
 
 
 def main(argv: Optional[Sequence[str]] = None) -> None:

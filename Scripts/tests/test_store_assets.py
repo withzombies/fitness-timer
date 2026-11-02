@@ -148,6 +148,7 @@ class CompositionTests(unittest.TestCase):
         html = store_assets.render_html("duo-amrap", {"duo-amrap": "/raw/duo.png"}, REPO)
         self.assertIn('class="page duo"', html)
         self.assertIn("width: 2853px; height: 2007px", html)
+        self.assertIn("width: 2331px; height: 1640px", html)
         self.assertIn("Tap to count", html)
         self.assertIn("file:///raw/duo.png", html)
 
@@ -165,11 +166,18 @@ class CompositionTests(unittest.TestCase):
         self.assertEqual(set(duo), {Path("de") / "iphone-duo" / f"{name}.png" for name in names})
         self.assertEqual(store_assets.required_captures({"iphone-duo"}), {"duo-amrap", "duo-emom", "duo-intervals"})
         self.assertEqual(store_assets.required_captures({"header"}), set())
-        self.assertEqual(store_assets.required_captures({"watch-46mm"}), set(store_assets.WATCH_OUTPUTS))
+        self.assertEqual(store_assets.required_captures({"watch-46mm"}),
+                         {"watch-setup", "watch-emom", "watch-amrap", "watch-intervals"})
         self.assertEqual(store_assets.required_captures(None), set(store_assets.CAPTURE_SIZES))
         self.assertEqual(store_assets.expected_outputs("en", None), store_assets.expected_outputs("en"))
         self.assertIn("iphone-duo", store_assets.slots())
         self.assertIn("header", store_assets.slots())
+
+    def test_watch_slot_lists_the_four_raw_captures_in_upload_order(self):
+        names = ("01-setup", "02-emom", "03-amrap", "04-intervals")
+        self.assertEqual(store_assets.expected_outputs("de", {"watch-46mm"}),
+                         {Path("de") / "watch-46mm" / f"{name}.png": (416, 496) for name in names})
+        self.assertEqual(store_assets.WATCH_FILES["01-setup.png"], "watch-setup")
 
     def test_creative_assets_use_the_app_store_connect_sizes(self):
         # Product page header: 21:9 at exactly 3840 x 1646. Search results: 3:2, 1920 x 1280 to 3840 x 2560.
@@ -223,17 +231,13 @@ class CompositionTests(unittest.TestCase):
         self.assertIn("--headless=new", command)
         self.assertEqual(command[-1], "file:///html/a.html")
 
-    def test_listing_copy_matches_app_defaults_and_store_limits(self):
-        listing = store_assets.listing_markdown()
+    def test_listing_copy_matches_app_defaults(self):
+        listing = store_assets.listing_markdown(store_assets.LISTINGS["en"])
         self.assertIn("Defaults to 90 seconds", listing)
         self.assertNotIn("2 minutes", listing)
-        self.assertLessEqual(len(store_assets.LISTING["subtitle"]), 30)
-        self.assertLessEqual(len(store_assets.LISTING["promotional_text"]), 170)
-        self.assertLessEqual(len(store_assets.LISTING["keywords"]), 100)
-        self.assertLessEqual(len(store_assets.LISTING["description"]), 4000)
 
     def test_listing_copy_describes_stored_presets_and_haptics(self):
-        description = store_assets.LISTING["description"]
+        description = store_assets.LISTINGS["en"]["description"]
         self.assertIn("presets", description)
         self.assertIn("haptic", description)
         # Presets live only on iPhone and iPad; the copy must not imply watch presets or sync.
@@ -241,14 +245,8 @@ class CompositionTests(unittest.TestCase):
         # Settings are stored on the device; "no data collected" must stay true and visible.
         self.assertIn("no data collected", description)
 
-    def test_spanish_listing_copy_matches_app_defaults_and_store_limits(self):
-        listing = store_assets.LOCALIZED_LISTINGS["es"]
-        self.assertLessEqual(len(listing["subtitle"]), 30)
-        self.assertLessEqual(len(listing["promotional_text"]), 170)
-        self.assertLessEqual(len(listing["keywords"]), 100)
-        self.assertLessEqual(len(listing["description"]), 4000)
-        self.assertNotIn(", ", listing["keywords"])
-        description = listing["description"]
+    def test_spanish_listing_copy_matches_app_defaults(self):
+        description = store_assets.LISTINGS["es"]["description"]
         self.assertIn("90 segundos", description)
         self.assertIn("preajustes", description)
         self.assertIn("vibración", description)
@@ -256,23 +254,21 @@ class CompositionTests(unittest.TestCase):
         self.assertIn("no se recopila ningún dato", description)
 
     def test_every_supported_language_has_a_listing_within_store_limits(self):
-        languages = known_languages()
-        listed = {name[len("listing-"):-len(".md")] for name in store_assets.LISTING_FILES if name != "listing.md"}
-        self.assertEqual(listed, languages)
-        for name, listing in store_assets.LISTING_FILES.items():
-            with self.subTest(name=name):
-                self.assertLessEqual(len(listing["subtitle"]), 30)
-                self.assertLessEqual(len(listing["promotional_text"]), 170)
-                self.assertLessEqual(len(listing["keywords"]), 100)
-                self.assertLessEqual(len(listing["description"]), 4000)
+        self.assertEqual(set(store_assets.LISTINGS), known_languages() | {"en"})
+        self.assertEqual(store_assets.listing_file("en"), "listing.md")
+        self.assertEqual(store_assets.listing_file("pt-BR"), "listing-pt-BR.md")
+        for language, listing in store_assets.LISTINGS.items():
+            with self.subTest(language=language):
+                for field, limit in store_assets.LIMITS.items():
+                    self.assertLessEqual(len(listing[field]), limit, field)
                 self.assertNotIn(", ", listing["keywords"])
                 # The app ships in many languages; copy written for two would now be wrong.
                 self.assertNotIn("en español y en inglés", listing["description"])
 
     def test_committed_listing_files_match_the_generator(self):
-        for name, listing in store_assets.LISTING_FILES.items():
-            with self.subTest(name=name):
-                committed = (REPO / "Marketing" / "AppStore" / name).read_text()
+        for language, listing in store_assets.LISTINGS.items():
+            with self.subTest(language=language):
+                committed = (REPO / "Marketing" / "AppStore" / store_assets.listing_file(language)).read_text()
                 self.assertEqual(committed, store_assets.listing_markdown(listing))
 
 
