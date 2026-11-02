@@ -130,9 +130,8 @@ final class AudioCuePlayer: CuePlaying {
 
     /// A cue the system refuses is released and skipped; the next cue tries again, because a refusal can be brief,
     /// for example while the app is in the background.
-    func play(_ cue: TimerCue) throws {
+    func play(_ cue: TimerCue) {
         let asset = SoundAsset(cue: cue)
-        _ = try asset.url
         needsRelease = true
         let previous = playbackTask
         if lastIsCue {

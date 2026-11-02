@@ -187,7 +187,7 @@ final class TimerSession {
         }
         // A cue the system refuses is skipped; the visual timer does not depend on it.
         if emitCues, isSoundEnabled, let cue {
-            try? cues.play(cue)
+            cues.play(cue)
         }
         if snapshot.phase == .completed {
             status = .completed

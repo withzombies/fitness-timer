@@ -22,7 +22,7 @@ struct ContinuousTimerClock: TimerClock {
 
 @MainActor
 protocol CuePlaying {
-    func play(_ cue: TimerCue) throws
+    func play(_ cue: TimerCue)
     func stop()
 }
 

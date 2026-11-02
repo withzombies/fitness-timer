@@ -186,17 +186,6 @@ struct TimerSessionTests {
         fixture.session.reset()
     }
 
-    @Test func audioFailurePreservesVisualTiming() {
-        let fixture = SessionFixture()
-        fixture.audio.shouldFail = true
-        fixture.session.start(.defaults(for: .rest))
-        fixture.clock.now = .seconds(3)
-        fixture.session.refresh()
-        #expect(fixture.session.snapshot.phase == .work)
-        #expect(fixture.session.snapshot.remainingSeconds == nil)
-        fixture.session.reset()
-    }
-
     @Test func amrapRoundsAreManualAndCannotBecomeNegative() {
         let fixture = SessionFixture()
         fixture.session.start(.defaults(for: .amrap))

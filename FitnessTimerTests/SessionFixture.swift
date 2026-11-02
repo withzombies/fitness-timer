@@ -49,12 +49,8 @@ final class ManualTimerClock: TimerClock {
 final class RecordingCuePlayer: CuePlaying {
     var played: [TimerCue] = []
     var stopCount = 0
-    var shouldFail = false
 
-    func play(_ cue: TimerCue) throws {
-        if shouldFail {
-            throw CocoaError(.fileReadCorruptFile)
-        }
+    func play(_ cue: TimerCue) {
         played.append(cue)
     }
 

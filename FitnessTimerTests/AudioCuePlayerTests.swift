@@ -14,10 +14,10 @@ struct AudioCuePlayerTests {
         #expect(!makeCuePlayer(arguments: ["FitnessTimer"]).isMuted)
     }
 
-    @Test func stoppingDuringActivationReleasesTheAudioSession() async throws {
+    @Test func stoppingDuringActivationReleasesTheAudioSession() async {
         let controller = SuspendedAudioSession()
         let player = AudioCuePlayer(isMuted: true, audioSession: controller)
-        try player.play(.countdown(3))
+        player.play(.countdown(3))
         await controller.waitForActivation()
         player.stop()
         await controller.finishActivation()
@@ -36,10 +36,10 @@ struct AudioCuePlayerTests {
         #expect(await controller.calls.isEmpty)
     }
 
-    @Test func stoppingAfterASoundReleasesTheAudioSessionOnce() async throws {
+    @Test func stoppingAfterASoundReleasesTheAudioSessionOnce() async {
         let controller = RecordingAudioSession()
         let player = AudioCuePlayer(isMuted: true, audioSession: controller)
-        try player.play(.countdown(3))
+        player.play(.countdown(3))
         player.stop()
         player.stop()
         await player.playbackTask?.value
@@ -47,12 +47,12 @@ struct AudioCuePlayerTests {
     }
 
     /// iOS can refuse a cue, for example while the app is in the background; that must not silence the rest.
-    @Test func aFailedCueDoesNotSilenceTheNextOne() async throws {
+    @Test func aFailedCueDoesNotSilenceTheNextOne() async {
         let controller = RefusingOnceAudioSession()
         let player = AudioCuePlayer(isMuted: true, audioSession: controller)
-        try player.play(.countdown(3))
+        player.play(.countdown(3))
         await player.playbackTask?.value
-        try player.play(.countdown(2))
+        player.play(.countdown(2))
         await player.playbackTask?.value
         #expect(await controller.activations == 2)
         player.stop()
@@ -61,14 +61,14 @@ struct AudioCuePlayerTests {
 
     /// While held for a background workout, the session stays on: iOS refuses to turn it on again in the background,
     /// which silenced every locked cue on the device.
-    @Test func aHeldSessionStaysOnAcrossCuesAndStops() async throws {
+    @Test func aHeldSessionStaysOnAcrossCuesAndStops() async {
         let controller = RecordingAudioSession()
         let player = AudioCuePlayer(isMuted: true, audioSession: controller)
         player.hold(true)
-        try player.play(.countdown(3))
+        player.play(.countdown(3))
         await player.playbackTask?.value
         player.stop()
-        try player.play(.transition)
+        player.play(.transition)
         await player.playbackTask?.value
         #expect(await controller.calls == [true])
         player.hold(false)
