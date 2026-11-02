@@ -18,8 +18,12 @@ struct RunningWorkoutView: View {
         configuration.mode
     }
 
+    private var tint: PhaseTint {
+        PhaseTint(mode: mode, phase: snapshot.phase)
+    }
+
     private var ink: Color {
-        mode == .intervals ? TimerTheme.background : TimerTheme.chalk
+        TimerTheme.ink(tint)
     }
 
     private var phaseTitle: LocalizedStringResource {
@@ -179,7 +183,7 @@ struct RunningWorkoutView: View {
                 }
                 .buttonStyle(WorkoutButtonStyle.filled(
                     ink,
-                    ink: mode == .intervals ? TimerTheme.chalk : TimerTheme.background,
+                    ink: tint == .neutral ? TimerTheme.background : TimerTheme.chalk,
                     compact: compact))
                 .accessibilityIdentifier(session.status == .paused ? "timer.resume" : "timer.pause")
             }

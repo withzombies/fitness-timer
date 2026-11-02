@@ -18,8 +18,17 @@ struct TimerDisplay: View {
         configuration.mode == .intervals
     }
 
+    private var tint: PhaseTint {
+        PhaseTint(mode: configuration.mode, phase: snapshot.phase)
+    }
+
+    /// Intervals after the lead-in: the screen is the phase colour, so the clock and bar take the ink.
+    private var isTinted: Bool {
+        tint != .neutral
+    }
+
     private var ink: Color {
-        isIntervals ? TimerTheme.background : TimerTheme.chalk
+        TimerTheme.ink(tint)
     }
 
     private var phaseTitle: LocalizedStringResource {
@@ -31,8 +40,8 @@ struct TimerDisplay: View {
     }
 
     private var clockColor: Color {
-        if isIntervals {
-            return TimerTheme.background
+        if isTinted {
+            return ink
         }
         if snapshot.countdown != nil, status == .running {
             return TimerTheme.orange
@@ -77,9 +86,9 @@ struct TimerDisplay: View {
                 .accessibilityAddTraits(.updatesFrequently)
             if readout.showsProgress {
                 GeometryReader { geometry in
-                    Capsule().fill(ink.opacity(isIntervals ? 0.2 : 0.12))
+                    Capsule().fill(ink.opacity(isTinted ? 0.2 : 0.12))
                     Capsule()
-                        .fill(isIntervals ? ink : configuration.mode == .rest ? TimerTheme.blue : TimerTheme.orange)
+                        .fill(isTinted ? ink : configuration.mode == .rest ? TimerTheme.blue : TimerTheme.orange)
                         .frame(width: max(0, geometry.size.width * snapshot.progress))
                 }
                 .frame(height: metrics.progressHeight)

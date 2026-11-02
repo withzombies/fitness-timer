@@ -5,6 +5,7 @@ struct WorkoutSetupView: View {
     let session: TimerSession
     let library: WorkoutLibrary
     let availableSize: CGSize
+    let isWide: Bool
     @State private var editingField: WorkoutField?
     @State private var showsPresets = false
     @State private var showsInformation = false
@@ -15,8 +16,7 @@ struct WorkoutSetupView: View {
     }
 
     private var fieldLayout: AnyLayout {
-        availableSize.width >= 540 && availableSize.width > availableSize.height && !dynamicTypeSize.isAccessibilitySize
-            ? AnyLayout(HStackLayout(spacing: 10)) : AnyLayout(VStackLayout(spacing: 10))
+        isWide ? AnyLayout(HStackLayout(spacing: 10)) : AnyLayout(VStackLayout(spacing: 10))
     }
 
     var body: some View {

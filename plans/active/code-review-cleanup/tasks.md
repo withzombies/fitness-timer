@@ -38,7 +38,7 @@ Each item is one commit. Details and verification are in plan.md.
 - [x] 28. Use one IconButton
 - [x] 29. Give WorkoutButtonStyle `.filled` and `.outlined` factories
 - [x] 30. Derive PhaseTint and WorkoutStage from the phase
-- [ ] 31. Compute the wide layout once and use PhaseTint for the ink
+- [x] 31. Compute the wide layout once and use PhaseTint for the ink
 - [ ] 32. Make WorkoutProgress carry a TimerEngine
 - [ ] 33. Split the AudioCuePlayer hold API and share one queue helper
 - [ ] 34. Share the preview adapters

@@ -64,18 +64,17 @@ struct WorkoutView: View {
 
     @ViewBuilder
     private func content(size: CGSize) -> some View {
+        let isWide = size.width >= 540 && size.width > size.height && !dynamicTypeSize.isAccessibilitySize
         switch WorkoutStage(snapshot: session.snapshot) {
         case .ready:
-            WorkoutSetupView(draft: $draft, session: session, library: library, availableSize: size)
+            WorkoutSetupView(draft: $draft, session: session, library: library, availableSize: size, isWide: isWide)
                 .frame(minHeight: size.height)
         case .completed:
             completion(size: size).frame(minHeight: size.height)
         case let .preparing(count):
             preparation(count: count, size: size).frame(minHeight: size.height)
         case .active:
-            RunningWorkoutView(session: session, availableSize: size,
-                               isWide: size.width >= 540 && size.width > size.height
-                                   && !dynamicTypeSize.isAccessibilitySize)
+            RunningWorkoutView(session: session, availableSize: size, isWide: isWide)
         }
     }
 
