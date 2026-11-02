@@ -54,7 +54,7 @@ nonisolated struct WorkoutActivityState: Codable, Hashable, Sendable {
 
     /// The phase colour, as in the app: only Intervals tint work and rest.
     var tint: PhaseTint {
-        PhaseTint(mode: mode, status: pausedAt == nil ? .running : .paused, phase: phase)
+        PhaseTint(mode: mode, phase: phase)
     }
 }
 

@@ -214,4 +214,28 @@ struct TimerSessionTests {
         fixture.session.refresh()
         #expect(fixture.audio.played.filter { $0 == .completion }.count == 1)
     }
+
+    /// Stage and tint read only the snapshot, so the status and the phase must agree on ready and completed.
+    @Test func statusAndPhaseAgreeOnReadyAndCompleted() {
+        let fixture = SessionFixture()
+        func expectAgreement() {
+            let session = fixture.session
+            #expect((session.status == .ready) == (session.snapshot.phase == .ready))
+            #expect((session.status == .completed) == (session.snapshot.phase == .completed))
+        }
+        expectAgreement()
+        fixture.session.start(.defaults(for: .emom))
+        expectAgreement()
+        fixture.clock.now = .seconds(10)
+        fixture.session.refresh()
+        fixture.session.pause()
+        expectAgreement()
+        fixture.session.resume()
+        fixture.clock.now = .seconds(604)
+        fixture.session.refresh()
+        #expect(fixture.session.status == .completed)
+        expectAgreement()
+        fixture.session.reset()
+        expectAgreement()
+    }
 }

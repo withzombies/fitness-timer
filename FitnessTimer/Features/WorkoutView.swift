@@ -16,7 +16,7 @@ struct WorkoutView: View {
     }
 
     private var background: Color {
-        TimerTheme.background(PhaseTint(mode: mode, status: session.status, phase: session.snapshot.phase))
+        TimerTheme.background(PhaseTint(mode: mode, phase: session.snapshot.phase))
     }
 
     var body: some View {
@@ -64,7 +64,7 @@ struct WorkoutView: View {
 
     @ViewBuilder
     private func content(size: CGSize) -> some View {
-        switch WorkoutStage(status: session.status, snapshot: session.snapshot) {
+        switch WorkoutStage(snapshot: session.snapshot) {
         case .ready:
             WorkoutSetupView(draft: $draft, session: session, library: library, availableSize: size)
                 .frame(minHeight: size.height)

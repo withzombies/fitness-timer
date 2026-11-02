@@ -7,7 +7,7 @@ struct ExternalTimerView: View {
     let session: TimerSession
 
     private var tint: PhaseTint {
-        PhaseTint(mode: session.configuration.mode, status: session.status, phase: session.snapshot.phase)
+        PhaseTint(mode: session.configuration.mode, phase: session.snapshot.phase)
     }
 
     private var subtitle: RoundSubtitle? {
@@ -31,7 +31,7 @@ struct ExternalTimerView: View {
     @ViewBuilder
     private func content(size: CGSize) -> some View {
         let scale = size.height / 1000
-        switch WorkoutStage(status: session.status, snapshot: session.snapshot) {
+        switch WorkoutStage(snapshot: session.snapshot) {
         case .ready: ready(scale: scale)
         case let .preparing(count): preparing(count: count, scale: scale)
         case .active: active(size: size, scale: scale)

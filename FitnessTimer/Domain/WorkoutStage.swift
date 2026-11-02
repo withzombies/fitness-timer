@@ -16,12 +16,13 @@ nonisolated enum WorkoutStage: Equatable, Sendable {
     case active
     case completed
 
-    init(status: SessionStatus, snapshot: TimerSnapshot) {
-        switch status {
+    /// The session keeps the status and the phase in step on ready and completed, so the snapshot is enough.
+    init(snapshot: TimerSnapshot) {
+        switch snapshot.phase {
         case .ready: self = .ready
         case .completed: self = .completed
-        case .running, .paused:
-            self = snapshot.phase == .preparing ? .preparing(count: snapshot.remainingSeconds ?? 0) : .active
+        case .preparing: self = .preparing(count: snapshot.remainingSeconds ?? 0)
+        case .work, .rest: self = .active
         }
     }
 }
@@ -32,12 +33,12 @@ nonisolated enum PhaseTint: Equatable, Sendable {
     case work
     case rest
 
-    init(mode: WorkoutMode, status: SessionStatus, phase: TimerPhase) {
-        guard mode == .intervals, status == .running || status == .paused, phase != .preparing else {
-            self = .neutral
-            return
+    init(mode: WorkoutMode, phase: TimerPhase) {
+        switch (mode, phase) {
+        case (.intervals, .work): self = .work
+        case (.intervals, .rest): self = .rest
+        default: self = .neutral
         }
-        self = phase == .rest ? .rest : .work
     }
 }
 

@@ -2,47 +2,44 @@
 import Foundation
 import Testing
 
-/// The phone and the external display draw the same stage, background and round line from these values.
-@MainActor
+/// The phone, the external display and the Live Activity draw the same stage and background from a snapshot.
 struct WorkoutStageTests {
-    @Test func readySessionHasTheReadyStageAndNeutralTint() {
-        let fixture = SessionFixture()
-        #expect(stage(fixture) == .ready)
-        #expect(tint(fixture, mode: .intervals) == .neutral)
+    @Test func readySnapshotHasTheReadyStageAndNeutralTint() {
+        let ready = TimerSnapshot.ready(configuration: .defaults(for: .intervals))
+        #expect(WorkoutStage(snapshot: ready) == .ready)
+        #expect(PhaseTint(mode: .intervals, phase: ready.phase) == .neutral)
     }
 
     @Test func preparationCountsDownWithANeutralTint() {
-        let fixture = SessionFixture()
-        fixture.session.start(.defaults(for: .intervals))
-        #expect(stage(fixture) == .preparing(count: 3))
-        fixture.clock.now = .seconds(1)
-        fixture.session.refresh()
-        #expect(stage(fixture) == .preparing(count: 2))
-        #expect(tint(fixture, mode: .intervals) == .neutral)
+        let engine = TimerEngine(configuration: .defaults(for: .intervals))
+        #expect(WorkoutStage(snapshot: engine.snapshot(at: .zero)) == .preparing(count: 3))
+        #expect(WorkoutStage(snapshot: engine.snapshot(at: .seconds(1))) == .preparing(count: 2))
+        #expect(PhaseTint(mode: .intervals, phase: engine.snapshot(at: .seconds(1)).phase) == .neutral)
     }
 
     @Test func intervalsWorkAndRestUseTheirPhaseTints() {
-        let fixture = SessionFixture()
-        fixture.session.start(.defaults(for: .intervals))
-        fixture.clock.now = .seconds(4)
-        fixture.session.refresh()
-        #expect(stage(fixture) == .active)
-        #expect(tint(fixture, mode: .intervals) == .work)
-        fixture.clock.now = .seconds(34)
-        fixture.session.refresh()
-        #expect(tint(fixture, mode: .intervals) == .rest)
-        fixture.session.pause()
-        #expect(tint(fixture, mode: .intervals) == .rest)
+        let engine = TimerEngine(configuration: .defaults(for: .intervals))
+        let work = engine.snapshot(at: .seconds(4))
+        #expect(WorkoutStage(snapshot: work) == .active)
+        #expect(PhaseTint(mode: .intervals, phase: work.phase) == .work)
+        #expect(PhaseTint(mode: .intervals, phase: engine.snapshot(at: .seconds(34)).phase) == .rest)
     }
 
     @Test func onlyIntervalsTintTheScreen() {
-        let fixture = SessionFixture()
-        fixture.session.start(.defaults(for: .emom))
-        fixture.clock.now = .seconds(10)
-        fixture.session.refresh()
-        #expect(tint(fixture, mode: .emom) == .neutral)
+        let snapshot = TimerEngine(configuration: .defaults(for: .emom)).snapshot(at: .seconds(10))
+        #expect(PhaseTint(mode: .emom, phase: snapshot.phase) == .neutral)
     }
 
+    @Test func completedStageFollowsTheFinalRound() {
+        let snapshot = TimerEngine(configuration: .defaults(for: .emom)).snapshot(at: .seconds(604))
+        #expect(WorkoutStage(snapshot: snapshot) == .completed)
+        #expect(PhaseTint(mode: .intervals, phase: snapshot.phase) == .neutral)
+    }
+}
+
+/// The phone and the external display draw the same round line from the session.
+@MainActor
+struct RoundSubtitleTests {
     @Test func emomAndIntervalsSubtitlesCountRounds() {
         let fixture = SessionFixture()
         fixture.session.start(.defaults(for: .emom))
@@ -94,23 +91,6 @@ struct WorkoutStageTests {
             fixture.session.pause()
             #expect(subtitle(fixture)?.text.resolved(english) == "Paused")
         }
-    }
-
-    @Test func completedStageFollowsTheFinalRound() {
-        let fixture = SessionFixture()
-        fixture.session.start(.defaults(for: .emom))
-        fixture.clock.now = .seconds(604)
-        fixture.session.refresh()
-        #expect(stage(fixture) == .completed)
-        #expect(tint(fixture, mode: .emom) == .neutral)
-    }
-
-    private func stage(_ fixture: SessionFixture) -> WorkoutStage {
-        WorkoutStage(status: fixture.session.status, snapshot: fixture.session.snapshot)
-    }
-
-    private func tint(_ fixture: SessionFixture, mode: WorkoutMode) -> PhaseTint {
-        PhaseTint(mode: mode, status: fixture.session.status, phase: fixture.session.snapshot.phase)
     }
 
     private func subtitle(_ fixture: SessionFixture) -> RoundSubtitle? {
