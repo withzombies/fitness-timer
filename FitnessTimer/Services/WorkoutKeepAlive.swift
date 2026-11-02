@@ -1,4 +1,3 @@
-import HealthKit
 import os
 import UIKit
 
@@ -14,19 +13,23 @@ import UIKit
 /// The `background` log category records each step (`log collect --device`, subsystem `dev.aquilon.fitnesstimer`).
 @MainActor
 final class WorkoutKeepAlive: BackgroundRunning {
-    private let cues: AudioCuePlayer
-    private let health = HKHealthStore()
-    private let delegate = WorkoutSessionLog()
-    private var workout: HKWorkoutSession?
+    private let cues: any AudioHolding
+    private let startWorkoutSession: @MainActor () -> (@MainActor () -> Void)?
+    private var endWorkoutSession: (@MainActor () -> Void)?
     private var bridge = UIBackgroundTaskIdentifier.invalid
     private(set) var isRunning = false
 
     private var terminationObserver: (any NSObjectProtocol)?
 
-    init(cues: AudioCuePlayer) {
+    /// `startWorkoutSession` starts the background workout session and returns the handler that ends it, or nil
+    /// when there is no session.
+    init(cues: any AudioHolding, notifications: NotificationCenter = .default,
+         startWorkoutSession: @escaping @MainActor () -> (@MainActor () -> Void)? = HealthWorkoutSession().start)
+    {
         self.cues = cues
+        self.startWorkoutSession = startWorkoutSession
         // Swiping the app away during a workout ends the workout session and the held audio with the process.
-        terminationObserver = NotificationCenter.default.addObserver(
+        terminationObserver = notifications.addObserver(
             forName: UIApplication.willTerminateNotification, object: nil, queue: .main,
             using: { [weak self] _ in MainActor.assumeIsolated { self?.end() } })
     }
@@ -40,44 +43,21 @@ final class WorkoutKeepAlive: BackgroundRunning {
             self?.endBridge()
         }
         cues.hold()
-        startWorkoutSession()
+        endWorkoutSession = startWorkoutSession()
+        if endWorkoutSession != nil {
+            // The session now keeps the app running; an open background task past 30 s risks termination.
+            endBridge()
+        }
     }
 
     func end() {
         guard isRunning else { return }
         isRunning = false
         cues.release()
-        workout?.end()
-        workout = nil
+        endWorkoutSession?()
+        endWorkoutSession = nil
         endBridge()
         backgroundLog.notice("Keep-alive ended")
-    }
-
-    private func startWorkoutSession() {
-        guard HKHealthStore.isHealthDataAvailable() else {
-            backgroundLog.notice("Health data unavailable; audio only")
-            return
-        }
-        let workoutType = HKObjectType.workoutType()
-        guard health.authorizationStatus(for: workoutType) == .sharingAuthorized else {
-            backgroundLog.notice("Health access declined; audio only")
-            return
-        }
-        let configuration = HKWorkoutConfiguration()
-        configuration.activityType = .highIntensityIntervalTraining
-        configuration.locationType = .indoor
-        do {
-            let session = try HKWorkoutSession(healthStore: health, configuration: configuration)
-            session.delegate = delegate
-            session.prepare()
-            session.startActivity(with: .now)
-            workout = session
-            backgroundLog.notice("Workout session started")
-            // The session now keeps the app running; an open background task past 30 s risks termination.
-            endBridge()
-        } catch {
-            backgroundLog.error("Workout session failed: \(String(describing: error), privacy: .public)")
-        }
     }
 
     private func endBridge() {
@@ -85,18 +65,5 @@ final class WorkoutKeepAlive: BackgroundRunning {
         UIApplication.shared.endBackgroundTask(bridge)
         bridge = .invalid
         backgroundLog.notice("Background bridge ended")
-    }
-}
-
-/// Logs workout session state changes and failures; the session itself is managed on the main actor.
-private final nonisolated class WorkoutSessionLog: NSObject, HKWorkoutSessionDelegate {
-    func workoutSession(_: HKWorkoutSession, didChangeTo toState: HKWorkoutSessionState,
-                        from fromState: HKWorkoutSessionState, date _: Date)
-    {
-        backgroundLog.notice("Workout session state \(fromState.rawValue) -> \(toState.rawValue)")
-    }
-
-    func workoutSession(_: HKWorkoutSession, didFailWithError error: any Error) {
-        backgroundLog.error("Workout session error: \(String(describing: error), privacy: .public)")
     }
 }

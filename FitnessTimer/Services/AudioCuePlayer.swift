@@ -98,7 +98,7 @@ private actor SoundPlaybackEngine {
 }
 
 @MainActor
-final class AudioCuePlayer: CuePlaying {
+final class AudioCuePlayer: CuePlaying, AudioHolding {
     private(set) var playbackTask: Task<Void, Never>?
     /// True from the first queued sound until `stop()` queues the release.
     /// `stop()` runs at launch and on each pause or reset; without this it would

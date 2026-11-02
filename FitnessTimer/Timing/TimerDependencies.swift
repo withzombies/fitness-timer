@@ -26,6 +26,13 @@ protocol CuePlaying {
     func stop()
 }
 
+/// Keeps the audio session on between cues while a workout runs away from the screen, until `release()`.
+@MainActor
+protocol AudioHolding {
+    func hold()
+    func release()
+}
+
 /// Haptic hardware. `prepare()` wakes it shortly before a cue so the tap is on time.
 @MainActor
 protocol HapticPlaying {
