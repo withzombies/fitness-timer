@@ -7,6 +7,7 @@ struct WorkoutStoreTests {
     @Test func emptyStoreUsesDefaults() {
         let store = InMemoryWorkoutStore()
         #expect(store.isSoundEnabled)
+        #expect(store.isHapticsEnabled)
         #expect(store.selectedMode == nil)
         #expect(store.presets.all.isEmpty)
         for mode in WorkoutMode.allCases {
@@ -46,6 +47,7 @@ struct WorkoutStoreTests {
         #expect(store.configuration(for: .intervals) == .defaults(for: .intervals))
         #expect(store.selectedMode == nil)
         #expect(store.isSoundEnabled)
+        #expect(store.isHapticsEnabled)
         #expect(store.presets.all.isEmpty)
     }
 
@@ -60,12 +62,14 @@ struct WorkoutStoreTests {
         store.save(amrap)
         store.selectedMode = .amrap
         store.isSoundEnabled = false
+        store.isHapticsEnabled = false
         store.presets = presets
 
         let reopened = try UserDefaultsWorkoutStore(defaults: #require(UserDefaults(suiteName: suite)))
         #expect(reopened.configuration(for: .amrap) == amrap)
         #expect(reopened.selectedMode == .amrap)
         #expect(!reopened.isSoundEnabled)
+        #expect(!reopened.isHapticsEnabled)
         #expect(reopened.presets == presets)
     }
 }
@@ -82,6 +86,9 @@ struct WorkoutLibraryTests {
         #expect(reopened.selectedMode == .intervals)
         #expect(reopened.configuration(for: .intervals) == intervals)
         #expect(reopened.configuration(for: .emom) == .defaults(for: .emom))
+
+        reopened.select(nil)
+        #expect(WorkoutLibrary(store: store).selectedMode == nil)
     }
 
     @Test func presetChangesArePersisted() throws {
@@ -94,6 +101,10 @@ struct WorkoutLibraryTests {
             try library.savePreset("tabata", .defaults(for: .emom))
         }
         try library.renamePreset(tabata.id, to: "Tabata 20/10")
+        #expect(WorkoutLibrary(store: store).presets.all.map(\.name) == ["Rest", "Tabata 20/10"])
+        #expect(throws: PresetNameError.duplicate) {
+            try library.renamePreset(tabata.id, to: "rest")
+        }
         #expect(WorkoutLibrary(store: store).presets.all.map(\.name) == ["Rest", "Tabata 20/10"])
         library.deletePreset(tabata.id)
         #expect(WorkoutLibrary(store: store).presets.all.map(\.name) == ["Rest"])

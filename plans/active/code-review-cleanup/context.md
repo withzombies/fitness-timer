@@ -149,3 +149,9 @@ Recorded after the commit (e693832) from the implementer's report; the commit it
 - swiftlang/swift-testing, `ParameterizedTesting.md`: in a loop, "it may be unclear which value failed". Lesson: one behavior per test, so `restCuesPauseAndInvalidActions` became six tests (lead-in, no work countdown, paused, recovery countdown, away recovery, after reset).
 - Applied: the mute test expects exactly one more `stop()`; the haptics test no longer checks `stopCount`; the suspension test expects no cue (`== cuesBefore`) and says four phases; `startAndResume...` is `startBeginsTheKeepAliveInEveryMode`; fixture comments describe today's behavior.
 - RED: with the `didSet` `cues.stop()` commented out, `mutingStopsAudioAndDoesNotReplayOnUnmute` failed (`stopCount → 1`, `stopsBefore + 1 → 2`). The old `> 0` check passed, because `start` also stops. GREEN: `SWT` 192 tests pass; SwiftFormat and SwiftLint strict are clean; the FitnessTimer scheme passes build-for-testing on the iOS 27.2 verification simulator. No UI test was run: only unit tests changed.
+
+## Item 50 evidence
+- Test-only item: no new behavior, so no outside research.
+- Added haptics expectations (empty, corrupt, round trip), `select(nil)` persistence and a duplicate rename that leaves stored presets unchanged.
+- Mutation check: `?? false` for haptics failed `emptyStoreUsesDefaults` and `corruptValuesFallBackToDefaults`; removing `store.selectedMode = mode` failed `remembersValidConfigurationsAndSelection`; skipping only the nil write failed the new `select(nil)` expectation. Both mutations undone.
+- `SWT` passed.

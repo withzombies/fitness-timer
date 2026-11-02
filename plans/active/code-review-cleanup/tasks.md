@@ -60,7 +60,7 @@ Each item is one commit. Details and verification are in plan.md.
 - [x] 47. Fix the watch: a completed session shows on the next mode
 - [x] 48. Fix TimerSession tests that cannot fail
 - [x] 49. Move the engine checks out of the readout tests and pin the locale
-- [ ] 50. Close the persistence test gaps
+- [x] 50. Close the persistence test gaps
 - [ ] 51. Extract CompletionLine
 - [ ] 52. Extract RoundScheduleEntry
 - [ ] 53. Extract RunningLayout
