@@ -77,16 +77,51 @@ struct AudioCuePlayerTests {
     }
 
     /// After a call or Siri, iOS leaves the session off; a held workout must switch it on again.
-    @Test func aResumedHoldSwitchesTheSessionOnAgainOnlyWhileHeld() async {
+    @Test func anEndedInterruptionSwitchesAHeldSessionOnAgain() async {
         let controller = RecordingAudioSession()
         let player = AudioCuePlayer(isMuted: true, audioSession: controller)
-        player.resumeHold()
         player.hold()
-        player.resumeHold()
+        player.handleInterruption(ended: true)
         await player.playbackTask?.value
+        #expect(await controller.calls == [true, true])
         player.release()
         await player.playbackTask?.value
-        #expect(await controller.calls == [true, true, false])
+    }
+
+    /// Without a hold, the next cue switches the session on itself; an ended interruption changes nothing.
+    @Test func anEndedInterruptionLeavesAnUnheldSessionAlone() async {
+        let controller = RecordingAudioSession()
+        let player = AudioCuePlayer(isMuted: true, audioSession: controller)
+        player.handleInterruption(ended: true)
+        player.handleMediaServicesReset()
+        await player.playbackTask?.value
+        #expect(await controller.calls.isEmpty)
+    }
+
+    /// A call that begins during a cue stops the cue and releases the session before the cue can play.
+    @Test func aBeganInterruptionStopsThePlayingCue() async {
+        let controller = RecordingAudioSession()
+        let notifications = NotificationCenter()
+        let player = AudioCuePlayer(isMuted: true, audioSession: controller, notifications: notifications)
+        player.play(.countdown(3))
+        let began = AVAudioSession.InterruptionType.began.rawValue
+        notifications.post(name: AVAudioSession.interruptionNotification, object: nil,
+                           userInfo: [AVAudioSessionInterruptionTypeKey: began])
+        await player.playbackTask?.value
+        #expect(await controller.calls == [false])
+    }
+
+    /// The media server restarted with the session off; a held workout must switch it on again.
+    @Test func aMediaServicesResetSwitchesAHeldSessionOnAgain() async {
+        let controller = RecordingAudioSession()
+        let notifications = NotificationCenter()
+        let player = AudioCuePlayer(isMuted: true, audioSession: controller, notifications: notifications)
+        player.hold()
+        notifications.post(name: AVAudioSession.mediaServicesWereResetNotification, object: nil)
+        await player.playbackTask?.value
+        #expect(await controller.calls == [true, true])
+        player.release()
+        await player.playbackTask?.value
     }
 
     @Test func holdingTwiceOrReleasingWithoutAHoldDoesNothing() async {

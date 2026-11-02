@@ -1,4 +1,3 @@
-import AVFAudio
 import SwiftUI
 
 struct WatchTimerRootView: View {
@@ -38,9 +37,6 @@ struct WatchTimerRootView: View {
         .tint(TimerTheme.orange)
         .onChange(of: scenePhase, initial: true) { _, phase in
             session.setForeground(phase == .active)
-        }
-        .onReceive(NotificationCenter.default.publisher(for: AVAudioSession.interruptionNotification)) { _ in
-            session.stopAudio()
         }
     }
 }

@@ -121,11 +121,33 @@ final class AudioCuePlayer: CuePlaying {
     private var lastIsCue = false
     private let audioSession: any AudioSessionControlling
     private let playback: SoundPlaybackEngine
+    private let notifications: NotificationCenter
+    private var observers: [any NSObjectProtocol] = []
 
-    init(isMuted: Bool = false, audioSession: any AudioSessionControlling = SystemAudioSessionController()) {
+    init(isMuted: Bool = false, audioSession: any AudioSessionControlling = SystemAudioSessionController(),
+         notifications: NotificationCenter = .default)
+    {
         self.isMuted = isMuted
         self.audioSession = audioSession
+        self.notifications = notifications
         playback = SoundPlaybackEngine(isMuted: isMuted)
+        // Observed for the player's whole life, so a cue stops when a call begins even without a held workout.
+        observers.append(notifications.addObserver(
+            forName: AVAudioSession.interruptionNotification, object: nil, queue: .main,
+            using: { [weak self] notification in
+                let type = (notification.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt)
+                    .flatMap(AVAudioSession.InterruptionType.init(rawValue:))
+                MainActor.assumeIsolated { self?.handleInterruption(ended: type == .ended) }
+            }))
+        observers.append(notifications.addObserver(
+            forName: AVAudioSession.mediaServicesWereResetNotification, object: nil, queue: .main,
+            using: { [weak self] _ in MainActor.assumeIsolated { self?.handleMediaServicesReset() } }))
+    }
+
+    isolated deinit {
+        for observer in observers {
+            notifications.removeObserver(observer)
+        }
     }
 
     /// A cue the system refuses is released and skipped; the next cue tries again, because a refusal can be brief,
@@ -206,8 +228,24 @@ final class AudioCuePlayer: CuePlaying {
         }
     }
 
-    /// Switches a held session on again after iOS turned it off, for example after a call or Siri.
-    func resumeHold() {
+    /// A call, Siri or an alarm interrupts the session. When it begins, the cue stops and an unheld session is
+    /// released. When it ends, a held session switches on again: iOS left it off.
+    func handleInterruption(ended: Bool) {
+        backgroundLog.notice("Audio interruption \(ended ? "ended" : "began", privacy: .public)")
+        guard ended else {
+            stop()
+            return
+        }
+        resumeHold()
+    }
+
+    /// The media server restarted and left the session off; a held session switches on again.
+    func handleMediaServicesReset() {
+        backgroundLog.error("Media services were reset")
+        resumeHold()
+    }
+
+    private func resumeHold() {
         guard isHeld else { return }
         queueHold()
     }

@@ -54,7 +54,7 @@ Each item is one commit. Details and verification are in plan.md.
 
 ## C. DI and testing
 
-- [ ] 44. Make AudioCuePlayer handle audio interruptions
+- [x] 44. Make AudioCuePlayer handle audio interruptions
 - [ ] 45. Parse launch arguments once
 - [ ] 46. Inject a base clock into FrozenTimerClock
 - [ ] 47. Fix the watch: a completed session shows on the next mode

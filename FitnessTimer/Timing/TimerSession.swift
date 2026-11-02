@@ -153,10 +153,6 @@ final class TimerSession {
         reconcile(emitCues: isForeground)
     }
 
-    func stopAudio() {
-        cues.stop()
-    }
-
     private var elapsed: Duration {
         accumulated + (anchor.map { max(.zero, clock.now - $0) } ?? .zero)
     }

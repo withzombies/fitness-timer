@@ -1,4 +1,3 @@
-import AVFAudio
 import SwiftUI
 
 struct TimerRootView: View {
@@ -18,9 +17,6 @@ struct TimerRootView: View {
         }
         .preferredColorScheme(.dark)
         .modifier(ExternalDisplayAccessory(session: session))
-        .onReceive(NotificationCenter.default.publisher(for: AVAudioSession.interruptionNotification)) { _ in
-            session.stopAudio()
-        }
         .sheet(isPresented: $accessPrompt.isPresented) {
             BackgroundAccessSheet(prompt: accessPrompt)
         }

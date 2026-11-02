@@ -1,4 +1,3 @@
-import AVFAudio
 import HealthKit
 import os
 import UIKit
@@ -20,7 +19,6 @@ final class WorkoutKeepAlive: BackgroundRunning {
     private let delegate = WorkoutSessionLog()
     private var workout: HKWorkoutSession?
     private var bridge = UIBackgroundTaskIdentifier.invalid
-    private var observers: [any NSObjectProtocol] = []
     private(set) var isRunning = false
 
     private var terminationObserver: (any NSObjectProtocol)?
@@ -43,17 +41,6 @@ final class WorkoutKeepAlive: BackgroundRunning {
         }
         cues.hold()
         startWorkoutSession()
-        observe(AVAudioSession.interruptionNotification) { [weak self] notification in
-            let type = (notification.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt)
-                .flatMap(AVAudioSession.InterruptionType.init(rawValue:))
-            backgroundLog.notice("Audio interruption \(type == .began ? "began" : "ended", privacy: .public)")
-            guard type == .ended else { return }
-            Task { @MainActor in self?.cues.resumeHold() }
-        }
-        observe(AVAudioSession.mediaServicesWereResetNotification) { [weak self] _ in
-            backgroundLog.error("Media services were reset")
-            Task { @MainActor in self?.cues.resumeHold() }
-        }
     }
 
     func end() {
@@ -62,10 +49,6 @@ final class WorkoutKeepAlive: BackgroundRunning {
         cues.release()
         workout?.end()
         workout = nil
-        for observer in observers {
-            NotificationCenter.default.removeObserver(observer)
-        }
-        observers = []
         endBridge()
         backgroundLog.notice("Keep-alive ended")
     }
@@ -95,11 +78,6 @@ final class WorkoutKeepAlive: BackgroundRunning {
         } catch {
             backgroundLog.error("Workout session failed: \(String(describing: error), privacy: .public)")
         }
-    }
-
-    private func observe(_ name: Notification.Name, _ handler: @escaping @Sendable (Notification) -> Void) {
-        observers.append(NotificationCenter.default.addObserver(forName: name, object: nil, queue: nil,
-                                                                using: handler))
     }
 
     private func endBridge() {
