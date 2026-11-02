@@ -8,13 +8,13 @@ FIT TMR design canvas (claude.ai artifact `0b1d4a81-9202-4fc8-8723-4d85053f6061`
 
 ## Approach
 
-1. Icon sources are SVG copies of the canvas `FitTmrMark` component in `Design/Icons/`; `Scripts/render_icons.sh`
+1. Icon sources are SVG copies of the canvas `FitTmrMark` component in `Design/Icons/`; `python3 Scripts/store_assets.py icons`
    renders them with headless Chrome (SVG `textLength` support) and strips alpha with ImageMagick into the
    single-size 1024 px AppIcon sets under `FitnessTimer/Assets.xcassets` and `FitnessTimerWatch/Assets.xcassets`.
    The iOS catalog is outside `FitnessTimer/Resources` because the watch target compiles that folder too.
 2. `FitnessTimer.xcodeproj/project.pbxproj` sets the accent color name, replaces the generated white launch screen with the
-   `LaunchBackground` color, and adds `FitnessTimerStore` / `FitnessTimerWatchStore` schemes that select only
-   the screenshot capture tests; the verification schemes skip them.
+   `LaunchBackground` color, and adds the `FitnessTimerStore` / `FitnessTimerWatchStore` test plans in the shared
+   schemes. They select only the screenshot capture tests; the verification test plans skip them.
 3. `FrozenTimerClock` (launch argument `-storeScreenshotElapsedSeconds N`) jumps a running workout to the
    designed moment on the first tick and holds it, so captures show exact digits and the tests assert them.
 4. `StoreScreenshotTests` and `WatchStoreScreenshotTests` capture `store-<id>` attachments;

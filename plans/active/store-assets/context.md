@@ -29,7 +29,7 @@
 
 ## Evidence
 
-- Icons: `Scripts/render_icons.sh` produced two 1024×1024 sRGB PNGs with 3 channels (no alpha); both match the
+- Icons: `Scripts/render_icons.sh` (now `python3 Scripts/store_assets.py icons`) produced two 1024×1024 sRGB PNGs with 3 channels (no alpha); both match the
   canvas mark on visual inspection. iPhone 17 Pro Max home screen (simctl screenshot, 2026-10-30) shows the
   FIT TMR icon beside the system apps. The watch icon is compiled into `FitnessTimerWatch.app/Assets.car`;
   the watch simulator's app grid was not screenshot because simctl has no crown press.

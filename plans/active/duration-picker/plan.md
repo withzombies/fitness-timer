@@ -75,8 +75,8 @@ their duplicated min/max code). Existing `WatchWorkoutTests` must stay green.
   `outOfRange` case, `ConfigurationError.message` and `rangeMessage` (only `validationMessage` uses them — grep again
   first), their catalog strings, the setup-screen `setup.error` label, the `.disabled(draft.validationMessage != nil)`
   on START (`WorkoutSetupView.swift`, `FitnessTimerWatch/WatchTimerRootView.swift:105`), and the "—" fallbacks in
-  `fieldValue`/`spokenValue` and `WatchFieldEditor.value/spokenValue`.
-- Keep `invalidDuration`, `invalidRounds`, `durationOverflow` thrown by `WorkoutConfiguration.init`.
+  the field text and spoken value (now one rule: `WorkoutField.text` and `spokenText`).
+- Keep the throwing `WorkoutConfiguration.init`. It now throws one `ConfigurationError.outOfRange` for bad stored data.
 - Tests: rewrite `WorkoutPresentationTests` text cases to integer cases (clamp on init from an out-of-range
   configuration); delete `invalidTextCannotReusePreviousDuration` and the validation-message assertions in
   `LocalizationTests.swift` (lines ~61 and ~185) — they test deleted behavior; update `TimerIsolationTests.swift:28`.
