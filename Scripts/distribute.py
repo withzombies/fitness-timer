@@ -21,6 +21,7 @@ TEAM = "ZHKQWG3G6W"
 BUNDLE = "dev.aquilon.fitnesstimer"
 PRODUCT = "45bac407-b8af-4ddf-bdda-b4a792a3ba99"
 ROOT = Path(__file__).resolve().parents[1]
+NOTES = ROOT / "TestFlight/WhatToTest.en-US.txt"
 
 
 def output(command, cwd=None):
@@ -280,8 +281,7 @@ def add_to_group(api, build_id, name):
         raise RuntimeError("Apple did not confirm group membership")
 
 
-def tester_notes(api, identifier):
-    notes = (ROOT / "TestFlight/WhatToTest.en-US.txt").read_text().strip()
+def tester_notes(api, identifier, notes):
     entries = api(f"/v1/builds/{identifier}/betaBuildLocalizations")["data"]
     existing = next((x for x in entries if x["attributes"]["locale"] == "en-US"), None)
     if existing:
@@ -338,7 +338,7 @@ def upload(path, api, key, timeout):
     m["build_id"] = b["id"]
     save(path, m)
     enable_auto_notify(api, b["id"])
-    tester_notes(api, b["id"])
+    tester_notes(api, b["id"], NOTES.read_text().strip())
     add_to_group(api, b["id"], "Internal Testers")
     wait_internal(api, b["id"], timeout)
     m["internal_delivered"] = True

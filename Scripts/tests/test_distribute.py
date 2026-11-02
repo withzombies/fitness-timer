@@ -327,6 +327,110 @@ class LocalDistributionTests(unittest.TestCase):
             self.assertTrue(submitted)
             self.assertEqual(assigned, {"internal", "external"})
 
+    def localizations_api(self, saved_text):
+        calls = []
+        entries = [{"id": "old", "attributes": {"locale": "en-US", "whatsNew": "Old notes"}}]
+        def api(endpoint, method="GET", body=None):
+            calls.append((method, endpoint))
+            if endpoint == "/v1/builds/exact/betaBuildLocalizations" and method == "GET":
+                return {"data": [dict(x) for x in entries]}
+            if method in {"PATCH", "POST"}:
+                entry = {"id": "old" if method == "PATCH" else "new", "attributes": dict(body["data"]["attributes"])}
+                entry["attributes"]["locale"] = "en-US"
+                entry["attributes"]["whatsNew"] = saved_text or entry["attributes"]["whatsNew"]
+                entries[:] = [entry]
+                return {"data": entry}
+            self.fail("Unexpected API call: " + method + " " + endpoint)
+        return api, calls, entries
+
+    def test_tester_notes_update_the_existing_localization(self):
+        api, calls, entries = self.localizations_api(None)
+        distribute.tester_notes(api, "exact", "Try the timer")
+        self.assertEqual(calls[1], ("PATCH", "/v1/betaBuildLocalizations/old"))
+        self.assertEqual(entries[0]["attributes"]["whatsNew"], "Try the timer")
+
+    def test_tester_notes_create_a_missing_localization(self):
+        api, calls, entries = self.localizations_api(None)
+        entries.clear()
+        bodies = []
+        def recording(endpoint, method="GET", body=None):
+            if method == "POST":
+                bodies.append(body)
+            return api(endpoint, method, body)
+        distribute.tester_notes(recording, "exact", "Try the timer")
+        self.assertEqual(calls[1], ("POST", "/v1/betaBuildLocalizations"))
+        self.assertEqual(bodies[0]["data"]["attributes"], {"locale": "en-US", "whatsNew": "Try the timer"})
+        self.assertEqual(bodies[0]["data"]["relationships"]["build"]["data"]["id"], "exact")
+
+    def test_tester_notes_that_apple_did_not_save_are_a_failure(self):
+        api, _, _ = self.localizations_api("Old notes")
+        with self.assertRaisesRegex(RuntimeError, "Tester notes were not saved"):
+            distribute.tester_notes(api, "exact", "Try the timer")
+
+    def test_upload_happy_path_records_each_step(self):
+        steps = []
+        uploaded = False
+        notified = False
+        notes = []
+        members = []
+        def api(endpoint, method="GET", body=None):
+            nonlocal notified
+            steps.append((method, endpoint))
+            if endpoint.startswith("/v1/builds?"):
+                return {"data": [{"id": "exact"}] if uploaded else []}
+            if endpoint.startswith("/v1/builds/exact?"):
+                return build()
+            if endpoint == "/v1/builds/exact/buildBetaDetail":
+                return {"data": {"id": "detail", "attributes": {
+                    "autoNotifyEnabled": notified, "internalBuildState": "IN_BETA_TESTING"}}}
+            if endpoint == "/v1/buildBetaDetails/detail":
+                notified = True
+                return {}
+            if endpoint == "/v1/builds/exact/betaBuildLocalizations":
+                return {"data": notes}
+            if endpoint == "/v1/betaBuildLocalizations":
+                notes.append({"id": "notes", "attributes": body["data"]["attributes"]})
+                return {}
+            if endpoint.endswith("/betaGroups?limit=200"):
+                return {"data": [{"id": "internal", "attributes": {"name": "Internal Testers"}}]}
+            if endpoint == "/v1/betaGroups/internal/relationships/builds":
+                if method == "POST":
+                    members.extend(body["data"])
+                return {"data": members}
+            self.fail("Unexpected API call: " + method + " " + endpoint)
+        def run(command, cwd=None, log=None, env=None):
+            nonlocal uploaded
+            steps.append((command[2], Path(log).name))
+            self.assertEqual(env["API_PRIVATE_KEYS_DIR"], str(self.root))
+            Path(log).write_text(command[2] + " accepted")
+            uploaded = uploaded or command[2] == "--upload-package"
+        credentials = {"APPSTORE_CONNECT_API_KEY_ID": "KEY", "APPSTORE_CONNECT_ISSUER_ID": "ISSUER"}
+        with patch.dict(os.environ, credentials), patch.object(distribute, "run", side_effect=run):
+            distribute.upload(self.path, api, self.root / "AuthKey_KEY.p8", 1)
+        self.assertEqual(steps, [
+            ("GET", distribute.build_query(self.manifest)),
+            ("--validate-app", "validation.log"),
+            ("--upload-package", "upload.log"),
+            ("GET", distribute.build_query(self.manifest)),
+            ("GET", "/v1/builds/exact?include=app,preReleaseVersion"),
+            ("GET", "/v1/builds/exact/buildBetaDetail"),
+            ("PATCH", "/v1/buildBetaDetails/detail"),
+            ("GET", "/v1/builds/exact/buildBetaDetail"),
+            ("GET", "/v1/builds/exact/betaBuildLocalizations"),
+            ("POST", "/v1/betaBuildLocalizations"),
+            ("GET", "/v1/builds/exact/betaBuildLocalizations"),
+            ("GET", "/v1/apps/6828951924/betaGroups?limit=200"),
+            ("GET", "/v1/betaGroups/internal/relationships/builds"),
+            ("POST", "/v1/betaGroups/internal/relationships/builds"),
+            ("GET", "/v1/betaGroups/internal/relationships/builds"),
+            ("GET", "/v1/builds/exact/buildBetaDetail"),
+        ])
+        self.assertEqual(notes[0]["attributes"]["whatsNew"], distribute.NOTES.read_text().strip())
+        saved = json.loads(self.path.read_text())
+        self.assertTrue(saved["upload_attempted"] and saved["upload_succeeded"] and saved["internal_delivered"])
+        self.assertEqual(saved["build_id"], "exact")
+        self.assertEqual(saved["delivery_log_sha256"], distribute.digest(self.root / "upload.log"))
+
     def test_a_group_with_every_build_needs_no_assignment(self):
         # App Store Connect refuses to add a build to a group that already gets every build (HTTP 422).
         calls = []
