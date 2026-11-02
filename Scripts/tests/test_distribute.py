@@ -46,6 +46,7 @@ class LocalDistributionTests(unittest.TestCase):
         attach_artifacts(self.root, self.manifest)
         self.path = self.root / "manifest.json"
         self.save()
+        self.credentials = distribute.Credentials("ISSUER", "KEY", self.root / "AuthKey_KEY.p8")
 
     def save(self):
         self.path.write_text(json.dumps(self.manifest))
@@ -74,13 +75,21 @@ class LocalDistributionTests(unittest.TestCase):
     def test_key_file_name_must_match_uploaders_expected_key_id(self):
         path = self.root / "wrong-name.p8"
         path.write_text("not a real private key")
-        with patch.dict(os.environ, {"APPSTORE_CONNECT_API_KEY_PATH": str(path), "APPSTORE_CONNECT_API_KEY_ID": "KEY"}):
+        environment = {"APPSTORE_CONNECT_API_KEY_ID": "KEY", "APPSTORE_CONNECT_ISSUER_ID": "ISSUER"}
+        with patch.dict(os.environ, environment | {"APPSTORE_CONNECT_API_KEY_PATH": str(path)}):
             with self.assertRaises(ValueError):
-                distribute.key_path()
+                distribute.read_credentials()
         correct = self.root / "AuthKey_KEY.p8"
         path.rename(correct)
-        with patch.dict(os.environ, {"APPSTORE_CONNECT_API_KEY_PATH": str(correct), "APPSTORE_CONNECT_API_KEY_ID": "KEY"}):
-            self.assertEqual(distribute.key_path(), correct.resolve())
+        with patch.dict(os.environ, environment | {"APPSTORE_CONNECT_API_KEY_PATH": str(correct)}):
+            self.assertEqual(distribute.read_credentials(), distribute.Credentials("ISSUER", "KEY", correct.resolve()))
+
+    def test_signing_arguments_use_given_credentials(self):
+        credentials = distribute.Credentials("ISSUER", "KEY", self.root / "AuthKey_KEY.p8")
+        with patch.dict(os.environ, {}, clear=True):
+            self.assertEqual(distribute.signing_arguments(credentials), [
+                "-allowProvisioningUpdates", "-authenticationKeyPath", str(self.root / "AuthKey_KEY.p8"),
+                "-authenticationKeyID", "KEY", "-authenticationKeyIssuerID", "ISSUER"])
 
     def test_number_is_above_uploaded_builds_and_cloud_runs(self):
         self.assertEqual(distribute.next_build_number(["12", "20"], [31, 28]), 32)
@@ -237,7 +246,7 @@ class LocalDistributionTests(unittest.TestCase):
         with patch.object(distribute, "resolve_build", side_effect=TimeoutError("pending")), \
                 patch.object(distribute, "run") as run:
             with self.assertRaises(TimeoutError):
-                distribute.upload(self.path, lambda *a: None, self.root / "AuthKey.p8", 1)
+                distribute.upload(self.path, lambda *a: None, self.credentials, 1)
             run.assert_not_called()
 
     def test_unconfirmed_upload_cannot_adopt_another_producers_matching_number(self):
@@ -252,7 +261,7 @@ class LocalDistributionTests(unittest.TestCase):
                 return build(identifier="other-producer")
             self.fail("An unconfirmed upload must never change tester notes or delivery")
         with self.assertRaises(TimeoutError):
-            distribute.upload(self.path, api, self.root / "AuthKey.p8", 1)
+            distribute.upload(self.path, api, self.credentials, 1)
         self.assertEqual(calls, [])
 
     def test_build_not_present_before_upload_is_not_adopted(self):
@@ -260,7 +269,7 @@ class LocalDistributionTests(unittest.TestCase):
             return {"data": [{"id": "unrelated"}]}
         with patch.object(distribute, "run") as run:
             with self.assertRaises(ValueError):
-                distribute.upload(self.path, api, self.root / "AuthKey.p8", 1)
+                distribute.upload(self.path, api, self.credentials, 1)
             run.assert_not_called()
 
     def test_archive_hash_changes_when_bundle_contents_change(self):
@@ -402,11 +411,11 @@ class LocalDistributionTests(unittest.TestCase):
             nonlocal uploaded
             steps.append((command[2], Path(log).name))
             self.assertEqual(env["API_PRIVATE_KEYS_DIR"], str(self.root))
+            self.assertEqual(command[4:8], ["--api-key", "KEY", "--api-issuer", "ISSUER"])
             Path(log).write_text(command[2] + " accepted")
             uploaded = uploaded or command[2] == "--upload-package"
-        credentials = {"APPSTORE_CONNECT_API_KEY_ID": "KEY", "APPSTORE_CONNECT_ISSUER_ID": "ISSUER"}
-        with patch.dict(os.environ, credentials), patch.object(distribute, "run", side_effect=run):
-            distribute.upload(self.path, api, self.root / "AuthKey_KEY.p8", 1)
+        with patch.dict(os.environ, {}, clear=True), patch.object(distribute, "run", side_effect=run):
+            distribute.upload(self.path, api, self.credentials, 1)
         self.assertEqual(steps, [
             ("GET", distribute.build_query(self.manifest)),
             ("--validate-app", "validation.log"),

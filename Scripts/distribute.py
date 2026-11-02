@@ -12,6 +12,7 @@ import sys
 import tarfile
 import tempfile
 import time
+from typing import NamedTuple
 from urllib.parse import urlencode
 import zipfile
 
@@ -170,31 +171,34 @@ def export_options():
             "testFlightInternalTestingOnly": False, "uploadSymbols": True}
 
 
-def key_path():
+class Credentials(NamedTuple):
+    issuer: str
+    key_id: str
+    key: Path
+
+
+def read_credentials():
+    key_id = os.environ["APPSTORE_CONNECT_API_KEY_ID"]
+    name = "AuthKey_" + key_id + ".p8"
     explicit = os.environ.get("APPSTORE_CONNECT_API_KEY_PATH")
     if explicit:
         path = Path(explicit).expanduser().resolve()
     else:
-        name = "AuthKey_" + os.environ["APPSTORE_CONNECT_API_KEY_ID"] + ".p8"
         candidates = list((Path.home() / ".appstoreconnect").rglob(name))
         if len(candidates) != 1:
             raise ValueError("Set APPSTORE_CONNECT_API_KEY_PATH to the existing private key file")
         path = candidates[0]
-    if not path.is_file() or path.name != "AuthKey_" + os.environ["APPSTORE_CONNECT_API_KEY_ID"] + ".p8":
+    if not path.is_file() or path.name != name:
         raise ValueError("Use the existing private key file named AuthKey_<key ID>.p8")
-    return path
+    return Credentials(os.environ["APPSTORE_CONNECT_ISSUER_ID"], key_id, path)
 
 
-def api_client(path):
-    return AppStoreAPI(private_key=path.read_text())
+def signing_arguments(credentials):
+    return ["-allowProvisioningUpdates", "-authenticationKeyPath", str(credentials.key), "-authenticationKeyID",
+            credentials.key_id, "-authenticationKeyIssuerID", credentials.issuer]
 
 
-def signing_arguments(path):
-    return ["-allowProvisioningUpdates", "-authenticationKeyPath", str(path), "-authenticationKeyID",
-            os.environ["APPSTORE_CONNECT_API_KEY_ID"], "-authenticationKeyIssuerID", os.environ["APPSTORE_CONNECT_ISSUER_ID"]]
-
-
-def build_local(api, key, explicit=None):
+def build_local(api, credentials, explicit=None):
     sha = clean_revision(ROOT)
     if "Xcode 27.2\n" not in output(["xcodebuild", "-version"]):
         raise ValueError("Select installed Xcode27.2 before distribution")
@@ -218,11 +222,11 @@ def build_local(api, key, explicit=None):
     print("Archiving signed phone and watch build " + number, flush=True)
     run(common + ["-destination", "generic/platform=iOS", "-archivePath", str(archive),
                   "-derivedDataPath", str(work / "DerivedData"), "CURRENT_PROJECT_VERSION=" + number,
-                  *signing_arguments(key), "archive"], cwd=source, log=work / "archive.log")
+                  *signing_arguments(credentials), "archive"], cwd=source, log=work / "archive.log")
     options = work / "ExportOptions.plist"
     options.write_bytes(plistlib.dumps(export_options()))
     run(["xcodebuild", "-exportArchive", "-archivePath", str(archive), "-exportPath", str(work / "export"),
-         "-exportOptionsPlist", str(options), *signing_arguments(key)], log=work / "export.log")
+         "-exportOptionsPlist", str(options), *signing_arguments(credentials)], log=work / "export.log")
     ipas = list((work / "export").glob("*.ipa"))
     if len(ipas) != 1:
         raise ValueError("Expected one exported IPA")
@@ -315,14 +319,14 @@ def enable_auto_notify(api, identifier):
         raise RuntimeError("Apple did not enable automatic tester notification")
 
 
-def upload(path, api, key, timeout):
+def upload(path, api, credentials, timeout):
     path = Path(path).resolve()
     m = load_manifest(path)
     if not m.get("upload_attempted"):
         if api(build_query(m))["data"]:
             raise ValueError("Build number is already occupied; create a new verified archive")
-        env = dict(os.environ, API_PRIVATE_KEYS_DIR=str(key.parent))
-        auth = ["--api-key", os.environ["APPSTORE_CONNECT_API_KEY_ID"], "--api-issuer", os.environ["APPSTORE_CONNECT_ISSUER_ID"]]
+        env = dict(os.environ, API_PRIVATE_KEYS_DIR=str(credentials.key.parent))
+        auth = ["--api-key", credentials.key_id, "--api-issuer", credentials.issuer]
         ipa = str(path.parent / m["ipa"])
         run(["xcrun", "altool", "--validate-app", ipa, *auth, "--output-format", "json"], env=env, log=path.parent / "validation.log")
         m["upload_attempted"] = True
@@ -380,15 +384,15 @@ def main():
         p.add_argument("--manifest", type=Path, required=True)
         p.add_argument("--timeout-seconds", type=int, default=3600)
     args = parser.parse_args()
-    key = key_path()
-    api = api_client(key)
+    credentials = read_credentials()
+    api = AppStoreAPI(credentials.issuer, credentials.key_id, credentials.key.read_text())
     if args.command == "build":
-        build_local(api, key, args.build_number)
+        build_local(api, credentials, args.build_number)
     else:
         if not 1 <= args.timeout_seconds <= 7200:
             parser.error("Timeout must be between1 and7200 seconds")
         if args.command == "upload":
-            upload(args.manifest, api, key, args.timeout_seconds)
+            upload(args.manifest, api, credentials, args.timeout_seconds)
         else:
             promote(args.manifest, api, args.command, args.timeout_seconds)
 

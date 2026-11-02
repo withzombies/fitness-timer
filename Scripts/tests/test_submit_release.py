@@ -77,11 +77,13 @@ class ReleaseSelectionTests(unittest.TestCase):
         response.status = 204
         response.__enter__.return_value = response
         response.read.return_value = b""
-        with patch.dict(os.environ, {"APPSTORE_CONNECT_ISSUER_ID": "issuer", "APPSTORE_CONNECT_API_KEY_ID": "key"}), \
-                patch.dict(sys.modules, {"jwt": MagicMock(encode=MagicMock(return_value="token"))}), \
+        jwt = MagicMock(encode=MagicMock(return_value="token"))
+        with patch.dict(os.environ, {}, clear=True), patch.dict(sys.modules, {"jwt": jwt}), \
                 patch("urllib.request.urlopen", return_value=response):
-            api = release.AppStoreAPI(private_key="key")
+            api = release.AppStoreAPI("issuer", "key", "private key")
             self.assertEqual(api("/v1/betaGroups/group/relationships/builds", "POST", {"data": []}), {})
+        claims, key = jwt.encode.call_args.args
+        self.assertEqual((claims["iss"], key, jwt.encode.call_args.kwargs["headers"]), ("issuer", "private key", {"kid": "key"}))
 
 
 class CloudBuildTests(unittest.TestCase):

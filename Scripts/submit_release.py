@@ -126,10 +126,10 @@ def get_or_none(api, path):
 
 
 class AppStoreAPI:
-    def __init__(self, private_key=None):
-        self.issuer = os.environ["APPSTORE_CONNECT_ISSUER_ID"]
-        self.key_id = os.environ["APPSTORE_CONNECT_API_KEY_ID"]
-        self.private_key = private_key if private_key is not None else os.environ["APPSTORE_CONNECT_API_KEY"]
+    def __init__(self, issuer, key_id, private_key):
+        self.issuer = issuer
+        self.key_id = key_id
+        self.private_key = private_key
 
     def __call__(self, path, method="GET", body=None):
         import jwt  # Import only when making authenticated requests.
@@ -214,7 +214,8 @@ def main():
     version = release_version(args.tag)
     if not re.fullmatch(r"[0-9a-f]{40}", args.sha) or not 1 <= args.timeout_seconds <= 6600:
         parser.error("Require full lowercase commit SHA and timeout between 1 and 6600 seconds")
-    api = AppStoreAPI()
+    api = AppStoreAPI(os.environ["APPSTORE_CONNECT_ISSUER_ID"], os.environ["APPSTORE_CONNECT_API_KEY_ID"],
+                      os.environ["APPSTORE_CONNECT_API_KEY"])
     build = release_build(api, args.sha, version, time.monotonic() + args.timeout_seconds)
     print(f"Verified successful release Cloud build {build['id']} for {args.tag} at {args.sha}", flush=True)
     if not args.check:
