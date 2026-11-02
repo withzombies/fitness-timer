@@ -68,6 +68,17 @@ From `log collect --device` of a run started from Xcode (process 34915, Interval
 - `Logger.info` lines are not stored on the device, so `log collect` lacked the app's own diagnostics; use `.notice`.
 - Swiping the app away left its Live Activity on the Lock Screen; it is ended only at the next launch.
 
+## HealthKit workout session on the iPhone (device log, 2026-11-02, Debug build of `0e33f0f`, no debugger)
+
+Intervals 10 s / 30 s × 5, phone locked; the owner reported the experience felt good.
+
+- 10:33:34 keep-alive began; 10:33:35 audio held with silence; 10:33:37 workout session started (state prepared -> running) and the background bridge ended.
+- Every Live Activity update while away was accepted: nine between 10:33:47 and 10:36:17, each "Process is doing more than playing background media so is permitted to update activity".
+- 10:36:27 the workout completed, the keep-alive ended and the audio was released; 10:36:49 iOS suspended the app.
+- Nothing was saved to Health: no workout builder exists, and healthd shows no saved workout or samples.
+- healthd still starts a Core Motion workout ("Calisthenics, Indoor", "Workout Overview") during the session and, at the end, sends a `BMHealthWorkout` event (high-intensity interval training, indoor) to Biome, the on-device activity history behind Siri and Journal suggestions. Trainers may see workout-based suggestions outside Health.
+- Still to check: Health and Fitness show nothing, Journal or Siri suggestions, declining the Health prompt, a call mid-workout, a paired watch, battery, a long workout with music.
+
 ## Slice 1 verification
 
 - `swiftformat --lint .`, `swiftlint lint --strict`, 159 Swift package tests and 96 script tests pass.
