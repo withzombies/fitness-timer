@@ -34,8 +34,9 @@ struct ScaledTimerClockTests {
     /// The three-second lead-in ends after 0.3 real seconds, so UI tests do not wait for it.
     @Test func endsTheLeadInAfterATenthOfTheTime() {
         let base = SteppedClock()
-        let session = TimerSession(clock: ScaledTimerClock(base: base, scale: 10), cues: QuietCues(),
-                                   haptics: NoHaptics(), screen: AwakeIgnored(), store: InMemoryWorkoutStore())
+        let session = TimerSession(clock: ScaledTimerClock(base: base, scale: 10), cues: RecordingCuePlayer(),
+                                   haptics: RecordingHapticPlayer(), screen: RecordingScreenController(),
+                                   store: InMemoryWorkoutStore())
         session.start(.defaults(for: .emom))
         #expect(session.snapshot.phase == .preparing)
         base.elapsed = .milliseconds(310)
@@ -57,22 +58,4 @@ private final class SteppedClock: TimerClock {
     func waitForNextUpdate() async throws {
         updates += 1
     }
-}
-
-@MainActor
-private final class QuietCues: CuePlaying {
-    func play(_: TimerCue) throws {}
-    func stop() {}
-}
-
-@MainActor
-private final class NoHaptics: HapticPlaying {
-    let isAvailable = false
-    func prepare() {}
-    func play(_: HapticFeedback) {}
-}
-
-@MainActor
-private final class AwakeIgnored: ScreenAwakeControlling {
-    func setKeepAwake(_: Bool) {}
 }

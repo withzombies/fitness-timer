@@ -24,8 +24,8 @@ struct FrozenTimerClockTests {
 
     @Test func freezesARunningSessionAtTheDesignedMoment() async throws {
         let clock = FrozenTimerClock(elapsed: .seconds(201))
-        let session = TimerSession(clock: clock, cues: SilentCuePlayer(), haptics: SilentHapticPlayer(),
-                                   screen: IgnoredScreenController(), store: InMemoryWorkoutStore())
+        let session = TimerSession(clock: clock, cues: RecordingCuePlayer(), haptics: RecordingHapticPlayer(),
+                                   screen: RecordingScreenController(), store: InMemoryWorkoutStore())
         session.start(.defaults(for: .emom))
         #expect(session.snapshot.phase == .preparing)
         try await clock.waitForNextUpdate()
@@ -40,22 +40,4 @@ struct FrozenTimerClockTests {
         #expect(session.snapshot.remainingSeconds == 42)
         session.reset()
     }
-}
-
-@MainActor
-private final class SilentCuePlayer: CuePlaying {
-    func play(_: TimerCue) throws {}
-    func stop() {}
-}
-
-@MainActor
-private final class SilentHapticPlayer: HapticPlaying {
-    let isAvailable = false
-    func prepare() {}
-    func play(_: HapticFeedback) {}
-}
-
-@MainActor
-private final class IgnoredScreenController: ScreenAwakeControlling {
-    func setKeepAwake(_: Bool) {}
 }

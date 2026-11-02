@@ -6,7 +6,7 @@ Each item is one commit. Details and verification are in plan.md.
 ## A. Deletions
 
 - [x] 1. Delete redundant unit tests
-- [ ] 2. Replace the duplicate test doubles in the clock tests
+- [x] 2. Replace the duplicate test doubles in the clock tests
 - [ ] 3. Move the test-only `cue(from: Duration?, to:)` overload into the test target
 - [ ] 4. Remove dead state from TimerSession
 - [ ] 5. Reduce `ShownActivity.phase` to the phase index and the pause flag
