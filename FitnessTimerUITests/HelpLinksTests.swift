@@ -18,11 +18,7 @@ final class HelpLinksTests: XCTestCase {
                             ("terms", "https://www.aquilon.dev/fittmr/terms/")]
         for (id, address) in destinations {
             let link = app.descendants(matching: .any).matching(identifier: "help.\(id)").firstMatch
-            XCTAssertTrue(link.waitForExistence(timeout: 3))
-            if !link.isHittable {
-                app.swipeUp()
-            }
-            XCTAssertTrue(link.isHittable, "help.\(id) is not hittable")
+            reach(link, in: app)
             XCTAssertEqual(link.value as? String, address)
         }
         app.buttons["help.done"].tap()

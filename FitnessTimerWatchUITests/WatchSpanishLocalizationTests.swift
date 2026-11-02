@@ -8,9 +8,8 @@ final class WatchSpanishLocalizationTests: XCTestCase {
     }
 
     @MainActor func testWatchShowsSpanishTextAndDurations() {
-        let app = XCUIApplication.withCleanStore(language: "es", locale: "es_ES")
         // Freezes the workout 201 seconds after the start: round 4 of 10 with 42 seconds left.
-        app.launchArguments += ["-storeScreenshotElapsedSeconds", "201"]
+        let app = XCUIApplication.withCleanStore(language: "es", locale: "es_ES", elapsed: 201)
         app.launch()
         let emom = app.buttons["mode.emom"]
         XCTAssertTrue(emom.waitForExistence(timeout: 5))
@@ -25,14 +24,9 @@ final class WatchSpanishLocalizationTests: XCTestCase {
         XCTAssertEqual(app.buttons["work.increase"].label, "Aumentar Cada")
         app.buttons["setup.done"].tap()
 
-        let start = app.buttons["timer.start"]
-        if !start.isHittable {
-            app.swipeUp()
-        }
-        start.tap()
+        app.reveal(app.buttons["timer.start"]).tap()
         let phase = app.staticTexts["timer.phase"]
-        expectation(for: NSPredicate(format: "value == %@", "Trabajo"), evaluatedWith: phase)
-        waitForExpectations(timeout: 8)
+        app.waitForPhase("Trabajo", timeout: 8)
         let remaining = app.staticTexts["timer.remaining"]
         XCTAssertEqual(remaining.value as? String, "42 segundos")
         XCTAssertEqual(app.staticTexts["timer.round"].label, "Ronda 4 / 10")

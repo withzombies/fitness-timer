@@ -10,8 +10,7 @@ final class SetupLayoutTests: XCTestCase {
     }
 
     @MainActor func testStartSpansTheModePickerAndTheToolbarSitsAboveIt() {
-        let app = XCUIApplication.withCleanStore()
-        app.launchArguments.append("-assumeHapticHardware")
+        let app = XCUIApplication.withCleanStore(hapticHardware: true)
         app.launch()
         let start = app.buttons["timer.start"]
         XCTAssertTrue(start.waitForExistence(timeout: 5))
@@ -30,8 +29,7 @@ final class SetupLayoutTests: XCTestCase {
     }
 
     @MainActor func testSetupFillsTheWindowHeight() {
-        let app = XCUIApplication.withCleanStore()
-        app.launchArguments.append("-assumeHapticHardware")
+        let app = XCUIApplication.withCleanStore(hapticHardware: true)
         app.launch()
         let start = app.buttons["timer.start"]
         XCTAssertTrue(start.waitForExistence(timeout: 5))

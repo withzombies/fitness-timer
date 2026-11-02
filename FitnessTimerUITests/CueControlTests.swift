@@ -2,8 +2,7 @@ import XCTest
 
 final class CueControlTests: XCTestCase {
     @MainActor func testHapticsAndSoundToggleIndependently() {
-        let app = XCUIApplication.withCleanStore()
-        app.launchArguments.append("-assumeHapticHardware")
+        let app = XCUIApplication.withCleanStore(hapticHardware: true)
         app.launch()
         let haptics = app.buttons["haptics.toggle"]
         let sound = app.buttons["sound.toggle"]
@@ -18,8 +17,7 @@ final class CueControlTests: XCTestCase {
         XCTAssertEqual(sound.label, "Enable sound")
         XCTAssertEqual(haptics.value as? String, "Off")
         app.buttons["timer.start"].tap()
-        expectation(for: NSPredicate(format: "value == %@", "Work"), evaluatedWith: app.staticTexts["timer.phase"])
-        waitForExpectations(timeout: 8)
+        app.waitForPhase("Work", timeout: 8)
         XCTAssertTrue(haptics.isHittable)
         haptics.tap()
         XCTAssertEqual(haptics.value as? String, "On")
@@ -28,9 +26,8 @@ final class CueControlTests: XCTestCase {
     }
 
     @MainActor func testCueControlsStayReachableAtAccessibilityTextSizes() {
-        let app = XCUIApplication.withCleanStore()
-        app.launchArguments += ["-assumeHapticHardware",
-                                "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"]
+        let app = XCUIApplication.withCleanStore(hapticHardware: true)
+        app.launchArguments += ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"]
         app.launch()
         let haptics = app.buttons["haptics.toggle"]
         XCTAssertTrue(haptics.waitForExistence(timeout: 5))

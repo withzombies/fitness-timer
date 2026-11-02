@@ -12,9 +12,7 @@ final class ForegroundTests: XCTestCase {
         app.launch()
         app.buttons["mode.rest"].tap()
         app.buttons["timer.start"].tap()
-        let phase = app.staticTexts["timer.phase"]
-        expectation(for: NSPredicate(format: "value == %@", "Work"), evaluatedWith: phase)
-        waitForExpectations(timeout: 8)
+        app.waitForPhase("Work", timeout: 8)
 
         XCUIDevice.shared.press(.home)
         XCTAssertTrue(app.wait(for: .runningBackground, timeout: 5))

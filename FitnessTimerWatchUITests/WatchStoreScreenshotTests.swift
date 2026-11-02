@@ -46,27 +46,15 @@ final class WatchStoreScreenshotTests: XCTestCase {
     }
 
     @MainActor private func launch(elapsed: Int?) -> XCUIApplication {
-        let app = XCUIApplication.withCleanStore(language: language.code, locale: language.locale)
-        if let elapsed {
-            app.launchArguments += ["-storeScreenshotElapsedSeconds", "\(elapsed)"]
-        }
+        let app = XCUIApplication.withCleanStore(language: language.code, locale: language.locale, elapsed: elapsed)
         app.launch()
         return app
     }
 
     @MainActor private func start(_ app: XCUIApplication, mode: String, phase: String) {
-        let row = app.buttons["mode.\(mode)"]
-        if !row.isHittable {
-            app.swipeUp()
-        }
-        row.tap()
-        let start = app.buttons["timer.start"]
-        if !start.isHittable {
-            app.swipeUp()
-        }
-        start.tap()
-        expectation(for: NSPredicate(format: "value == %@", phase), evaluatedWith: app.staticTexts["timer.phase"])
-        waitForExpectations(timeout: 8)
+        app.reveal(app.buttons["mode.\(mode)"]).tap()
+        app.reveal(app.buttons["timer.start"]).tap()
+        app.waitForPhase(phase, timeout: 8)
     }
 
     /// Keeps a named screenshot in the result bundle for Scripts/store_screenshots.sh to export.

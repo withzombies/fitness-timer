@@ -8,9 +8,8 @@ final class SpanishTextAndDurationTests: XCTestCase {
     }
 
     @MainActor func testSetupAndRunningScreensShowSpanishTextAndDurations() {
-        let app = XCUIApplication.withCleanStore(language: "es", locale: "es_ES")
         // Freezes the workout 201 seconds after the start: round 4 of 10 with 42 seconds left.
-        app.launchArguments += ["-storeScreenshotElapsedSeconds", "201"]
+        let app = XCUIApplication.withCleanStore(language: "es", locale: "es_ES", elapsed: 201)
         app.launch()
         let subtitle = app.staticTexts["setup.subtitle"]
         XCTAssertTrue(subtitle.waitForExistence(timeout: 5))
@@ -24,8 +23,7 @@ final class SpanishTextAndDurationTests: XCTestCase {
 
         app.buttons["timer.start"].tap()
         let phase = app.staticTexts["timer.phase"]
-        expectation(for: NSPredicate(format: "value == %@", "Trabajo"), evaluatedWith: phase)
-        waitForExpectations(timeout: 8)
+        app.waitForPhase("Trabajo", timeout: 8)
         XCTAssertEqual(phase.label, "Ronda 4 de 10")
         XCTAssertEqual(app.staticTexts["timer.remaining"].label, "Tiempo restante")
         XCTAssertEqual(app.staticTexts["timer.remaining"].value as? String, "42 segundos")
@@ -49,8 +47,6 @@ final class SpanishAccentedFontTests: XCTestCase {
         XCTAssertTrue(subtitle.waitForExistence(timeout: 5))
         XCTAssertEqual(subtitle.label, "Alterna trabajo y recuperación")
         app.buttons["timer.start"].tap()
-        let phase = app.staticTexts["timer.phase"]
-        expectation(for: NSPredicate(format: "value == %@", "Prepárate"), evaluatedWith: phase)
-        waitForExpectations(timeout: 3)
+        app.waitForPhase("Prepárate", timeout: 3)
     }
 }

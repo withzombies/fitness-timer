@@ -47,7 +47,7 @@ Each item is one commit. Details and verification are in plan.md.
 - [x] 37. Simplify the store scripts
 - [x] 38. Remove duplication from the Python test modules
 - [x] 39. Share one UI-test support folder
-- [ ] 40. Use the shared UI-test helpers everywhere
+- [x] 40. Use the shared UI-test helpers everywhere
 - [ ] 41. Make the UI-test helpers easier to use
 - [ ] 42. Use one id for "go again" on both platforms
 - [ ] 43. Simplify store_screenshots.sh and move icon rendering into store_assets.py

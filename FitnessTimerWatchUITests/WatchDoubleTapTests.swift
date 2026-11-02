@@ -53,19 +53,12 @@ final class WatchDoubleTapTests: XCTestCase {
     }
 
     @MainActor private func launch(mode: String, elapsed: Int? = nil) -> XCUIApplication {
-        let app = XCUIApplication.withCleanStore()
-        if let elapsed {
-            app.launchArguments += ["-storeScreenshotElapsedSeconds", "\(elapsed)"]
-        }
+        let app = XCUIApplication.withCleanStore(elapsed: elapsed)
         app.launch()
         // The list can exist while the launch animation still covers the screen; taps then do nothing.
         expectation(for: NSPredicate(format: "isHittable == true"), evaluatedWith: app.buttons["mode.emom"])
         waitForExpectations(timeout: 10)
-        let row = app.buttons["mode.\(mode)"]
-        for _ in 0 ..< 3 where !row.isHittable {
-            app.swipeUp()
-        }
-        row.tap()
+        app.reveal(app.buttons["mode.\(mode)"], swipes: 3).tap()
         XCTAssertTrue(app.buttons["timer.start"].waitForExistence(timeout: 3))
         return app
     }
@@ -75,7 +68,6 @@ final class WatchDoubleTapTests: XCTestCase {
     }
 
     @MainActor private func waitForPhase(_ phase: String, in app: XCUIApplication) {
-        expectation(for: NSPredicate(format: "value == %@", phase), evaluatedWith: app.staticTexts["timer.phase"])
-        waitForExpectations(timeout: 8)
+        app.waitForPhase(phase, timeout: 8)
     }
 }

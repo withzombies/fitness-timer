@@ -4,9 +4,8 @@ import XCTest
 final class PoseLayoutTests: XCTestCase {
     @MainActor func testEveryModeFitsCurrentPose() {
         continueAfterFailure = false
-        let app = XCUIApplication.withCleanStore()
         // Lay out the haptics control that real iPhones show.
-        app.launchArguments.append("-assumeHapticHardware")
+        let app = XCUIApplication.withCleanStore(hapticHardware: true)
         app.launch()
         let manual = ProcessInfo.processInfo.environment["POSE_VALIDATION"] == "manual"
         let count = manual ? Int(ProcessInfo.processInfo.environment["POSE_COUNT"] ?? "1") ?? 1 : 1
@@ -43,9 +42,7 @@ final class PoseLayoutTests: XCTestCase {
             assertSameFrame(app.buttons["timer.start"].frame, position)
             app.buttons["timer.start"].tap()
             visible(app.buttons["timer.pause"], in: app, anchor: "timer.pause")
-            expectation(for: NSPredicate(format: "value == %@", "Work"),
-                        evaluatedWith: app.staticTexts["timer.phase"])
-            waitForExpectations(timeout: 8)
+            app.waitForPhase("Work", timeout: 8)
             visible(app.staticTexts["timer.remaining"], in: app, anchor: "timer.pause")
             visible(app.buttons["timer.pause"], in: app, anchor: "timer.pause")
             if mode == "rest" {

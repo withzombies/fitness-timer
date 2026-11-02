@@ -41,9 +41,7 @@ class WatchLanguageLayoutTestCase: XCTestCase {
             scrollIntoView(start, in: app)
             assertInsideWindow(start, in: app)
             start.tap()
-            expectation(for: NSPredicate(format: "value == %@", language.work),
-                        evaluatedWith: app.staticTexts["timer.phase"])
-            waitForExpectations(timeout: 8)
+            app.waitForPhase(language.work, timeout: 8)
             let pause = app.buttons["timer.pause"]
             assertInsideWindow(pause, in: app)
             XCTAssertLessThanOrEqual(app.staticTexts["timer.remaining"].frame.maxY, pause.frame.minY)

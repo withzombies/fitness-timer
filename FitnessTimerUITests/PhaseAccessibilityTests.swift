@@ -13,8 +13,7 @@ final class PhaseAccessibilityTests: XCTestCase {
             app.buttons["mode.\(mode)"].tap()
             app.buttons["timer.start"].tap()
             let phase = app.staticTexts["timer.phase"]
-            expectation(for: NSPredicate(format: "value == %@", work), evaluatedWith: phase)
-            waitForExpectations(timeout: 8)
+            app.waitForPhase(work, timeout: 8)
             XCTAssertEqual(phase.value as? String, work, mode)
             app.buttons["timer.pause"].tap()
             XCTAssertEqual(phase.value as? String, paused, mode)

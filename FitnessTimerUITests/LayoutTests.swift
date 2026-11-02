@@ -42,16 +42,13 @@ final class PausedRotationTests: XCTestCase {
     @MainActor func testRotatingPausedWorkoutsPreservesTimeAndRounds() {
         continueAfterFailure = false
         defer { XCUIDevice.shared.orientation = .portrait }
-        let app = XCUIApplication.withCleanStore()
         // Lay out the haptics control that real iPhones show.
-        app.launchArguments.append("-assumeHapticHardware")
+        let app = XCUIApplication.withCleanStore(hapticHardware: true)
         app.launch()
         for mode in ["rest", "emom", "amrap", "intervals"] {
             app.buttons["mode.\(mode)"].tap()
             app.buttons["timer.start"].tap()
-            expectation(for: NSPredicate(format: "value == %@", "Work"),
-                        evaluatedWith: app.staticTexts["timer.phase"])
-            waitForExpectations(timeout: 8)
+            app.waitForPhase("Work", timeout: 8)
             if mode == "amrap" {
                 app.buttons["round.add"].tap()
             }
@@ -80,9 +77,8 @@ final class CompletedRotationTests: XCTestCase {
     @MainActor func testCompletedWorkoutFitsEveryRotation() {
         continueAfterFailure = false
         defer { XCUIDevice.shared.orientation = .portrait }
-        let app = XCUIApplication.withCleanStore()
         // Lay out the haptics control that real iPhones show.
-        app.launchArguments.append("-assumeHapticHardware")
+        let app = XCUIApplication.withCleanStore(hapticHardware: true)
         app.launch()
         for _ in 0 ..< 3 {
             app.buttons["work.decrease"].tap()
@@ -119,9 +115,8 @@ private extension XCTestCase {
     func assertModeFitsEveryRotation(_ mode: String) {
         continueAfterFailure = false
         defer { XCUIDevice.shared.orientation = .portrait }
-        let app = XCUIApplication.withCleanStore()
         // Lay out the haptics control that real iPhones show.
-        app.launchArguments.append("-assumeHapticHardware")
+        let app = XCUIApplication.withCleanStore(hapticHardware: true)
         app.launch()
         app.buttons["mode.\(mode)"].tap()
         for orientation in supportedRotations {
@@ -135,9 +130,7 @@ private extension XCTestCase {
             expectation(for: hittable, evaluatedWith: app.buttons["timer.pause"])
             waitForExpectations(timeout: 3)
             assertVisible(app.buttons["timer.pause"], in: app)
-            let phase = app.staticTexts["timer.phase"]
-            expectation(for: NSPredicate(format: "value == %@", "Work"), evaluatedWith: phase)
-            waitForExpectations(timeout: 8)
+            app.waitForPhase("Work", timeout: 8)
             assertVisible(app.buttons["timer.pause"], in: app)
             assertVisible(app.staticTexts["timer.remaining"], in: app)
             if mode == "rest" {

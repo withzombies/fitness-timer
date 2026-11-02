@@ -17,11 +17,7 @@ final class WatchHelpLinksTests: XCTestCase {
         for (id, address) in destinations {
             let link = app.descendants(matching: .any).matching(identifier: "help.\(id)").firstMatch
             // The About text comes first, and the lazy list creates the links only as they scroll into view.
-            for _ in 0 ..< 4 where !link.exists || !link.isHittable {
-                app.swipeUp()
-            }
-            XCTAssertTrue(link.waitForExistence(timeout: 3))
-            XCTAssertTrue(link.isHittable)
+            app.reveal(link)
             XCTAssertEqual(link.value as? String, address)
         }
     }

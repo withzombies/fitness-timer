@@ -84,14 +84,9 @@ final class StoreScreenshotTests: XCTestCase {
     }
 
     @MainActor private func launch(elapsed: Int?) -> XCUIApplication {
-        let app = XCUIApplication.withCleanStore(language: language.code, locale: language.locale)
-        if let elapsed {
-            app.launchArguments += ["-storeScreenshotElapsedSeconds", "\(elapsed)"]
-        }
         // Simulators report no haptic hardware; real iPhones show the haptics button, iPads do not.
-        if !isPad {
-            app.launchArguments.append("-assumeHapticHardware")
-        }
+        let app = XCUIApplication.withCleanStore(language: language.code, locale: language.locale,
+                                                 hapticHardware: !isPad, elapsed: elapsed)
         app.launch()
         XCTAssertTrue(app.staticTexts["setup.title"].waitForExistence(timeout: 5))
         XCTAssertEqual(app.buttons["haptics.toggle"].exists, !isPad)
@@ -102,14 +97,8 @@ final class StoreScreenshotTests: XCTestCase {
         if let mode {
             app.buttons["mode.\(mode)"].tap()
         }
-        let start = app.buttons["timer.start"]
-        if !start.isHittable {
-            app.swipeUp()
-        }
-        start.tap()
-        let working = NSPredicate(format: "value == %@", language.work)
-        expectation(for: working, evaluatedWith: app.staticTexts["timer.phase"])
-        waitForExpectations(timeout: 8)
+        reach(app.buttons["timer.start"], in: app).tap()
+        app.waitForPhase(language.work, timeout: 8)
     }
 
     /// Lets the numeric text transition on the round counter finish before the capture.

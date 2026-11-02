@@ -25,9 +25,9 @@ class LanguageLayoutTestCase: XCTestCase {
     }
 
     @MainActor fileprivate func exerciseModes(_ language: Language) {
-        let app = XCUIApplication.withCleanStore(language: language.code, locale: language.locale, fastClock: false)
         // Lay out the haptics control that real iPhones show.
-        app.launchArguments.append("-assumeHapticHardware")
+        let app = XCUIApplication.withCleanStore(language: language.code, locale: language.locale, fastClock: false,
+                                                 hapticHardware: true)
         app.launch()
         XCTAssertTrue(app.buttons["timer.start"].waitForExistence(timeout: 5))
         XCTAssertEqual(app.buttons["timer.start"].label, language.start)
@@ -43,9 +43,7 @@ class LanguageLayoutTestCase: XCTestCase {
             // The lead-in's Cancel and Pause shrink to one line ("Отмени / ть" wrapped on a 375-point phone).
             XCTAssertTrue(app.buttons["timer.reset"].waitForExistence(timeout: 2))
             assertOneLine(app.buttons["timer.reset"], like: app.buttons["timer.pause"])
-            expectation(for: NSPredicate(format: "value == %@", language.work),
-                        evaluatedWith: app.staticTexts["timer.phase"])
-            waitForExpectations(timeout: 8)
+            app.waitForPhase(language.work, timeout: 8)
             assertVisible(app.staticTexts["timer.remaining"], in: app)
             assertVisible(app.buttons["timer.pause"], in: app)
             assertVisible(app.buttons["timer.reset"], in: app)
@@ -68,8 +66,8 @@ class LanguageLayoutTestCase: XCTestCase {
     /// Equal segments shrank "INTERVALLES" and "ИНТЕРВАЛЫ" to fit the width of "EMOM", while EMOM had space to spare.
     /// A segment must be at least as wide as its label needs, so the longest label gets the widest segment.
     @MainActor fileprivate func exerciseModeLabelWidths(_ language: Language) {
-        let app = XCUIApplication.withCleanStore(language: language.code, locale: language.locale)
-        app.launchArguments.append("-assumeHapticHardware")
+        let app = XCUIApplication.withCleanStore(language: language.code, locale: language.locale,
+                                                 hapticHardware: true)
         app.launch()
         let emom = app.buttons["mode.emom"]
         let intervals = app.buttons["mode.intervals"]
@@ -84,9 +82,9 @@ class LanguageLayoutTestCase: XCTestCase {
     }
 
     @MainActor fileprivate func exerciseAccessibilitySizes(_ language: Language) {
-        let app = XCUIApplication.withCleanStore(language: language.code, locale: language.locale)
-        app.launchArguments += ["-assumeHapticHardware",
-                                "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"]
+        let app = XCUIApplication.withCleanStore(language: language.code, locale: language.locale,
+                                                 hapticHardware: true)
+        app.launchArguments += ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"]
         app.launch()
         for mode in modes {
             reach(app.buttons["mode.\(mode)"], in: app).tap()

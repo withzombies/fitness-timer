@@ -8,19 +8,13 @@ final class LaunchTests: XCTestCase {
         for field in ["work", "rest"] {
             app.setDuration(field, minutes: 0, seconds: 5)
         }
-        let start = app.buttons["timer.start"]
-        if !start.isHittable {
-            app.swipeUp()
-        }
-        start.tap()
+        reach(app.buttons["timer.start"], in: app).tap()
         let remaining = app.staticTexts["timer.remaining"]
         let prompt = app.staticTexts["timer.countdown"]
         XCTAssertTrue(prompt.waitForExistence(timeout: 10))
         XCTAssertEqual(prompt.label, "Rest starts in")
         XCTAssertTrue(["3 seconds", "2 seconds", "1 second"].contains(remaining.value as? String ?? ""))
-        expectation(for: NSPredicate(format: "value == %@", "Rest"),
-                    evaluatedWith: app.staticTexts["timer.phase"])
-        waitForExpectations(timeout: 5)
+        app.waitForPhase("Rest", timeout: 5)
     }
 
     @MainActor func testAppLaunches() {
@@ -36,9 +30,7 @@ final class LaunchTests: XCTestCase {
         app.launch()
         app.buttons["mode.amrap"].tap()
         app.buttons["timer.start"].tap()
-        let phase = app.staticTexts["timer.phase"]
-        expectation(for: NSPredicate(format: "value == %@", "Work"), evaluatedWith: phase)
-        waitForExpectations(timeout: 6)
+        app.waitForPhase("Work", timeout: 6)
         app.buttons["round.add"].tap()
         XCTAssertEqual(app.buttons["round.add"].value as? String, "1")
         app.buttons["round.remove"].tap()
@@ -82,26 +74,16 @@ private extension XCTestCase {
         } else {
             app.setDuration("work", minutes: 1, seconds: 0)
         }
-        let start = app.buttons["timer.start"]
-        if !start.isHittable {
-            app.swipeUp()
-        }
+        let start = reach(app.buttons["timer.start"], in: app)
         start.tap()
         let pause = app.buttons["timer.pause"]
         XCTAssertTrue(pause.waitForExistence(timeout: 3))
         let phase = app.staticTexts["timer.phase"]
-        let expectedPhase = "Work"
-        expectation(for: NSPredicate(format: "value == %@", expectedPhase), evaluatedWith: phase)
-        waitForExpectations(timeout: 7)
+        app.waitForPhase("Work", timeout: 7)
         if mode == "rest" {
-            let rest = app.buttons["timer.startRest"]
-            if !rest.isHittable {
-                app.swipeUp()
-            }
-            rest.tap()
+            reach(app.buttons["timer.startRest"], in: app).tap()
             XCTAssertEqual(phase.value as? String, "Rest")
-            expectation(for: NSPredicate(format: "value == %@", "Work"), evaluatedWith: phase)
-            waitForExpectations(timeout: 20)
+            app.waitForPhase("Work", timeout: 20)
             XCTAssertTrue(app.buttons["timer.startRest"].exists)
         }
         pause.tap()
