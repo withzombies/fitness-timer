@@ -44,6 +44,9 @@
          <TestPlanReference
             reference = "container:TestPlans/FitnessTimerWatchStore.xctestplan">
          </TestPlanReference>
+         <TestPlanReference
+            reference = "container:TestPlans/FitnessTimerWatchDevice.xctestplan">
+         </TestPlanReference>
       </TestPlans>
    </TestAction>
    <LaunchAction

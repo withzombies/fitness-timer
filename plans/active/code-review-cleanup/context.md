@@ -238,6 +238,21 @@ Recorded after the commit (e693832) from the implementer's report; the commit it
 - The RGBA icon test writes a header-only PNG (the `png_bytes` helper), so `PYT` does not need ImageMagick.
 - `render_icons` now runs `check_icons` after it writes, as `compose` runs `check_outputs`.
 
+## Item 62 research
+
+- Apple, "Improving code assessment by organizing tests into test plans" (https://developer.apple.com/documentation/xcode/organizing-tests-to-improve-feedback): a scheme can have more than one test plan, and one of them must be the default, which Xcode runs when no plan is given. Xcode skips an excluded test and gives no result for it. Use `XCTSkip` only when the platform or configuration is wrong for a test that the plan includes. Applied: the default `FitnessTimerWatch` plan excludes `WatchDoubleTapTests`, and a non-default `FitnessTimerWatchDevice` plan includes only that class.
+- mullvad/mullvadvpn-app, `ios/TestPlans/MullvadVPNUITestsSmoke.xctestplan` (https://github.com/mullvad/mullvadvpn-app/blob/main/ios/TestPlans/MullvadVPNUITestsSmoke.xctestplan): one UI test target with a `selectedTests` array of `Class/test()` names, in a `TestPlans/` folder next to other plans of the same scheme. Its `MullvadVPNCI.xctestplan` excludes a suite with `skippedTests`. Applied: the device plan has one target with `selectedTests: ["WatchDoubleTapTests"]`.
+- Ranchero-Software/NetNewsWire, `NetNewsWire-CI.xctestplan` (https://github.com/Ranchero-Software/NetNewsWire/blob/main/NetNewsWire-CI.xctestplan): the CI plan excludes a full XCTest class with `skippedTests: ["ScriptingTests"]`, which cannot run in CI. Applied: the same class-name form in the watch plan, as it already uses for `WatchStoreScreenshotTests`.
+
+## Item 62 evidence
+
+- Owner decision: keep the class and add a device-only test plan, not delete the class.
+- `WatchDoubleTapTests` has no `XCTSkip`. `git grep XCTSkip FitnessTimerWatchUITests` finds nothing.
+- The new plan copies `defaultOptions` and the `FitnessTimerWatchUITests` target reference (`CC35EB7193ACC32CFDE6669C`, from `project.pbxproj`) from `FitnessTimerWatch.xctestplan`. It sets `parallelizable: false`, because one paired watch runs it.
+- `xcodebuild -showTestPlans -scheme FitnessTimerWatch` lists FitnessTimerWatch, FitnessTimerWatchStore and FitnessTimerWatchDevice. `FitnessTimerWatch` stays the default.
+- `build-for-testing` on the watch verification simulator gave TEST BUILD SUCCEEDED with `-testPlan FitnessTimerWatch` and with `-testPlan FitnessTimerWatchDevice`. In the generated `.xctestrun` files, the watch plan has `SkipTestIdentifiers` `WatchDoubleTapTests` and `WatchStoreScreenshotTests`, and the device plan has `OnlyTestIdentifiers` `WatchDoubleTapTests`. So the next watch verification run must report 0 skipped tests (Section C had 4, all from this class). This pass did not run the watch tests, and the device plan did not run on a watch.
+- `python3 -m json.tool` accepts both plans. `plutil -lint` rejects both, and also the unchanged plans, because it reads only property lists, not JSON.
+
 ## Section C gate
 
 - 2026-11-02, branch `code-review-cleanup` at b639896. One complete run: `SIMULATOR_ID=2CA18573-9D71-42A3-AD12-277AA33103D9 WATCH_SIMULATOR_ID=07868512-1648-4CC5-B2E1-C8EC242BA565 Scripts/verify.sh` exited 0 in about 10:24 wall time (17:36:33 to 17:46:57 local). verify.sh booted both simulators itself. No fix commits were needed.
@@ -269,6 +284,7 @@ Recorded after the commit (e693832) from the implementer's report; the commit it
 - `grep -rn 'plans/active/<moved plan>' --exclude-dir=.git .` finds no link to an old path.
 - Plans that stay active: aquilon-cloud-watch, because its tasks.md says to keep it in place; cloud-distribution, code-review-cleanup, duration-picker, external-display, faster-tests, first-release, help-about, live-activities, native-xcode-project, store-assets and watch-double-tap, because each has open tasks or "Now" items.
 - Step 6 is open for the owner. The untracked `plans/active/background-live-activity-review/` disappeared from disk during the task. Git never tracked it, so git cannot restore it. `tasks.md` keeps this as an open sub-item under item 65.
+- Correction, 2026-11-02: the owner chose to delete the untracked `plans/active/background-live-activity-review/`, and it was deleted on purpose on 2026-11-02. It did not disappear by accident. Step 6 is closed; no recovery is necessary.
 
 ## Completeness sweep
 

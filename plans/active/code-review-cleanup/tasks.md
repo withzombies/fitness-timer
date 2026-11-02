@@ -72,11 +72,11 @@ Each item is one commit. Details and verification are in plan.md.
 - [x] 59. Read the App Store Connect credentials once
 - [x] 60. Keep the HTTP status when the error body is not JSON
 - [x] 61. Add guard tests for the generated assets
-- [ ] 62. Add a Double Tap device-only test plan (owner decision)
+- [x] 62. Add a Double Tap device-only test plan (owner decision)
 
 ## D. Docs and plans
 
 - [x] 63. Update the TestFlight notes
 - [x] 64. Fix stale documentation
 - [x] 65. Archive the finished plans (owner check)
-  - [ ] Owner (plan step 6): the untracked `plans/active/background-live-activity-review/` disappeared during item 65. Git never tracked it, so git cannot restore it. Decide whether to recover it from a backup and archive it with a "Superseded by 86157a7" line, or let it go.
+  - [x] Owner (plan step 6): the owner chose to delete the untracked `plans/active/background-live-activity-review/`, and it was deleted on purpose on 2026-11-02. No recovery or archive is necessary.

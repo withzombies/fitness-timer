@@ -1,0 +1,29 @@
+{
+  "configurations": [
+    {
+      "id": "68F2E2EA-040A-4A45-8040-3A165F6F98E5",
+      "name": "Default",
+      "options": {}
+    }
+  ],
+  "defaultOptions": {
+    "codeCoverage": false,
+    "testTimeoutsEnabled": true,
+    "defaultTestExecutionTimeAllowance": 600,
+    "maximumTestExecutionTimeAllowance": 600
+  },
+  "testTargets": [
+    {
+      "target": {
+        "containerPath": "container:FitnessTimer.xcodeproj",
+        "identifier": "CC35EB7193ACC32CFDE6669C",
+        "name": "FitnessTimerWatchUITests"
+      },
+      "parallelizable": false,
+      "selectedTests": [
+        "WatchDoubleTapTests"
+      ]
+    }
+  ],
+  "version": 1
+}

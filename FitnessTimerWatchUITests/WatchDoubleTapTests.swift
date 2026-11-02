@@ -4,14 +4,12 @@ import XCTest
 /// the timer one-handed. Every control stays tappable; the gesture is a shortcut.
 ///
 /// These tests need a paired Apple Watch Series 9 or later. On the watchOS 27.2 simulator `perform(handGesture:)`
-/// completes, but no app receives the gesture (see `plans/active/watch-double-tap/context.md`), so the tests skip
-/// there instead of failing. `PrimaryActionTests` covers the choice of control in every state on every platform.
+/// completes, but no app receives the gesture (see `plans/active/watch-double-tap/context.md`). Only the device test
+/// plan `TestPlans/FitnessTimerWatchDevice.xctestplan` runs this class; the simulator plan `FitnessTimerWatch` leaves
+/// it out. `PrimaryActionTests` covers the choice of control in every state on every platform.
 final class WatchDoubleTapTests: XCTestCase {
-    override func setUpWithError() throws {
+    override func setUp() {
         continueAfterFailure = false
-        #if targetEnvironment(simulator)
-        throw XCTSkip("The watchOS simulator does not deliver Double Tap to apps; run on a Series 9 or later.")
-        #endif
     }
 
     @MainActor func testDoubleTapStartsPausesAndResumes() {
