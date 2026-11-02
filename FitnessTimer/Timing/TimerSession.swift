@@ -242,8 +242,7 @@ final class TimerSession {
             activity.finish(progress)
             shownActivity = .finished
         case .running, .paused:
-            let shown = ShownActivity.phase(snapshot.phaseIndex, snapshot.phase, isPaused: status == .paused,
-                                            restStartedAt: restStartedAt)
+            let shown = ShownActivity.phase(index: snapshot.phaseIndex, isPaused: status == .paused)
             guard shown != shownActivity else { return }
             activity.show(progress)
             shownActivity = shown
@@ -252,6 +251,6 @@ final class TimerSession {
 }
 
 private nonisolated enum ShownActivity: Equatable {
-    case phase(Int, TimerPhase, isPaused: Bool, restStartedAt: Duration?)
+    case phase(index: Int, isPaused: Bool)
     case finished
 }

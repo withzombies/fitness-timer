@@ -57,6 +57,22 @@ struct TimerSessionActivityTests {
         #expect(fixture.activity.events.last == .show(phase: .rest, elapsed: .seconds(20), isPaused: false))
     }
 
+    @Test func eachRestFlipIsShownOnce() {
+        let fixture = SessionFixture()
+        fixture.session.start(.defaults(for: .rest))
+        fixture.clock.now = .seconds(3)
+        fixture.session.refresh()
+        fixture.clock.now = .seconds(20)
+        fixture.session.startRest()
+        fixture.clock.now = .seconds(110)
+        fixture.session.refresh()
+        fixture.session.refresh()
+        fixture.clock.now = .seconds(130)
+        fixture.session.startRest()
+        let flips = [shown(.preparing, at: 0), shown(.work, at: 3), shown(.rest, at: 20), shown(.work, at: 110)]
+        #expect(fixture.activity.events == flips + [shown(.rest, at: 130)])
+    }
+
     @Test func completionFinishesTheActivityOnce() {
         let fixture = SessionFixture()
         fixture.session.start(.defaults(for: .intervals))
