@@ -112,7 +112,7 @@ Tests that cover it:
 - `FitnessTimerTests/HapticFeedbackPlayerTests.swift`: the hardware check and the `-assumeHapticHardware` argument.
 - `FitnessTimerTests/TimerSessionHapticsTests.swift`: the cue-to-pattern mapping, storage, independence from sound, foreground-only taps, completion, preparation timing and hardware reporting.
 - `FitnessTimerUITests/CueControlTests.swift`: the two buttons toggle independently, stay reachable at accessibility text sizes, and the haptics button is hidden without haptic hardware.
-- `FitnessTimerUITests/SetupLayoutTests.swift`, `LanguageLayoutTests.swift` and `SpanishLocalizationTests.swift` include `haptics.toggle`.
+- `FitnessTimerUITests/SetupLayoutTests.swift` and `LanguageLayoutTests.swift` include `haptics.toggle`.
 
 ### Follow-up work
 

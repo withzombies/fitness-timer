@@ -56,7 +56,7 @@ xcrun simctl launch booted dev.aquilon.fitnesstimer -AppleLanguages "(ru)" -Appl
 ```
 
 `SpanishLocalizationTests` and `WatchSpanishLocalizationTests` check Spanish text. `LanguageLayoutTests.swift`,
-`WatchLanguageLayoutTests.swift` and `LongTextLayoutTests.swift` (one class per language, for parallel runs) run German, Russian, Japanese and double-length strings and
+`WatchLanguageLayoutTests.swift` and `LongTextLayoutTests.swift` (one class per language, for parallel runs) run German, Spanish, Russian, Japanese and double-length strings and
 require every control to stay on screen with button titles on one line. Other UI tests pin English through
 `XCUIApplication.withCleanStore()`, so they pass whatever the simulator language is.
 `Scripts/tests/test_string_catalog.py` fails when an entry lacks a reviewed translation in any language listed in
