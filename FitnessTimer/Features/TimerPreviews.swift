@@ -13,7 +13,7 @@ private struct TimerPreviewScene: View {
     {
         self.external = external
         let clock = PreviewClock()
-        let services = PreviewServices()
+        let services = SilentPreviewServices()
         let store = InMemoryWorkoutStore()
         let session = TimerSession(clock: clock, cues: services, haptics: services, screen: services, store: store)
         let library = WorkoutLibrary(store: store)
@@ -46,35 +46,6 @@ private struct TimerPreviewScene: View {
     }
 }
 
-@MainActor
-private final class PreviewClock: TimerClock {
-    private let clock = ContinuousClock()
-    private let origin = ContinuousClock.now
-    private var offset = Duration.zero
-
-    var now: Duration {
-        offset + origin.duration(to: clock.now)
-    }
-
-    func advance(by duration: Duration) {
-        offset += duration
-    }
-
-    func waitForNextUpdate() async throws {
-        try await clock.sleep(for: .milliseconds(50))
-    }
-}
-
-@MainActor
-private final class PreviewServices: CuePlaying, HapticPlaying, ScreenAwakeControlling {
-    let isAvailable = true
-    func play(_: TimerCue) {}
-    func stop() {}
-    func prepare() {}
-    func play(_: HapticFeedback) {}
-    func setKeepAwake(_: Bool) {}
-}
-
 #Preview("Setup") {
     TimerPreviewScene()
 }
@@ -87,25 +58,24 @@ private final class PreviewServices: CuePlaying, HapticPlaying, ScreenAwakeContr
     TimerPreviewScene(elapsed: .seconds(201))
 }
 
-#Preview("EMOM · next round countdown") {
-    TimerDisplay(snapshot: TimerEngine(configuration: .defaults(for: .emom)).snapshot(at: .seconds(60)),
-                 configuration: .defaults(for: .emom), status: .running, width: 340, height: 320)
+private func displayPreview(_ mode: WorkoutMode, at elapsed: Duration, on background: Color) -> some View {
+    let configuration = WorkoutConfiguration.defaults(for: mode)
+    return TimerDisplay(snapshot: TimerEngine(configuration: configuration).snapshot(at: elapsed),
+                        configuration: configuration, status: .running, width: 340, height: 320)
         .padding(24)
-        .background(TimerTheme.background)
+        .background(background)
+}
+
+#Preview("EMOM · next round countdown") {
+    displayPreview(.emom, at: .seconds(60), on: TimerTheme.background)
 }
 
 #Preview("Intervals · rest starts in 3") {
-    TimerDisplay(snapshot: TimerEngine(configuration: .defaults(for: .intervals)).snapshot(at: .seconds(30)),
-                 configuration: .defaults(for: .intervals), status: .running, width: 340, height: 320)
-        .padding(24)
-        .background(TimerTheme.orange)
+    displayPreview(.intervals, at: .seconds(30), on: TimerTheme.orange)
 }
 
 #Preview("Intervals · work starts in 3") {
-    TimerDisplay(snapshot: TimerEngine(configuration: .defaults(for: .intervals)).snapshot(at: .seconds(60)),
-                 configuration: .defaults(for: .intervals), status: .running, width: 340, height: 320)
-        .padding(24)
-        .background(TimerTheme.blue)
+    displayPreview(.intervals, at: .seconds(60), on: TimerTheme.blue)
 }
 
 #Preview("AMRAP rounds") {

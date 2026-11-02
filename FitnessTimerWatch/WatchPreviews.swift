@@ -9,13 +9,13 @@ private struct WatchPreviewScene: View {
 
     init(mode: WorkoutMode? = nil, elapsed: Duration? = nil, paused: Bool = false) {
         self.mode = mode
-        let clock = WatchPreviewClock()
-        let services = WatchPreviewServices()
+        let clock = PreviewClock()
+        let services = SilentPreviewServices()
         let session = TimerSession(
             clock: clock, cues: services, haptics: services, screen: services, store: InMemoryWorkoutStore())
         if let mode, let elapsed {
             session.start(.defaults(for: mode))
-            clock.offset = elapsed
+            clock.advance(by: elapsed)
             session.refresh()
             if mode == .rest {
                 session.startRest()
@@ -36,30 +36,6 @@ private struct WatchPreviewScene: View {
     }
 }
 
-@MainActor
-private final class WatchPreviewClock: TimerClock {
-    private let clock = ContinuousClock()
-    private let origin = ContinuousClock.now
-    var offset = Duration.zero
-    var now: Duration {
-        offset + origin.duration(to: clock.now)
-    }
-
-    func waitForNextUpdate() async throws {
-        try await clock.sleep(for: .milliseconds(50))
-    }
-}
-
-@MainActor
-private final class WatchPreviewServices: CuePlaying, HapticPlaying, ScreenAwakeControlling {
-    let isAvailable = true
-    func play(_: TimerCue) {}
-    func stop() {}
-    func prepare() {}
-    func play(_: HapticFeedback) {}
-    func setKeepAwake(_: Bool) {}
-}
-
 #Preview("Choose timer") { WatchPreviewScene() }
 #Preview("Setup") { WatchPreviewScene(mode: .emom) }
 #Preview("Prepare") { WatchPreviewScene(mode: .emom, elapsed: .zero) }
@@ -77,10 +53,10 @@ private final class WatchPreviewServices: CuePlaying, HapticPlaying, ScreenAwake
 }
 
 #Preview("Controls") {
+    let services = SilentPreviewServices()
     NavigationStack {
-        WatchControlsView(session: TimerSession(clock: WatchPreviewClock(), cues: WatchPreviewServices(),
-                                                haptics: WatchPreviewServices(), screen: WatchPreviewServices(),
-                                                store: InMemoryWorkoutStore()),
+        WatchControlsView(session: TimerSession(clock: PreviewClock(), cues: services, haptics: services,
+                                                screen: services, store: InMemoryWorkoutStore()),
                           returnToTimer: {})
     }
 }

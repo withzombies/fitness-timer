@@ -41,7 +41,7 @@ Each item is one commit. Details and verification are in plan.md.
 - [x] 31. Compute the wide layout once and use PhaseTint for the ink
 - [x] 32. Make WorkoutProgress carry a TimerEngine
 - [x] 33. Split the AudioCuePlayer hold API and share one queue helper
-- [ ] 34. Share the preview adapters
+- [x] 34. Share the preview adapters
 - [ ] 35. Share one source-checks script
 - [ ] 36. Simplify the release scripts
 - [ ] 37. Simplify the store scripts
