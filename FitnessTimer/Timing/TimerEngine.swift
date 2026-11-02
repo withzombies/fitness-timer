@@ -63,7 +63,7 @@ nonisolated struct TimerEngine: Sendable {
                 phase: .preparing, remainingSeconds: 3 - Int(elapsed.components.seconds),
                 round: 1, totalRounds: configuration.rounds,
                 workoutRemainingSeconds: configuration.totalSeconds,
-                progress: seconds(elapsed) / 3, phaseIndex: -1, phaseElapsed: elapsed)
+                progress: elapsed / .seconds(3), phaseIndex: -1, phaseElapsed: elapsed)
         }
         if configuration.mode == .rest {
             return restSnapshot(at: elapsed)
@@ -101,31 +101,24 @@ nonisolated struct TimerEngine: Sendable {
         return TimerSnapshot(
             phase: isRest ? .rest : .work, remainingSeconds: remaining,
             round: 1, totalRounds: 1, workoutRemainingSeconds: nil,
-            progress: isRest ? seconds(phaseElapsed) / Double(configuration.restSeconds) : 0,
+            progress: isRest ? phaseElapsed / .seconds(configuration.restSeconds) : 0,
             phaseIndex: isRest ? 1 : 0, phaseElapsed: phaseElapsed)
     }
 
     private func activeSnapshot(at active: Duration) -> TimerSnapshot {
         let wholeSeconds = Int(active.components.seconds)
         let cycle = configuration.workSeconds + configuration.restSeconds
-        let roundIndex = configuration.mode.hasRounds ? wholeSeconds / cycle : 0
-        let withinRound = configuration.mode.hasRounds ? wholeSeconds % cycle : wholeSeconds
-        let isRest = configuration.mode == .rest || withinRound >= configuration.workSeconds
-        let restOffset = configuration.mode == .intervals && isRest ? configuration.workSeconds : 0
-        let length = restOffset > 0 ? configuration.restSeconds : configuration.workSeconds
-        let phaseStart = roundIndex * cycle + restOffset
+        let roundIndex = wholeSeconds / cycle
+        let isRest = wholeSeconds % cycle >= configuration.workSeconds
+        let length = isRest ? configuration.restSeconds : configuration.workSeconds
+        let phaseStart = roundIndex * cycle + (isRest ? configuration.workSeconds : 0)
         let phaseElapsed = active - .seconds(phaseStart)
-        let index = configuration.mode == .intervals ? roundIndex * 2 + (isRest ? 1 : 0) : roundIndex
         return TimerSnapshot(
             phase: isRest ? .rest : .work,
             remainingSeconds: length - Int(phaseElapsed.components.seconds),
             round: roundIndex + 1, totalRounds: configuration.rounds,
             workoutRemainingSeconds: (configuration.totalSeconds ?? 0) - wholeSeconds,
-            progress: min(1, seconds(phaseElapsed) / Double(length)),
-            phaseIndex: index, phaseElapsed: phaseElapsed)
-    }
-
-    private func seconds(_ duration: Duration) -> Double {
-        Double(duration.components.seconds) + Double(duration.components.attoseconds) / 1e18
+            progress: min(1, phaseElapsed / .seconds(length)),
+            phaseIndex: roundIndex * 2 + (isRest ? 1 : 0), phaseElapsed: phaseElapsed)
     }
 }
