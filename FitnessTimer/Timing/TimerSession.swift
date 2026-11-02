@@ -34,7 +34,7 @@ final class TimerSession {
     private var isForeground = true
     private var anchor: Duration?
     private var accumulated: Duration = .zero
-    private var previousElapsed: Duration?
+    private var reconciledSnapshot: TimerSnapshot?
     private var restStartedAt: Duration?
     /// What the Live Activity last showed, so a display refresh inside one phase does not update it.
     private var shownActivity: ShownActivity?
@@ -67,14 +67,12 @@ final class TimerSession {
         guard !isLocked else { return }
         cancelUpdates()
         self.configuration = configuration
-        accumulated = .zero
-        previousElapsed = nil
-        restStartedAt = nil
-        countedRounds = 0
+        clearProgress()
         anchor = clock.now
         status = .running
         reconcile(emitCues: isForeground)
-        beginBackgroundRun()
+        // Every running workout keeps going while the app is away.
+        background.begin()
         beginUpdates()
     }
 
@@ -97,7 +95,7 @@ final class TimerSession {
         status = .running
         updateScreenAwake()
         updateActivity()
-        beginBackgroundRun()
+        background.begin()
         beginUpdates()
     }
 
@@ -106,17 +104,14 @@ final class TimerSession {
         background.end()
         status = .ready
         anchor = nil
-        accumulated = .zero
-        previousElapsed = nil
-        restStartedAt = nil
-        countedRounds = 0
+        clearProgress()
         snapshot = .ready(configuration: configuration)
         updateScreenAwake()
         updateActivity()
     }
 
     func refresh() {
-        guard status == .running, isForeground || background.isRunning else { return }
+        guard keepsUpdating else { return }
         reconcile(emitCues: true)
     }
 
@@ -163,14 +158,25 @@ final class TimerSession {
         accumulated + (anchor.map { max(.zero, clock.now - $0) } ?? .zero)
     }
 
+    private var keepsUpdating: Bool {
+        status == .running && (isForeground || background.isRunning)
+    }
+
+    private func clearProgress() {
+        accumulated = .zero
+        reconciledSnapshot = nil
+        restStartedAt = nil
+        countedRounds = 0
+    }
+
     private func reconcile(emitCues: Bool) {
         let currentElapsed = elapsed
         let engine = TimerEngine(configuration: configuration, restStartedAt: restStartedAt)
         let next = engine.snapshot(at: currentElapsed)
-        let previous = previousElapsed == nil ? nil : snapshot
+        let previous = reconciledSnapshot
         let cue = engine.cue(from: previous, to: next)
         snapshot = next
-        previousElapsed = currentElapsed
+        reconciledSnapshot = next
         // Haptic hardware works only in the foreground.
         if emitCues, isForeground, isHapticsEnabled {
             if let cue {
@@ -195,13 +201,8 @@ final class TimerSession {
         updateActivity()
     }
 
-    /// Every running workout keeps going while the app is away.
-    private func beginBackgroundRun() {
-        background.begin()
-    }
-
     private func beginUpdates() {
-        guard status == .running, isForeground || background.isRunning else { return }
+        guard keepsUpdating else { return }
         let clock = clock
         updateTask = Task { [weak self] in
             while !Task.isCancelled {
