@@ -10,7 +10,15 @@ SAMPLE_RATE = 44100
 OUTPUT = Path(__file__).resolve().parents[1] / "FitnessTimer/Resources/Sounds"
 
 
-def write_tone(name: str, notes: list[tuple[float, float]]) -> None:
+# Each cue is a list of (frequency in Hz, duration in seconds) notes; a frequency of 0 is a gap.
+TONES = {
+    "beep": [(880, 0.09)],
+    "transition": [(1320, 0.18)],
+    "completion": [(1046.5, 0.14), (0, 0.08), (1568, 0.2)],
+}
+
+
+def write_tone(output: Path, name: str, notes: list[tuple[float, float]]) -> None:
     samples = []
     for frequency, duration in notes:
         count = round(SAMPLE_RATE * duration)
@@ -18,14 +26,18 @@ def write_tone(name: str, notes: list[tuple[float, float]]) -> None:
             fade = min(1, index / 220, (count - 1 - index) / 220)
             value = 0.35 * fade * math.sin(2 * math.pi * frequency * index / SAMPLE_RATE)
             samples.append(round(32767 * value))
-    with wave.open(str(OUTPUT / f"{name}.wav"), "wb") as sound:
+    with wave.open(str(output / f"{name}.wav"), "wb") as sound:
         sound.setnchannels(1)
         sound.setsampwidth(2)
         sound.setframerate(SAMPLE_RATE)
         sound.writeframes(struct.pack(f"<{len(samples)}h", *samples))
 
 
-OUTPUT.mkdir(parents=True, exist_ok=True)
-write_tone("beep", [(880, 0.09)])
-write_tone("transition", [(1320, 0.18)])
-write_tone("completion", [(1046.5, 0.14), (0, 0.08), (1568, 0.2)])
+def main(output: Path = OUTPUT) -> None:
+    output.mkdir(parents=True, exist_ok=True)
+    for name, notes in TONES.items():
+        write_tone(output, name, notes)
+
+
+if __name__ == "__main__":
+    main()

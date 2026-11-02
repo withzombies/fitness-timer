@@ -339,28 +339,37 @@ def check_all(root: Path) -> List[str]:
 
 
 def check_outputs(root: Path, language: str = "en", selected: Optional[Set[str]] = None) -> List[str]:
+    return [problem for relative, size in expected_outputs(language, selected).items()
+            for problem in _check_png(root, relative, size)]
+
+
+def check_icons(repo: Path) -> List[str]:
+    return [problem for icon in ICONS.values() for problem in _check_png(repo, Path(icon), ICON_SIZE)]
+
+
+def _check_png(root: Path, relative: Path, size: Size) -> List[str]:
+    """The problems with one opaque PNG that must be exactly `size`, or an empty list."""
+    path = root / relative
+    if not path.exists():
+        return [f"missing {relative}"]
+    data = path.read_bytes()
+    try:
+        actual = png_size(data)
+    except ValueError as error:
+        return [f"{relative}: {error}"]
     problems = []
-    for relative, size in expected_outputs(language, selected).items():
-        path = root / relative
-        if not path.exists():
-            problems.append(f"missing {relative}")
-            continue
-        data = path.read_bytes()
-        try:
-            actual = png_size(data)
-        except ValueError as error:
-            problems.append(f"{relative}: {error}")
-            continue
-        if actual != size:
-            problems.append(f"{relative}: {actual[0]}x{actual[1]}, expected {size[0]}x{size[1]}")
-        if png_color_type(data) != 2:
-            problems.append(f"{relative}: has an alpha channel")
+    if actual != size:
+        problems.append(f"{relative}: {actual[0]}x{actual[1]}, expected {size[0]}x{size[1]}")
+    if png_color_type(data) != 2:
+        problems.append(f"{relative}: has an alpha channel")
     return problems
 
 
 def _strip_alpha(source: Path, destination: Path) -> None:
     destination.parent.mkdir(parents=True, exist_ok=True)
-    subprocess.run(["magick", str(source), "-alpha", "off", f"PNG24:{destination}"], check=True)
+    # Without the date/time text chunks, the same pixels give the same bytes, so a re-render shows no git diff.
+    subprocess.run(["magick", str(source), "-alpha", "off", "-define", "png:exclude-chunks=date,time",
+                    f"PNG24:{destination}"], check=True)
 
 
 def _upright_captures(raw: Path, work: Path, needed: Set[str]) -> Dict[str, Path]:
@@ -438,6 +447,9 @@ def render_icons(repo: Path, chrome: str) -> None:
                        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         _strip_alpha(rendered, repo / icon)
         print(f"Wrote {icon}")
+    problems = check_icons(repo)
+    if problems:
+        raise SystemExit("\n".join(problems))
 
 
 def write_listings(out: Path) -> None:

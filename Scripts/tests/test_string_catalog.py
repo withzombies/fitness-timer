@@ -12,6 +12,8 @@ import unittest
 ROOT = Path(__file__).parents[2]
 CATALOG = ROOT / "FitnessTimer" / "Resources" / "Localizable.xcstrings"
 PROJECT = ROOT / "FitnessTimer.xcodeproj" / "project.pbxproj"
+STORE_LANGUAGES = ROOT / "UITestSupport" / "StoreLanguage.swift"
+STORE_LANGUAGE = re.compile(r'StoreLanguage\(code: "([^"]+)", locale: "[^"]+", work: "([^"]+)", rest: "([^"]+)"\)')
 SPECIFIER = re.compile(r"%(?:\d+\$)?(lld|@)")
 
 # Cardinal plural categories from the Unicode CLDR language plural rules chart:
@@ -56,6 +58,17 @@ def plural_categories(language):
     return PLURAL_CATEGORIES[language.split("-")[0]]
 
 
+def store_languages():
+    """(code, work, rest) for each language the store screenshot UI tests capture."""
+    return STORE_LANGUAGE.findall(STORE_LANGUAGES.read_text())
+
+
+def translation(catalog, key, language):
+    if language == "en":
+        return key
+    return catalog["strings"][key]["localizations"][language]["stringUnit"]["value"]
+
+
 class StringCatalogTests(unittest.TestCase):
     def setUp(self):
         self.catalog = json.loads(CATALOG.read_text())
@@ -96,6 +109,14 @@ class StringCatalogTests(unittest.TestCase):
                 with self.subTest(key=key, language=language):
                     self.assertIn("variations", localizations[language])
                     self.assertEqual(set(values(localizations[language])), plural_categories(language))
+
+    def test_store_languages_use_the_catalog_phase_names(self):
+        # The screenshot tests wait for these words, so a changed translation must change them too.
+        self.assertEqual(sorted(code for code, _, _ in store_languages()), sorted(translated_languages() + ["en"]))
+        for code, work, rest in store_languages():
+            with self.subTest(language=code):
+                self.assertEqual(work, translation(self.catalog, "Work", code))
+                self.assertEqual(rest, translation(self.catalog, "Rest", code))
 
     def test_region_list_is_read_from_the_project(self):
         # Guards the parser: an empty list would pass every check above for the wrong reason.

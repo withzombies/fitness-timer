@@ -223,3 +223,17 @@ Recorded after the commit (e693832) from the implementer's report; the commit it
 - requests, `src/requests/models.py` (github.com/psf/requests): `raise_for_status` builds its error from `status_code` and `reason` only and never needs the body. Lesson: the status is the stable part of an HTTP error; body details are optional extra text.
 - Applied: `AppStoreAPI.__call__` parses the error body in `try/except ValueError` and falls back to `error.reason`, so it still raises `AppStoreAPIError(error.code, ...)`. New test `test_non_json_error_body_keeps_the_http_status` sends a 502 with `<html>Bad Gateway</html>` and checks status 502 and the message "App Store Connect HTTP 502: Bad Gateway".
 - RED: the test failed with `json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)`. GREEN: `PYT` (112 tests) passes; SwiftFormat and SwiftLint strict are clean. No Swift file changed, so no build or UI test was run.
+
+## Item 61 research
+
+- Python docs, `__main__` (https://docs.python.org/3/library/__main__.html): put the work in `main()` behind `if __name__ == "__main__"`, so an import defines functions without side effects. Applied to `generate_sounds.py`, which wrote WAVs at import.
+- W3C PNG specification, IHDR (https://www.w3.org/TR/png-3/): colour type 2 is truecolour and 6 is truecolour with alpha, at file byte 25; date text and tIME chunks are ancillary. The icon guard reads only the header, like the screenshot guard.
+- ImageMagick defines (https://imagemagick.org/defines/): `png:exclude-chunk(s)` drops ancillary chunks from PNG output. Verified locally with ImageMagick 7.1.2-26: two `store_assets.py icons` runs now give identical bytes.
+
+## Item 61 evidence
+
+- RED: `test_generate_sounds.py` failed with `AttributeError: module 'generate_sounds' has no attribute 'TONES'` / `'main'`; the icon tests failed with `no attribute 'check_icons'`; changing the Italian work word to "Lavoroo" failed `test_store_languages_use_the_catalog_phase_names` (`'Lavoroo' != 'Lavoro'`).
+- `python3 Scripts/generate_sounds.py` rewrote the WAVs with no git diff.
+- Icons re-rendered once without date/time chunks: `magick compare -metric AE` reports 0 differing pixels against the old PNGs for both icons; a second render is byte-identical.
+- The RGBA icon test writes a header-only PNG (the `png_bytes` helper), so `PYT` does not need ImageMagick.
+- `render_icons` now runs `check_icons` after it writes, as `compose` runs `check_outputs`.
