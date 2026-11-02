@@ -28,9 +28,13 @@ final class AudioKeepAlive: BackgroundRunning {
         end()
         isRunning = true
         backgroundLog.info("Keep-alive began")
-        cues.hold(true)
         bridge = UIApplication.shared.beginBackgroundTask(withName: "Workout") { [weak self] in
             backgroundLog.info("Background bridge expired")
+            self?.endBridge()
+        }
+        // Playing audio keeps the app running; a background task left open past 30 s risks termination.
+        cues.hold(true) { [weak self] held in
+            guard held else { return }
             self?.endBridge()
         }
         observe(AVAudioSession.interruptionNotification) { [weak self] notification in
@@ -85,5 +89,6 @@ final class AudioKeepAlive: BackgroundRunning {
         guard bridge != .invalid else { return }
         UIApplication.shared.endBackgroundTask(bridge)
         bridge = .invalid
+        backgroundLog.info("Background bridge ended")
     }
 }

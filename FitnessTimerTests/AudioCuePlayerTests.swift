@@ -80,6 +80,25 @@ struct AudioCuePlayerTests {
         #expect(await controller.calls == [true, true, false])
     }
 
+    /// The keep-alive ends its short background task once the silence plays; it keeps it only if the hold fails.
+    @Test func holdReportsWhetherTheSessionIsOn() async {
+        let working = AudioCuePlayer(audioSession: RecordingAudioSession())
+        var heldWorking: Bool?
+        working.hold(true) { heldWorking = $0 }
+        await working.playbackTask?.value
+        #expect(heldWorking == true)
+        working.hold(false)
+        await working.playbackTask?.value
+
+        let refusing = AudioCuePlayer(audioSession: RefusingOnceAudioSession())
+        var heldRefusing: Bool?
+        refusing.hold(true) { heldRefusing = $0 }
+        await refusing.playbackTask?.value
+        #expect(heldRefusing == false)
+        refusing.hold(false)
+        await refusing.playbackTask?.value
+    }
+
     @Test func holdingTwiceOrReleasingWithoutAHoldDoesNothing() async {
         let controller = RecordingAudioSession()
         let player = AudioCuePlayer(audioSession: controller)

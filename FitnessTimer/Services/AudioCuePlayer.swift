@@ -179,13 +179,14 @@ final class AudioCuePlayer: CuePlaying {
 
     /// Keeps the audio session on, with silence looping between cues, while `held` is true. iOS then keeps the app
     /// running while the phone is locked, and every cue plays without switching the session on in the background.
-    func hold(_ held: Bool) {
+    /// `onHeld` reports whether the session came on with the silence playing.
+    func hold(_ held: Bool, onHeld: (@MainActor (Bool) -> Void)? = nil) {
         guard held != isHeld else { return }
         isHeld = held
         lastIsCue = false
         if held {
             needsRelease = true
-            queueHold()
+            queueHold(onHeld: onHeld)
         } else {
             needsRelease = false
             let previous = playbackTask
@@ -208,7 +209,7 @@ final class AudioCuePlayer: CuePlaying {
         queueHold()
     }
 
-    private func queueHold() {
+    private func queueHold(onHeld: (@MainActor (Bool) -> Void)? = nil) {
         let previous = playbackTask
         let audioSession = audioSession
         let playback = playback
@@ -218,8 +219,10 @@ final class AudioCuePlayer: CuePlaying {
                 try await audioSession.setActive(true)
                 try await playback.startSilence()
                 backgroundLog.info("Audio held with silence playing")
+                onHeld?(true)
             } catch {
                 backgroundLog.error("Audio hold failed: \(String(describing: error), privacy: .public)")
+                onHeld?(false)
             }
         }
     }
