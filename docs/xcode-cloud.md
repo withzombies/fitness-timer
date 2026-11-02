@@ -16,7 +16,7 @@ Shared settings are configured in `Configuration/Shared.xcconfig`; target identi
 
 `ci_scripts/ci_post_clone.sh` installs missing SwiftFormat/SwiftLint tools, logs their versions, and runs `Scripts/check_sources.sh`: the same formatting, strict lint, Python script tests and portable Swift tests that start `Scripts/verify.sh`. It stops on the first failure. Native iOS/watch unit and UI tests run through the workflow's Test actions, not through nested `xcodebuild` calls in a hook.
 
-The native project, shared schemes, four test plans, and app Info.plist inputs are committed and ready at checkout. `FitnessTimer` tests the iOS app; `FitnessTimerWatch` tests the independent-running companion using the same domain/session test files. Both schemes archive Release builds. The iOS archive embeds the watch app for distribution together.
+The native project, shared schemes, five test plans, and app Info.plist inputs are committed and ready at checkout. `FitnessTimer` tests the iOS app; `FitnessTimerWatch` tests the independent-running companion using the same domain/session test files. Both schemes archive Release builds. The iOS archive embeds the watch app for distribution together.
 
 The tested local tools are SwiftFormat 0.64.0 and SwiftLint 0.64.1. Homebrew supplies missing cloud tools; their versions appear in each hook log. If tool updates change formatting, update the tools/source together and re-run all gates. Select Xcode 27.2 to match local verification; if unavailable, record the blocker rather than selecting another image. The deployment minimum remains iOS/watchOS 26.0.
 

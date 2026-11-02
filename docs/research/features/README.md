@@ -27,7 +27,7 @@ FIT TMR is an offline workout timer. On iPhone a running workout keeps going whi
 | What does "Start Rest" do from Siri, a control or the Action button? | [App Intents](app-intents-siri.md), [Controls](controls.md), [Action button](action-button.md) | The documents recommend the recovery countdown at once. |
 | Spoken cues on or off at first launch, and do they follow the sound button? | [Spoken cues](spoken-cues.md) | The document proposes off, and independent of sound. |
 | Keep the app available on Apple Vision Pro and Mac? | [Apple Vision Pro and Mac](vision-pro-and-mac.md) | Decide before the first App Store release. Test once, or turn availability off. |
-| How to test Double Tap, which the simulator cannot deliver? | [Watch Double Tap](watch-double-tap.md) | Merged with a UI test that skips on the simulator; AGENTS.md forbids skipped tests. Choose a device-only test plan or delete the class. |
+| How to test Double Tap, which the simulator cannot deliver? | [Watch Double Tap](watch-double-tap.md) | Decided 2026-11-02: the device-only `FitnessTimerWatchDevice` test plan runs `WatchDoubleTapTests`; the simulator plan leaves the class out. |
 
 ## Status and recommended order
 
@@ -42,7 +42,7 @@ Status values: **Done** means merged to `main` and verified. **Set aside** means
 | [iPhone haptics](iphone-haptics.md) | A tap with each countdown second, phase change and finish | **Done** 2026-10-31 | iPhone, Apple Watch |
 | [External display](external-display.md) | A full-screen timer on a TV through AirPlay or a cable; the phone is the remote | **Done** 2026-10-31 (iOS 27+). Apple TV device checks open | iPhone, iPad |
 | [Localization](localization.md) | 11 languages, with App Store screenshots in each | **Done** 2026-10-31. Native-speaker review open | iPhone, iPad, Apple Watch |
-| [Watch Double Tap](watch-double-tap.md) | Pinch twice to press the main watch button | **Done** 2026-10-31. Device checks open; its UI test skips on the simulator | Apple Watch |
+| [Watch Double Tap](watch-double-tap.md) | Pinch twice to press the main watch button | **Done** 2026-10-31. Device checks open; its UI tests run only in the device test plan | Apple Watch |
 | [Live Activities and Dynamic Island](live-activities.md) | The workout on the Lock Screen and in the Dynamic Island, with cues, while the phone is locked | **Done** 2026-11-02. Health-declined path, calls and battery checks open | iPhone, iPad |
 | [Duration wheel](duration-picker.md) | Set a time with minute and second wheels instead of typing seconds | **Done** 2026-11-01 | iPhone, iPad |
 

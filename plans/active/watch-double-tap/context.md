@@ -19,8 +19,9 @@ From `docs/research/features/watch-double-tap.md`, read again for this task:
 `WAGUIPrimaryGestureViewInteraction` and `watchgesturesd` registers DoubleTap requests, but no app reacted in four
 flows (setup Start, running Pause, Start Rest, completion), and no gesture delivery appears in the logs.
 `watchgesturesd` reports "CMFlickGestureManager is not available" on the simulator. Conclusion: the simulator does not
-deliver Double Tap to apps; this is inferred from logs, not documented by Apple. `WatchDoubleTapTests` therefore skips
-with that reason on the simulator and runs its full assertions on a paired watch.
+deliver Double Tap to apps; this is inferred from logs, not documented by Apple. Since 2026-11-02 the simulator test plan
+`FitnessTimerWatch` leaves out `WatchDoubleTapTests`, and the device test plan `FitnessTimerWatchDevice` runs its
+full assertions on a paired watch. The class has no `XCTSkip`.
 
 ## Evidence
 - `PrimaryActionTests` (Swift Testing, package and Xcode): every row of the table, the controls page, all modes.

@@ -55,7 +55,7 @@ committed, so there is nothing to generate.
 | `FitnessTimerTests/` | Swift Testing unit tests (shared by both platforms and the Swift package harness) |
 | `FitnessTimerUITests/`, `FitnessTimerWatchUITests/` | XCTest UI tests |
 | `UITestSupport/` | Launch and wait helpers shared by both UI-test targets |
-| `Configuration/`, `TestPlans/` | Shared build settings, Info.plists and the four test plans |
+| `Configuration/`, `TestPlans/` | Shared build settings, Info.plists and the five test plans |
 | `Scripts/` | Verification, distribution, icon and screenshot tools, with their Python tests |
 | `Design/`, `Marketing/AppStore/` | Design references and App Store assets and listing copy |
 | `docs/`, `plans/` | Guides, feature research and task records |
@@ -94,7 +94,8 @@ the number of workers. The watch uses one worker, so it finishes last and sets t
 UI tests start the app with `XCUIApplication.withCleanStore()`. It uses in-memory settings and runs the timer ten
 times faster (`-uiTestClockScale 10`), so tests do not wait out real lead-ins. Tests that check the lead-in itself
 pass `fastClock: false`. Each slow test is its own class, so workers can share the load. The Double Tap UI tests
-run only on a Series 9 or later watch, because the simulator cannot send Double Tap.
+(`WatchDoubleTapTests`) need a Series 9 or later watch, because the simulator cannot send Double Tap. The
+`FitnessTimerWatch` test plan leaves them out. Run them on a paired watch with the `FitnessTimerWatchDevice` plan.
 
 App Store screenshots are not part of verification. Make them on demand with `Scripts/store_screenshots.sh` (see
 [Marketing/AppStore/README.md](Marketing/AppStore/README.md)). Make icons with `python3 Scripts/store_assets.py icons`.

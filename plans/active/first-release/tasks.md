@@ -22,7 +22,7 @@
 - [x] Read-only readiness check passed; App Review submission `b30aac2a…` WAITING_FOR_REVIEW, AFTER_APPROVAL.
 - [x] Record tags `release-1.0.0` and `build-69` pushed; the Cloud run canceled, and the GitHub job stopped without submitting.
 - [ ] Apple's review decision, then the automatic release.
-- [ ] Owner device checks: Mail draft, Copy Email Address, Apple TV Screen Mirroring, watch Double Tap on a Series 9 or later.
+- [ ] Owner device checks: Mail draft, Copy Email Address, Apple TV Screen Mirroring, watch Double Tap on a Series 9 or later (`FitnessTimerWatchDevice` test plan).
 - [ ] Set the Xcode Cloud Next Build Number to at least 70 before Cloud delivers again.
 
 ## Done

@@ -10,7 +10,7 @@ With a kettlebell in one hand, an athlete taps index finger and thumb together t
 
 During a set one hand is busy, and the watch screen is small. Today, to pause, count an AMRAP round or start a rest, the person must put something down or touch the screen with a chalky finger. This is a problem for every watch user mid-set, most of all in AMRAP, where each round needs a tap.
 
-We recommend this feature. It is small, needs no permission or new target, and Apple's own Timer and Stopwatch apps already pause and resume with Double Tap, so people expect it. The work is merged to `main`. It still needs a check on a real watch, and its gesture UI test skips on the simulator, which breaks the project's no-skip rule (see the technical plan).
+We recommend this feature. It is small, needs no permission or new target, and Apple's own Timer and Stopwatch apps already pause and resume with Double Tap, so people expect it. The work is merged to `main`. It still needs a check on a real watch. Its gesture UI tests run only in the device test plan `FitnessTimerWatchDevice`, because the simulator cannot deliver Double Tap (see the technical plan).
 
 The largest risk is reliability while the arm moves. The gesture works only on Apple Watch Series 9 and later and Ultra 2 and later. The watch simulator does not deliver the gesture to apps, so the gesture itself is not yet proven on hardware. Every button still works by touch, so the risk is low.
 
@@ -113,7 +113,7 @@ Evidence: `PrimaryActionTests` pass in the package and in Xcode. The nine existi
 
 ### Open work
 
-1. Decide how to run `WatchDoubleTapTests`. On the branch the class throws `XCTSkip` on the simulator, because the simulator does not deliver the gesture. AGENTS.md says never to skip tests or test platforms. Options: move the class into a device-only test plan under `TestPlans/` that the simulator runs do not include, or delete it and keep the unit tests plus a written device checklist. The class was merged with the skip at the owner's request; this decision is still open.
+1. Done 2026-11-02 (owner decision): `WatchDoubleTapTests` has no `XCTSkip`. The default `FitnessTimerWatch` test plan leaves it out with `skippedTests`, and the non-default `TestPlans/FitnessTimerWatchDevice.xctestplan` runs only that class on a paired watch.
 2. Run the full cloud gate (`Scripts/verify.sh` with both runtimes) on the merged `main`.
 3. Run the device checks below on a Series 9 or later, or an Ultra 2 or later, and record the results in `plans/active/watch-double-tap/`.
 4. Optional: the help line from Design guidance, with reviewed translations, and a source-strings test pass.
@@ -152,7 +152,6 @@ Evidence: `PrimaryActionTests` pass in the package and in Xcode. The nine existi
 
 ### Open questions
 
-- How to run the device-only UI test without a skip (see "Work before merge").
 - Finished screen: the branch made "Edit workout" primary. "Go again" is the first button on that screen. Confirm with users which one they want most.
 - Does Double Tap scroll the setup `List` instead of pressing Start? Check on hardware; if it scrolls, keep the modifier only on the running and finished screens.
 - Should iPad gain a matching keyboard shortcut from the same `PrimaryAction` resolver? Out of scope here.
