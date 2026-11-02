@@ -100,7 +100,7 @@ On `main` (this is not the branch):
 
 Merged to `main` on 2026-10-31 from branch `feature/watch-double-tap` (rebased; the branch is deleted). It adds:
 
-- `FitnessTimer/Domain/PrimaryAction.swift`: `nonisolated enum PrimaryAction: Sendable { case start, pause, resume, addRound, startRest, reset }` with `static func resolve(status: SessionStatus, mode: WorkoutMode, phase: TimerPhase, isControlsPage: Bool) -> PrimaryAction?`. It is pure and lives in Domain, so the iOS tests, the watch tests and `swift test` all cover it. It returns `nil` on the controls page.
+- `FitnessTimer/Domain/PrimaryAction.swift`: `nonisolated enum PrimaryAction: Sendable { case togglePause, addRound, startRest }` with `static func resolve(status: SessionStatus, mode: WorkoutMode, phase: TimerPhase, isControlsPage: Bool) -> PrimaryAction?`. It chooses the control on the running screen only. It is pure and lives in Domain, so the iOS tests, the watch tests and `swift test` all cover it. It returns `nil` before the start, after the end and on the controls page; the setup and finished screens mark their buttons directly.
 - `FitnessTimerTests/PrimaryActionTests.swift`: table-driven tests for every row of the state table, the controls page and all modes.
 - `FitnessTimerWatch/WatchTimerRootView.swift`: `.handGestureShortcut(.primaryAction)` on Start in setup and on "Edit workout" in the completed screen.
 - `FitnessTimerWatch/WatchRunningView.swift`: a `primary` property that calls `PrimaryAction.resolve(status:mode:phase:isControlsPage: page == 1)`, and `.handGestureShortcut(.primaryAction, isEnabled:)` on Add Round, Start Rest and Pause/Resume. Only one value is true at a time.
