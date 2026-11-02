@@ -48,13 +48,12 @@ protocol WorkoutActivityControlling {
     func remove()
 }
 
-/// Keeps a running workout going while the app is away, so the Live Activity and the cues follow each phase. An
-/// interruption, such as a phone call, can end it; `onEnd` reports that, and `isRunning` says whether the app may
-/// keep working now.
+/// Keeps a running workout going while the app is away, so the Live Activity and the cues follow each phase.
+/// `isRunning` says whether the session should keep updating away from the screen.
 @MainActor
 protocol BackgroundRunning {
     var isRunning: Bool { get }
-    func begin(onEnd: @escaping @MainActor () -> Void)
+    func begin()
     func end()
 }
 
@@ -64,7 +63,7 @@ struct NoBackgroundRunning: BackgroundRunning {
         false
     }
 
-    func begin(onEnd _: @escaping @MainActor () -> Void) {}
+    func begin() {}
     func end() {}
 }
 

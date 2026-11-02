@@ -197,14 +197,7 @@ final class TimerSession {
 
     /// Every running workout keeps going while the app is away.
     private func beginBackgroundRun() {
-        background.begin { [weak self] in
-            self?.backgroundRunEnded()
-        }
-    }
-
-    private func backgroundRunEnded() {
-        guard !isForeground else { return }
-        cancelUpdates()
+        background.begin()
     }
 
     private func beginUpdates() {

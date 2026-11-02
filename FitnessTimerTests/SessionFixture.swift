@@ -24,25 +24,15 @@ final class RecordingBackgroundRunner: BackgroundRunning {
     private(set) var isRunning = false
     private(set) var beginCount = 0
     private(set) var endCount = 0
-    private var onEnd: (@MainActor () -> Void)?
 
-    func begin(onEnd: @escaping @MainActor () -> Void) {
+    func begin() {
         beginCount += 1
         isRunning = grants
-        self.onEnd = onEnd
     }
 
     func end() {
         endCount += 1
         isRunning = false
-        onEnd = nil
-    }
-
-    /// An audio interruption, such as a phone call, ended the keep-alive.
-    func expire() {
-        isRunning = false
-        onEnd?()
-        onEnd = nil
     }
 }
 

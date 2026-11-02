@@ -1,5 +1,6 @@
 import AVFAudio
 import Foundation
+import os
 
 nonisolated protocol AudioSessionControlling: Sendable {
     func setActive(_ active: Bool) async throws
@@ -142,6 +143,7 @@ final class AudioCuePlayer: CuePlaying {
                 // The next queued operation releases or reuses the session.
             } catch {
                 guard !Task.isCancelled else { return }
+                backgroundLog.error("Cue failed: \(String(describing: error), privacy: .public)")
                 await playback.stop()
                 if switchesSession {
                     try? await audioSession.setActive(false)
@@ -181,24 +183,47 @@ final class AudioCuePlayer: CuePlaying {
         guard held != isHeld else { return }
         isHeld = held
         lastIsCue = false
-        let previous = playbackTask
-        let audioSession = audioSession
-        let playback = playback
         if held {
             needsRelease = true
-            playbackTask = Task {
-                await previous?.value
-                try? await audioSession.setActive(true)
-                try? await playback.startSilence()
-            }
+            queueHold()
         } else {
             needsRelease = false
+            let previous = playbackTask
+            let audioSession = audioSession
+            let playback = playback
             playbackTask = Task {
                 await previous?.value
                 await playback.stopSilence()
                 await playback.stop()
                 try? await audioSession.setActive(false)
+                backgroundLog.info("Audio released")
+            }
+        }
+    }
+
+    /// Switches a held session on again after iOS turned it off, for example after a call or Siri.
+    func resumeHold() {
+        guard isHeld else { return }
+        lastIsCue = false
+        queueHold()
+    }
+
+    private func queueHold() {
+        let previous = playbackTask
+        let audioSession = audioSession
+        let playback = playback
+        playbackTask = Task {
+            await previous?.value
+            do {
+                try await audioSession.setActive(true)
+                try await playback.startSilence()
+                backgroundLog.info("Audio held with silence playing")
+            } catch {
+                backgroundLog.error("Audio hold failed: \(String(describing: error), privacy: .public)")
             }
         }
     }
 }
+
+/// Background-run diagnostics: `log collect --device` on a Mac, then subsystem `dev.aquilon.fitnesstimer`.
+nonisolated let backgroundLog = Logger(subsystem: "dev.aquilon.fitnesstimer", category: "background")

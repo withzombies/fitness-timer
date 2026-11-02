@@ -67,6 +67,19 @@ struct AudioCuePlayerTests {
         #expect(await controller.calls == [true, false])
     }
 
+    /// After a call or Siri, iOS leaves the session off; a held workout must switch it on again.
+    @Test func aResumedHoldSwitchesTheSessionOnAgainOnlyWhileHeld() async {
+        let controller = RecordingAudioSession()
+        let player = AudioCuePlayer(audioSession: controller)
+        player.resumeHold()
+        player.hold(true)
+        player.resumeHold()
+        await player.playbackTask?.value
+        player.hold(false)
+        await player.playbackTask?.value
+        #expect(await controller.calls == [true, true, false])
+    }
+
     @Test func holdingTwiceOrReleasingWithoutAHoldDoesNothing() async {
         let controller = RecordingAudioSession()
         let player = AudioCuePlayer(audioSession: controller)
