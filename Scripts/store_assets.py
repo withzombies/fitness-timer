@@ -442,7 +442,7 @@ def main(argv: Optional[Sequence[str]] = None) -> None:
     build.add_argument("--chrome", default="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")
     build.add_argument("--slot", action="append", choices=slots(),
                        help="render only this App Store slot; repeat for more (default: every slot)")
-    copy = commands.add_parser("listing", help="write the listing copy files only")
+    copy = commands.add_parser("listing", help="write the listing copy files")
     copy.add_argument("--out", type=Path, default=repo / "Marketing" / "AppStore")
     commands.add_parser("languages", help="print the screenshot languages, English first")
     args = parser.parse_args(argv)

@@ -40,3 +40,10 @@
 - `.gitignore` lost `DerivedData/`, `*.xcresult/`, `*.py[cod]`, `*.xcuserstate` and `*.xcscmblueprint`. Scripts write derived data and result bundles under `.build/`, Python 3 writes bytecode in `__pycache__/`, and `*.xcuserstate` lives in `xcuserdata/`. `git status --ignored --porcelain` lists the same ignored paths before and after.
 - `.swiftformat`: `--indent 4` and `--self remove` are the defaults; `--exclude .build` only. `swiftformat --lint .`: 0/109 files need formatting, the same 109 Swift files as before.
 - `.swiftlint.yml`: `FitnessTimerWidgets` is now linted (108 files, was 106); `reporter: xcode` is the default. `swiftlint lint --strict`: 0 violations.
+
+## Item 20 evidence
+
+- `distribute.py`: the archive-stage bundle checks are gone; `inspect_app` still checks bundle metadata, signing and entitlements on the exported IPA. The manifest keeps `verification_log_sha256` in place of the `verification` dict and `bundle_verified`. Manifests written before this change no longer load (no backward compatibility needed).
+- `store_assets.py`: `check` is gone (`test_store_outputs.py` still calls `check_all`); `compose` no longer writes the listing files; `listing` is the only writer. `store_listings.py` lost the unused `"name"` field.
+- `PYT`: 98 tests pass. `store_assets.py listing --out <empty dir>` output equals the committed listing files. `swiftformat --lint .` and `swiftlint lint --strict` are clean.
+- Not done here: a real `distribute.py build` and upload; they need signing keys and a release.
