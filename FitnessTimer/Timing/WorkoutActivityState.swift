@@ -39,9 +39,9 @@ nonisolated struct WorkoutActivityState: Codable, Hashable, Sendable {
         workoutStart = now.adding(.zero - progress.elapsed)
         phaseStart = now.adding(.zero - snapshot.phaseElapsed)
         pausedAt = progress.isPaused ? now : nil
-        let phaseRemaining = Self.length(of: snapshot.phase, in: configuration).map { $0 - snapshot.phaseElapsed }
+        let phaseRemaining = snapshot.phaseLength.map { $0 - snapshot.phaseElapsed }
         let workoutRemaining = snapshot.phase == .completed ? nil : configuration.totalSeconds
-            .map { .seconds(3 + $0) - progress.elapsed }
+            .map { TimerEngine.leadIn + .seconds($0) - progress.elapsed }
         phaseEnd = phaseRemaining.map { now.adding($0) }
         workoutEnd = workoutRemaining.map { now.adding($0) }
         endsWorkout = phaseRemaining != nil && phaseRemaining == workoutRemaining
@@ -55,15 +55,6 @@ nonisolated struct WorkoutActivityState: Codable, Hashable, Sendable {
     /// The phase colour, as in the app: only Intervals tint work and rest.
     var tint: PhaseTint {
         PhaseTint(mode: mode, status: pausedAt == nil ? .running : .paused, phase: phase)
-    }
-
-    private static func length(of phase: TimerPhase, in configuration: WorkoutConfiguration) -> Duration? {
-        switch phase {
-        case .preparing: .seconds(3)
-        case .work: configuration.mode == .rest ? nil : .seconds(configuration.workSeconds)
-        case .rest: .seconds(configuration.restSeconds)
-        case .ready, .completed: nil
-        }
     }
 }
 

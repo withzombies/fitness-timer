@@ -99,9 +99,9 @@ struct WorkoutView: View {
                 .accessibilityValue(ClockText.spoken(seconds: count))
                 .accessibilityIdentifier("timer.remaining")
             HStack(spacing: 10) {
-                ForEach(0 ..< 3) { index in
+                ForEach(0 ..< TimerEngine.leadInSeconds, id: \.self) { index in
                     Circle()
-                        .fill(3 - count == index ? TimerTheme.orange : TimerTheme.outline)
+                        .fill(TimerEngine.leadInSeconds - count == index ? TimerTheme.orange : TimerTheme.outline)
                         .frame(width: 14, height: 14)
                 }
             }

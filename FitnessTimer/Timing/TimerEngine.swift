@@ -34,6 +34,8 @@ nonisolated struct TimerSnapshot: Equatable, Sendable {
     let progress: Double
     let phaseIndex: Int
     let phaseElapsed: Duration
+    /// Nil when the phase has no end: before the start, Rest mode work, and after completion.
+    let phaseLength: Duration?
 
     var countdown: Int? {
         guard
@@ -47,34 +49,37 @@ nonisolated struct TimerSnapshot: Equatable, Sendable {
             phase: .ready, remainingSeconds: configuration.mode == .rest ? nil : configuration.workSeconds,
             round: 1, totalRounds: configuration.rounds,
             workoutRemainingSeconds: configuration.totalSeconds, progress: 0,
-            phaseIndex: -1, phaseElapsed: .zero)
+            phaseIndex: -1, phaseElapsed: .zero, phaseLength: nil)
     }
 }
 
 nonisolated struct TimerEngine: Sendable {
+    static let leadInSeconds = 3
+    static let leadIn = Duration.seconds(leadInSeconds)
+
     let configuration: WorkoutConfiguration
 
     var restStartedAt: Duration?
 
     func snapshot(at elapsed: Duration) -> TimerSnapshot {
         let elapsed = max(.zero, elapsed)
-        if elapsed < .seconds(3) {
+        if elapsed < Self.leadIn {
             return TimerSnapshot(
-                phase: .preparing, remainingSeconds: 3 - Int(elapsed.components.seconds),
+                phase: .preparing, remainingSeconds: Self.leadInSeconds - Int(elapsed.components.seconds),
                 round: 1, totalRounds: configuration.rounds,
                 workoutRemainingSeconds: configuration.totalSeconds,
-                progress: elapsed / .seconds(3), phaseIndex: -1, phaseElapsed: elapsed)
+                progress: elapsed / Self.leadIn, phaseIndex: -1, phaseElapsed: elapsed, phaseLength: Self.leadIn)
         }
         if configuration.mode == .rest {
             return restSnapshot(at: elapsed)
         }
-        let active = elapsed - .seconds(3)
+        let active = elapsed - Self.leadIn
         if active >= .seconds(configuration.totalSeconds ?? 0) {
             return TimerSnapshot(
                 phase: .completed, remainingSeconds: 0,
                 round: configuration.rounds, totalRounds: configuration.rounds,
                 workoutRemainingSeconds: 0, progress: 1,
-                phaseIndex: Int.max, phaseElapsed: .zero)
+                phaseIndex: Int.max, phaseElapsed: .zero, phaseLength: nil)
         }
         return activeSnapshot(at: active)
     }
@@ -95,14 +100,15 @@ nonisolated struct TimerEngine: Sendable {
     private func restSnapshot(at elapsed: Duration) -> TimerSnapshot {
         let restEnd = restStartedAt.map { $0 + .seconds(configuration.restSeconds) }
         let isRest = restEnd.map { elapsed < $0 } ?? false
-        let start = isRest ? (restStartedAt ?? .seconds(3)) : (restEnd ?? .seconds(3))
+        let start = isRest ? (restStartedAt ?? Self.leadIn) : (restEnd ?? Self.leadIn)
         let phaseElapsed = elapsed - start
         let remaining = isRest ? configuration.restSeconds - Int(phaseElapsed.components.seconds) : nil
         return TimerSnapshot(
             phase: isRest ? .rest : .work, remainingSeconds: remaining,
             round: 1, totalRounds: 1, workoutRemainingSeconds: nil,
             progress: isRest ? phaseElapsed / .seconds(configuration.restSeconds) : 0,
-            phaseIndex: isRest ? 1 : 0, phaseElapsed: phaseElapsed)
+            phaseIndex: isRest ? 1 : 0, phaseElapsed: phaseElapsed,
+            phaseLength: isRest ? .seconds(configuration.restSeconds) : nil)
     }
 
     private func activeSnapshot(at active: Duration) -> TimerSnapshot {
@@ -119,6 +125,7 @@ nonisolated struct TimerEngine: Sendable {
             round: roundIndex + 1, totalRounds: configuration.rounds,
             workoutRemainingSeconds: (configuration.totalSeconds ?? 0) - wholeSeconds,
             progress: min(1, phaseElapsed / .seconds(length)),
-            phaseIndex: roundIndex * 2 + (isRest ? 1 : 0), phaseElapsed: phaseElapsed)
+            phaseIndex: roundIndex * 2 + (isRest ? 1 : 0), phaseElapsed: phaseElapsed,
+            phaseLength: .seconds(length))
     }
 }

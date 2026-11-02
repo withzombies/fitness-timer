@@ -41,6 +41,21 @@ struct TimerEngineTests {
         #expect(engine.snapshot(at: .seconds(100)).remainingSeconds == 0)
     }
 
+    @Test func snapshotCarriesThePhaseLength() {
+        let emom = TimerEngine(configuration: .defaults(for: .emom))
+        let intervals = TimerEngine(configuration: .defaults(for: .intervals))
+        let rest = TimerEngine(configuration: .defaults(for: .rest))
+        let recovering = TimerEngine(configuration: .defaults(for: .rest), restStartedAt: .seconds(10))
+        #expect(emom.snapshot(at: .zero).phaseLength == .seconds(3))
+        #expect(emom.snapshot(at: .seconds(3)).phaseLength == .seconds(60))
+        #expect(intervals.snapshot(at: .seconds(33)).phase == .rest)
+        #expect(intervals.snapshot(at: .seconds(33)).phaseLength == .seconds(30))
+        #expect(rest.snapshot(at: .seconds(5)).phaseLength == nil)
+        #expect(recovering.snapshot(at: .seconds(20)).phaseLength == .seconds(90))
+        #expect(emom.snapshot(at: .seconds(603)).phaseLength == nil)
+        #expect(TimerSnapshot.ready(configuration: .defaults(for: .emom)).phaseLength == nil)
+    }
+
     @Test func restModeStartsWithUnlimitedWork() {
         let engine = TimerEngine(configuration: .defaults(for: .rest))
         #expect(engine.snapshot(at: .seconds(3)).phase == .work)
