@@ -119,6 +119,7 @@
 				Features/WorkoutSetupView.swift,
 				Features/WorkoutView.swift,
 				LiveActivity/WorkoutActivityAttributes.swift,
+				Services/ContinuedProcessingRunner.swift,
 				Services/HapticFeedbackPlayer.swift,
 				Services/LiveActivityController.swift,
 				Services/ScreenAwakeController.swift,

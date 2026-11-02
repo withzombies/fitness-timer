@@ -30,6 +30,7 @@ final class TimerSession {
     @ObservationIgnored private let screen: any ScreenAwakeControlling
     @ObservationIgnored private let store: any WorkoutStore
     @ObservationIgnored private let activity: any WorkoutActivityControlling
+    @ObservationIgnored private let background: any BackgroundRunning
     @ObservationIgnored private var updateTask: Task<Void, Never>?
     private var isForeground = true
     private var anchor: Duration?
@@ -49,7 +50,8 @@ final class TimerSession {
 
     init(clock: any TimerClock, cues: any CuePlaying, haptics: any HapticPlaying,
          screen: any ScreenAwakeControlling, store: any WorkoutStore,
-         activity: any WorkoutActivityControlling = NoWorkoutActivity())
+         activity: any WorkoutActivityControlling = NoWorkoutActivity(),
+         background: any BackgroundRunning = NoBackgroundRunning())
     {
         self.clock = clock
         self.cues = cues
@@ -57,6 +59,7 @@ final class TimerSession {
         self.screen = screen
         self.store = store
         self.activity = activity
+        self.background = background
         isSoundEnabled = store.isSoundEnabled
         isHapticsEnabled = store.isHapticsEnabled
     }
@@ -73,6 +76,7 @@ final class TimerSession {
         anchor = clock.now
         status = .running
         reconcile(emitCues: isForeground)
+        beginBackgroundRun()
         beginUpdates()
     }
 
@@ -84,6 +88,7 @@ final class TimerSession {
         anchor = nil
         status = .paused
         cancelUpdates()
+        background.end()
         updateScreenAwake()
         updateActivity()
     }
@@ -94,11 +99,13 @@ final class TimerSession {
         status = .running
         updateScreenAwake()
         updateActivity()
+        beginBackgroundRun()
         beginUpdates()
     }
 
     func reset() {
         cancelUpdates()
+        background.end()
         status = .ready
         anchor = nil
         accumulated = .zero
@@ -112,12 +119,17 @@ final class TimerSession {
     }
 
     func refresh() {
-        guard status == .running, isForeground else { return }
+        guard status == .running, isForeground || background.isRunning else { return }
         reconcile(emitCues: true)
     }
 
     func setForeground(_ foreground: Bool) {
         isForeground = foreground
+        if !foreground, status == .running, background.isRunning {
+            // The background run keeps the update loop, the Live Activity and the sound going.
+            updateScreenAwake()
+            return
+        }
         cancelUpdates()
         if foreground, status == .running {
             reconcile(emitCues: false)
@@ -162,7 +174,8 @@ final class TimerSession {
         let cue = engine.cue(from: previous, to: next)
         snapshot = next
         previousElapsed = currentElapsed
-        if emitCues, isHapticsEnabled {
+        // Haptic hardware works only in the foreground.
+        if emitCues, isForeground, isHapticsEnabled {
             if let cue {
                 haptics.play(HapticFeedback(cue: cue))
             } else if next.remainingSeconds == 4, previous?.remainingSeconds != 4 {
@@ -184,13 +197,35 @@ final class TimerSession {
             anchor = nil
             updateTask?.cancel()
             updateTask = nil
+            background.end()
+        } else if status == .running {
+            background.update(backgroundStatus)
         }
         updateScreenAwake()
         updateActivity()
     }
 
+    private var backgroundStatus: BackgroundRunStatus {
+        let total = Double(3 + (configuration.totalSeconds ?? 0))
+        return BackgroundRunStatus(mode: configuration.mode, phase: snapshot.phase,
+                                   fraction: min(1, (elapsed / .seconds(1)) / total))
+    }
+
+    /// A timed workout asks to keep running while the app is away. Rest mode has no end, so no measurable progress.
+    private func beginBackgroundRun() {
+        guard configuration.totalSeconds != nil else { return }
+        background.begin(backgroundStatus) { [weak self] in
+            self?.backgroundRunEnded()
+        }
+    }
+
+    private func backgroundRunEnded() {
+        guard !isForeground else { return }
+        cancelUpdates()
+    }
+
     private func beginUpdates() {
-        guard status == .running, isForeground else { return }
+        guard status == .running, isForeground || background.isRunning else { return }
         let clock = clock
         updateTask = Task { [weak self] in
             while !Task.isCancelled {

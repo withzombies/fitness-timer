@@ -8,11 +8,46 @@ struct SessionFixture {
     let haptics = RecordingHapticPlayer()
     let screen = RecordingScreenController()
     let activity = RecordingWorkoutActivity()
+    let background = RecordingBackgroundRunner()
     let session: TimerSession
 
     init(store: any WorkoutStore = InMemoryWorkoutStore()) {
         session = TimerSession(clock: clock, cues: audio, haptics: haptics, screen: screen, store: store,
-                               activity: activity)
+                               activity: activity, background: background)
+    }
+}
+
+/// Grants background running only when a test sets `grants`, so other tests see today's foreground-only session.
+@MainActor
+final class RecordingBackgroundRunner: BackgroundRunning {
+    var grants = false
+    private(set) var isRunning = false
+    private(set) var began: [BackgroundRunStatus] = []
+    private(set) var updates: [BackgroundRunStatus] = []
+    private(set) var endCount = 0
+    private var onEnd: (@MainActor () -> Void)?
+
+    func begin(_ status: BackgroundRunStatus, onEnd: @escaping @MainActor () -> Void) {
+        began.append(status)
+        isRunning = grants
+        self.onEnd = onEnd
+    }
+
+    func update(_ status: BackgroundRunStatus) {
+        updates.append(status)
+    }
+
+    func end() {
+        endCount += 1
+        isRunning = false
+        onEnd = nil
+    }
+
+    /// The system or the person stopped the run.
+    func expire() {
+        isRunning = false
+        onEnd?()
+        onEnd = nil
     }
 }
 

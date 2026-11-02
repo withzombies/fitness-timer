@@ -48,6 +48,34 @@ protocol WorkoutActivityControlling {
     func remove()
 }
 
+/// What the system's background-run card shows: the mode, the phase and the share of the workout done.
+nonisolated struct BackgroundRunStatus: Equatable, Sendable {
+    let mode: WorkoutMode
+    let phase: TimerPhase
+    let fraction: Double
+}
+
+/// Experiment: lets a timed workout keep running while the app is away (iOS continued processing). The system can
+/// refuse or end the run at any time; `onEnd` reports that, and `isRunning` says whether the app may work now.
+@MainActor
+protocol BackgroundRunning {
+    var isRunning: Bool { get }
+    func begin(_ status: BackgroundRunStatus, onEnd: @escaping @MainActor () -> Void)
+    func update(_ status: BackgroundRunStatus)
+    func end()
+}
+
+/// The watch and previews never run in the background.
+struct NoBackgroundRunning: BackgroundRunning {
+    var isRunning: Bool {
+        false
+    }
+
+    func begin(_: BackgroundRunStatus, onEnd _: @escaping @MainActor () -> Void) {}
+    func update(_: BackgroundRunStatus) {}
+    func end() {}
+}
+
 /// The watch and previews have no Live Activity.
 struct NoWorkoutActivity: WorkoutActivityControlling {
     func show(_: WorkoutProgress) {}

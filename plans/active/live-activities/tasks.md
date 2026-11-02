@@ -1,6 +1,7 @@
 # Now
 - Slice 1 review: check the presentations on a physical iPhone (StandBy, Always-On, Watch Smart Stack) when one is available.
 - Merge condition (owner, 2026-11-01): background runtime must ship before `live-activities-display` merges to `main`. Until then the island's interval countdown and Intervals colour stop at the first boundary after the app is suspended.
+- Experiment (owner chose continued processing over HealthKit and push, 2026-11-01): `ContinuedProcessingRunner` (iOS 26 `BGContinuedProcessingTask`) keeps EMOM, AMRAP and Intervals running while the app is away; REST is not covered. Internal TestFlight only. Check on the iPhone: the system card's place and look beside ours, its cancel control, whether the run lasts a 20-minute workout locked and with music, cue timing, battery. The simulator does not run these tasks. App Review fit (Apple presents the API for exports) is unknown.
 
 # Next
 - Slice 2: running-session persistence and restore.
