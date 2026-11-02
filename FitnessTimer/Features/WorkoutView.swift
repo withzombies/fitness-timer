@@ -135,7 +135,7 @@ struct WorkoutView: View {
             Spacer(minLength: compact ? 0 : 20)
             Button("GO AGAIN") { session.start(session.configuration) }
                 .buttonStyle(WorkoutButtonStyle.filled(TimerTheme.orange, compact: compact))
-                .accessibilityIdentifier("timer.start")
+                .accessibilityIdentifier("timer.restart")
             Button("Edit workout", action: session.reset)
                 .buttonStyle(WorkoutButtonStyle.outlined(TimerTheme.chalk, compact: compact))
                 .accessibilityIdentifier("timer.reset")

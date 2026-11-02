@@ -98,7 +98,7 @@ final class CompletedRotationTests: XCTestCase {
         XCTAssertEqual(caption.label, "EMOM · 1 × 0:15", app.debugDescription)
         for orientation in supportedRotations {
             rotateAndWaitForLayout(orientation, in: app)
-            assertVisible(app.buttons["timer.start"], in: app)
+            assertVisible(app.buttons["timer.restart"], in: app)
             assertVisible(app.buttons["timer.reset"], in: app)
             XCTAssertEqual(caption.label, "EMOM · 1 × 0:15")
             let position = app.buttons["timer.reset"].frame

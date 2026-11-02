@@ -75,3 +75,10 @@
 - `wait_until(check, deadline, message, …)` checks before it reads the clock, so a zero timeout still makes one check. `resolve_build` and `wait_internal` use it with their own deadlines and resume text; the `time.monotonic` patches in `test_distribute.py` are gone (the tests pass a timeout of 0).
 - `checked_build` returns `b if build_ready(b) else None`: INVALID and FAILED now raise RuntimeError ("Apple rejected build processing"), which `distribute.main` still reports.
 - RED: the new `get_or_none` and check-first `wait_until` tests failed with AttributeError/TypeError before the change. `PYT` 102 pass. `swiftformat --lint .` and `swiftlint lint --strict` clean (no Swift changed).
+
+## Item 42: one "go again" id
+
+- The phone completion screen's "GO AGAIN" used `timer.start`, the setup Start id; the watch already used `timer.restart`. The phone now uses `timer.restart` too.
+- RED: `CompletionRestartTests` (new) finished a short Intervals workout and timed out looking for `timer.restart`. GREEN after the id change. The test keeps the default 5 rounds: one 5 + 5 second round ends again within about a second on the 10x clock, before the restart can be seen.
+- `CompletedRotationTests` checked `timer.start` on the completion screen; it now checks `timer.restart`. Its first run failed earlier, at line 89 (one of three `work.decrease` taps was lost: 50 seconds, not 15); a rerun passed. That flake is in code this item did not change.
+- Checks: `swiftformat --lint .`, `swiftlint lint --strict`, FitnessTimer build-for-testing, `CompletionRestartTests` and `CompletedRotationTests` on the iOS 27.2 verification simulator.
