@@ -72,15 +72,13 @@ struct WatchWorkoutView: View {
         .font(TimerTheme.body(16))
         .tint(TimerTheme.orange)
         .onChange(of: draft) { _, draft in
-            if let configuration = try? draft.configuration() {
-                library.remember(configuration)
-            }
+            library.remember(draft.configuration)
         }
     }
 
     private var setup: some View {
         VStack(spacing: 0) {
-            List(draft.fields) { field in
+            List(draft.mode.fields) { field in
                 NavigationLink {
                     WatchFieldEditor(draft: $draft, field: field)
                 } label: {
@@ -97,8 +95,7 @@ struct WatchWorkoutView: View {
             }
 
             Button("Start") {
-                guard let configuration = try? draft.configuration() else { return }
-                session.start(configuration)
+                session.start(draft.configuration)
             }
             .buttonStyle(.borderedProminent)
             .accessibilityIdentifier("timer.start")

@@ -37,7 +37,7 @@ struct WorkoutSetupView: View {
             summary
             Spacer(minLength: 0)
             fieldLayout {
-                ForEach(draft.fields) { field in stepper(field) }
+                ForEach(draft.mode.fields) { field in stepper(field) }
             }
             startButton
         }
@@ -45,7 +45,7 @@ struct WorkoutSetupView: View {
         .frame(maxWidth: .infinity)
         .sheet(item: $editingField) { field in editor(field) }
         .sheet(isPresented: $showsPresets) {
-            PresetsView(library: library, current: try? draft.configuration(), load: load) { preset in
+            PresetsView(library: library, current: draft.configuration, load: load) { preset in
                 load(preset)
                 session.start(preset.configuration)
             }
@@ -74,8 +74,7 @@ struct WorkoutSetupView: View {
 
     private var startButton: some View {
         Button {
-            guard let configuration = try? draft.configuration() else { return }
-            session.start(configuration)
+            session.start(draft.configuration)
         } label: {
             Label("START", systemImage: "play.fill")
                 .tracking(2)
@@ -162,7 +161,7 @@ struct WorkoutSetupView: View {
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityIdentifier("setup.subtitle")
-            Text(draft.summary())
+            Text(draft.configuration.summary())
                 .font(TimerTheme.digits(compact ? 36 : 82))
                 .lineLimit(1)
                 .minimumScaleFactor(0.4)
@@ -174,8 +173,7 @@ struct WorkoutSetupView: View {
     }
 
     private var spokenSummary: Text {
-        guard let configuration = try? draft.configuration() else { return Text(draft.summary()) }
-        return Text(configuration.spokenSummary)
+        Text(draft.configuration.spokenSummary)
     }
 
     private func stepper(_ field: WorkoutField) -> some View {

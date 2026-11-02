@@ -4,8 +4,8 @@ import SwiftUI
 /// cannot change while a workout is running or paused.
 struct PresetsView: View {
     let library: WorkoutLibrary
-    /// The current setup, or nil while it is not valid.
-    let current: WorkoutConfiguration?
+    /// The current setup.
+    let current: WorkoutConfiguration
     let load: (WorkoutPreset) -> Void
     let start: (WorkoutPreset) -> Void
     @State private var naming: PresetNaming?
@@ -21,7 +21,6 @@ struct PresetsView: View {
                         Label("Save current setup", systemImage: "plus.circle.fill")
                             .font(TimerTheme.body(17, strong: true))
                     }
-                    .disabled(current == nil)
                     .accessibilityIdentifier("presets.save")
                 } footer: {
                     footer
@@ -64,8 +63,7 @@ struct PresetsView: View {
     }
 
     private var footer: Text {
-        guard let current else { return Text("Fix the setup to save it.") }
-        return Text(verbatim: "\(String(localized: current.mode.title)) · \(current.summary())")
+        Text(verbatim: "\(String(localized: current.mode.title)) · \(current.summary())")
     }
 
     @ViewBuilder
@@ -73,13 +71,9 @@ struct PresetsView: View {
         switch naming {
         case .new:
             PresetNameForm(title: "Save Preset",
-                           initialName: current.map { "\(String(localized: $0.mode.title)) \($0.summary())" } ?? "",
+                           initialName: "\(String(localized: current.mode.title)) \(current.summary())",
                            problem: { library.presets.problem(naming: $0) },
-                           save: { name in
-                               if let current {
-                                   try? library.savePreset(name, current)
-                               }
-                           })
+                           save: { try? library.savePreset($0, current) })
         case let .rename(id, name):
             PresetNameForm(title: "Rename Preset", initialName: name,
                            problem: { library.presets.problem(naming: $0, excluding: id) },

@@ -27,7 +27,7 @@ struct WorkoutView: View {
                 ArrangementView {
                     standardContent
                 } secondary: {
-                    FoldedSessionSummary(mode: mode, session: session, draft: draft)
+                    FoldedSessionSummary(session: session, draft: draft)
                 }
                 .arrangementViewStyle(.split)
             } else {
@@ -41,9 +41,7 @@ struct WorkoutView: View {
             return false
         } action: { hasDivision = $0 }
         .onChange(of: draft) { _, draft in
-            if let configuration = try? draft.configuration() {
-                library.remember(configuration)
-            }
+            library.remember(draft.configuration)
         }
         .background(background.ignoresSafeArea())
         .font(TimerTheme.body())

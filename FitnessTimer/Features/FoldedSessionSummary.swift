@@ -2,12 +2,15 @@ import SwiftUI
 
 /// Secondary context for active fold regions; every workout control stays in the primary region.
 struct FoldedSessionSummary: View {
-    let mode: WorkoutMode
     @Bindable var session: TimerSession
     let draft: WorkoutDraft
 
+    private var mode: WorkoutMode {
+        draft.mode
+    }
+
     private var configuration: WorkoutConfiguration {
-        session.status == .ready ? (try? draft.configuration()) ?? .defaults(for: mode) : session.configuration
+        session.status == .ready ? draft.configuration : session.configuration
     }
 
     var body: some View {
@@ -17,7 +20,7 @@ struct FoldedSessionSummary: View {
                     .foregroundStyle(TimerTheme.secondary)
                 Text(mode.title).font(TimerTheme.digits(64, bold: true))
                 if session.status == .ready {
-                    Text(draft.summary()).font(TimerTheme.digits(64))
+                    Text(draft.configuration.summary()).font(TimerTheme.digits(64))
                         .accessibilityLabel(Text(configuration.spokenSummary))
                 } else {
                     Text(session.status == .paused ? "Paused" : session.snapshot.phase.title)

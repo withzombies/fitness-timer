@@ -19,16 +19,8 @@ nonisolated struct WorkoutDraft: Equatable, Sendable {
         rounds = WorkoutField.rounds.clamped(configuration.rounds, for: mode)
     }
 
-    func configuration() throws(ConfigurationError) -> WorkoutConfiguration {
-        try WorkoutConfiguration(mode: mode, workSeconds: workSeconds, restSeconds: restSeconds, rounds: rounds)
-    }
-
-    var fields: [WorkoutField] {
-        mode.fields
-    }
-
-    func summary(locale: Locale = .autoupdatingCurrent) -> String {
-        (try? configuration())?.summary(locale: locale) ?? "—"
+    var configuration: WorkoutConfiguration {
+        WorkoutConfiguration(inRangeMode: mode, work: workSeconds, rest: restSeconds, rounds: rounds)
     }
 
     func value(for field: WorkoutField) -> Int {

@@ -26,7 +26,6 @@ This section describes the shipped design and the rules for future changes. Sour
   - Section 2, header **Saved**: one row per preset, sorted by name.
 - **States.**
   - Empty: "No presets yet." in the secondary grey (`#A3A09A`).
-  - Setup not valid: **Save current setup** is disabled; the footer says "Fix the setup to save it."
   - Saving: a name form opens with a suggested name (mode plus summary), a clear button and the hint "Up to 30 characters." **Save** stays disabled while the name has a problem. Problems show in orange in the footer: "Enter a name.", "Use 30 characters or fewer.", "A preset with this name already exists." Names are trimmed and must be unique without regard to case.
   - Saved list: each row shows the name (Barlow SemiBold 18) and the mode and summary (Barlow 15, grey). Tap the row to load the preset into setup. Tap the orange **Start** capsule to close the sheet and start at once. The **…** menu holds **Rename** and **Delete**.
   - Renaming: the same name form, titled **Rename Preset**, prefilled with the current name.

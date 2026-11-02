@@ -77,9 +77,9 @@ nonisolated struct WorkoutConfiguration: Equatable, Sendable {
             throw ConfigurationError.invalidDuration
         }
         guard rounds > 0 else { throw ConfigurationError.invalidRounds }
-        let effectiveRounds = mode.hasRounds ? rounds : 1
-        let effectiveRest = mode == .intervals || mode == .rest ? restSeconds : 0
-        let effectiveWork = mode == .rest ? 0 : workSeconds
+        let effectiveWork = WorkoutField.work.used(workSeconds, for: mode)
+        let effectiveRest = WorkoutField.rest.used(restSeconds, for: mode)
+        let effectiveRounds = WorkoutField.rounds.used(rounds, for: mode)
         let work = effectiveWork.multipliedReportingOverflow(by: effectiveRounds)
         let rest = effectiveRest.multipliedReportingOverflow(by: effectiveRounds - 1)
         let total = work.partialValue.addingReportingOverflow(rest.partialValue)
@@ -90,33 +90,41 @@ nonisolated struct WorkoutConfiguration: Equatable, Sendable {
         else {
             throw ConfigurationError.durationOverflow
         }
-        self.mode = mode
-        self.workSeconds = effectiveWork
-        self.restSeconds = effectiveRest
-        self.rounds = effectiveRounds
-        totalSeconds = mode == .rest ? nil : total.partialValue
+        self.init(inRangeMode: mode, work: workSeconds, rest: restSeconds, rounds: rounds)
     }
 
-    private init(mode: WorkoutMode, work: Int, rest: Int, rounds: Int, total: Int?) {
+    /// A configuration from values inside every field's limits, such as a draft's, so it cannot fail.
+    init(inRangeMode mode: WorkoutMode, work: Int, rest: Int, rounds: Int) {
         self.mode = mode
-        workSeconds = work
-        restSeconds = rest
-        self.rounds = rounds
-        totalSeconds = total
+        workSeconds = WorkoutField.work.used(work, for: mode)
+        restSeconds = WorkoutField.rest.used(rest, for: mode)
+        self.rounds = WorkoutField.rounds.used(rounds, for: mode)
+        totalSeconds = mode == .rest ? nil : workSeconds * self.rounds + restSeconds * (self.rounds - 1)
     }
 
     static func defaults(for mode: WorkoutMode) -> Self {
         switch mode {
-        case .emom: Self(mode: mode, work: 60, rest: 0, rounds: 10, total: 600)
-        case .amrap: Self(mode: mode, work: 600, rest: 0, rounds: 1, total: 600)
-        case .rest: Self(mode: mode, work: 0, rest: 90, rounds: 1, total: nil)
-        case .intervals: Self(mode: mode, work: 30, rest: 30, rounds: 5, total: 270)
+        case .emom: Self(inRangeMode: mode, work: 60, rest: 0, rounds: 10)
+        case .amrap: Self(inRangeMode: mode, work: 600, rest: 0, rounds: 1)
+        case .rest: Self(inRangeMode: mode, work: 0, rest: 90, rounds: 1)
+        case .intervals: Self(inRangeMode: mode, work: 30, rest: 30, rounds: 5)
         }
     }
 }
 
 /// Stored configurations decode through the same checks as the setup screen, so stored data can never
 /// produce a workout that the steppers and the throwing initializer would reject.
+private nonisolated extension WorkoutField {
+    /// The value the mode uses; a mode ignores the fields it does not show.
+    func used(_ value: Int, for mode: WorkoutMode) -> Int {
+        switch self {
+        case .work: mode == .rest ? 0 : value
+        case .rest: mode == .intervals || mode == .rest ? value : 0
+        case .rounds: mode.hasRounds ? value : 1
+        }
+    }
+}
+
 nonisolated extension WorkoutConfiguration: Codable {
     private enum CodingKeys: String, CodingKey {
         case mode, workSeconds, restSeconds, rounds

@@ -4,9 +4,23 @@ import Testing
 
 struct WorkoutPresentationTests {
     @Test(arguments: WorkoutMode.allCases)
-    func editableDraftStartsWithModeDefaults(mode: WorkoutMode) throws {
+    func editableDraftStartsWithModeDefaults(mode: WorkoutMode) {
         let draft = WorkoutDraft(mode: mode)
-        #expect(try draft.configuration() == .defaults(for: mode))
+        #expect(draft.configuration == .defaults(for: mode))
+    }
+
+    @Test(arguments: WorkoutMode.allCases)
+    func draftConfigurationMatchesTheThrowingInitializerAtTheLimits(mode: WorkoutMode) throws {
+        for bound in [\ClosedRange<Int>.lowerBound, \.upperBound] {
+            var draft = WorkoutDraft(mode: mode)
+            for field in mode.fields {
+                draft.set(field.range(for: mode)[keyPath: bound], for: field)
+            }
+            let expected = try WorkoutConfiguration(mode: mode, workSeconds: draft.value(for: .work),
+                                                    restSeconds: draft.value(for: .rest),
+                                                    rounds: draft.value(for: .rounds))
+            #expect(draft.configuration == expected)
+        }
     }
 
     @Test func draftKeepsEverySecondButClampsToTheLimits() throws {
@@ -15,7 +29,7 @@ struct WorkoutPresentationTests {
         let draft = WorkoutDraft(configuration: typed)
         #expect(draft.value(for: .work) == 20)
         #expect(draft.value(for: .rounds) == 99)
-        #expect(try draft.configuration() == WorkoutConfiguration(mode: .emom, workSeconds: 20, rounds: 99))
+        #expect(try draft.configuration == WorkoutConfiguration(mode: .emom, workSeconds: 20, rounds: 99))
     }
 
     @Test func clockTextHandlesSecondsMinutesAndHours() {
@@ -54,7 +68,7 @@ struct WorkoutPresentationTests {
     @Test(arguments: WorkoutMode.allCases)
     func everyEditableFieldUsesItsStepAndClamps(mode: WorkoutMode) {
         var draft = WorkoutDraft(mode: mode)
-        for field in draft.fields {
+        for field in draft.mode.fields {
             let range = field.range(for: mode)
             let step = field.step(for: mode)
             draft.set(range.lowerBound, for: field)
@@ -145,9 +159,9 @@ struct WorkoutPresentationTests {
     }
 
     @Test func summariesAndCompactClockMatchDesign() {
-        #expect(WorkoutDraft(mode: .emom).summary(locale: english) == "10 × 1:00")
-        #expect(WorkoutDraft(mode: .amrap).summary(locale: english) == "10:00")
-        #expect(WorkoutDraft(mode: .intervals).summary(locale: english) == "0:30 / 0:30")
+        #expect(WorkoutDraft(mode: .emom).configuration.summary(locale: english) == "10 × 1:00")
+        #expect(WorkoutDraft(mode: .amrap).configuration.summary(locale: english) == "10:00")
+        #expect(WorkoutDraft(mode: .intervals).configuration.summary(locale: english) == "0:30 / 0:30")
     }
 
     @Test func savedConfigurationsSummarizeTheirActualValues() throws {
@@ -160,13 +174,13 @@ struct WorkoutPresentationTests {
             .summary(locale: english) == "0:45 / 0:10")
     }
 
-    @Test func editorEnforcesStepperBounds() throws {
+    @Test func editorEnforcesStepperBounds() {
         var draft = WorkoutDraft(mode: .amrap)
         draft.set(4, for: .work)
         #expect(draft.value(for: .work) == 5)
         draft.set(7200, for: .work)
         #expect(draft.value(for: .work) == 3600)
-        #expect(try draft.configuration().workSeconds == 3600)
+        #expect(draft.configuration.workSeconds == 3600)
     }
 
     @Test func draftFromConfigurationShowsItsValues() throws {
@@ -176,6 +190,6 @@ struct WorkoutPresentationTests {
         #expect(draft.value(for: .work) == 45)
         #expect(draft.value(for: .rest) == 15)
         #expect(draft.value(for: .rounds) == 8)
-        #expect(try draft.configuration() == configuration)
+        #expect(draft.configuration == configuration)
     }
 }

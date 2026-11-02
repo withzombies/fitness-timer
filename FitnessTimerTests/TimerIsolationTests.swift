@@ -28,7 +28,7 @@ private actor TimerCalculationWorker {
         draft.set(5, for: .work)
         draft.set(5, for: .rest)
         draft.set(2, for: .rounds)
-        let configuration = try draft.configuration()
+        let configuration = draft.configuration
         let engine = TimerEngine(configuration: configuration)
         let snapshot = engine.snapshot(at: .seconds(8))
         let readout = TimerReadout(snapshot: snapshot, configuration: configuration, status: .running)
