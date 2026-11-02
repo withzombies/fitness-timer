@@ -41,6 +41,13 @@ Checked with a temporary UI test that started Intervals 30/30 × 5, left the app
 - The first request shows the system "Allow Live Activities from FIT TMR?" prompt on the Lock Screen.
 - Not checked: StandBy, the Watch Smart Stack copy, CarPlay `.small`, landscape limited width, larger accessibility text, other languages on the card, the 5-minute completion summary, iOS 27.2.
 
+## Physical iPhone evidence (TestFlight 1.0.0 (88), owner's device, 2026-11-01)
+
+- REST, 15 s recovery, Always-On display: the Lock Screen card and the Dynamic Island counted down to 0:00 and never showed Work; the app had moved on correctly. The device does not redraw the card at its stale date either. Fixed in `fe66e98`: REST clocks hand over by themselves.
+- The Always-On display showed seconds; the simulator's "minutes and --" view is a simulator artifact, so the phase countdown is shown there again.
+- The REST pause-circle symbol read as a paused workout; the island now uses a dumbbell.
+- Owner wants the Intervals island to show the interval countdown, not the workout total, and phase colours on the island clock. Both show phase state, which goes out of date at the next boundary while the app is suspended; they need background runtime (slice 4) to stay right.
+
 ## Slice 1 verification
 
 - `swiftformat --lint .`, `swiftlint lint --strict`, 159 Swift package tests and 96 script tests pass.
