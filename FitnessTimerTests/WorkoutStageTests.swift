@@ -126,3 +126,22 @@ struct CompletionLineTests {
         #expect(LocalizedStringResource.rounds(7).resolved(spanish) == "7 rondas")
     }
 }
+
+/// The round list beside the EMOM and Intervals clocks on wide screens.
+struct RoundScheduleEntryTests {
+    @Test func emomMarksFinishedCurrentAndUpcomingRounds() throws {
+        let configuration = try WorkoutConfiguration(mode: .emom, workSeconds: 60, rounds: 3)
+        let snapshot = TimerEngine(configuration: configuration).snapshot(at: .seconds(73))
+        #expect(RoundScheduleEntry.schedule(configuration: configuration, snapshot: snapshot)
+            == [.finished, .current(50), .upcoming(60)])
+    }
+
+    /// During rest the current round counts down the rest; later rounds still show the work time.
+    @Test func intervalsRestCountsDownTheRestInTheCurrentRound() throws {
+        let configuration = try WorkoutConfiguration(mode: .intervals, workSeconds: 20, restSeconds: 10, rounds: 3)
+        let snapshot = TimerEngine(configuration: configuration).snapshot(at: .seconds(27))
+        #expect(snapshot.phase == .rest)
+        #expect(RoundScheduleEntry.schedule(configuration: configuration, snapshot: snapshot)
+            == [.current(6), .upcoming(20), .upcoming(20)])
+    }
+}

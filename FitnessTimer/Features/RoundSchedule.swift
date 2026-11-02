@@ -11,17 +11,22 @@ struct RoundSchedule: View {
                 .foregroundStyle(TimerTheme.secondary)
             ScrollView {
                 LazyVStack(spacing: 8) {
-                    ForEach(1 ... configuration.rounds, id: \.self) { round in
-                        HStack {
-                            Text("Round \(round)")
-                            Spacer()
-                            scheduleValue(round)
+                    let entries = RoundScheduleEntry.schedule(configuration: configuration, snapshot: snapshot)
+                    ForEach(Array(entries.enumerated()), id: \.offset) { index, entry in
+                        let isCurrent = if case .current = entry {
+                            true
+                        } else {
+                            false
                         }
-                        .font(TimerTheme.body(18, strong: round == snapshot.round))
+                        HStack {
+                            Text("Round \(index + 1)")
+                            Spacer()
+                            value(entry)
+                        }
+                        .font(TimerTheme.body(18, strong: isCurrent))
                         .padding(12)
-                        .foregroundStyle(round == snapshot.round ? TimerTheme.background : TimerTheme.secondary)
-                        .background(round == snapshot.round ? TimerTheme.orange : .clear,
-                                    in: RoundedRectangle(cornerRadius: 12))
+                        .foregroundStyle(isCurrent ? TimerTheme.background : TimerTheme.secondary)
+                        .background(isCurrent ? TimerTheme.orange : .clear, in: RoundedRectangle(cornerRadius: 12))
                     }
                 }
             }
@@ -31,12 +36,13 @@ struct RoundSchedule: View {
         .background(TimerTheme.surface, in: RoundedRectangle(cornerRadius: 28))
     }
 
-    private func scheduleValue(_ round: Int) -> Text {
-        if round < snapshot.round {
-            return Text(LocalizedStringResource("round.finished", defaultValue: "Done",
-                                                comment: "Status of a finished round in the round list"))
+    private func value(_ entry: RoundScheduleEntry) -> Text {
+        switch entry {
+        case .finished:
+            Text(LocalizedStringResource("round.finished", defaultValue: "Done",
+                                         comment: "Status of a finished round in the round list"))
+        case let .current(seconds), let .upcoming(seconds):
+            Text(ClockText.compact(seconds: seconds)).accessibilityLabel(ClockText.spoken(seconds: seconds))
         }
-        let seconds = round == snapshot.round ? (snapshot.remainingSeconds ?? 0) : configuration.workSeconds
-        return Text(ClockText.compact(seconds: seconds)).accessibilityLabel(ClockText.spoken(seconds: seconds))
     }
 }

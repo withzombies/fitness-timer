@@ -42,6 +42,27 @@ nonisolated enum PhaseTint: Equatable, Sendable {
     }
 }
 
+/// One row of the round list beside the EMOM and Intervals clocks, with the seconds it shows.
+nonisolated enum RoundScheduleEntry: Equatable, Sendable {
+    case finished
+    /// The current round counts down its phase, work or rest.
+    case current(Int)
+    /// A later round shows its work time.
+    case upcoming(Int)
+
+    static func schedule(configuration: WorkoutConfiguration, snapshot: TimerSnapshot) -> [Self] {
+        (1 ... configuration.rounds).map { round in
+            if round < snapshot.round {
+                return .finished
+            }
+            if round == snapshot.round {
+                return .current(snapshot.remainingSeconds ?? 0)
+            }
+            return .upcoming(configuration.workSeconds)
+        }
+    }
+}
+
 /// The line under the mode name: the round, "Paused", or the AMRAP time so far, with a spoken form for VoiceOver.
 /// Rest and Intervals clocks name the phase and the pause in large type, so this line never repeats them.
 nonisolated struct RoundSubtitle: Sendable {

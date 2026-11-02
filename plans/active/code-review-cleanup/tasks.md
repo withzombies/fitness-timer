@@ -62,7 +62,7 @@ Each item is one commit. Details and verification are in plan.md.
 - [x] 49. Move the engine checks out of the readout tests and pin the locale
 - [x] 50. Close the persistence test gaps
 - [x] 51. Extract CompletionLine
-- [ ] 52. Extract RoundScheduleEntry
+- [x] 52. Extract RoundScheduleEntry
 - [ ] 53. Extract RunningLayout
 - [ ] 54. Inject WorkoutKeepAlive's dependencies and test it
 - [ ] 55. Fix the string scanner
