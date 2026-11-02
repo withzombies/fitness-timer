@@ -36,22 +36,33 @@ struct CueButtons: View {
     var body: some View {
         HStack(spacing: 10) {
             if session.supportsHaptics {
-                cueButton(systemImage: session.isHapticsEnabled ? "iphone.radiowaves.left.and.right" : "iphone.slash") {
-                    session.isHapticsEnabled.toggle()
-                }
-                .accessibilityLabel("Haptics")
-                .accessibilityValue(session.isHapticsEnabled ? Text("On") : Text("Off"))
-                .accessibilityIdentifier("haptics.toggle")
+                IconButton(systemImage: hapticsSymbol, ink: ink) { session.isHapticsEnabled.toggle() }
+                    .accessibilityLabel("Haptics")
+                    .accessibilityValue(session.isHapticsEnabled ? Text("On") : Text("Off"))
+                    .accessibilityIdentifier("haptics.toggle")
             }
-            cueButton(systemImage: session.isSoundEnabled ? "speaker.wave.2.fill" : "speaker.slash.fill") {
-                session.isSoundEnabled.toggle()
-            }
-            .accessibilityLabel(session.isSoundEnabled ? Text("Mute sound") : Text("Enable sound"))
-            .accessibilityIdentifier("sound.toggle")
+            IconButton(systemImage: soundSymbol, ink: ink) { session.isSoundEnabled.toggle() }
+                .accessibilityLabel(session.isSoundEnabled ? Text("Mute sound") : Text("Enable sound"))
+                .accessibilityIdentifier("sound.toggle")
         }
     }
 
-    private func cueButton(systemImage: String, action: @escaping () -> Void) -> some View {
+    private var hapticsSymbol: String {
+        session.isHapticsEnabled ? "iphone.radiowaves.left.and.right" : "iphone.slash"
+    }
+
+    private var soundSymbol: String {
+        session.isSoundEnabled ? "speaker.wave.2.fill" : "speaker.slash.fill"
+    }
+}
+
+/// A square outlined button that shows one SF Symbol, used for the setup toolbar and the cue toggles.
+struct IconButton: View {
+    let systemImage: String
+    var ink = TimerTheme.chalk
+    let action: () -> Void
+
+    var body: some View {
         Button(action: action) {
             Image(systemName: systemImage)
                 .font(.title3)

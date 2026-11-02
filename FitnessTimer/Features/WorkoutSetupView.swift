@@ -87,30 +87,16 @@ struct WorkoutSetupView: View {
     }
 
     private var presetsButton: some View {
-        toolbarButton(systemImage: "bookmark.fill") { showsPresets = true }
+        IconButton(systemImage: "bookmark.fill") { showsPresets = true }
             .accessibilityLabel("Presets")
             .accessibilityIdentifier("presets.open")
     }
 
     /// About FIT TMR, feedback, the TV hint and the public pages.
     private var infoButton: some View {
-        toolbarButton(systemImage: "info.circle") { showsInformation = true }
+        IconButton(systemImage: "info.circle") { showsInformation = true }
             .accessibilityLabel("Help and Privacy")
             .accessibilityIdentifier("help.open")
-    }
-
-    private func toolbarButton(systemImage: String, action: @escaping () -> Void) -> some View {
-        Button(action: action) {
-            Image(systemName: systemImage)
-                .font(.title3)
-                .fixedButtonIcon()
-                .frame(width: 56, height: 56)
-                .overlay {
-                    RoundedRectangle(cornerRadius: 16).strokeBorder(TimerTheme.chalk.opacity(0.3), lineWidth: 2)
-                }
-        }
-        .buttonStyle(.plain)
-        .accessibilityShowsLargeContentViewer()
     }
 
     /// Fills the setup from a preset. Another mode's preset is stored first, then that mode is selected.

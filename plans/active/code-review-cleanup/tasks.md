@@ -35,7 +35,7 @@ Each item is one commit. Details and verification are in plan.md.
 - [x] 25. Build the "MODE · summary" caption once
 - [x] 26. Move the field text, the spoken value and the ± limit rule into the domain
 - [x] 27. Make DurationWheel bind the draft
-- [ ] 28. Use one IconButton
+- [x] 28. Use one IconButton
 - [ ] 29. Give WorkoutButtonStyle `.filled` and `.outlined` factories
 - [ ] 30. Derive PhaseTint and WorkoutStage from the phase
 - [ ] 31. Compute the wide layout once and use PhaseTint for the ink
