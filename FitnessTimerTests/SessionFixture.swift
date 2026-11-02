@@ -17,7 +17,7 @@ struct SessionFixture {
     }
 }
 
-/// Grants background running only when a test sets `grants`, so other tests see today's foreground-only session.
+/// Grants background running only when a test sets `grants`, so other tests see a session that stops while away.
 @MainActor
 final class RecordingBackgroundRunner: BackgroundRunning {
     var grants = false
@@ -36,12 +36,14 @@ final class RecordingBackgroundRunner: BackgroundRunning {
     }
 }
 
+/// A clock that tests move by hand. Its update wait throws at once, so a session's update loop ends and only the
+/// test's `refresh()` calls move the session.
 @MainActor
 final class ManualTimerClock: TimerClock {
     var now: Duration = .zero
 
     func waitForNextUpdate() async throws {
-        try await Task.sleep(for: .seconds(3600))
+        throw CancellationError()
     }
 }
 

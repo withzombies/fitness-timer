@@ -3,10 +3,10 @@ import Foundation
 import Testing
 
 /// A background keep-alive lets a running workout continue while the app is away, so the Live Activity changes
-/// phase and the cues sound. Without it, the session behaves as before.
+/// phase and the cues sound. Without it, the session stops while the app is away.
 @MainActor
 struct TimerSessionBackgroundTests {
-    @Test func startAndResumeBeginTheKeepAliveInEveryMode() {
+    @Test func startBeginsTheKeepAliveInEveryMode() {
         for mode in WorkoutMode.allCases {
             let fixture = SessionFixture()
             fixture.session.start(.defaults(for: mode))
@@ -42,7 +42,7 @@ struct TimerSessionBackgroundTests {
         fixture.session.setForeground(false)
         let shownBefore = fixture.activity.events.count
         let cuesBefore = fixture.audio.played.count
-        // Suspended from 10 s to 160 s (3 s lead-in, then 60 s rounds): five phases pass unseen and the workout is
+        // Suspended from 10 s to 160 s (3 s lead-in, then 60 s rounds): four phases pass unseen and the workout is
         // 37 s into round 3, so in its rest.
         fixture.clock.now = .seconds(160)
         fixture.session.refresh()
@@ -50,7 +50,7 @@ struct TimerSessionBackgroundTests {
         #expect(fixture.session.snapshot.phase == .rest)
         #expect(fixture.activity.events.count == shownBefore + 1)
         #expect(fixture.activity.events.last == .show(phase: .rest, elapsed: .seconds(160), isPaused: false))
-        #expect(fixture.audio.played.count <= cuesBefore + 1)
+        #expect(fixture.audio.played.count == cuesBefore)
     }
 
     @Test func resumingIntoTheEndOfTheWorkoutFinishesTheCard() {

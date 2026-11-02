@@ -22,7 +22,6 @@ struct TimerSessionHapticsTests {
         fixture.session.refresh()
         #expect(fixture.audio.played.isEmpty)
         #expect(fixture.haptics.played == [.lightImpact, .heavyImpact])
-        fixture.session.reset()
     }
 
     @Test func disablingHapticsKeepsSound() {
@@ -33,8 +32,6 @@ struct TimerSessionHapticsTests {
         fixture.session.refresh()
         #expect(fixture.audio.played == [.countdown(3), .transition])
         #expect(fixture.haptics.played.isEmpty)
-        #expect(fixture.audio.stopCount > 0)
-        fixture.session.reset()
     }
 
     @Test func hapticsFollowEveryForegroundCueAndSkipBackgroundTime() {
@@ -81,7 +78,6 @@ struct TimerSessionHapticsTests {
         fixture.clock.now = .seconds(60)
         fixture.session.refresh()
         #expect(fixture.haptics.events.suffix(3) == [.play(.heavyImpact), .prepare, .play(.lightImpact)])
-        fixture.session.reset()
     }
 
     @Test func disabledHapticsAreNotPrepared() {
@@ -91,7 +87,6 @@ struct TimerSessionHapticsTests {
         fixture.clock.now = .seconds(59)
         fixture.session.refresh()
         #expect(fixture.haptics.events.isEmpty)
-        fixture.session.reset()
     }
 
     @Test func reportsWhetherTheHardwareCanPlayHaptics() {
