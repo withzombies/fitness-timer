@@ -78,6 +78,7 @@ Intervals 10 s / 30 s × 5, phone locked; the owner reported the experience felt
 - Nothing was saved to Health: no workout builder exists, and healthd shows no saved workout or samples.
 - healthd still starts a Core Motion workout ("Calisthenics, Indoor", "Workout Overview") during the session and, at the end, sends a `BMHealthWorkout` event (high-intensity interval training, indoor) to Biome, the on-device activity history behind Siri and Journal suggestions. Trainers may see workout-based suggestions outside Health.
 - Still to check: Health and Fitness show nothing, Journal or Siri suggestions, declining the Health prompt, a call mid-workout, a paired watch, battery, a long workout with music.
+- `2bc3f05` on the iPhone: swiping the app away during a workout removes the Live Activity (owner confirmed). The launch sheet for Health access was checked only in the simulator; the owner's phone had already granted access.
 
 ## Slice 1 verification
 
