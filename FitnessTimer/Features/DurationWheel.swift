@@ -2,11 +2,18 @@ import SwiftUI
 
 /// Minute and second wheels to the second in every mode, finer than the ± buttons, or one wheel for rounds. The
 /// second wheel lists only the seconds inside the field's limits for the selected minute, so the wheels always show
-/// the stored value; a minute change that leaves the limits is clamped with `WorkoutField.clamped`.
+/// the stored value; the draft clamps a minute change that leaves the limits.
 struct DurationWheel: View {
     let field: WorkoutField
-    let mode: WorkoutMode
-    @Binding var value: Int
+    @Binding var draft: WorkoutDraft
+
+    private var mode: WorkoutMode {
+        draft.mode
+    }
+
+    private var value: Int {
+        draft.value(for: field)
+    }
 
     var body: some View {
         VStack(spacing: 4) {
@@ -17,7 +24,7 @@ struct DurationWheel: View {
                 .accessibilityLabel(Text(field.title(for: mode)))
                 .accessibilityValue(field.spokenText(value))
             if field == .rounds {
-                Picker(selection: $value) {
+                Picker(selection: rounds) {
                     ForEach(Array(field.range(for: mode)), id: \.self) { Text(ClockText.count($0)).tag($0) }
                 } label: {
                     Text(field.title(for: mode))
@@ -74,11 +81,15 @@ struct DurationWheel: View {
         }
     }
 
+    private var rounds: Binding<Int> {
+        Binding(get: { value }, set: { draft.set($0, for: field) })
+    }
+
     private var minutes: Binding<Int> {
-        Binding(get: { value / 60 }, set: { value = field.clamped($0 * 60 + value % 60, for: mode) })
+        Binding(get: { value / 60 }, set: { draft.setMinutes($0, for: field) })
     }
 
     private var seconds: Binding<Int> {
-        Binding(get: { value % 60 }, set: { value = field.clamped(value / 60 * 60 + $0, for: mode) })
+        Binding(get: { value % 60 }, set: { draft.setSeconds($0, for: field) })
     }
 }

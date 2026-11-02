@@ -208,6 +208,23 @@ struct WorkoutPresentationTests {
         #expect(draft.configuration.workSeconds == 3600)
     }
 
+    @Test func minuteAndSecondWheelsKeepTheOtherPartInsideTheLimits() {
+        var rest = WorkoutDraft(mode: .rest)
+        rest.set(63, for: .rest)
+        rest.setMinutes(0, for: .rest)
+        #expect(rest.value(for: .rest) == 5)
+
+        var intervals = WorkoutDraft(mode: .intervals)
+        intervals.set(60, for: .work)
+        intervals.setSeconds(30, for: .work)
+        #expect(intervals.value(for: .work) == 90)
+
+        var amrap = WorkoutDraft(mode: .amrap)
+        amrap.set(34, for: .work)
+        amrap.setMinutes(60, for: .work)
+        #expect(amrap.value(for: .work) == 3600)
+    }
+
     @Test func draftFromConfigurationShowsItsValues() throws {
         let configuration = try WorkoutConfiguration(mode: .intervals, workSeconds: 45, restSeconds: 15, rounds: 8)
         let draft = WorkoutDraft(configuration: configuration)

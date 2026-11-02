@@ -223,8 +223,7 @@ struct WorkoutSetupView: View {
     private func editor(_ field: WorkoutField) -> some View {
         NavigationStack {
             ScrollView {
-                DurationWheel(field: field, mode: draft.mode, value: Binding(
-                    get: { draft.value(for: field) }, set: { draft.set($0, for: field) }))
+                DurationWheel(field: field, draft: $draft)
                     .padding(.horizontal)
             }
             .scrollBounceBehavior(.basedOnSize)

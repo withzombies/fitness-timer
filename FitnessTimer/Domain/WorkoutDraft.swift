@@ -40,6 +40,16 @@ nonisolated struct WorkoutDraft: Equatable, Sendable {
         }
     }
 
+    /// The minute wheel keeps the seconds; a result outside the limits is clamped (0:03 becomes 0:05).
+    mutating func setMinutes(_ minutes: Int, for field: WorkoutField) {
+        set(minutes * 60 + value(for: field) % 60, for: field)
+    }
+
+    /// The second wheel keeps the minutes; a result outside the limits is clamped.
+    mutating func setSeconds(_ seconds: Int, for field: WorkoutField) {
+        set(value(for: field) / 60 * 60 + seconds, for: field)
+    }
+
     mutating func adjust(_ field: WorkoutField, direction: Int) {
         set(field.stepped(value(for: field), direction: direction, for: mode), for: field)
     }

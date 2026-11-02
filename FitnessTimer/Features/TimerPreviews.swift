@@ -200,11 +200,17 @@ private final class PreviewServices: CuePlaying, HapticPlaying, ScreenAwakeContr
 
 private struct DurationWheelPreview: View {
     let field: WorkoutField
-    let mode: WorkoutMode
-    @State var value: Int
+    @State private var draft: WorkoutDraft
+
+    init(field: WorkoutField, mode: WorkoutMode, value: Int) {
+        self.field = field
+        var draft = WorkoutDraft(mode: mode)
+        draft.set(value, for: field)
+        _draft = State(initialValue: draft)
+    }
 
     var body: some View {
-        DurationWheel(field: field, mode: mode, value: $value).preferredColorScheme(.dark)
+        DurationWheel(field: field, draft: $draft).preferredColorScheme(.dark)
     }
 }
 
