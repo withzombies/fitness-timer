@@ -50,7 +50,7 @@ Each item is one commit. Details and verification are in plan.md.
 - [x] 40. Use the shared UI-test helpers everywhere
 - [x] 41. Make the UI-test helpers easier to use
 - [x] 42. Use one id for "go again" on both platforms
-- [ ] 43. Simplify store_screenshots.sh and move icon rendering into store_assets.py
+- [x] 43. Simplify store_screenshots.sh and move icon rendering into store_assets.py
 
 ## C. DI and testing
 

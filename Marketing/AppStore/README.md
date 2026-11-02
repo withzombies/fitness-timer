@@ -102,7 +102,7 @@ A full run captures 11 languages on four simulators; set `STORE_LANGUAGES` (for 
 only some of them, `STORE_DEVICES` (any of `iphone ipad duo watch`) to use only some simulators, and `STORE_SLOTS`
 (for example `iphone-duo`) to compose only those folders.
 
-App icons are rendered separately by `Scripts/render_icons.sh` from `Design/Icons/*.svg`.
+App icons are rendered separately by `python3 Scripts/store_assets.py icons` from `Design/Icons/*.svg`.
 
 ## Submission checklist
 

@@ -2,13 +2,15 @@
 """Compose App Store screenshots from real simulator captures, following the FIT TMR design canvas.
 
 Pure functions (parsing, geometry, HTML) are unit-tested in Scripts/tests. Scripts/store_screenshots.sh
-runs `languages` and `compose`; `listing` rewrites the listing copy files. Python 3.9, stdlib only.
+runs `languages` and `compose`; `listing` rewrites the listing copy files; `icons` renders the app icons
+from Design/Icons. Set CHROME to use another Chrome binary. Python 3.9, stdlib only.
 """
 
 import argparse
 import html as html_text
 from dataclasses import dataclass
 import json
+import os
 from pathlib import Path
 import re
 import shutil
@@ -276,6 +278,15 @@ def chrome_command(chrome: str, html: Path, png: Path, size: Size, profile: Path
     ]
 
 
+CHROME = os.environ.get("CHROME", "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")
+# Chrome renders the icon marks because they rely on SVG textLength, which librsvg does not honor.
+ICONS = {
+    "Design/Icons/FitTmrMark-app.svg": "FitnessTimer/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png",
+    "Design/Icons/FitTmrMark-watch.svg": "FitnessTimerWatch/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png",
+}
+ICON_SIZE: Size = (1024, 1024)
+
+
 def listing_file(language: str) -> str:
     """The listing file name in Marketing/AppStore/: English keeps the plain name."""
     return "listing.md" if language == "en" else f"listing-{language}.md"
@@ -414,6 +425,21 @@ def compose(raw: Path, out: Path, chrome: str, repo: Path, language: str, select
     print(f"Wrote {len(expected_outputs(language, selected))} {language} store assets to {out}")
 
 
+def render_icons(repo: Path, chrome: str) -> None:
+    """Render each icon mark into the opaque 1024x1024 PNG that its AppIcon set expects."""
+    if not os.access(chrome, os.X_OK):
+        raise SystemExit(f"Chrome not found at {chrome}; set CHROME.")
+    work = repo / ".build" / "icons"
+    shutil.rmtree(work, ignore_errors=True)
+    (work / "profile").mkdir(parents=True)
+    for svg, icon in ICONS.items():
+        rendered = work / f"{Path(svg).stem}.png"
+        subprocess.run(chrome_command(chrome, repo / svg, rendered, ICON_SIZE, work / "profile"), check=True,
+                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        _strip_alpha(rendered, repo / icon)
+        print(f"Wrote {icon}")
+
+
 def write_listings(out: Path) -> None:
     for language, listing in LISTINGS.items():
         (out / listing_file(language)).write_text(listing_markdown(listing))
@@ -427,17 +453,21 @@ def main(argv: Optional[Sequence[str]] = None) -> None:
     build.add_argument("--raw", type=Path, required=True, help="folder holding one xcresulttool export per device")
     build.add_argument("--language", choices=languages(), default="en")
     build.add_argument("--out", type=Path, default=repo / "Marketing" / "AppStore")
-    build.add_argument("--chrome", default="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")
+    build.add_argument("--chrome", default=CHROME)
     build.add_argument("--slot", action="append", choices=slots(),
                        help="render only this App Store slot; repeat for more (default: every slot)")
     copy = commands.add_parser("listing", help="write the listing copy files")
     copy.add_argument("--out", type=Path, default=repo / "Marketing" / "AppStore")
     commands.add_parser("languages", help="print the screenshot languages, English first")
+    icons = commands.add_parser("icons", help="render the app icons from Design/Icons")
+    icons.add_argument("--chrome", default=CHROME)
     args = parser.parse_args(argv)
     if args.command == "compose":
         compose(args.raw, args.out, args.chrome, repo, args.language, set(args.slot) if args.slot else None)
     elif args.command == "listing":
         write_listings(args.out)
+    elif args.command == "icons":
+        render_icons(repo, args.chrome)
     else:
         print(" ".join(languages()))
 

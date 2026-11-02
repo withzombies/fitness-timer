@@ -26,12 +26,14 @@ languages="${STORE_LANGUAGES:-$(python3 Scripts/store_assets.py languages)}"
 work=.build/store
 rm -rf "$work"
 mkdir -p "$work/results" "$work/raw"
-destination() { # platform udid
-    printf '%s' "platform=$1 Simulator,id=$2"
+set_common() { # scheme platform udid; sets the caller's local common array to the shared xcodebuild arguments
+    common=(-project FitnessTimer.xcodeproj -scheme "$1" -testPlan "$1Store" -destination "platform=$2 Simulator,id=$3"
+        -derivedDataPath .build/DerivedData -configuration Debug CODE_SIGNING_ALLOWED=NO)
 }
 build() { # scheme platform udid
-    xcodebuild -project FitnessTimer.xcodeproj -scheme "$1" -testPlan "$1Store" -destination "$(destination "$2" "$3")" \
-        -derivedDataPath .build/DerivedData -configuration Debug CODE_SIGNING_ALLOWED=NO build-for-testing
+    local common
+    set_common "$@"
+    xcodebuild "${common[@]}" build-for-testing
 }
 open_duo() { # udid
     # Show the device in Device Hub, unfold it, and wait for the inner display to take over.
@@ -41,17 +43,17 @@ open_duo() { # udid
     osascript Scripts/duo_pose.applescript "$duo_name" Open
     sleep 5
 }
-capture() { # label scheme platform udid
-    local common=(-project FitnessTimer.xcodeproj -scheme "$2" -testPlan "$2Store" -destination "$(destination "$3" "$4")"
-        -derivedDataPath .build/DerivedData -configuration Debug CODE_SIGNING_ALLOWED=NO)
+capture() { # label scheme platform udid [store device]
+    local common
+    set_common "$2" "$3" "$4"
     xcrun simctl bootstatus "$4" -b
     if [ "$3" = iOS ]; then
         xcrun simctl status_bar "$4" override --time 9:41 --batteryState charged --batteryLevel 100 --wifiBars 3 --cellularBars 4
     fi
     for language in $languages; do
         # xcodebuild gives TEST_RUNNER_ variables to the test runner without the prefix (STORE_LANGUAGE).
-        # STORE_DEVICE gives the iPhone Duo captures their "duo-" names and skips the phone-only tests there.
-        TEST_RUNNER_STORE_LANGUAGE="$language" TEST_RUNNER_STORE_DEVICE="${STORE_DEVICE:-}" \
+        # TEST_RUNNER_STORE_DEVICE=duo gives the iPhone Duo captures their "duo-" names and skips the phone-only tests there.
+        TEST_RUNNER_STORE_LANGUAGE="$language" TEST_RUNNER_STORE_DEVICE="${5:-}" \
             python3 Scripts/run_xcode_tests.py xcodebuild "${common[@]}" \
             -resultBundlePath "$work/results/$language-$1.xcresult" -parallel-testing-enabled NO test-without-building
         mkdir -p "$work/raw/$language"
@@ -69,7 +71,7 @@ if wants duo; then open_duo "$duo"; fi
 jobs_started=()
 logs=()
 start() { # label scheme platform udid [store device]
-    STORE_DEVICE="${5:-}" capture "$1" "$2" "$3" "$4" > "$work/$1.log" 2>&1 &
+    capture "$@" > "$work/$1.log" 2>&1 &
     jobs_started+=("$!")
     logs+=("$work/$1.log")
 }
@@ -91,6 +93,5 @@ for slot in ${STORE_SLOTS:-}; do
 done
 for language in $languages; do
     python3 Scripts/store_assets.py compose --language "$language" --raw "$work/raw/$language" \
-        --out "${STORE_OUTPUT_DIR:-Marketing/AppStore}" ${slots[@]+"${slots[@]}"} \
-        --chrome "${CHROME:-/Applications/Google Chrome.app/Contents/MacOS/Google Chrome}"
+        --out "${STORE_OUTPUT_DIR:-Marketing/AppStore}" ${slots[@]+"${slots[@]}"}
 done

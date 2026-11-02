@@ -94,7 +94,7 @@ pass `fastClock: false`. Each slow test is its own class, so workers can share t
 run only on a Series 9 or later watch, because the simulator cannot send Double Tap.
 
 App Store screenshots are not part of verification. Make them on demand with `Scripts/store_screenshots.sh` (see
-[Marketing/AppStore/README.md](Marketing/AppStore/README.md)). Make icons with `Scripts/render_icons.sh`.
+[Marketing/AppStore/README.md](Marketing/AppStore/README.md)). Make icons with `python3 Scripts/store_assets.py icons`.
 
 ## Distribution
 
