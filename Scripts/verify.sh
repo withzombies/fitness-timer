@@ -2,8 +2,12 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 Scripts/check_sources.sh
-simulator_id="${SIMULATOR_ID:-$(xcrun simctl list devices available --json | python3 Scripts/select_simulator.py "${SIMULATOR_NAME:-iPhone 17 Pro}")}"
-watch_simulator_id="${WATCH_SIMULATOR_ID:-$(xcrun simctl list devices available --json | python3 Scripts/select_simulator.py "${WATCH_SIMULATOR_NAME:-Apple Watch Series 12 (42mm)}" watchOS)}"
+simulator() { # setting name [platform]; the setting names the variables that choose this simulator
+    xcrun simctl list devices available --json | python3 Scripts/select_simulator.py "${@:2}" \
+        || { echo "Set $1_NAME or $1_ID." >&2; return 1; }
+}
+simulator_id="${SIMULATOR_ID:-$(simulator SIMULATOR "${SIMULATOR_NAME:-iPhone 17 Pro}")}"
+watch_simulator_id="${WATCH_SIMULATOR_ID:-$(simulator WATCH_SIMULATOR "${WATCH_SIMULATOR_NAME:-Apple Watch Series 12 (42mm)}" watchOS)}"
 mkdir -p .build/Results
 result_root="$(mktemp -d ".build/Results/Verification-$(date -u +%Y%m%dT%H%M%SZ)-XXXXXX")"
 

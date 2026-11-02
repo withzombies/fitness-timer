@@ -42,14 +42,12 @@ class SimulatorSelectionTests(unittest.TestCase):
     def test_unavailable_device_fails_with_a_useful_message(self):
         result = self.select("Unavailable", "watchOS")
         self.assertNotEqual(result.returncode, 0)
-        self.assertIn("No available watchOS simulator named 'Unavailable'", result.stderr)
-        self.assertIn("Set WATCH_SIMULATOR_NAME or WATCH_SIMULATOR_ID.", result.stderr)
+        self.assertEqual(result.stderr.strip(), "No available watchOS simulator named 'Unavailable'.")
 
-    def test_missing_phone_names_the_phone_settings(self):
+    def test_missing_phone_names_the_ios_platform(self):
         result = self.select("Missing")
         self.assertNotEqual(result.returncode, 0)
-        self.assertIn("No available iOS simulator named 'Missing'", result.stderr)
-        self.assertIn("Set SIMULATOR_NAME or SIMULATOR_ID.", result.stderr)
+        self.assertEqual(result.stderr.strip(), "No available iOS simulator named 'Missing'.")
 
 
 if __name__ == "__main__":

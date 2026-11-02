@@ -14,14 +14,14 @@ devices="${STORE_DEVICES:-iphone ipad duo watch}"
 wants() { # device
     [[ " $devices " == *" $1 "* ]]
 }
-simulator() { # name [platform]
-    printf '%s' "$inventory" | python3 Scripts/select_simulator.py "$@"
+simulator() { # setting name [platform]; the setting names the variables that choose this simulator
+    printf '%s' "$inventory" | python3 Scripts/select_simulator.py "${@:2}" || { echo "Set $1_NAME or $1_ID." >&2; return 1; }
 }
 duo_name="${STORE_DUO_NAME:-iPhone Duo}"
-if wants iphone; then phone="${STORE_IPHONE_ID:-$(simulator "${STORE_IPHONE_NAME:-iPhone 17 Pro Max}")}"; fi
-if wants ipad; then ipad="${STORE_IPAD_ID:-$(simulator "${STORE_IPAD_NAME:-iPad Pro 13-inch (M5)}")}"; fi
-if wants duo; then duo="${STORE_DUO_ID:-$(simulator "$duo_name")}"; fi
-if wants watch; then watch="${STORE_WATCH_ID:-$(simulator "${STORE_WATCH_NAME:-Apple Watch Series 12 (46mm)}" watchOS)}"; fi
+if wants iphone; then phone="${STORE_IPHONE_ID:-$(simulator STORE_IPHONE "${STORE_IPHONE_NAME:-iPhone 17 Pro Max}")}"; fi
+if wants ipad; then ipad="${STORE_IPAD_ID:-$(simulator STORE_IPAD "${STORE_IPAD_NAME:-iPad Pro 13-inch (M5)}")}"; fi
+if wants duo; then duo="${STORE_DUO_ID:-$(simulator STORE_DUO "$duo_name")}"; fi
+if wants watch; then watch="${STORE_WATCH_ID:-$(simulator STORE_WATCH "${STORE_WATCH_NAME:-Apple Watch Series 12 (46mm)}" watchOS)}"; fi
 languages="${STORE_LANGUAGES:-$(python3 Scripts/store_assets.py languages)}"
 work=.build/store
 rm -rf "$work"

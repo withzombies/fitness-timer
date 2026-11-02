@@ -215,6 +215,16 @@ class VerificationOrchestrationTests(unittest.TestCase):
             for call in calls:
                 self.assertEqual(call[call.index("-destination") + 1], "platform=" + destination)
 
+    def test_missing_simulators_name_the_verify_settings(self):
+        for platform, variable, name in [("iOS", "SIMULATOR", "Missing phone"),
+                                         ("watchOS", "WATCH_SIMULATOR", "Missing watch")]:
+            with self.subTest(platform=platform):
+                result, events = self.run_verify(**{f"{variable}_ID": "", f"{variable}_NAME": name})
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn(f"No available {platform} simulator named {name!r}.", result.stderr)
+                self.assertIn(f"Set {variable}_NAME or {variable}_ID.", result.stderr)
+                self.assertFalse([event for event in events if event["tool"] == "xcodebuild"])
+
     def test_failed_boot_stops_the_tests(self):
         result, events = self.run_verify(FAIL_TOOL="xcrun")
         self.assertNotEqual(result.returncode, 0)
