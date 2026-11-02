@@ -23,7 +23,7 @@ Each item is one commit. Details and verification are in plan.md.
 - [x] 16. Delete `unsafeFlags` and `.defaultIsolation(nil)` from Package.swift
 - [x] 17. Delete build settings that do nothing
 - [x] 18. Delete the two Store schemes
-- [ ] 19. Remove redundant lint and ignore configuration
+- [x] 19. Remove redundant lint and ignore configuration
 - [ ] 20. Delete dead parts of the release and store scripts
 - [ ] 21. Delete duplicate UI tests and unused helper parameters
 
