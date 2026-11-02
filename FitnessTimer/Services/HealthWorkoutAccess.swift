@@ -26,6 +26,9 @@ struct HealthWorkoutAccess: BackgroundAccess {
 @MainActor
 struct HealthWorkoutSession {
     private let health = HKHealthStore()
+    /// The session holds its delegate weakly, so the delegate lives as long as this struct, which the keep-alive holds
+    /// for the life of the app. HealthKit reports the end of a session after `end()` returns.
+    private let delegate = WorkoutSessionLog()
 
     /// Starts a session and returns the handler that ends it, or nil when Health is unavailable, access is not
     /// granted, or the session fails to start.
@@ -43,13 +46,11 @@ struct HealthWorkoutSession {
         configuration.locationType = .indoor
         do {
             let session = try HKWorkoutSession(healthStore: health, configuration: configuration)
-            // The session holds its delegate weakly; the end handler keeps the log alive until the session ends.
-            let delegate = WorkoutSessionLog()
             session.delegate = delegate
             session.prepare()
             session.startActivity(with: .now)
             backgroundLog.notice("Workout session started")
-            return { withExtendedLifetime(delegate) { session.end() } }
+            return { session.end() }
         } catch {
             backgroundLog.error("Workout session failed: \(String(describing: error), privacy: .public)")
             return nil

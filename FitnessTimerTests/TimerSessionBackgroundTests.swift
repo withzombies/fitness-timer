@@ -3,7 +3,8 @@ import Foundation
 import Testing
 
 /// A background keep-alive lets a running workout continue while the app is away, so the Live Activity changes
-/// phase and the cues sound. Without it, the session stops while the app is away.
+/// phase and the cues sound. Without it, updates and cues stop while the app is away, and the session catches up
+/// silently on return.
 @MainActor
 struct TimerSessionBackgroundTests {
     @Test func startBeginsTheKeepAliveInEveryMode() {

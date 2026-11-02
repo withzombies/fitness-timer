@@ -17,7 +17,8 @@ struct SessionFixture {
     }
 }
 
-/// Grants background running only when a test sets `grants`, so other tests see a session that stops while away.
+/// Grants background running only when a test sets `grants`, so other tests see a session whose updates and cues stop
+/// while away.
 @MainActor
 final class RecordingBackgroundRunner: BackgroundRunning {
     var grants = false
