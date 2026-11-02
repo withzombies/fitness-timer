@@ -55,11 +55,10 @@ nonisolated struct RoundSubtitle: Sendable {
         case .rest:
             return nil
         case .emom where status == .paused, .amrap where status == .paused:
-            text = LocalizedStringResource("Paused", bundle: .catalog, comment: "The workout is paused")
+            text = snapshot.phase.title(isPaused: true)
             spoken = text
         case .emom, .intervals:
-            text = LocalizedStringResource("Round \(snapshot.round) of \(configuration.rounds)", bundle: .catalog,
-                                           comment: "The current round and the number of rounds")
+            text = Self.roundLine(round: snapshot.round, of: configuration.rounds)
             spoken = text
         case .amrap:
             let elapsed = max(0, (configuration.totalSeconds ?? 0) - (snapshot.workoutRemainingSeconds ?? 0))
@@ -68,5 +67,11 @@ nonisolated struct RoundSubtitle: Sendable {
             spoken = LocalizedStringResource("\(ClockText.spoken(seconds: elapsed, locale: locale)) elapsed",
                                              bundle: .catalog, comment: "AMRAP time since the start")
         }
+    }
+
+    /// "Round 3 of 10", shared with the Live Activity.
+    static func roundLine(round: Int, of rounds: Int) -> LocalizedStringResource {
+        LocalizedStringResource("Round \(round) of \(rounds)", bundle: .catalog,
+                                comment: "The current round and the number of rounds")
     }
 }

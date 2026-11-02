@@ -69,10 +69,9 @@ nonisolated struct WorkoutActivityDisplay: Sendable {
             clock = workout
             clockIsWorkoutTime = workout != nil
         } else {
-            self.init(mode: state.mode, headline: state.pausedAt == nil ? state.phase.title : Self.paused)
+            self.init(mode: state.mode, headline: state.phase.title(isPaused: state.pausedAt != nil))
             if state.mode.hasRounds, state.phase != .preparing {
-                round = LocalizedStringResource("Round \(state.round) of \(state.totalRounds)", bundle: .catalog,
-                                                comment: "The current round and the number of rounds")
+                round = RoundSubtitle.roundLine(round: state.round, of: state.totalRounds)
             }
             let phase = state.phaseEnd.map { Clock.countdown(state.phaseStart ... $0) }
                 ?? .countUp(from: state.phaseStart)
@@ -103,7 +102,6 @@ nonisolated struct WorkoutActivityDisplay: Sendable {
         self.headline = headline
     }
 
-    private static let paused = LocalizedStringResource("Paused", bundle: .catalog, comment: "The workout is paused")
     /// The app name is not translated.
     private static let openApp = LocalizedStringResource("Open FIT TMR to update", bundle: .catalog, comment:
         "Live Activity after a phase change in the background")

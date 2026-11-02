@@ -17,6 +17,15 @@ nonisolated enum TimerPhase: String, Codable, Sendable {
         case .completed: LocalizedStringResource("Complete", bundle: .catalog, comment: "Timer phase: workout finished")
         }
     }
+
+    /// "Paused" in place of the phase name while the session is paused.
+    func title(isPaused: Bool) -> LocalizedStringResource {
+        isPaused ? LocalizedStringResource("Paused", bundle: .catalog, comment: "The workout is paused") : title
+    }
+
+    /// The big word on the completion screen.
+    static let finished = LocalizedStringResource("finish.title", defaultValue: "Done", bundle: .catalog,
+                                                  comment: "Big word shown when the whole workout has finished")
 }
 
 nonisolated enum TimerCue: Equatable, Sendable {

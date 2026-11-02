@@ -23,7 +23,7 @@ struct RunningWorkoutView: View {
     }
 
     private var phaseTitle: LocalizedStringResource {
-        session.status == .paused ? "Paused" : snapshot.phase.title
+        snapshot.phase.title(isPaused: session.status == .paused)
     }
 
     private var compact: Bool {

@@ -23,7 +23,7 @@ struct TimerDisplay: View {
     }
 
     private var phaseTitle: LocalizedStringResource {
-        status == .paused ? "Paused" : snapshot.phase.title
+        snapshot.phase.title(isPaused: status == .paused)
     }
 
     private var readout: TimerReadout {

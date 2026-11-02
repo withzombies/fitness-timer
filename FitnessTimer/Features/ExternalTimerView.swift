@@ -44,7 +44,7 @@ struct ExternalTimerView: View {
             Text(verbatim: "FIT TMR")
                 .font(TimerTheme.digits(220 * scale, bold: true))
                 .foregroundStyle(TimerTheme.orange)
-            Text("Ready")
+            Text(TimerPhase.ready.title)
                 .font(TimerTheme.body(56 * scale, strong: true))
                 .textCase(.uppercase)
                 .tracking(8 * scale)
@@ -56,7 +56,7 @@ struct ExternalTimerView: View {
         VStack(spacing: 16 * scale) {
             caption(scale: scale)
             Spacer(minLength: 0)
-            Text(session.status == .paused ? "Paused" : TimerPhase.preparing.title)
+            Text(TimerPhase.preparing.title(isPaused: session.status == .paused))
                 .font(TimerTheme.body(56 * scale, strong: true))
                 .textCase(.uppercase)
                 .tracking(8 * scale)
@@ -95,8 +95,7 @@ struct ExternalTimerView: View {
         VStack(spacing: 32 * scale) {
             caption(scale: scale)
             Spacer(minLength: 0)
-            Text(LocalizedStringResource("finish.title", defaultValue: "Done",
-                                         comment: "Big word shown when the whole workout has finished"))
+            Text(TimerPhase.finished)
                 .textCase(.uppercase)
                 .font(TimerTheme.digits(360 * scale, bold: true))
                 .foregroundStyle(TimerTheme.orange)

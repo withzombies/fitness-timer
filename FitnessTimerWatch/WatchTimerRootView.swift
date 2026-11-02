@@ -106,8 +106,7 @@ struct WatchWorkoutView: View {
     private var completion: some View {
         ScrollView {
             VStack(spacing: 12) {
-                Text(LocalizedStringResource("finish.title", defaultValue: "Done",
-                                             comment: "Big word shown when the whole workout has finished"))
+                Text(TimerPhase.finished)
                     .font(TimerTheme.digits(64, bold: true)).foregroundStyle(TimerTheme.orange)
                     .accessibilityIdentifier("timer.phase")
                     .accessibilityValue(String(localized: TimerPhase.completed.title))

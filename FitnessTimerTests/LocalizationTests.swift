@@ -31,6 +31,14 @@ struct LocalizationTests {
         #expect(WorkoutMode.amrap.title.resolved(locale) == "AMRAP")
     }
 
+    @Test func pausedTitleReplacesThePhaseAndDoneNamesTheFinish() {
+        #expect(TimerPhase.work.title(isPaused: true).resolved(english) == "Paused")
+        #expect(TimerPhase.preparing.title(isPaused: true).resolved(spanish) == "En pausa")
+        #expect(TimerPhase.rest.title(isPaused: false) == TimerPhase.rest.title)
+        #expect(TimerPhase.finished.resolved(english) == "Done")
+        #expect(TimerPhase.finished.resolved(spanish) == "¡Listo!")
+    }
+
     @Test(arguments: translatedLocales)
     func everyLanguageKeepsAsciiClockDigits(locale: Locale) {
         #expect(ClockText.compact(seconds: 75, locale: locale) == "1:15")

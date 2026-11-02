@@ -125,8 +125,7 @@ struct WorkoutView: View {
         return VStack(spacing: compact ? 10 : 20) {
             Spacer(minLength: compact ? 0 : 20)
             caption(sessionCaption)
-            Text(LocalizedStringResource("finish.title", defaultValue: "Done",
-                                         comment: "Big word shown when the whole workout has finished"))
+            Text(TimerPhase.finished)
                 .textCase(.uppercase)
                 .font(TimerTheme.digits(compact ? 64 : 96, bold: true))
                 .foregroundStyle(TimerTheme.orange)
@@ -146,7 +145,7 @@ struct WorkoutView: View {
     }
 
     private var preparationTitle: LocalizedStringResource {
-        session.status == .paused ? "Paused" : TimerPhase.preparing.title
+        TimerPhase.preparing.title(isPaused: session.status == .paused)
     }
 
     private var sessionCaption: String {

@@ -21,7 +21,7 @@ struct WatchRunningView: View {
     }
 
     private var phase: LocalizedStringResource {
-        session.status == .paused ? "Paused" : snapshot.phase.title
+        snapshot.phase.title(isPaused: session.status == .paused)
     }
 
     var body: some View {

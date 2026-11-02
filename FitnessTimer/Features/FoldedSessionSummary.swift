@@ -23,7 +23,7 @@ struct FoldedSessionSummary: View {
                     Text(draft.configuration.summary()).font(TimerTheme.digits(64))
                         .accessibilityLabel(Text(configuration.spokenSummary))
                 } else {
-                    Text(session.status == .paused ? "Paused" : session.snapshot.phase.title)
+                    Text(session.snapshot.phase.title(isPaused: session.status == .paused))
                         .font(TimerTheme.body(24, strong: true))
                     if mode == .amrap {
                         LabeledContent("Completed rounds", value: session.countedRounds.formatted())

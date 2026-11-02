@@ -30,7 +30,7 @@ Each item is one commit. Details and verification are in plan.md.
 ## B. Simplifications
 
 - [x] 22. Name the lead-in once and put the phase length on the snapshot
-- [ ] 23. Use one "Paused or phase" title, one "Done" title and one round line
+- [x] 23. Use one "Paused or phase" title, one "Done" title and one round line
 - [ ] 24. Make TimerReadout own the lead-in digits, the time label and the progress rule
 - [ ] 25. Build the "MODE · summary" caption once
 - [ ] 26. Move the field text, the spoken value and the ± limit rule into the domain
