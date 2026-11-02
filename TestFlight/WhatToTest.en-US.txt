@@ -4,9 +4,13 @@ Adjust durations and rounds, start a workout, pause and resume, and reset. In AM
 
 On iPhone and iPad, rotate the device and try the largest accessibility text size. Check that time and rounds survive rotation and that the primary controls remain reachable. On supported folding devices, check the closed, partially open, and open displays.
 
-New: tap the (i) button next to Presets on the setup screen. Check the About text, Send Feedback (it opens Mail with the app and iOS versions filled in), Copy Email Address (touch and hold the address), and the Support, Privacy Policy, and Terms of Use links.
+Tap the (i) button next to Presets on the setup screen. Check the About text, Send Feedback (it opens Mail with the app and iOS versions filled in), Copy Email Address (touch and hold the address), and the Support, Privacy Policy, and Terms of Use links.
 
-The Apple Watch companion runs its own independent workout. Please check setup, playback, adjustments, and controls on the watch. Phone and watch workouts do not synchronize. The watch app uses foreground execution; wrist-down and display sleep remain controlled by watchOS. New: on Apple Watch Series 9, Ultra 2, or later, Double Tap presses the main control on each screen: start, pause, resume, add an AMRAP round, or start rest.
+On iPhone, the app asks for Health access one time, on a sheet at first launch. With this access, a workout continues while the iPhone is locked. Start a workout, lock the iPhone, and check the Live Activity on the Lock Screen, in StandBy, and in the Dynamic Island. It shows the mode, the phase with its own countdown, the time remaining, and the round. In Rest mode, it also shows the work that comes next. When you pause, the card shows Paused and its clocks stop. After a phase change in the background, the card can show "Open FIT TMR to update". If you decline Health access, the cues still play, but the card shows only the clocks that the system moves by itself. The app saves nothing to Health.
+
+Fixes in this build: when a call, Siri, or another app interrupts the audio, the cue stops, and the next cues play after the interruption ends. On Apple Watch, a completed workout no longer shows on the screen of the next mode. The app asks for Health access only on the launch sheet, and not again during a workout. VoiceOver now speaks the time on a paused Live Activity.
+
+The Apple Watch companion runs its own independent workout. Please check setup, playback, adjustments, and controls on the watch. Phone and watch workouts do not synchronize. The watch app uses foreground execution; wrist-down and display sleep remain controlled by watchOS. On Apple Watch Series 9, Ultra 2, or later, Double Tap presses the main control on each screen: start, pause, resume, add an AMRAP round, or start rest.
 
 On iOS 27 or later, try an Apple TV or connected display using Control Center → Screen Mirroring or a cable. The same steps are in the (i) Help screen. Check that the TV follows the workout, pause/resume and reset, and that cue sounds play correctly.
 

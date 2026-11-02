@@ -245,3 +245,9 @@ Recorded after the commit (e693832) from the implementer's report; the commit it
 - FitnessTimer (iOS 27.2 verification simulator): passed, 274 of 274 tests by the xcresult summary, 0 skipped. Results: `.build/Results/Verification-20261102T223633Z-TshnMf/FitnessTimer.xcresult`; iOS finished at 17:42:40.
 - FitnessTimerWatch (watch verification simulator): passed, 214 of 218 tests by the xcresult summary, 0 failures, 4 skipped. The 4 skips are the existing `WatchDoubleTapTests` skip ("The watchOS simulator does not deliver Double Tap to apps; run on a Series 9 or later"). Double Tap is not verified on a device. The watch again set the wall time (finished 17:46:57).
 - The test totals are xcresult summary counts and are not directly comparable to the Section B per-framework counts.
+
+## Item 63 evidence
+
+- Read `FitnessTimerWidgets/WorkoutLiveActivity.swift` and `FitnessTimer/Domain/WorkoutActivityDisplay.swift`. The notes name only what the card draws: mode, phase with its countdown, time remaining, round, the Rest "next" line, Paused, and "Open FIT TMR to update".
+- The "Fixes in this build" paragraph comes from `git log main..HEAD`: interruption handling, the watch completed-session fix, Health access asked once, and the spoken paused clock. Internal changes (for example the "go again" id) are not listed.
+- `distribute.py` enforces no length limit; the file is 2814 characters, below the 4000-character TestFlight "What to Test" limit.
