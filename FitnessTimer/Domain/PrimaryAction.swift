@@ -1,28 +1,25 @@
-/// The one control that Apple Watch Double Tap presses: the most common action on the current screen, as the
+/// The one control that Apple Watch Double Tap presses on the running screen: the most common action there, as the
 /// Human Interface Guidelines ask. Every control still works by touch; Double Tap is only a shortcut.
 nonisolated enum PrimaryAction: Sendable {
-    case start
-    case pause
-    case resume
+    case togglePause
     case addRound
     case startRest
-    case reset
 
-    /// Nil on the controls page: it is a list, where Double Tap scrolls instead.
+    /// Nil before the start and after the end, when the running screen is not shown, and on the controls page: it is
+    /// a list, where Double Tap scrolls instead.
     static func resolve(status: SessionStatus, mode: WorkoutMode, phase: TimerPhase,
                         isControlsPage: Bool) -> PrimaryAction?
     {
         switch status {
-        case .ready: return .start
-        case .completed: return .reset
+        case .ready, .completed: return nil
         case _ where isControlsPage: return nil
-        case .paused: return .resume
+        case .paused: return .togglePause
         case .running:
-            guard phase != .preparing else { return .pause }
+            guard phase != .preparing else { return .togglePause }
             if mode == .amrap {
                 return .addRound
             }
-            return mode == .rest && phase == .work ? .startRest : .pause
+            return mode == .rest && phase == .work ? .startRest : .togglePause
         }
     }
 }

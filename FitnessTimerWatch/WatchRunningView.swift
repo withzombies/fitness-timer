@@ -141,7 +141,7 @@ struct WatchRunningView: View {
             }
             .accessibilityLabel(session.status == .paused ? Text("Resume") : Text("Pause"))
             .accessibilityIdentifier(session.status == .paused ? "timer.resume" : "timer.pause")
-            .handGestureShortcut(.primaryAction, isEnabled: primary == .pause || primary == .resume)
+            .handGestureShortcut(.primaryAction, isEnabled: primary == .togglePause)
         }
         .buttonStyle(.bordered)
         .tint(colored ? ink : TimerTheme.orange)

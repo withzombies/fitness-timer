@@ -3,26 +3,27 @@ import Testing
 
 /// The control that Apple Watch Double Tap presses in each state: the most common action on that screen.
 struct PrimaryActionTests {
+    /// The running screen is not shown before the start or after the end, so there is nothing to press.
     @Test(arguments: WorkoutMode.allCases)
-    func readyStartsAndCompletedReturnsToSetup(mode: WorkoutMode) {
-        #expect(resolve(.ready, mode, .ready) == .start)
-        #expect(resolve(.completed, mode, .completed) == .reset)
+    func readyAndCompletedHaveNoPrimaryAction(mode: WorkoutMode) {
+        #expect(resolve(.ready, mode, .ready) == nil)
+        #expect(resolve(.completed, mode, .completed) == nil)
     }
 
     @Test(arguments: WorkoutMode.allCases)
-    func leadInPausesAndPausedResumes(mode: WorkoutMode) {
-        #expect(resolve(.running, mode, .preparing) == .pause)
-        #expect(resolve(.paused, mode, .preparing) == .resume)
-        #expect(resolve(.paused, mode, .work) == .resume)
+    func leadInAndPausedTogglePause(mode: WorkoutMode) {
+        #expect(resolve(.running, mode, .preparing) == .togglePause)
+        #expect(resolve(.paused, mode, .preparing) == .togglePause)
+        #expect(resolve(.paused, mode, .work) == .togglePause)
     }
 
     @Test func runningActionFollowsTheMode() {
-        #expect(resolve(.running, .emom, .work) == .pause)
-        #expect(resolve(.running, .intervals, .work) == .pause)
-        #expect(resolve(.running, .intervals, .rest) == .pause)
+        #expect(resolve(.running, .emom, .work) == .togglePause)
+        #expect(resolve(.running, .intervals, .work) == .togglePause)
+        #expect(resolve(.running, .intervals, .rest) == .togglePause)
         #expect(resolve(.running, .amrap, .work) == .addRound)
         #expect(resolve(.running, .rest, .work) == .startRest)
-        #expect(resolve(.running, .rest, .rest) == .pause)
+        #expect(resolve(.running, .rest, .rest) == .togglePause)
     }
 
     /// The controls page is a list, where Double Tap scrolls instead (HIG).
