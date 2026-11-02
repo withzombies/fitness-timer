@@ -2,7 +2,7 @@ import SwiftUI
 
 /// Secondary context for active fold regions; every workout control stays in the primary region.
 struct FoldedSessionSummary: View {
-    @Bindable var session: TimerSession
+    let session: TimerSession
     let draft: WorkoutDraft
 
     private var mode: WorkoutMode {

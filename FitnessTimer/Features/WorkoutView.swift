@@ -2,18 +2,16 @@ import SwiftUI
 
 struct WorkoutView: View {
     let mode: WorkoutMode
-    @Bindable var session: TimerSession
+    let session: TimerSession
     let library: WorkoutLibrary
-    let selectMode: (WorkoutMode) -> Void
     @State private var draft: WorkoutDraft
     @State private var hasDivision = false
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
-    init(mode: WorkoutMode, session: TimerSession, library: WorkoutLibrary, select: @escaping (WorkoutMode) -> Void) {
+    init(mode: WorkoutMode, session: TimerSession, library: WorkoutLibrary) {
         self.mode = mode
         self.session = session
         self.library = library
-        selectMode = select
         _draft = State(initialValue: WorkoutDraft(configuration: library.configuration(for: mode)))
     }
 
@@ -68,13 +66,12 @@ struct WorkoutView: View {
     private func content(size: CGSize) -> some View {
         switch WorkoutStage(status: session.status, snapshot: session.snapshot) {
         case .ready:
-            WorkoutSetupView(draft: $draft, session: session, library: library, selectMode: selectMode,
-                             availableSize: size)
+            WorkoutSetupView(draft: $draft, session: session, library: library, availableSize: size)
                 .frame(minHeight: size.height)
         case .completed:
             completion(size: size).frame(minHeight: size.height)
-        case .preparing:
-            preparation(size: size).frame(minHeight: size.height)
+        case let .preparing(count):
+            preparation(count: count, size: size).frame(minHeight: size.height)
         case .active:
             RunningWorkoutView(session: session, availableSize: size,
                                isWide: size.width >= 540 && size.width > size.height
@@ -82,7 +79,7 @@ struct WorkoutView: View {
         }
     }
 
-    private func preparation(size: CGSize) -> some View {
+    private func preparation(count: Int, size: CGSize) -> some View {
         let compact = size.height < 650
         return VStack(spacing: compact ? 8 : 24) {
             caption(sessionCaption)
@@ -93,19 +90,18 @@ struct WorkoutView: View {
                 .tracking(4)
                 .accessibilityIdentifier("timer.phase")
                 .accessibilityValue(String(localized: preparationTitle))
-            Text(ClockText.count(session.snapshot.remainingSeconds ?? 0))
+            Text(ClockText.count(count))
                 .font(TimerTheme.digits(min(300, max(44, (size.height - 180) * 0.7)), bold: true))
                 .foregroundStyle(TimerTheme.orange)
                 .lineLimit(1)
                 .minimumScaleFactor(0.4)
                 .accessibilityLabel("Time remaining")
-                .accessibilityValue(ClockText.spoken(seconds: session.snapshot.remainingSeconds ?? 0))
+                .accessibilityValue(ClockText.spoken(seconds: count))
                 .accessibilityIdentifier("timer.remaining")
             HStack(spacing: 10) {
                 ForEach(0 ..< 3) { index in
                     Circle()
-                        .fill(3 - (session.snapshot.remainingSeconds ?? 0) == index
-                            ? TimerTheme.orange : TimerTheme.outline)
+                        .fill(3 - count == index ? TimerTheme.orange : TimerTheme.outline)
                         .frame(width: 14, height: 14)
                 }
             }
@@ -138,7 +134,6 @@ struct WorkoutView: View {
                 .accessibilityValue(String(localized: TimerPhase.completed.title))
             CompletionSummary(session: session)
                 .font(TimerTheme.body(20, strong: true))
-                .accessibilityIdentifier("timer.summary")
             Spacer(minLength: compact ? 0 : 20)
             Button("GO AGAIN") { session.start(session.configuration) }
                 .buttonStyle(WorkoutButtonStyle(fill: TimerTheme.orange, compact: compact))

@@ -30,7 +30,7 @@ struct WorkoutButtonStyle: ButtonStyle {
 
 /// Sound and haptics buttons. Haptics is hidden on hardware that cannot play haptics.
 struct CueButtons: View {
-    @Bindable var session: TimerSession
+    let session: TimerSession
     var ink = TimerTheme.chalk
 
     var body: some View {

@@ -1,7 +1,7 @@
 import SwiftUI
 
 struct WatchControlsView: View {
-    @Bindable var session: TimerSession
+    let session: TimerSession
     let returnToTimer: () -> Void
 
     var body: some View {
@@ -29,6 +29,5 @@ struct WatchControlsView: View {
             Button("Reset", action: session.reset)
                 .accessibilityIdentifier("timer.reset")
         }
-        .accessibilityIdentifier("page.controls")
     }
 }

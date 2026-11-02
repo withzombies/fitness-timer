@@ -187,7 +187,6 @@ private struct PresetRow: View {
                 .accessibilityIdentifier("preset.swipeDelete")
             Button("Rename", systemImage: "pencil", action: rename)
                 .tint(TimerTheme.blue)
-                .accessibilityIdentifier("preset.swipeRename")
         }
     }
 

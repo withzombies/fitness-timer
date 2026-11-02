@@ -16,7 +16,6 @@ struct DurationWheel: View {
                 .minimumScaleFactor(0.5)
                 .accessibilityLabel(Text(field.title(for: mode)))
                 .accessibilityValue(field == .rounds ? value.formatted() : ClockText.spoken(seconds: value))
-                .accessibilityIdentifier("setup.\(field.rawValue).value")
             if field == .rounds {
                 Picker(selection: $value) {
                     ForEach(Array(field.range(for: mode)), id: \.self) { Text(ClockText.count($0)).tag($0) }

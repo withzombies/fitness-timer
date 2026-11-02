@@ -1,7 +1,7 @@
 import SwiftUI
 
 struct WatchRunningView: View {
-    @Bindable var session: TimerSession
+    let session: TimerSession
     @State private var page = 0
 
     private var snapshot: TimerSnapshot {

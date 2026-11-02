@@ -1,7 +1,7 @@
 import SwiftUI
 
 struct RunningWorkoutView: View {
-    @Bindable var session: TimerSession
+    let session: TimerSession
     let availableSize: CGSize
     let isWide: Bool
     @State private var headerHeight: CGFloat = 64
@@ -211,7 +211,6 @@ struct RunningWorkoutView: View {
                 Text(ClockText.count(session.countedRounds))
                     .font(TimerTheme.digits(fontSize, bold: true))
                     .lineLimit(1).minimumScaleFactor(0.5)
-                    .accessibilityIdentifier("round.count")
                 Text(large ? "+" : "ROUNDS +")
                     .font(TimerTheme.body(14, strong: true))
                     .tracking(large ? 0 : 1)

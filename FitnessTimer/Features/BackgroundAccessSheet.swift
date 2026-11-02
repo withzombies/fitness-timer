@@ -3,7 +3,6 @@ import SwiftUI
 /// Shown once at launch while Health access is undecided: why FIT TMR needs it, then the system prompt.
 struct BackgroundAccessSheet: View {
     let prompt: BackgroundAccessPrompt
-    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
         ScrollView {
@@ -27,7 +26,6 @@ struct BackgroundAccessSheet: View {
                     Text("Continue", comment: "Launch sheet button that opens the Health permission prompt")
                 }
                 .buttonStyle(WorkoutButtonStyle(fill: TimerTheme.orange))
-                .accessibilityIdentifier("access.continue")
             }
             .multilineTextAlignment(.center)
             .padding(24)

@@ -2,7 +2,7 @@ import AVFAudio
 import SwiftUI
 
 struct WatchTimerRootView: View {
-    @Bindable var session: TimerSession
+    let session: TimerSession
     let library: WorkoutLibrary
     @Environment(\.scenePhase) private var scenePhase
 
@@ -47,7 +47,7 @@ struct WatchTimerRootView: View {
 
 struct WatchWorkoutView: View {
     let mode: WorkoutMode
-    @Bindable var session: TimerSession
+    let session: TimerSession
     let library: WorkoutLibrary
     @State private var draft: WorkoutDraft
 

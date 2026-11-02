@@ -2,9 +2,8 @@ import SwiftUI
 
 struct WorkoutSetupView: View {
     @Binding var draft: WorkoutDraft
-    @Bindable var session: TimerSession
+    let session: TimerSession
     let library: WorkoutLibrary
-    let selectMode: (WorkoutMode) -> Void
     let availableSize: CGSize
     @State private var editingField: WorkoutField?
     @State private var showsPresets = false
@@ -120,7 +119,7 @@ struct WorkoutSetupView: View {
             draft = WorkoutDraft(configuration: preset.configuration)
         } else {
             library.remember(preset.configuration)
-            selectMode(preset.configuration.mode)
+            library.select(preset.configuration.mode)
         }
     }
 
@@ -129,7 +128,7 @@ struct WorkoutSetupView: View {
             ? AnyLayout(VStackLayout(spacing: 4)) : AnyLayout(SegmentRow(spacing: 4))
         return layout {
             ForEach(WorkoutMode.allCases) { mode in
-                Button { selectMode(mode) } label: {
+                Button { library.select(mode) } label: {
                     Text(mode.title)
                         .font(TimerTheme.body(15, strong: true))
                         .lineLimit(dynamicTypeSize.isAccessibilitySize ? nil : 1)
