@@ -90,6 +90,45 @@ struct WorkoutActivityDisplayTests {
         #expect(display.round == nil)
     }
 
+    @Test func restModeRecoveryHandsOverToWorkWithoutTheApp() {
+        // The system does not redraw the card at a boundary, even on the Always-On display, so each clock must
+        // stay true by itself: the large clock counts down to the end of the recovery and then up from it, and
+        // the work line starts counting at the same moment. The recovery line has no clock of its own: the
+        // system rounds a countdown up and this large clock down, so the two would differ by a second.
+        let display = display(.rest, elapsed: 50, restStartedAt: 20)
+        #expect(display.headline.key == "Rest")
+        #expect(display.clock == .downThenUp(now + 60))
+        #expect(display.phaseClock == nil)
+        #expect(display.nextHeadline?.key == "Work")
+        #expect(display.nextClock == .countUp(from: now + 60))
+        #expect(!display.clockIsWorkoutTime)
+    }
+
+    @Test func restModeIconIsNotAPauseSymbol() {
+        // The app's REST symbol is a pause circle; on the island it would look like a paused workout.
+        #expect(display(.rest, elapsed: 10).symbol == "dumbbell.fill")
+        #expect(display(.intervals, elapsed: 10).symbol == WorkoutMode.intervals.symbol)
+    }
+
+    @Test func restModeLeadInHandsOverToWorkTheSameWay() {
+        let display = display(.rest, elapsed: 1)
+        #expect(display.headline.key == "Get ready")
+        #expect(display.clock == .downThenUp(now + 2))
+        #expect(display.nextClock == .countUp(from: now + 2))
+    }
+
+    @Test func onlyRestModeShowsTheNextPhase() {
+        #expect(display(.intervals, elapsed: 35).nextClock == nil)
+        #expect(display(.rest, elapsed: 10).nextClock == nil)
+    }
+
+    @Test func downThenUpClockCountsBothWays() {
+        let clock = WorkoutActivityDisplay.Clock.downThenUp(now + 10)
+        #expect(clock.seconds(at: now + 0.4) == 10)
+        #expect(clock.seconds(at: now + 10) == 0)
+        #expect(clock.seconds(at: now + 13.6) == 3)
+    }
+
     @Test func staleRestModeRecoveryBecomesWorkFromItsEnd() {
         // After the recovery, work counts up until the athlete starts the next rest: that is always right.
         let display = display(.rest, elapsed: 50, restStartedAt: 20, isStale: true)

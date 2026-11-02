@@ -8,6 +8,8 @@ nonisolated struct WorkoutActivityDisplay: Sendable {
     nonisolated enum Clock: Equatable, Sendable {
         case countdown(ClosedRange<Date>)
         case countUp(from: Date)
+        /// Counts down to the date, then up from it: the time left in a phase, then the time in the next one.
+        case downThenUp(Date)
 
         /// The whole seconds the clock shows at `date`: a countdown rounds up, as the app's clock does.
         func seconds(at date: Date) -> Int {
@@ -16,6 +18,12 @@ nonisolated struct WorkoutActivityDisplay: Sendable {
                 max(0, Int(range.upperBound.timeIntervalSince(date).rounded(.up)))
             case let .countUp(start):
                 max(0, Int(date.timeIntervalSince(start).rounded(.down)))
+            case let .downThenUp(moment):
+                if date < moment {
+                    Clock.countdown(date ... moment).seconds(at: date)
+                } else {
+                    Clock.countUp(from: moment).seconds(at: date)
+                }
             }
         }
     }
@@ -31,6 +39,9 @@ nonisolated struct WorkoutActivityDisplay: Sendable {
     var clockIsWorkoutTime = false
     /// The countdown beside the phase name, when it differs from the large clock.
     var phaseClock: Clock?
+    /// Rest mode only: the work that follows, with a count-up that stays at 0:00 until it starts.
+    var nextHeadline: LocalizedStringResource?
+    var nextClock: Clock?
     /// Both clocks show their time at this moment instead of moving.
     var pausedAt: Date?
     var tint = PhaseTint.neutral
@@ -59,6 +70,15 @@ nonisolated struct WorkoutActivityDisplay: Sendable {
             clock = workout ?? phase
             clockIsWorkoutTime = workout != nil
             phaseClock = workout == nil || state.endsWorkout ? nil : phase
+            if state.mode == .rest, let end = state.phaseEnd {
+                // Work always follows the lead-in or a recovery and has no end, so the card can show the
+                // handover itself, with no app update at the boundary.
+                // The large clock is the phase countdown here; a second one would round the other way.
+                clock = .downThenUp(end)
+                phaseClock = nil
+                nextHeadline = TimerPhase.work.title
+                nextClock = .countUp(from: end)
+            }
             pausedAt = state.pausedAt
             tint = state.tint
         }
@@ -66,7 +86,8 @@ nonisolated struct WorkoutActivityDisplay: Sendable {
 
     private init(mode: WorkoutMode, headline: LocalizedStringResource) {
         self.mode = mode.title
-        symbol = mode.symbol
+        // The app's REST symbol is a pause circle, which on the island reads as a paused workout.
+        symbol = mode == .rest ? "dumbbell.fill" : mode.symbol
         self.headline = headline
     }
 

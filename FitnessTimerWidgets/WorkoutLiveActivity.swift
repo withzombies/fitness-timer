@@ -18,6 +18,7 @@ struct WorkoutLiveActivity: Widget {
                     VStack(alignment: .leading, spacing: 0) {
                         ModeName(display: display)
                         PhaseLine(display: display, size: 24)
+                        NextLine(display: display, size: 18)
                     }
                     .padding(.leading, 6)
                 }
@@ -57,6 +58,7 @@ private struct WorkoutActivityCard: View {
         case .small:
             VStack(alignment: .leading, spacing: 0) {
                 PhaseLine(display: display, size: 18)
+                NextLine(display: display, size: 16)
                 MainClock(display: display, size: 34)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -66,6 +68,7 @@ private struct WorkoutActivityCard: View {
                 VStack(alignment: .leading, spacing: 2) {
                     ModeName(display: display)
                     PhaseLine(display: display, size: 30)
+                    NextLine(display: display, size: 22)
                     if let round = display.round {
                         Text(round)
                             .font(TimerTheme.body(15))
@@ -94,21 +97,37 @@ private struct ModeName: View {
 private struct PhaseLine: View {
     let display: WorkoutActivityDisplay
     let size: CGFloat
-    /// The Always-On display hides timer seconds, which leaves a short phase countdown meaningless.
-    @Environment(\.isLuminanceReduced) private var isLuminanceReduced
 
     var body: some View {
         HStack(alignment: .firstTextBaseline, spacing: 8) {
             Text(display.headline)
                 .lineLimit(2)
                 .minimumScaleFactor(0.6)
-            if let phaseClock = display.phaseClock, !isLuminanceReduced {
+            if let phaseClock = display.phaseClock {
                 ActivityClock(clock: phaseClock, pausedAt: display.pausedAt)
                     .frame(maxWidth: size * 2.4, alignment: .leading)
             }
         }
         .font(TimerTheme.digits(size, bold: true))
         .foregroundStyle(display.tint.accent)
+    }
+}
+
+/// Rest mode: the work that follows, which starts counting when the phase above reaches 0:00.
+private struct NextLine: View {
+    let display: WorkoutActivityDisplay
+    let size: CGFloat
+
+    var body: some View {
+        if let headline = display.nextHeadline, let clock = display.nextClock {
+            HStack(alignment: .firstTextBaseline, spacing: 8) {
+                Text(headline)
+                ActivityClock(clock: clock, pausedAt: display.pausedAt)
+                    .frame(maxWidth: size * 2.4, alignment: .leading)
+            }
+            .font(TimerTheme.digits(size, bold: true))
+            .foregroundStyle(TimerTheme.secondary)
+        }
     }
 }
 
@@ -179,6 +198,9 @@ private struct ActivityClock: View {
                 .monospacedDigit()
         case let .countUp(start):
             Text(timerInterval: start ... .distantFuture, pauseTime: pausedAt, countsDown: false)
+                .monospacedDigit()
+        case let .downThenUp(moment):
+            Text(moment, style: .timer)
                 .monospacedDigit()
         }
     }
