@@ -14,7 +14,7 @@ Each item is one commit. Details and verification are in plan.md.
 - [x] 7. Remove small unused API in the domain and persistence code
 - [x] 8. Delete the unused `PrimaryAction` cases
 - [x] 9. Remove `throws` from `CuePlaying.play`
-- [ ] 10. Delete the second Health authorization request from WorkoutKeepAlive
+- [x] 10. Delete the second Health authorization request from WorkoutKeepAlive
 - [ ] 11. Make `WorkoutDraft.configuration` non-throwing and delete the dead fallbacks
 - [ ] 12. Validate field ranges in the throwing init and delete the overflow code
 - [ ] 13. Remove unused view plumbing
