@@ -45,6 +45,15 @@ nonisolated struct WorkoutActivityDisplay: Sendable {
     /// Both clocks show their time at this moment instead of moving.
     var pausedAt: Date?
     var tint = PhaseTint.neutral
+    /// The colour of the compact and minimal island clock. Intervals keep the colour of the phase the app last
+    /// saw until the app runs again; that is the owner's choice until the app runs in the background.
+    var compactTint = PhaseTint.neutral
+
+    /// The compact and minimal island clock: the current phase when it has its own countdown, as athletes
+    /// glance there for "how long in this interval". Like the colour, it stops at 0:00 at that phase's end.
+    var compactClock: Clock? {
+        phaseClock ?? clock
+    }
 
     init(state: WorkoutActivityState, isStale: Bool) {
         let isStale = isStale && state.pausedAt == nil
@@ -81,6 +90,9 @@ nonisolated struct WorkoutActivityDisplay: Sendable {
             }
             pausedAt = state.pausedAt
             tint = state.tint
+            if state.mode != .rest, state.phase == .work || state.phase == .rest {
+                compactTint = state.phase == .rest ? .rest : .work
+            }
         }
     }
 

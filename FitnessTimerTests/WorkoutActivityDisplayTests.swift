@@ -90,6 +90,31 @@ struct WorkoutActivityDisplayTests {
         #expect(display.round == nil)
     }
 
+    @Test func compactIslandShowsTheIntervalInItsPhaseColour() {
+        // Owner's choice until the app runs in the background: the interval countdown and colour stop at the
+        // first boundary after the app is suspended, until the app updates the card again.
+        let rest = display(.intervals, elapsed: 35)
+        #expect(rest.compactClock == .countdown(now - 2 ... now + 28))
+        #expect(rest.compactTint == .rest)
+        let work = display(.intervals, elapsed: 10)
+        #expect(work.compactClock == .countdown(now - 7 ... now + 23))
+        #expect(work.compactTint == .work)
+    }
+
+    @Test func compactIslandColoursOnlyWhatCannotGoOutOfDate() {
+        // EMOM and AMRAP only have work, so orange is always right; REST hands over to work by itself, so a
+        // colour would be wrong after the recovery; the lead-in ends after three seconds.
+        #expect(display(.emom, elapsed: 10).compactTint == .work)
+        #expect(display(.emom, elapsed: 10).compactClock == .countdown(now - 7 ... now + 53))
+        #expect(display(.amrap, elapsed: 63).compactTint == .work)
+        #expect(display(.amrap, elapsed: 63).compactClock == .countdown(now - 63 ... now + 540))
+        #expect(display(.rest, elapsed: 50, restStartedAt: 20).compactTint == .neutral)
+        #expect(display(.rest, elapsed: 50, restStartedAt: 20).compactClock == .downThenUp(now + 60))
+        #expect(display(.intervals, elapsed: 1).compactTint == .neutral)
+        #expect(display(.intervals, elapsed: 35, isStale: true).compactTint == .neutral)
+        #expect(display(.intervals, elapsed: 35, isStale: true).compactClock == .countdown(now - 35 ... now + 238))
+    }
+
     @Test func restModeRecoveryHandsOverToWorkWithoutTheApp() {
         // The system does not redraw the card at a boundary, even on the Always-On display, so each clock must
         // stay true by itself: the large clock counts down to the end of the recovery and then up from it, and

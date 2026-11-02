@@ -158,10 +158,10 @@ private struct CompactClock: View {
     let display: WorkoutActivityDisplay
 
     var body: some View {
-        if let clock = display.clock {
+        if let clock = display.compactClock {
             ActivityClock(clock: clock, pausedAt: display.pausedAt)
                 .font(TimerTheme.digits(17, bold: true))
-                .foregroundStyle(TimerTheme.chalk)
+                .foregroundStyle(display.compactTint.accent)
                 .frame(maxWidth: 56)
         } else {
             Image(systemName: "checkmark")
