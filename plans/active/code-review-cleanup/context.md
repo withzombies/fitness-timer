@@ -260,3 +260,22 @@ Recorded after the commit (e693832) from the implementer's report; the commit it
 - The watch-finishes-first claim in `Scripts/verify.sh`, its test comment and README is now "the watch finishes last", from the Section B (iOS 7:04, watch 10:01) and Section C (iOS 6:07, watch 10:24) gates.
 - `alarmkit.md` drops "foreground only" from its constraint cell, to match the features README row.
 - Owner check: confirm that the README Privacy text (Health access asked once, nothing read or saved) matches the App Store privacy answers.
+
+## Item 65 evidence
+
+- Eight plans moved to `plans/archive/` with `git mv` in 4960285: automatic-testflight, cloud-layout-assertions, duo-layout, local-distribution, parallel-verification, rest-work-cycle, setup-subtitle and watch-ui-redesign.
+- Deviation from step 2: parallel-verification was not checked against faster-tests. Its open item (a real parallel native run) was ticked from the Section B and C gate runs (721de1d in 10:08, b639896 in about 10:24; see the gate sections above).
+- The rest-work-cycle device item was copied to `plans/active/live-activities/tasks.md` under "Now" before the move.
+- `grep -rn 'plans/active/<moved plan>' --exclude-dir=.git .` finds no link to an old path.
+- Plans that stay active: aquilon-cloud-watch, because its tasks.md says to keep it in place; cloud-distribution, code-review-cleanup, duration-picker, external-display, faster-tests, first-release, help-about, live-activities, native-xcode-project, store-assets and watch-double-tap, because each has open tasks or "Now" items.
+- Step 6 is open for the owner. The untracked `plans/active/background-live-activity-review/` disappeared from disk during the task. Git never tracked it, so git cannot restore it. `tasks.md` keeps this as an open sub-item under item 65.
+
+## Completeness sweep
+
+- Built the list from `git diff main..HEAD`: deleted files (two Store schemes, `HapticFeedbackTests`, `HapticFeedbackPlayerTests`, `Scripts/render_icons.sh`, the per-target `XCUIApplication+CleanStore`, `StoreLanguage` and `XCTestCase+Capture` files) and the Swift/Python declarations, accessibility identifiers and launch arguments on main that are not at HEAD. Checked each with `git grep -w` at HEAD, outside `plans/archive` and this plan.
+- Fixed as stale (07f3854): `plans/active/duration-picker/plan.md` (`invalidDuration`, `invalidRounds`, `durationOverflow`, `fieldValue`/`spokenValue`) and `plans/active/store-assets/plan.md` and `context.md` (`Scripts/render_icons.sh`, the Store schemes).
+- Still correct: `FitnessTimerStore` / `FitnessTimerWatchStore` in the screenshot test comments, `Marketing/AppStore/README.md` and the project name the test plans, which still exist. `render_icons` in `Scripts/store_assets.py` is the current function. `restStartedAt`, `cue(from:to:)`, `PrimaryAction`, `workoutType` and `isMuted` name current code. Common words (`stage`, `working`, `scaled`, `frozen`, `Language` and others) are prose.
+- Left as history: `plans/active/native-xcode-project/baseline.md` is the recorded "Baseline before native migration" inventory, so its old test and file names stay.
+- No removed accessibility identifier (`access.continue`, `page.controls`, `preset.swipeRename`, `round.count`, `timer.summary`) or launch argument has a hit at HEAD.
+- Item 64 review (f07f363): `silent-audio-keep-alive.md` line 11 and its constraint cell, two `alarmkit.md` body lines with "foreground only", and the README Privacy text now say "iPhone and iPad". The iPad claim comes from the code: `BackgroundAccessPrompt` and `HealthWorkoutAccess.isUndecided` check only `HKHealthStore.isHealthDataAvailable()` and the authorization status, and `TARGETED_DEVICE_FAMILY` is "1,2". Deviation: this was not confirmed on an iPad simulator, because this pass runs no xcodebuild. The README Lock Screen bullet, `docs/app-behavior.md` and the TestFlight notes still describe the iPhone only.
+- Owner checks still open: confirm the README Privacy text, now with iPad, against the App Store privacy answers; confirm on an iPad simulator or device that the Health sheet shows, or record it as a code issue if the iPad sheet is not intended.

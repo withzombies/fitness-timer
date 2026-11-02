@@ -79,3 +79,4 @@ Each item is one commit. Details and verification are in plan.md.
 - [x] 63. Update the TestFlight notes
 - [x] 64. Fix stale documentation
 - [x] 65. Archive the finished plans (owner check)
+  - [ ] Owner (plan step 6): the untracked `plans/active/background-live-activity-review/` disappeared during item 65. Git never tracked it, so git cannot restore it. Decide whether to recover it from a backup and archive it with a "Superseded by 86157a7" line, or let it go.
