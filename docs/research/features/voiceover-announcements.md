@@ -113,7 +113,7 @@ The largest risk is noise. VoiceOver also reads the running clock, and an announ
 1. Land the `TimerCue.transition(to:round:)` change and `SpokenCue` (steps 1 and 2 in [spoken cues](spoken-cues.md)) if they are not on `main`.
 2. RED: `TimerSessionAnnouncementTests` with the fake clock and a recording fake. Run Intervals 30/30 × 2. Assert "Rest" at 33 s, "Round 2" at 63 s, and "Complete" with high priority at 93 s; nothing for countdown seconds; nothing after `setForeground(false)`. Run and confirm the failure.
 3. GREEN: add the protocol and the call in `TimerSession`.
-4. Implement `VoiceOverCueAnnouncer` and wire it. Preview adapters in `TimerPreviews.swift` and `WatchPreviews.swift` must stay silent.
+4. Implement `VoiceOverCueAnnouncer` and wire it. The preview adapter `SilentPreviewServices` in `FitnessTimer/Features/PreviewSupport.swift` must stay silent.
 5. REFACTOR while green.
 
 ### Verification
