@@ -107,6 +107,7 @@
 			membershipExceptions = (
 				App/FitnessTimerApp.swift,
 				Assets.xcassets,
+				Domain/RunningLayout.swift,
 				Domain/SegmentWidths.swift,
 				Domain/TimerDisplayMetrics.swift,
 				Features/BackgroundAccessSheet.swift,
@@ -159,6 +160,7 @@
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				BackgroundAccessPromptTests.swift,
+				RunningLayoutTests.swift,
 				SegmentWidthsTests.swift,
 				TimerDisplayMetricsTests.swift,
 			);

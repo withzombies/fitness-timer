@@ -63,7 +63,7 @@ Each item is one commit. Details and verification are in plan.md.
 - [x] 50. Close the persistence test gaps
 - [x] 51. Extract CompletionLine
 - [x] 52. Extract RoundScheduleEntry
-- [ ] 53. Extract RunningLayout
+- [x] 53. Extract RunningLayout
 - [ ] 54. Inject WorkoutKeepAlive's dependencies and test it
 - [ ] 55. Fix the string scanner
 - [ ] 56. Test the verify.sh simulator-name path and fix the simulator error message

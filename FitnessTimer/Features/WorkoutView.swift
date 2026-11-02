@@ -64,7 +64,7 @@ struct WorkoutView: View {
 
     @ViewBuilder
     private func content(size: CGSize) -> some View {
-        let isWide = size.width >= 540 && size.width > size.height && !dynamicTypeSize.isAccessibilitySize
+        let isWide = RunningLayout.isWide(size: size, isAccessibilitySize: dynamicTypeSize.isAccessibilitySize)
         switch WorkoutStage(snapshot: session.snapshot) {
         case .ready:
             WorkoutSetupView(draft: $draft, session: session, library: library, availableSize: size, isWide: isWide)

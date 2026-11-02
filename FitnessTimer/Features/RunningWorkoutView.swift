@@ -30,49 +30,36 @@ struct RunningWorkoutView: View {
         snapshot.phase.title(isPaused: session.status == .paused)
     }
 
+    private var layout: RunningLayout {
+        RunningLayout(size: availableSize, isWide: isWide, headerHeight: headerHeight, configuration: configuration,
+                      phase: snapshot.phase, isSoundEnabled: session.isSoundEnabled)
+    }
+
     private var compact: Bool {
-        availableSize.height < 650
-    }
-
-    private var spacing: CGFloat {
-        compact ? 8 : 16
-    }
-
-    private var displayHeight: CGFloat {
-        let wide = isWide && mode != .rest
-        let controlHeight: CGFloat = compact ? 52 : 76
-        let isOpenWork = mode.isOpenWork(snapshot.phase)
-        let controls = wide && mode != .amrap ? 0
-            : controlHeight * (isOpenWork ? 2 : 1) + (isOpenWork ? 12 : 0)
-        let rounds: CGFloat = !wide && mode == .amrap ? (compact ? 100 : 164) : 0
-        let rail: CGFloat = !wide && mode == .emom && configuration.rounds <= 20 ? (compact ? 12 : 28) : 0
-        let gaps: CGFloat = 4 + (rounds > 0 ? 1 : 0) + (rail > 0 ? 1 : 0)
-            + (session.isSoundEnabled ? 0 : 1)
-        let extras: CGFloat = session.isSoundEnabled ? 0 : 36
-        return max(56, availableSize.height - headerHeight - controls - rounds - rail
-            - gaps * spacing - (compact ? 0 : 24) - extras)
+        layout.compact
     }
 
     var body: some View {
-        Group {
-            if isWide, mode != .rest {
-                wideLayout
+        let layout = layout
+        return Group {
+            if layout.isWide {
+                wideLayout(layout)
             } else {
-                VStack(spacing: spacing) {
+                VStack(spacing: layout.spacing) {
                     header
-                    Spacer(minLength: compact ? 0 : 12)
-                    display(width: availableSize.width)
+                    Spacer(minLength: layout.spacerLength)
+                    display(layout)
                     if !session.isSoundEnabled {
                         mutedLabel
                     }
-                    Spacer(minLength: compact ? 0 : 12)
-                    if mode == .emom, configuration.rounds <= 20 {
-                        RoundRail(rounds: configuration.rounds, current: snapshot.round, height: compact ? 12 : 28)
+                    Spacer(minLength: layout.spacerLength)
+                    if let railHeight = layout.railHeight {
+                        RoundRail(rounds: configuration.rounds, current: snapshot.round, height: railHeight)
                     }
                     if mode == .amrap {
                         roundControls(large: false)
                     }
-                    controls(width: availableSize.width)
+                    controls(width: layout.displayWidth)
                 }
             }
         }
@@ -80,31 +67,30 @@ struct RunningWorkoutView: View {
         .foregroundStyle(ink)
     }
 
-    private var wideLayout: some View {
+    private func wideLayout(_ layout: RunningLayout) -> some View {
         HStack(alignment: .top, spacing: 24) {
-            VStack(spacing: spacing) {
+            VStack(spacing: layout.spacing) {
                 header
-                Spacer(minLength: compact ? 0 : 12)
-                display(width: availableSize.width * 0.64)
+                Spacer(minLength: layout.spacerLength)
+                display(layout)
                 if !session.isSoundEnabled {
                     mutedLabel
                 }
-                Spacer(minLength: compact ? 0 : 12)
+                Spacer(minLength: layout.spacerLength)
                 if mode == .amrap {
-                    controls(width: availableSize.width * 0.64)
+                    controls(width: layout.displayWidth)
                 }
             }
             .frame(maxWidth: .infinity, minHeight: availableSize.height)
-            VStack(spacing: spacing) {
+            VStack(spacing: layout.spacing) {
                 if mode == .amrap {
                     roundControls(large: true)
                 } else {
-                    RoundSchedule(configuration: configuration, snapshot: snapshot,
-                                  height: max(80, availableSize.height - (compact ? 52 : 76) - spacing))
-                    controls(width: availableSize.width * 0.32)
+                    RoundSchedule(configuration: configuration, snapshot: snapshot, height: layout.scheduleHeight)
+                    controls(width: layout.sideWidth)
                 }
             }
-            .frame(width: availableSize.width * 0.32)
+            .frame(width: layout.sideWidth)
             .frame(minHeight: availableSize.height)
         }
     }
@@ -138,9 +124,9 @@ struct RunningWorkoutView: View {
             .accessibilityLabel(Text("AMRAP · \(ClockText.spoken(seconds: cap)) cap", comment: "AMRAP header"))
     }
 
-    private func display(width: CGFloat) -> some View {
+    private func display(_ layout: RunningLayout) -> some View {
         TimerDisplay(snapshot: snapshot, configuration: configuration, status: session.status,
-                     width: width, height: displayHeight)
+                     width: layout.displayWidth, height: layout.displayHeight)
     }
 
     private var mutedLabel: some View {
