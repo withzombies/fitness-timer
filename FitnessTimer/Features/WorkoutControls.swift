@@ -1,11 +1,19 @@
 import SwiftUI
 
 struct WorkoutButtonStyle: ButtonStyle {
-    var fill = TimerTheme.chalk
-    var ink = TimerTheme.background
-    var outlined = false
-    var compact = false
+    /// The background colour; `nil` draws an outline in `ink` instead.
+    private let fill: Color?
+    private let ink: Color
+    private let compact: Bool
     @Environment(\.isEnabled) private var isEnabled
+
+    static func filled(_ fill: Color, ink: Color = TimerTheme.background, compact: Bool = false) -> Self {
+        Self(fill: fill, ink: ink, compact: compact)
+    }
+
+    static func outlined(_ ink: Color, compact: Bool = false) -> Self {
+        Self(fill: nil, ink: ink, compact: compact)
+    }
 
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
@@ -18,9 +26,9 @@ struct WorkoutButtonStyle: ButtonStyle {
             .padding(.vertical, compact ? 10 : 18)
             .frame(maxWidth: .infinity, minHeight: compact ? 52 : 72)
             .foregroundStyle(ink)
-            .background(outlined ? .clear : fill, in: RoundedRectangle(cornerRadius: 24))
+            .background(fill ?? .clear, in: RoundedRectangle(cornerRadius: 24))
             .overlay {
-                if outlined {
+                if fill == nil {
                     RoundedRectangle(cornerRadius: 24).strokeBorder(ink.opacity(0.4), lineWidth: 2)
                 }
             }

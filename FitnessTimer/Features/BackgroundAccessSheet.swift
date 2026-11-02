@@ -25,7 +25,7 @@ struct BackgroundAccessSheet: View {
                 } label: {
                     Text("Continue", comment: "Launch sheet button that opens the Health permission prompt")
                 }
-                .buttonStyle(WorkoutButtonStyle(fill: TimerTheme.orange))
+                .buttonStyle(WorkoutButtonStyle.filled(TimerTheme.orange))
             }
             .multilineTextAlignment(.center)
             .padding(24)

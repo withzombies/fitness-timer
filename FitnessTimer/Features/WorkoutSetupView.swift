@@ -82,7 +82,7 @@ struct WorkoutSetupView: View {
                 .allowsTightening(true)
                 .minimumScaleFactor(0.4)
         }
-        .buttonStyle(WorkoutButtonStyle(fill: TimerTheme.orange, compact: compact))
+        .buttonStyle(WorkoutButtonStyle.filled(TimerTheme.orange, compact: compact))
         .accessibilityIdentifier("timer.start")
     }
 

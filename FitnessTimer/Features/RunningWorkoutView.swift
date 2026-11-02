@@ -152,7 +152,7 @@ struct RunningWorkoutView: View {
         VStack(spacing: 12) {
             if mode.isOpenWork(snapshot.phase) {
                 Button("START REST", action: session.startRest)
-                    .buttonStyle(WorkoutButtonStyle(fill: TimerTheme.orange, compact: compact))
+                    .buttonStyle(WorkoutButtonStyle.filled(TimerTheme.orange, compact: compact))
                     .disabled(session.status != .running)
                     .accessibilityIdentifier("timer.startRest")
             }
@@ -160,7 +160,7 @@ struct RunningWorkoutView: View {
                 Button(action: session.reset) {
                     Image(systemName: "arrow.counterclockwise").font(.title2.weight(.semibold))
                 }
-                .buttonStyle(WorkoutButtonStyle(ink: ink, outlined: true, compact: compact))
+                .buttonStyle(WorkoutButtonStyle.outlined(ink, compact: compact))
                 .frame(width: max(64, width * 0.28))
                 .accessibilityLabel("Reset")
                 .accessibilityIdentifier("timer.reset")
@@ -177,9 +177,10 @@ struct RunningWorkoutView: View {
                         .lineLimit(1)
                         .minimumScaleFactor(0.6)
                 }
-                .buttonStyle(WorkoutButtonStyle(fill: ink,
-                                                ink: mode == .intervals ? TimerTheme.chalk : TimerTheme.background,
-                                                compact: compact))
+                .buttonStyle(WorkoutButtonStyle.filled(
+                    ink,
+                    ink: mode == .intervals ? TimerTheme.chalk : TimerTheme.background,
+                    compact: compact))
                 .accessibilityIdentifier(session.status == .paused ? "timer.resume" : "timer.pause")
             }
         }

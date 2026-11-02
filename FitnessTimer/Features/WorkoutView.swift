@@ -116,7 +116,7 @@ struct WorkoutView: View {
                     Button("Pause", action: session.pause).accessibilityIdentifier("timer.pause")
                 }
             }
-            .buttonStyle(WorkoutButtonStyle(ink: TimerTheme.chalk, outlined: true, compact: compact))
+            .buttonStyle(WorkoutButtonStyle.outlined(TimerTheme.chalk, compact: compact))
         }
     }
 
@@ -135,10 +135,10 @@ struct WorkoutView: View {
                 .font(TimerTheme.body(20, strong: true))
             Spacer(minLength: compact ? 0 : 20)
             Button("GO AGAIN") { session.start(session.configuration) }
-                .buttonStyle(WorkoutButtonStyle(fill: TimerTheme.orange, compact: compact))
+                .buttonStyle(WorkoutButtonStyle.filled(TimerTheme.orange, compact: compact))
                 .accessibilityIdentifier("timer.start")
             Button("Edit workout", action: session.reset)
-                .buttonStyle(WorkoutButtonStyle(ink: TimerTheme.chalk, outlined: true, compact: compact))
+                .buttonStyle(WorkoutButtonStyle.outlined(TimerTheme.chalk, compact: compact))
                 .accessibilityIdentifier("timer.reset")
         }
         .multilineTextAlignment(.center)
