@@ -3,6 +3,8 @@ import AVFAudio
 @testable import FitnessTimer
 import Testing
 
+/// Every player here is muted: the tests check when the audio session switches, not loudness, and a verification run
+/// must not beep through the Mac's speakers.
 @MainActor
 struct AudioCuePlayerTests {
     /// UI tests and screenshot runs play every cue at volume 0, so a test run is silent on the Mac's speakers while
@@ -14,7 +16,7 @@ struct AudioCuePlayerTests {
 
     @Test func stoppingDuringActivationReleasesTheAudioSession() async throws {
         let controller = SuspendedAudioSession()
-        let player = AudioCuePlayer(audioSession: controller)
+        let player = AudioCuePlayer(isMuted: true, audioSession: controller)
         try player.play(.countdown(3))
         await controller.waitForActivation()
         player.stop()
@@ -27,7 +29,7 @@ struct AudioCuePlayerTests {
     /// Deactivating a session the app never activated starts the audio hardware for nothing.
     @Test func stoppingBeforeAnySoundLeavesTheAudioSessionAlone() async {
         let controller = RecordingAudioSession()
-        let player = AudioCuePlayer(audioSession: controller)
+        let player = AudioCuePlayer(isMuted: true, audioSession: controller)
         player.stop()
         player.stop()
         await player.playbackTask?.value
@@ -36,7 +38,7 @@ struct AudioCuePlayerTests {
 
     @Test func stoppingAfterASoundReleasesTheAudioSessionOnce() async throws {
         let controller = RecordingAudioSession()
-        let player = AudioCuePlayer(audioSession: controller)
+        let player = AudioCuePlayer(isMuted: true, audioSession: controller)
         try player.play(.countdown(3))
         player.stop()
         player.stop()
@@ -47,7 +49,7 @@ struct AudioCuePlayerTests {
     /// iOS can refuse a cue, for example while the app is in the background; that must not silence the rest.
     @Test func aFailedCueDoesNotSilenceTheNextOne() async throws {
         let controller = RefusingOnceAudioSession()
-        let player = AudioCuePlayer(audioSession: controller)
+        let player = AudioCuePlayer(isMuted: true, audioSession: controller)
         try player.play(.countdown(3))
         await player.playbackTask?.value
         try player.play(.countdown(2))
@@ -61,7 +63,7 @@ struct AudioCuePlayerTests {
     /// which silenced every locked cue on the device.
     @Test func aHeldSessionStaysOnAcrossCuesAndStops() async throws {
         let controller = RecordingAudioSession()
-        let player = AudioCuePlayer(audioSession: controller)
+        let player = AudioCuePlayer(isMuted: true, audioSession: controller)
         player.hold(true)
         try player.play(.countdown(3))
         await player.playbackTask?.value
@@ -77,7 +79,7 @@ struct AudioCuePlayerTests {
     /// After a call or Siri, iOS leaves the session off; a held workout must switch it on again.
     @Test func aResumedHoldSwitchesTheSessionOnAgainOnlyWhileHeld() async {
         let controller = RecordingAudioSession()
-        let player = AudioCuePlayer(audioSession: controller)
+        let player = AudioCuePlayer(isMuted: true, audioSession: controller)
         player.resumeHold()
         player.hold(true)
         player.resumeHold()
@@ -89,7 +91,7 @@ struct AudioCuePlayerTests {
 
     /// The keep-alive ends its short background task once the silence plays; it keeps it only if the hold fails.
     @Test func holdReportsWhetherTheSessionIsOn() async {
-        let working = AudioCuePlayer(audioSession: RecordingAudioSession())
+        let working = AudioCuePlayer(isMuted: true, audioSession: RecordingAudioSession())
         var heldWorking: Bool?
         working.hold(true) { heldWorking = $0 }
         await working.playbackTask?.value
@@ -97,7 +99,7 @@ struct AudioCuePlayerTests {
         working.hold(false)
         await working.playbackTask?.value
 
-        let refusing = AudioCuePlayer(audioSession: RefusingOnceAudioSession())
+        let refusing = AudioCuePlayer(isMuted: true, audioSession: RefusingOnceAudioSession())
         var heldRefusing: Bool?
         refusing.hold(true) { heldRefusing = $0 }
         await refusing.playbackTask?.value
@@ -108,7 +110,7 @@ struct AudioCuePlayerTests {
 
     @Test func holdingTwiceOrReleasingWithoutAHoldDoesNothing() async {
         let controller = RecordingAudioSession()
-        let player = AudioCuePlayer(audioSession: controller)
+        let player = AudioCuePlayer(isMuted: true, audioSession: controller)
         player.hold(false)
         player.hold(true)
         player.hold(true)
@@ -128,7 +130,7 @@ struct AudioCuePlayerTests {
             try? audioSession.setCategory(previousCategory, mode: previousMode, options: previousOptions)
         }
         try audioSession.setCategory(.soloAmbient)
-        let player = AudioCuePlayer()
+        let player = AudioCuePlayer(isMuted: true)
         defer { player.stop() }
         #expect(audioSession.category == .soloAmbient)
     }
