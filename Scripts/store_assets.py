@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Compose App Store screenshots from real simulator captures, following the FIT TMR design canvas.
 
-Pure functions (parsing, geometry, HTML) are unit-tested in Scripts/tests; `compose` and `check`
-are the two command-line entry points used by Scripts/store_screenshots.sh. Python 3.9, stdlib only.
+Pure functions (parsing, geometry, HTML) are unit-tested in Scripts/tests. Scripts/store_screenshots.sh
+runs `languages` and `compose`; `listing` rewrites the listing copy files. Python 3.9, stdlib only.
 """
 
 import argparse
@@ -84,7 +84,6 @@ HEADER_DIGITS = "0:42"
 HEADER_ROUND = 4
 
 LISTING = {
-    "name": "FIT TMR",
     "subtitle": "EMOM, AMRAP & Interval Timer",
     "promotional_text": "Big, clear timers for EMOM, AMRAP, rest and intervals. "
                         "Set it in seconds, start in one tap, and read it from across the gym.",
@@ -421,11 +420,10 @@ def compose(raw: Path, out: Path, chrome: str, repo: Path, language: str, select
         for index, capture in enumerate(WATCH_OUTPUTS, start=1):
             name = f"{index:02d}-{capture[len('watch-'):]}.png"
             _strip_alpha(images[capture], out / language_folder(language) / WATCH_SLOT / name)
-    write_listings(out)
     problems = check_outputs(out, language, selected)
     if problems:
         raise SystemExit("\n".join(problems))
-    print(f"Wrote {len(expected_outputs(language, selected))} {language} store assets and the listing copy to {out}")
+    print(f"Wrote {len(expected_outputs(language, selected))} {language} store assets to {out}")
 
 
 def write_listings(out: Path) -> None:
@@ -447,21 +445,13 @@ def main(argv: Optional[Sequence[str]] = None) -> None:
     copy = commands.add_parser("listing", help="write the listing copy files only")
     copy.add_argument("--out", type=Path, default=repo / "Marketing" / "AppStore")
     commands.add_parser("languages", help="print the screenshot languages, English first")
-    verify = commands.add_parser("check", help="validate sizes and alpha of the committed screenshots")
-    verify.add_argument("root", type=Path, nargs="?", default=repo / "Marketing" / "AppStore")
     args = parser.parse_args(argv)
     if args.command == "compose":
         compose(args.raw, args.out, args.chrome, repo, args.language, set(args.slot) if args.slot else None)
     elif args.command == "listing":
         write_listings(args.out)
-    elif args.command == "languages":
-        print(" ".join(languages()))
     else:
-        problems = check_all(args.root)
-        if problems:
-            raise SystemExit("\n".join(problems))
-        count = sum(len(expected_outputs(language)) for language in languages())
-        print(f"{count} store assets in {len(languages())} languages match their App Store slots")
+        print(" ".join(languages()))
 
 
 if __name__ == "__main__":

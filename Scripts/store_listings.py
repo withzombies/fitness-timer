@@ -8,7 +8,7 @@ file per entry.
 
 from typing import Dict
 
-_COMMON = {"name": "FIT TMR", "age_rating": "4+"}
+_COMMON = {"age_rating": "4+"}
 
 LOCALIZED_LISTINGS: Dict[str, Dict[str, str]] = {
     "es": {

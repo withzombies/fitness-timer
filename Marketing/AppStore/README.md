@@ -23,8 +23,8 @@ Upload each set to its localization in App Store Connect; Spanish (`es/`) goes t
 | `terms-of-use.md` | License agreement link: `https://www.aquilon.dev/fittmr/terms/` | Hand-written; live |
 
 Every localized listing uses the same English Support URL (`https://www.aquilon.dev/fittmr/`) and Privacy Policy URL
-(`https://www.aquilon.dev/fittmr/privacy/`). Run `python3 Scripts/store_assets.py listing` to rewrite every listing file
-without screenshots; `Scripts/tests/test_store_assets.py` fails when a committed listing file differs from the script.
+(`https://www.aquilon.dev/fittmr/privacy/`). Run `python3 Scripts/store_assets.py listing` to rewrite every listing file;
+`compose` does not write them. `Scripts/tests/test_store_assets.py` fails when a committed listing file differs from the script.
 
 Every PNG is opaque RGB; `Scripts/tests/test_store_outputs.py` fails if a file is missing, has the wrong size
 or carries an alpha channel.

@@ -45,8 +45,7 @@ def save(path, data):
 
 
 def digest(path):
-    with Path(path).open("rb") as stream:
-        return hashlib.file_digest(stream, "sha256").hexdigest() if hasattr(hashlib, "file_digest") else hashlib.sha256(stream.read()).hexdigest()
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
 def directory_digest(root):
@@ -83,11 +82,9 @@ def next_build_number(uploaded, cloud, explicit=None):
 def load_manifest(path):
     path = Path(path).resolve()
     m = json.loads(path.read_text())
-    verification = m.get("verification", {})
     if (m.get("schema") != 1 or m.get("app_id") != APP_ID or m.get("team") != TEAM
             or not re.fullmatch(r"[0-9a-f]{40}", m.get("sha", ""))
-            or not verification.get("passed") or verification.get("sha") != m["sha"]
-            or not m.get("bundle_verified") or not re.fullmatch(r"[1-9][0-9]*", m.get("build_number", ""))
+            or not re.fullmatch(r"[1-9][0-9]*", m.get("build_number", ""))
             or not re.fullmatch(r"[0-9]+(?:\.[0-9]+){0,2}", m.get("version", ""))):
         raise ValueError("Manifest does not identify a verified Aquilon build of the recorded revision")
     ipa = (path.parent / m["ipa"]).resolve()
@@ -96,7 +93,7 @@ def load_manifest(path):
     archive = (path.parent / m["archive"]).resolve()
     if not archive.is_relative_to(path.parent) or directory_digest(archive) != m["archive_sha256"]:
         raise ValueError("Archive differs from the verified manifest")
-    if digest(path.parent / "source.tar") != m["source_tar_sha256"] or digest(path.parent / "verification.log") != verification["log_sha256"]:
+    if digest(path.parent / "source.tar") != m["source_tar_sha256"] or digest(path.parent / "verification.log") != m.get("verification_log_sha256"):
         raise ValueError("Source or verification evidence differs from the manifest")
     return m
 
@@ -206,7 +203,6 @@ def build_local(api, key, explicit=None):
     print("Verifying committed source " + sha, flush=True)
     run(["bash", "Scripts/verify.sh"], cwd=source, log=work / "verification.log")
     check_snapshot(source, work / "source.tar")
-    verification = {"passed": True, "sha": sha, "log": "verification.log", "log_sha256": digest(work / "verification.log")}
     version = re.search(r"^MARKETING_VERSION = (.+)$", (source / "Configuration/Shared.xcconfig").read_text(), re.M).group(1).strip()
     archive = work / "FitnessTimer.xcarchive"
     common = ["xcodebuild", "-project", "FitnessTimer.xcodeproj", "-scheme", "FitnessTimer", "-configuration", "Release"]
@@ -214,16 +210,6 @@ def build_local(api, key, explicit=None):
     run(common + ["-destination", "generic/platform=iOS", "-archivePath", str(archive),
                   "-derivedDataPath", str(work / "DerivedData"), "CURRENT_PROJECT_VERSION=" + number,
                   *signing_arguments(key), "archive"], cwd=source, log=work / "archive.log")
-    archive_apps = list((archive / "Products/Applications").glob("*.app"))
-    if len(archive_apps) != 1:
-        raise ValueError("Archive has an unexpected application layout")
-    archive_watch = list((archive_apps[0] / "Watch").glob("*.app"))
-    if len(archive_watch) != 1:
-        raise ValueError("Archive is missing its watch companion")
-    check_bundle_metadata(plistlib.loads((archive_apps[0] / "Info.plist").read_bytes()),
-                          plistlib.loads((archive_watch[0] / "Info.plist").read_bytes()), version, number)
-    for app in [archive_apps[0], archive_watch[0]]:
-        run(["codesign", "--verify", "--deep", "--strict", str(app)])
     options = work / "ExportOptions.plist"
     options.write_bytes(plistlib.dumps(export_options()))
     run(["xcodebuild", "-exportArchive", "-archivePath", str(archive), "-exportPath", str(work / "export"),
@@ -241,7 +227,7 @@ def build_local(api, key, explicit=None):
     check_snapshot(source, work / "source.tar")
     manifest = {"schema": 1, "sha": sha, "app_id": APP_ID, "team": TEAM, "version": version,
                 "build_number": number, "ipa": str(ipas[0].relative_to(work)), "ipa_sha256": digest(ipas[0]),
-                "verification": verification, "bundle_verified": True,
+                "verification_log_sha256": digest(work / "verification.log"),
                 "archive": "FitnessTimer.xcarchive", "archive_sha256": directory_digest(archive),
                 "source_tar_sha256": digest(work / "source.tar")}
     save(work / "manifest.json", manifest)

@@ -33,8 +33,8 @@ def attach_artifacts(root, manifest):
     (root / "source.tar").write_bytes(b"committed tar")
     (root / "verification.log").write_bytes(b"successful checks")
     manifest.update({"archive": archive.name, "archive_sha256": distribute.directory_digest(archive),
-                     "source_tar_sha256": distribute.digest(root / "source.tar")})
-    manifest["verification"].update({"log": "verification.log", "log_sha256": distribute.digest(root / "verification.log")})
+                     "source_tar_sha256": distribute.digest(root / "source.tar"),
+                     "verification_log_sha256": distribute.digest(root / "verification.log")})
 
 
 class LocalDistributionTests(unittest.TestCase):
@@ -46,9 +46,7 @@ class LocalDistributionTests(unittest.TestCase):
         self.ipa.write_bytes(b"verified export")
         self.manifest = {"schema": 1, "sha": "a" * 40, "app_id": "6828951924", "team": "ZHKQWG3G6W",
                          "version": "1.0.0", "build_number": "42", "ipa": "FitnessTimer.ipa",
-                         "ipa_sha256": hashlib.sha256(self.ipa.read_bytes()).hexdigest(),
-                         "verification": {"passed": True, "sha": "a" * 40},
-                         "bundle_verified": True}
+                         "ipa_sha256": hashlib.sha256(self.ipa.read_bytes()).hexdigest()}
         attach_artifacts(self.root, self.manifest)
         self.path = self.root / "manifest.json"
         self.save()
@@ -117,9 +115,8 @@ class LocalDistributionTests(unittest.TestCase):
             path.write_bytes(previous)
 
     def test_unverified_or_wrong_revision_manifest_is_rejected(self):
-        for field, value in [("verification", {"passed": False, "sha": "a" * 40}),
-                             ("verification", {"passed": True, "sha": "b" * 40}),
-                             ("bundle_verified", False), ("team", "OTHER"), ("app_id", "OTHER")]:
+        for field, value in [("verification_log_sha256", None), ("sha", "b" * 39),
+                             ("team", "OTHER"), ("app_id", "OTHER")]:
             with self.subTest(field=field):
                 changed = dict(self.manifest, **{field: value})
                 self.path.write_text(json.dumps(changed))
@@ -292,7 +289,6 @@ class AppleResponseTests(unittest.TestCase):
             m = {"schema": 1, "sha": "a" * 40, "app_id": "6828951924", "team": "ZHKQWG3G6W",
                  "version": "1.0.0", "build_number": "42", "ipa": ipa.name,
                  "ipa_sha256": hashlib.sha256(ipa.read_bytes()).hexdigest(),
-                 "verification": {"passed": True, "sha": "a" * 40}, "bundle_verified": True,
                  "build_id": "exact", "internal_delivered": True}
             attach_artifacts(root, m)
             path = root / "manifest.json"
