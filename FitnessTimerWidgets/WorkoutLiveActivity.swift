@@ -183,25 +183,25 @@ private struct ModeMark: View {
 }
 
 /// A clock the system moves by itself. A paused clock is plain text, because the system timer does not stop at
-/// its pause time on the card.
+/// its pause time on the card. The callers' digit font is already monospaced.
 private struct ActivityClock: View {
     let clock: WorkoutActivityDisplay.Clock
     let pausedAt: Date?
 
     var body: some View {
-        switch clock {
-        case _ where pausedAt != nil:
-            Text(verbatim: ClockText.compact(seconds: clock.seconds(at: pausedAt ?? .now)))
-                .monospacedDigit()
-        case let .countdown(range):
-            Text(timerInterval: range, pauseTime: pausedAt, countsDown: true)
-                .monospacedDigit()
-        case let .countUp(start):
-            Text(timerInterval: start ... .distantFuture, pauseTime: pausedAt, countsDown: false)
-                .monospacedDigit()
-        case let .downThenUp(moment):
-            Text(moment, style: .timer)
-                .monospacedDigit()
+        if let pausedAt {
+            let seconds = clock.seconds(at: pausedAt)
+            Text(verbatim: ClockText.compact(seconds: seconds))
+                .accessibilityLabel(ClockText.spoken(seconds: seconds))
+        } else {
+            switch clock {
+            case let .countdown(range):
+                Text(timerInterval: range, countsDown: true)
+            case let .countUp(start):
+                Text(timerInterval: start ... .distantFuture, countsDown: false)
+            case let .downThenUp(moment):
+                Text(moment, style: .timer)
+            }
         }
     }
 }
