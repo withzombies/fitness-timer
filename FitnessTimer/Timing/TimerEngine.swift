@@ -79,10 +79,6 @@ nonisolated struct TimerEngine: Sendable {
         return activeSnapshot(at: active)
     }
 
-    func cue(from previous: Duration?, to elapsed: Duration) -> TimerCue? {
-        cue(from: previous.map { snapshot(at: $0) }, to: snapshot(at: elapsed))
-    }
-
     func cue(from previousSnapshot: TimerSnapshot?, to current: TimerSnapshot) -> TimerCue? {
         if current.phase == .completed {
             return previousSnapshot?.phase == .completed ? nil : .completion
