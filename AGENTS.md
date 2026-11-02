@@ -9,6 +9,7 @@
 - Delete dead code. Backward compatibility and deprecation scaffolding are not required.
 - Make small commits explaining why. Every commit must compile, pass all existing tests, and have zero compiler or linter warnings. New behavior requires tests.
 - Keep substantial work in `plans/active/<task>/plan.md`, `context.md`, and `tasks.md`; update evidence and remaining work as you go.
+- When every task in a plan is done, move the plan to `plans/archive/<task>/` with `git mv`. First copy any open item to an active plan, then fix links to the old path.
 
 ## Architecture
 

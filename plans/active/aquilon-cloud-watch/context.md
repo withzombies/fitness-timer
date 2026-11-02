@@ -38,4 +38,4 @@ Primary audio references: https://developer.apple.com/documentation/avfaudio/ava
 
 Cloud Build 2 succeeded on 8656b03 with a build-only action. Default now has required iOS/iPad/watch scheme Test actions and Archive without distribution, plus main/PR-to-main triggers. Full remote proof must use the redesigned watch commit; a build-only result is insufficient.
 
-Cloud activation and verification completed during watch-ui-redesign. Default Build 5 on a7ca65c passed required iOS/watch Test actions and Archive. Both Cloud status checks are successful. Evidence and links are in watch-ui-redesign/context.md. No distribution post-action was added or run. Preserve these documents in place; no archive move is needed.
+Cloud activation and verification completed during watch-ui-redesign. Default Build 5 on a7ca65c passed required iOS/watch Test actions and Archive. Both Cloud status checks are successful. Evidence and links are in `plans/archive/watch-ui-redesign/context.md`. No distribution post-action was added or run. Preserve these documents in place; no archive move is needed.

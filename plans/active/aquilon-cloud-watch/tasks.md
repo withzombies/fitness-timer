@@ -2,7 +2,7 @@
 
 ## Now
 
-- None. Required remote tests and archive passed on a7ca65c; see watch-ui-redesign/context.md.
+- None. Required remote tests and archive passed on a7ca65c; see `plans/archive/watch-ui-redesign/context.md`.
 
 ## Next
 

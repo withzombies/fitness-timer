@@ -7,5 +7,5 @@
 - [x] Document platform overlap, log locations and the remaining serial iOS bottleneck.
 
 ## Integration
-- [ ] Parent reviews/cherry-picks the isolated commit.
-- [ ] Run a real parallel native matrix once release delivery is complete; do not infer native success or a measured speedup from orchestration tests.
+- [x] Parent reviews/cherry-picks the isolated commit. The parallel jobs are in `Scripts/verify.sh` on main.
+- [x] Run a real parallel native matrix once release delivery is complete; do not infer native success or a measured speedup from orchestration tests. Done on 2026-11-02: two full parallel `Scripts/verify.sh` runs exited 0 (721de1d in 10:08, b639896 in about 10:24). Evidence: `plans/active/code-review-cleanup/context.md`, Section B and C gates.

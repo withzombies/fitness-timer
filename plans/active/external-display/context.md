@@ -39,7 +39,7 @@ runs above used the taller iPhone 17 Pro Max, so they missed it. The other agent
 it with `AirPlayControlTests.testDoubledIntervalSetupKeepsMirroringHintOnScreen` and fixes it by letting the two
 24-point setup spacers yield and grouping the hint with the START row at 8-point spacing; `PoseLayoutTests` and both
 AirPlay tests pass on iPhone 16 with that change (`TestFlightHintAndPoseGreen.xcresult`). It is not committed yet;
-see `plans/active/local-distribution/`. The build-48 snapshot that failed must not be uploaded.
+see `plans/archive/local-distribution/`. The build-48 snapshot that failed must not be uploaded.
 
 ## Testing limits
 - Xcode 27 Device Hub cannot attach an external display to a simulator, and `simctl io screenConfig` ports stay
