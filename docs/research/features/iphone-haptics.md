@@ -109,15 +109,14 @@ Built on branch `feature/iphone-haptics` and merged into `main` on 2026-10-31. T
 
 Tests that cover it:
 
-- `FitnessTimerTests/HapticFeedbackTests.swift`: the cue-to-pattern mapping.
 - `FitnessTimerTests/HapticFeedbackPlayerTests.swift`: the hardware check and the `-assumeHapticHardware` argument.
-- `FitnessTimerTests/TimerSessionHapticsTests.swift`: storage, independence from sound, foreground-only taps, completion, preparation timing and hardware reporting.
+- `FitnessTimerTests/TimerSessionHapticsTests.swift`: the cue-to-pattern mapping, storage, independence from sound, foreground-only taps, completion, preparation timing and hardware reporting.
 - `FitnessTimerUITests/CueControlTests.swift`: the two buttons toggle independently, stay reachable at accessibility text sizes, and the haptics button is hidden without haptic hardware.
 - `FitnessTimerUITests/SetupLayoutTests.swift`, `LanguageLayoutTests.swift` and `SpanishLocalizationTests.swift` include `haptics.toggle`.
 
 ### Follow-up work
 
-- If a distinct 3-2-1 pattern is wanted: move `HapticFeedbackPlayer` to a Core Haptics `CHHapticEngine` with `resetHandler` and `stoppedHandler` set before `start()`, and restart the engine after `.applicationSuspended` and `.audioSessionInterrupt`. Start with a failing `HapticFeedbackTests` case for the new pattern.
+- If a distinct 3-2-1 pattern is wanted: move `HapticFeedbackPlayer` to a Core Haptics `CHHapticEngine` with `resetHandler` and `stoppedHandler` set before `start()`, and restart the engine after `.applicationSuspended` and `.audioSessionInterrupt`. Start with a failing `TimerSessionHapticsTests` case for the new pattern.
 - When [spoken cues](spoken-cues.md) changes `TimerCue.transition` to carry the phase and round, update `HapticFeedback(cue:)` and its tests. The mapping itself stays the same.
 
 ### Not verified

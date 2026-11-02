@@ -119,7 +119,7 @@ The earlier plan proposed a `CompositeCuePlayer` and a `CuePreferences` type. Th
 - `FitnessTimer/Features/TimerTheme.swift` (`CueButtons`): add the voice button with identifier `voice.toggle`. Check the narrow-row layout in `RunningWorkoutView.swift` and `WorkoutSetupView.swift`.
 - `FitnessTimer/App/FitnessTimerApp.swift`: inject `SpeechCuePlayer()`. `FitnessTimerWatch/FitnessTimerWatchApp.swift` and the preview adapters in `FitnessTimer/Features/TimerPreviews.swift` and `FitnessTimerWatch/WatchPreviews.swift` inject a silent player.
 - `FitnessTimer/Resources/Localizable.xcstrings`: add "Voice cues" with reviewed translations.
-- Tests: `FitnessTimerTests/TimerEngineTests.swift`, `SoundAssetTests.swift`, `HapticFeedbackTests.swift`, `TimerSessionTests.swift`, `WorkoutStoreTests.swift`, plus `SpokenCueTests.swift` and `TimerSessionSpeechTests.swift` (new). Add a `RecordingSpeechPlayer` to `FitnessTimerTests/SessionFixture.swift`. Add UI checks in `FitnessTimerUITests/CueControlTests.swift`, `SetupLayoutTests.swift` and `LanguageLayoutTests.swift` for `voice.toggle`.
+- Tests: `FitnessTimerTests/TimerEngineTests.swift`, `SoundAssetTests.swift`, `TimerSessionHapticsTests.swift`, `TimerSessionTests.swift`, `WorkoutStoreTests.swift`, plus `SpokenCueTests.swift` and `TimerSessionSpeechTests.swift` (new). Add a `RecordingSpeechPlayer` to `FitnessTimerTests/SessionFixture.swift`. Add UI checks in `FitnessTimerUITests/CueControlTests.swift`, `SetupLayoutTests.swift` and `LanguageLayoutTests.swift` for `voice.toggle`.
 - No `FitnessTimer.xcodeproj/project.pbxproj`, entitlement or Info.plist change. `AVSpeechSynthesizer` needs no usage description.
 
 ### Steps
