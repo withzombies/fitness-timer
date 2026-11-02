@@ -16,5 +16,7 @@ for runtime, devices in json.load(sys.stdin)["devices"].items():
         if device["name"] == name and device.get("isAvailable", False):
             candidates.append((version, device["udid"]))
 if not candidates:
-    raise SystemExit(f"No available simulator named {name!r}. Set SIMULATOR_NAME or SIMULATOR_ID.")
+    prefix = "" if platform == "iOS" else "WATCH_"
+    raise SystemExit(f"No available {platform} simulator named {name!r}. "
+                     f"Set {prefix}SIMULATOR_NAME or {prefix}SIMULATOR_ID.")
 print(max(candidates)[1])

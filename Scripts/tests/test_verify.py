@@ -22,8 +22,16 @@ def record(event):
     os.write(descriptor, (json.dumps(event) + "\n").encode())
     os.close(descriptor)
 record({"tool": name, "args": args})
-if name == "python3" and args[0] == "Scripts/run_xcode_tests.py":
+if name == "python3" and args[0] in ("Scripts/run_xcode_tests.py", "Scripts/select_simulator.py"):
     os.execv(os.environ["REAL_PYTHON"], [os.environ["REAL_PYTHON"], *args])
+if name == "xcrun" and args[:2] == ["simctl", "list"]:
+    print(json.dumps({"devices": {
+        "com.apple.CoreSimulator.SimRuntime.iOS-27-2": [
+            {"name": "Phone", "udid": "phone-by-name", "isAvailable": True},
+            {"name": "Watch", "udid": "wrong-platform", "isAvailable": True}],
+        "com.apple.CoreSimulator.SimRuntime.watchOS-27-2": [
+            {"name": "Watch", "udid": "watch-by-name", "isAvailable": True}]}}))
+    raise SystemExit(0)
 if name != "xcodebuild":
     raise SystemExit(3 if name == os.environ.get("FAIL_TOOL") else 0)
 scheme = args[args.index("-scheme") + 1]
@@ -61,7 +69,7 @@ class VerificationOrchestrationTests(unittest.TestCase):
         scripts = self.root / "Scripts"
         scripts.mkdir()
         original = Path(__file__).parents[1]
-        for name in ["verify.sh", "check_sources.sh", "run_xcode_tests.py"]:
+        for name in ["verify.sh", "check_sources.sh", "run_xcode_tests.py", "select_simulator.py"]:
             shutil.copy(original / name, scripts / name)
         commands = self.root / "commands"
         commands.mkdir()
@@ -190,6 +198,22 @@ class VerificationOrchestrationTests(unittest.TestCase):
             test = next(index for index, event in enumerate(events) if event["tool"] == "xcodebuild"
                         and event["args"][-1] == "test-without-building" and scheme in event["args"])
             self.assertLess(boot, test, scheme)
+
+    def test_empty_simulator_ids_select_each_simulator_by_name(self):
+        result, events = self.run_verify(SIMULATOR_ID="", WATCH_SIMULATOR_ID="", SIMULATOR_NAME="Phone",
+                                         WATCH_SIMULATOR_NAME="Watch")
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        selections = [event["args"] for event in events if event["tool"] == "python3"
+                      and event["args"][0] == "Scripts/select_simulator.py"]
+        self.assertEqual(selections, [["Scripts/select_simulator.py", "Phone"],
+                                      ["Scripts/select_simulator.py", "Watch", "watchOS"]])
+        for scheme, destination in [("FitnessTimer", "iOS Simulator,id=phone-by-name"),
+                                    ("FitnessTimerWatch", "watchOS Simulator,id=watch-by-name")]:
+            calls = [event["args"] for event in events if event["tool"] == "xcodebuild"
+                     and event["args"][event["args"].index("-scheme") + 1] == scheme]
+            self.assertEqual(len(calls), 3, scheme)
+            for call in calls:
+                self.assertEqual(call[call.index("-destination") + 1], "platform=" + destination)
 
     def test_failed_boot_stops_the_tests(self):
         result, events = self.run_verify(FAIL_TOOL="xcrun")
