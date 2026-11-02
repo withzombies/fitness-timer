@@ -56,3 +56,10 @@
 - Store attachment names: the Store plan on the verification iPhone gives `store-modes/emom/amrap/intervals/rest`; with `TEST_RUNNER_STORE_DEVICE=duo` on the iPhone Duo simulator it gives `store-duo-emom/amrap/intervals` and skips the rest. `STORE_DEVICES="ipad watch" STORE_LANGUAGES=en` with `STORE_OUTPUT_DIR` in a temp folder composed 5 assets.
 - Not done: the full `STORE_DEVICES=duo` script run. `Scripts/duo_pose.applescript` fails with "osascript is not allowed assistive access", so the Duo was not unfolded and no Duo composition was made.
 - `PYT` 98 pass, `SWT` 174 pass, build-for-testing of both schemes 0 warnings, `swiftformat --lint .` and `swiftlint lint --strict` clean.
+
+## Section A gate (2026-11-02)
+
+- Full `Scripts/verify.sh` with the phone and watch verification simulators: the watch plan, lint, format, Python tests and package tests passed. The iPhone plan failed 3 of 52: the unit tests did not start on a cold simulator ("No such process"), `JapaneseAccessibilityLayoutTests` ("mode.rest not reachable") and `RussianModeLayoutTests` (the app launched in English).
+- Each failure passed when run alone. Then the full iPhone plan ran in parallel on a booted simulator: TEST SUCCEEDED, 297 test cases passed, 0 failed.
+- Follow-up: `verify.sh` does not boot the simulators before it runs the tests, so a cold simulator can fail to launch the unit-test host.
+- Not checked by hand: the item 15 VoiceOver label on a paused Lock Screen card, and the item 21 Duo screenshot run (osascript needs Accessibility access).
