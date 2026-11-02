@@ -205,15 +205,17 @@ final class TimerSession {
         updateActivity()
     }
 
+    /// The system may end a run whose progress stalls. A timed workout reports elapsed ÷ total; REST has no end, so
+    /// it reports elapsed ÷ (elapsed + 10 minutes), which rises every second and never completes.
     private var backgroundStatus: BackgroundRunStatus {
-        let total = Double(3 + (configuration.totalSeconds ?? 0))
+        let seconds = elapsed / .seconds(1)
+        let total = configuration.totalSeconds.map { Double(3 + $0) } ?? seconds + 600
         return BackgroundRunStatus(mode: configuration.mode, phase: snapshot.phase,
-                                   fraction: min(1, (elapsed / .seconds(1)) / total))
+                                   fraction: total > 0 ? min(1, seconds / total) : 0)
     }
 
-    /// A timed workout asks to keep running while the app is away. Rest mode has no end, so no measurable progress.
+    /// Every workout asks to keep running while the app is away.
     private func beginBackgroundRun() {
-        guard configuration.totalSeconds != nil else { return }
         background.begin(backgroundStatus) { [weak self] in
             self?.backgroundRunEnded()
         }
