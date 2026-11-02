@@ -43,6 +43,12 @@ nonisolated struct WorkoutDraft: Equatable, Sendable {
     mutating func adjust(_ field: WorkoutField, direction: Int) {
         set(field.stepped(value(for: field), direction: direction, for: mode), for: field)
     }
+
+    /// A ± button is off when its step would leave the value where it is, at the field's limit.
+    func canAdjust(_ field: WorkoutField, direction: Int) -> Bool {
+        let value = value(for: field)
+        return field.stepped(value, direction: direction, for: mode) != value
+    }
 }
 
 nonisolated extension WorkoutConfiguration {
@@ -113,6 +119,16 @@ nonisolated enum WorkoutField: String, Identifiable, Sendable {
                 LocalizedStringResource("Work", bundle: .catalog, comment: "Work phase or work duration")
             }
         }
+    }
+
+    /// The value as the editors show it: clock digits for a time ("1:15"), a number for rounds.
+    func text(_ value: Int, locale: Locale = .autoupdatingCurrent) -> String {
+        self == .rounds ? ClockText.count(value, locale: locale) : ClockText.compact(seconds: value, locale: locale)
+    }
+
+    /// The value in words, for VoiceOver.
+    func spokenText(_ value: Int, locale: Locale = .autoupdatingCurrent) -> String {
+        self == .rounds ? value.formatted(.number.locale(locale)) : ClockText.spoken(seconds: value, locale: locale)
     }
 
     func step(for mode: WorkoutMode) -> Int {

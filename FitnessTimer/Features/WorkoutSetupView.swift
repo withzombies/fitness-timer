@@ -185,7 +185,7 @@ struct WorkoutSetupView: View {
                         .font(TimerTheme.body(13, strong: true))
                         .tracking(2)
                         .foregroundStyle(TimerTheme.secondary)
-                    Text(fieldValue(field)).font(TimerTheme.digits(compact ? 32 : 44))
+                    Text(field.text(draft.value(for: field))).font(TimerTheme.digits(compact ? 32 : 44))
                         .lineLimit(1)
                         .minimumScaleFactor(0.5)
                 }
@@ -194,7 +194,7 @@ struct WorkoutSetupView: View {
             }
             .buttonStyle(.plain)
             .accessibilityLabel("Edit \(field.title(for: draft.mode))")
-            .accessibilityValue(spokenValue(field))
+            .accessibilityValue(field.spokenText(draft.value(for: field)))
             .accessibilityIdentifier("edit.\(field.rawValue)")
             adjustButton(field, direction: 1)
         }
@@ -202,19 +202,8 @@ struct WorkoutSetupView: View {
         .background(TimerTheme.surface, in: RoundedRectangle(cornerRadius: 20))
     }
 
-    private func fieldValue(_ field: WorkoutField) -> String {
-        let number = draft.value(for: field)
-        return field == .rounds ? ClockText.count(number) : ClockText.compact(seconds: number)
-    }
-
-    private func spokenValue(_ field: WorkoutField) -> String {
-        let number = draft.value(for: field)
-        return field == .rounds ? number.formatted() : ClockText.spoken(seconds: number)
-    }
-
     private func adjustButton(_ field: WorkoutField, direction: Int) -> some View {
-        let range = field.range(for: draft.mode)
-        let value = draft.value(for: field)
+        let enabled = draft.canAdjust(field, direction: direction)
         return Button { draft.adjust(field, direction: direction) } label: {
             Image(systemName: direction > 0 ? "plus" : "minus")
                 .font(.title2.weight(.semibold))
@@ -224,8 +213,8 @@ struct WorkoutSetupView: View {
         }
         .buttonStyle(.plain)
         .accessibilityShowsLargeContentViewer()
-        .disabled(direction > 0 ? value >= range.upperBound : value <= range.lowerBound)
-        .opacity((direction > 0 ? value >= range.upperBound : value <= range.lowerBound) ? 0.35 : 1)
+        .disabled(!enabled)
+        .opacity(enabled ? 1 : 0.35)
         .accessibilityLabel(direction > 0 ? Text("Increase \(field.title(for: draft.mode))")
             : Text("Decrease \(field.title(for: draft.mode))"))
         .accessibilityIdentifier("\(field.rawValue).\(direction > 0 ? "increase" : "decrease")")

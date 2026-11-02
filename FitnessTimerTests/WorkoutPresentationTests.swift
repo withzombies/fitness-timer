@@ -32,6 +32,25 @@ struct WorkoutPresentationTests {
         #expect(draft.configuration == typed)
     }
 
+    @Test func fieldTextShowsClockDigitsForTimesAndANumberForRounds() {
+        let spanish = Locale(identifier: "es_ES")
+        #expect(WorkoutField.work.text(75, locale: english) == "1:15")
+        #expect(WorkoutField.rest.text(30, locale: english) == "0:30")
+        #expect(WorkoutField.rounds.text(12, locale: english) == "12")
+        #expect(WorkoutField.work.spokenText(75, locale: spanish) == ClockText.spoken(seconds: 75, locale: spanish))
+        #expect(WorkoutField.rounds.spokenText(12, locale: english) == "12")
+    }
+
+    @Test func plusAndMinusStopAtTheFieldLimits() {
+        var draft = WorkoutDraft(mode: .intervals)
+        draft.set(5, for: .work)
+        draft.set(99, for: .rounds)
+        #expect(!draft.canAdjust(.work, direction: -1))
+        #expect(draft.canAdjust(.work, direction: 1))
+        #expect(!draft.canAdjust(.rounds, direction: 1))
+        #expect(draft.canAdjust(.rounds, direction: -1))
+    }
+
     @Test func clockTextHandlesSecondsMinutesAndHours() {
         #expect(ClockText.compact(seconds: -1, locale: english) == "0:00")
         #expect(ClockText.compact(seconds: 59, locale: english) == "0:59")

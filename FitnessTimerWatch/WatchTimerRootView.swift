@@ -85,12 +85,12 @@ struct WatchWorkoutView: View {
                     HStack {
                         Text(field.title(for: mode))
                         Spacer()
-                        Text(WatchFieldEditor.value(draft, field: field))
+                        Text(field.text(draft.value(for: field)))
                             .foregroundStyle(TimerTheme.secondary)
                     }
                 }
                 .accessibilityLabel(Text(field.title(for: mode)))
-                .accessibilityValue(WatchFieldEditor.spokenValue(draft, field: field))
+                .accessibilityValue(field.spokenText(draft.value(for: field)))
                 .accessibilityIdentifier("edit.\(field.rawValue)")
             }
 

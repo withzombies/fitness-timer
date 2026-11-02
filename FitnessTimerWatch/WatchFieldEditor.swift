@@ -14,24 +14,14 @@ struct WatchFieldEditor: View {
         Binding(get: { Double(number) }, set: { draft.set(Int($0.rounded()), for: field) })
     }
 
-    static func value(_ draft: WorkoutDraft, field: WorkoutField) -> String {
-        let number = draft.value(for: field)
-        return field == .rounds ? ClockText.count(number) : ClockText.compact(seconds: number)
-    }
-
-    static func spokenValue(_ draft: WorkoutDraft, field: WorkoutField) -> String {
-        let number = draft.value(for: field)
-        return field == .rounds ? number.formatted() : ClockText.spoken(seconds: number)
-    }
-
     var body: some View {
         VStack(spacing: 6) {
-            Text(Self.value(draft, field: field))
+            Text(field.text(number))
                 .font(TimerTheme.digits(48))
                 .lineLimit(1).minimumScaleFactor(0.5)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                 .accessibilityLabel(Text(field.title(for: draft.mode)))
-                .accessibilityValue(Self.spokenValue(draft, field: field))
+                .accessibilityValue(field.spokenText(number))
                 .accessibilityIdentifier("setup.\(field.rawValue)")
                 .focusable()
                 .focused($crownFocused)
@@ -55,8 +45,7 @@ struct WatchFieldEditor: View {
     }
 
     private func adjustment(direction: Int) -> some View {
-        let range = field.range(for: draft.mode)
-        return Button {
+        Button {
             draft.adjust(field, direction: direction)
             crownFocused = true
         } label: {
@@ -65,7 +54,7 @@ struct WatchFieldEditor: View {
                 .contentShape(Rectangle())
         }
         .buttonStyle(.bordered)
-        .disabled(direction > 0 ? number >= range.upperBound : number <= range.lowerBound)
+        .disabled(!draft.canAdjust(field, direction: direction))
         .accessibilityLabel(direction > 0 ? Text("Increase \(field.title(for: draft.mode))")
             : Text("Decrease \(field.title(for: draft.mode))"))
         .accessibilityIdentifier("\(field.rawValue).\(direction > 0 ? "increase" : "decrease")")

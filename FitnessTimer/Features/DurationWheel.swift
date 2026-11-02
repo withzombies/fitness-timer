@@ -10,12 +10,12 @@ struct DurationWheel: View {
 
     var body: some View {
         VStack(spacing: 4) {
-            Text(field == .rounds ? ClockText.count(value) : ClockText.compact(seconds: value))
+            Text(field.text(value))
                 .font(TimerTheme.digits(56))
                 .lineLimit(1)
                 .minimumScaleFactor(0.5)
                 .accessibilityLabel(Text(field.title(for: mode)))
-                .accessibilityValue(field == .rounds ? value.formatted() : ClockText.spoken(seconds: value))
+                .accessibilityValue(field.spokenText(value))
             if field == .rounds {
                 Picker(selection: $value) {
                     ForEach(Array(field.range(for: mode)), id: \.self) { Text(ClockText.count($0)).tag($0) }
