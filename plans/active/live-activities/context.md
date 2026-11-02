@@ -48,6 +48,13 @@ Checked with a temporary UI test that started Intervals 30/30 × 5, left the app
 - The REST pause-circle symbol read as a paused workout; the island now uses a dumbbell.
 - Owner wants the Intervals island to show the interval countdown, not the workout total, and phase colours on the island clock. Both show phase state, which goes out of date at the next boundary while the app is suspended; they need background runtime (slice 4) to stay right.
 
+## Background-run experiment on the iPhone (internal TestFlight 1.0.0 (94), 2026-11-01)
+
+- Intervals, phone locked and on Silent: our Lock Screen card showed "Rest 0:24 · Round 1 of 5 · Time remaining 2:34" in blue, so the app ran in the background and updated the card after the work phase ended. The island showed the blue rest countdown.
+- The system's continued-processing card is a second, translucent Lock Screen card: app icon, our title ("INTERVALS") and subtitle ("Rest"), and a circular progress ring with a stop button. It cannot be styled or hidden.
+- With two activities the Dynamic Island shows both minimal presentations: ours inside the island (the clock), the system's as a detached circle with the app icon. Our compact presentation is not shown while the run lasts.
+- Still to check: a full 20-minute workout with music, cues on Silent, whether REST progress is treated as stalled, the stop button, battery.
+
 ## Slice 1 verification
 
 - `swiftformat --lint .`, `swiftlint lint --strict`, 159 Swift package tests and 96 script tests pass.
