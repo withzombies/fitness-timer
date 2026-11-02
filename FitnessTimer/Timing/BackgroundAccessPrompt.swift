@@ -19,3 +19,19 @@ final class BackgroundAccessPrompt {
         isPresented = false
     }
 }
+
+/// The system permission behind the background run (Health access for a workout session on iPhone).
+@MainActor
+protocol BackgroundAccess {
+    var isUndecided: Bool { get }
+    func request() async
+}
+
+/// UI tests and previews never ask.
+struct NoBackgroundAccess: BackgroundAccess {
+    var isUndecided: Bool {
+        false
+    }
+
+    func request() async {}
+}

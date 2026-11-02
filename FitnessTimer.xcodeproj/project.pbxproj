@@ -107,6 +107,8 @@
 			membershipExceptions = (
 				App/FitnessTimerApp.swift,
 				Assets.xcassets,
+				Domain/SegmentWidths.swift,
+				Domain/TimerDisplayMetrics.swift,
 				Features/BackgroundAccessSheet.swift,
 				Features/DurationWheel.swift,
 				Features/ExternalTimerView.swift,
@@ -117,6 +119,7 @@
 				Features/TimerDisplay.swift,
 				Features/TimerPreviews.swift,
 				Features/TimerRootView.swift,
+				Features/WorkoutControls.swift,
 				Features/WorkoutSetupView.swift,
 				Features/WorkoutView.swift,
 				LiveActivity/WorkoutActivityAttributes.swift,
@@ -126,6 +129,7 @@
 				Services/LiveActivityController.swift,
 				Services/ScreenAwakeController.swift,
 				Services/WorkoutKeepAlive.swift,
+				Timing/BackgroundAccessPrompt.swift,
 			);
 			target = 311F8D5F4F8D442CFB919E21 /* FitnessTimerWatch */;
 		};
@@ -151,6 +155,15 @@
 			);
 			target = 5E168EBE20CA23725D0237D3 /* FitnessTimerWidgets */;
 		};
+		FDF856E71F9CDE09DC630A57 /* Exceptions for "FitnessTimerTests" folder in "FitnessTimerWatchTests" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				BackgroundAccessPromptTests.swift,
+				SegmentWidthsTests.swift,
+				TimerDisplayMetricsTests.swift,
+			);
+			target = 61B4BE791A11C73754611D2C /* FitnessTimerWatchTests */;
+		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -171,6 +184,9 @@
 		};
 		49BDDDD5387FF27C57BA00C9 /* FitnessTimerTests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				FDF856E71F9CDE09DC630A57 /* Exceptions for "FitnessTimerTests" folder in "FitnessTimerWatchTests" target */,
+			);
 			path = FitnessTimerTests;
 			sourceTree = "<group>";
 		};

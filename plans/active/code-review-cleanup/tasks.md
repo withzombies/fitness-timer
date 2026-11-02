@@ -18,7 +18,7 @@ Each item is one commit. Details and verification are in plan.md.
 - [x] 11. Make `WorkoutDraft.configuration` non-throwing and delete the dead fallbacks
 - [x] 12. Validate field ranges in the throwing init and delete the overflow code
 - [x] 13. Remove unused view plumbing
-- [ ] 14. Stop compiling iPhone-only files into the watch
+- [x] 14. Stop compiling iPhone-only files into the watch
 - [ ] 15. Simplify ActivityClock and add the paused spoken label
 - [ ] 16. Delete `unsafeFlags` and `.defaultIsolation(nil)` from Package.swift
 - [ ] 17. Delete build settings that do nothing
