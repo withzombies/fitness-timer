@@ -237,3 +237,11 @@ Recorded after the commit (e693832) from the implementer's report; the commit it
 - Icons re-rendered once without date/time chunks: `magick compare -metric AE` reports 0 differing pixels against the old PNGs for both icons; a second render is byte-identical.
 - The RGBA icon test writes a header-only PNG (the `png_bytes` helper), so `PYT` does not need ImageMagick.
 - `render_icons` now runs `check_icons` after it writes, as `compose` runs `check_outputs`.
+
+## Section C gate
+
+- 2026-11-02, branch `code-review-cleanup` at b639896. One complete run: `SIMULATOR_ID=2CA18573-9D71-42A3-AD12-277AA33103D9 WATCH_SIMULATOR_ID=07868512-1648-4CC5-B2E1-C8EC242BA565 Scripts/verify.sh` exited 0 in about 10:24 wall time (17:36:33 to 17:46:57 local). verify.sh booted both simulators itself. No fix commits were needed.
+- SwiftFormat lint (0/112 files need formatting), SwiftLint strict (0 violations in 111 files), the Python script tests (118 tests, OK), Debug and Release builds (no `warning:` lines in the log) and the tools harness (207 tests in 29 suites) passed.
+- FitnessTimer (iOS 27.2 verification simulator): passed, 274 of 274 tests by the xcresult summary, 0 skipped. Results: `.build/Results/Verification-20261102T223633Z-TshnMf/FitnessTimer.xcresult`; iOS finished at 17:42:40.
+- FitnessTimerWatch (watch verification simulator): passed, 214 of 218 tests by the xcresult summary, 0 failures, 4 skipped. The 4 skips are the existing `WatchDoubleTapTests` skip ("The watchOS simulator does not deliver Double Tap to apps; run on a Series 9 or later"). Double Tap is not verified on a device. The watch again set the wall time (finished 17:46:57).
+- The test totals are xcresult summary counts and are not directly comparable to the Section B per-framework counts.
