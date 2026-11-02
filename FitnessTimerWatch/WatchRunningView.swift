@@ -62,21 +62,18 @@ struct WatchRunningView: View {
     private func readout(size: CGSize) -> some View {
         let readout = TimerReadout(snapshot: snapshot, configuration: session.configuration, status: session.status)
         let preparing = snapshot.phase == .preparing
-        let time = preparing ? ClockText.count(snapshot.remainingSeconds ?? 0) : readout.time
-        let spokenTime = preparing ? ClockText.spoken(seconds: snapshot.remainingSeconds ?? 0) : readout.spokenTime
         return VStack(spacing: 3) {
             Text(phase).textCase(.uppercase).font(TimerTheme.body(12, strong: true))
                 .accessibilityIdentifier("timer.phase").accessibilityValue(String(localized: phase))
-            Text(time)
+            Text(readout.time)
                 .font(TimerTheme.digits(min(80, size.width * 0.42,
                                             size.height * (preparing ? 0.6 : 0.32)), bold: true))
                 .lineLimit(1).minimumScaleFactor(0.5)
                 .foregroundStyle(preparing ? TimerTheme.orange : mode == .rest ? TimerTheme.blue : ink)
                 .opacity(session.status == .paused ? 0.5 : 1)
-                .accessibilityLabel(mode == .rest && snapshot.phase == .work
-                    ? Text("Work elapsed") : Text("Time remaining"))
+                .accessibilityLabel(Text(readout.timeLabel))
                 .accessibilityIdentifier("timer.remaining")
-                .accessibilityValue(spokenTime)
+                .accessibilityValue(readout.spokenTime)
                 .accessibilityAddTraits(.updatesFrequently)
             if let prompt = readout.countdownPrompt {
                 Text(prompt).font(TimerTheme.body(12, strong: true))
@@ -86,7 +83,7 @@ struct WatchRunningView: View {
                     .font(TimerTheme.body(12, strong: true))
                     .accessibilityIdentifier("timer.round")
             }
-            if !preparing, !(mode == .rest && snapshot.phase == .work) {
+            if readout.showsProgress {
                 progress
             }
         }
@@ -122,7 +119,7 @@ struct WatchRunningView: View {
                         .accessibilityValue(session.countedRounds.formatted())
                         .accessibilityIdentifier("round.add")
                         .handGestureShortcut(.primaryAction, isEnabled: primary == .addRound)
-                } else if mode == .rest, snapshot.phase == .work {
+                } else if mode.isOpenWork(snapshot.phase) {
                     Button("Start Rest", action: session.startRest)
                         .disabled(session.status != .running)
                         .accessibilityIdentifier("timer.startRest")

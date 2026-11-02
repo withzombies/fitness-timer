@@ -42,6 +42,11 @@ nonisolated enum WorkoutMode: String, CaseIterable, Codable, Identifiable, Senda
         self == .emom || self == .intervals
     }
 
+    /// Rest mode's work phase has no set length: the clock counts up until the athlete starts rest.
+    func isOpenWork(_ phase: TimerPhase) -> Bool {
+        self == .rest && phase == .work
+    }
+
     /// The setup fields this mode uses, in display order.
     var fields: [WorkoutField] {
         switch self {

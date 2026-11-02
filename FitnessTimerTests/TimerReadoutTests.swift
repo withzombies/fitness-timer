@@ -59,4 +59,30 @@ struct TimerReadoutTests {
         #expect(readout.time == "3")
         #expect(readout.countdownPrompt?.resolved(english) == "Finishing in")
     }
+
+    @Test func leadInShowsTheBareSecondWithoutProgress() {
+        let configuration = WorkoutConfiguration.defaults(for: .emom)
+        let snapshot = TimerEngine(configuration: configuration).snapshot(at: .seconds(1))
+        let readout = TimerReadout(snapshot: snapshot, configuration: configuration, status: .running, locale: english)
+        #expect(readout.time == "2")
+        #expect(readout.spokenTime == "2 seconds")
+        #expect(readout.countdownPrompt == nil)
+        #expect(!readout.showsProgress)
+    }
+
+    @Test func openWorkCountsUpWithoutProgress() {
+        let configuration = WorkoutConfiguration.defaults(for: .rest)
+        let snapshot = TimerEngine(configuration: configuration).snapshot(at: .seconds(5))
+        let readout = TimerReadout(snapshot: snapshot, configuration: configuration, status: .running, locale: english)
+        #expect(readout.timeLabel.resolved(english) == "Work elapsed")
+        #expect(!readout.showsProgress)
+    }
+
+    @Test func timedWorkShowsTimeRemainingAndProgress() {
+        let configuration = WorkoutConfiguration.defaults(for: .emom)
+        let snapshot = TimerEngine(configuration: configuration).snapshot(at: .seconds(10))
+        let readout = TimerReadout(snapshot: snapshot, configuration: configuration, status: .running, locale: english)
+        #expect(readout.timeLabel.resolved(english) == "Time remaining")
+        #expect(readout.showsProgress)
+    }
 }

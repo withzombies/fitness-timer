@@ -37,9 +37,9 @@ struct RunningWorkoutView: View {
     private var displayHeight: CGFloat {
         let wide = isWide && mode != .rest
         let controlHeight: CGFloat = compact ? 52 : 76
+        let isOpenWork = mode.isOpenWork(snapshot.phase)
         let controls = wide && mode != .amrap ? 0
-            : controlHeight * (mode == .rest && snapshot.phase == .work ? 2 : 1)
-            + (mode == .rest && snapshot.phase == .work ? 12 : 0)
+            : controlHeight * (isOpenWork ? 2 : 1) + (isOpenWork ? 12 : 0)
         let rounds: CGFloat = !wide && mode == .amrap ? (compact ? 100 : 164) : 0
         let rail: CGFloat = !wide && mode == .emom && configuration.rounds <= 20 ? (compact ? 12 : 28) : 0
         let gaps: CGFloat = 4 + (rounds > 0 ? 1 : 0) + (rail > 0 ? 1 : 0)
@@ -150,7 +150,7 @@ struct RunningWorkoutView: View {
 
     private func controls(width: CGFloat) -> some View {
         VStack(spacing: 12) {
-            if mode == .rest, snapshot.phase == .work {
+            if mode.isOpenWork(snapshot.phase) {
                 Button("START REST", action: session.startRest)
                     .buttonStyle(WorkoutButtonStyle(fill: TimerTheme.orange, compact: compact))
                     .disabled(session.status != .running)

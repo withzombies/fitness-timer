@@ -1,16 +1,30 @@
 import Foundation
 
 nonisolated struct TimerReadout: Sendable {
-    /// The clock digits: "m:ss", or the bare second during a 3-2-1 countdown.
+    /// The clock digits: "m:ss", or the bare second during the lead-in and a 3-2-1 countdown.
     let time: String
     /// The same time in words, for VoiceOver.
     let spokenTime: String
     let countdownPrompt: LocalizedStringResource?
+    /// What the clock measures, for VoiceOver.
+    let timeLabel: LocalizedStringResource
+    /// False during the lead-in and open work, which have no bar to fill.
+    let showsProgress: Bool
 
     init(snapshot: TimerSnapshot, configuration: WorkoutConfiguration, status: SessionStatus,
          locale: Locale = .autoupdatingCurrent)
     {
-        if configuration.mode == .rest, snapshot.phase == .work {
+        let isOpenWork = configuration.mode.isOpenWork(snapshot.phase)
+        timeLabel = isOpenWork ? Self.workElapsed : Self.timeRemaining
+        showsProgress = snapshot.phase != .preparing && !isOpenWork
+        if snapshot.phase == .preparing {
+            let seconds = snapshot.remainingSeconds ?? 0
+            time = ClockText.count(seconds, locale: locale)
+            spokenTime = ClockText.spoken(seconds: seconds, locale: locale)
+            countdownPrompt = nil
+            return
+        }
+        if isOpenWork {
             let elapsed = Int(snapshot.phaseElapsed.components.seconds)
             time = ClockText.compact(seconds: elapsed, locale: locale)
             spokenTime = ClockText.spoken(seconds: elapsed, locale: locale)
@@ -45,6 +59,8 @@ nonisolated struct TimerReadout: Sendable {
         }
     }
 
+    static let workElapsed = LocalizedStringResource("Work elapsed", bundle: .catalog)
+    static let timeRemaining = LocalizedStringResource("Time remaining", bundle: .catalog)
     static let nextRound = LocalizedStringResource("Next round in", bundle: .catalog,
                                                    comment: "Shown above a 3-2-1 countdown")
     static let finishing = LocalizedStringResource("Finishing in", bundle: .catalog,

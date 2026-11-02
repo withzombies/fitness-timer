@@ -40,26 +40,16 @@ struct TimerDisplay: View {
         return configuration.mode == .rest ? TimerTheme.blue : TimerTheme.chalk
     }
 
-    private var timeLabel: Text {
-        configuration.mode == .rest && snapshot.phase == .work ? Text("Work elapsed") : Text("Time remaining")
-    }
-
     private var showsPhase: Bool {
         isIntervals || configuration.mode == .rest
     }
 
-    private var showsProgress: Bool {
-        !(configuration.mode == .rest && snapshot.phase == .work)
-    }
-
-    private var metrics: TimerDisplayMetrics {
-        TimerDisplayMetrics(width: width, height: height, hasPhase: showsPhase,
-                            hasPrompt: readout.countdownPrompt != nil, hasProgress: showsProgress,
-                            maxClock: maxClock, textScale: textScale, promptScale: promptScale)
-    }
-
     var body: some View {
-        let metrics = metrics
+        let readout = readout
+        let metrics = TimerDisplayMetrics(width: width, height: height, hasPhase: showsPhase,
+                                          hasPrompt: readout.countdownPrompt != nil,
+                                          hasProgress: readout.showsProgress,
+                                          maxClock: maxClock, textScale: textScale, promptScale: promptScale)
         return VStack(spacing: metrics.spacing) {
             if showsPhase {
                 Text(phaseTitle)
@@ -82,10 +72,10 @@ struct TimerDisplay: View {
                 .foregroundStyle(clockColor)
                 .opacity(status == .paused ? 0.45 : 1)
                 .accessibilityIdentifier("timer.remaining")
-                .accessibilityLabel(timeLabel)
+                .accessibilityLabel(Text(readout.timeLabel))
                 .accessibilityValue(readout.spokenTime)
                 .accessibilityAddTraits(.updatesFrequently)
-            if showsProgress {
+            if readout.showsProgress {
                 GeometryReader { geometry in
                     Capsule().fill(ink.opacity(isIntervals ? 0.2 : 0.12))
                     Capsule()
