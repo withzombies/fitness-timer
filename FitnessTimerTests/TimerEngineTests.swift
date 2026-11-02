@@ -73,6 +73,26 @@ struct TimerEngineTests {
         #expect(engine.cue(from: .seconds(603), to: .seconds(604)) == nil)
     }
 
+    @Test(arguments: [3, 2, 1])
+    func emomCountsDownEachSecondBeforeNextRound(seconds: Int) throws {
+        let engine = try TimerEngine(configuration: WorkoutConfiguration(mode: .emom, workSeconds: 60, rounds: 2))
+        let elapsed = Duration.seconds(63 - seconds)
+        #expect(engine.cue(from: elapsed - .seconds(1), to: elapsed) == .countdown(seconds))
+        #expect(engine.snapshot(at: .seconds(63)).round == 2)
+        #expect(engine.cue(from: .seconds(62), to: .seconds(63)) == .transition)
+    }
+
+    @Test(arguments: [8, 13])
+    func intervalsCountDownBeforeWorkAndRest(boundary: Int) throws {
+        let configuration = try WorkoutConfiguration(mode: .intervals, workSeconds: 5, restSeconds: 5, rounds: 2)
+        let engine = TimerEngine(configuration: configuration)
+        for seconds in [3, 2, 1] {
+            let elapsed = Duration.seconds(boundary - seconds)
+            #expect(engine.cue(from: elapsed - .seconds(1), to: elapsed) == .countdown(seconds))
+        }
+        #expect(engine.cue(from: .seconds(boundary - 1), to: .seconds(boundary)) == .transition)
+    }
+
     @Test func delayedUpdatesSkipObsoleteCuesAndFindCurrentPhase() {
         let engine = TimerEngine(configuration: .defaults(for: .emom))
         #expect(engine.cue(from: .zero, to: .seconds(180)) == .countdown(3))
