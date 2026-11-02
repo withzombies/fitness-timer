@@ -27,6 +27,14 @@ struct StoreLanguage {
         return all.first { $0.code == code }
     }
 
+    /// The App Store language with this code. A code that is not in `all` is a mistake in the test.
+    static func named(_ code: String) -> StoreLanguage {
+        guard let language = all.first(where: { $0.code == code }) else {
+            preconditionFailure("\(code) is not an App Store language")
+        }
+        return language
+    }
+
     /// The VoiceOver value of the clock, formatted as the app formats it.
     func spoken(seconds: Int) -> String {
         Duration.seconds(seconds)

@@ -182,6 +182,11 @@
 			path = FitnessTimerWatchUITests;
 			sourceTree = "<group>";
 		};
+		5C1E2A7B9D3F4E6A8B0C1D2E /* UITestSupport */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = UITestSupport;
+			sourceTree = "<group>";
+		};
 		49BDDDD5387FF27C57BA00C9 /* FitnessTimerTests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
@@ -216,6 +221,7 @@
 				49BDDDD5387FF27C57BA00C9 /* FitnessTimerTests */,
 				3272923BDC68B1EF6B5F8B3A /* FitnessTimerUITests */,
 				413A3D2F9908C0F0C42FD143 /* FitnessTimerWatchUITests */,
+				5C1E2A7B9D3F4E6A8B0C1D2E /* UITestSupport */,
 				754164850F38C1ECDAF6B8ED /* Configuration */,
 				A81BEBACC2DA133A9287FA20 /* TestPlans */,
 				B0D4AD0812A04CA38F132F5A /* Products */,
@@ -276,6 +282,7 @@
 			);
 			fileSystemSynchronizedGroups = (
 				3272923BDC68B1EF6B5F8B3A /* FitnessTimerUITests */,
+				5C1E2A7B9D3F4E6A8B0C1D2E /* UITestSupport */,
 			);
 			name = FitnessTimerUITests;
 			packageProductDependencies = (
@@ -407,6 +414,7 @@
 			);
 			fileSystemSynchronizedGroups = (
 				413A3D2F9908C0F0C42FD143 /* FitnessTimerWatchUITests */,
+				5C1E2A7B9D3F4E6A8B0C1D2E /* UITestSupport */,
 			);
 			name = FitnessTimerWatchUITests;
 			packageProductDependencies = (

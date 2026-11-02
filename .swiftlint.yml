@@ -5,6 +5,7 @@ included:
   - FitnessTimerWatch
   - FitnessTimerWatchUITests
   - FitnessTimerWidgets
+  - UITestSupport
 opening_brace:
   # SwiftFormat wraps the brace of a multi-line signature onto its own line; accept that layout.
   ignore_multiline_function_signatures: true

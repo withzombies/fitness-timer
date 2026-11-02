@@ -51,6 +51,7 @@ committed, so there is nothing to generate.
 | `FitnessTimerWatch/` | Watch app; it reuses the domain, timing, theme and audio sources |
 | `FitnessTimerTests/` | Swift Testing unit tests (shared by both platforms and the Swift package harness) |
 | `FitnessTimerUITests/`, `FitnessTimerWatchUITests/` | XCTest UI tests |
+| `UITestSupport/` | Launch and wait helpers shared by both UI-test targets |
 | `Configuration/`, `TestPlans/` | Shared build settings, Info.plists and the four test plans |
 | `Scripts/` | Verification, distribution, icon and screenshot tools, with their Python tests |
 | `Design/`, `Marketing/AppStore/` | Design references and App Store assets and listing copy |
