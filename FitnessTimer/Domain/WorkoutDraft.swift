@@ -58,6 +58,13 @@ nonisolated extension WorkoutConfiguration {
         }
     }
 
+    /// The mode name and the summary, such as "EMOM · 10 × 1:00".
+    func caption(locale: Locale = .autoupdatingCurrent) -> String {
+        var title = mode.title
+        title.locale = locale
+        return "\(String(localized: title)) · \(summary(locale: locale))"
+    }
+
     /// The summary in words, for VoiceOver.
     var spokenSummary: LocalizedStringResource {
         let work = Duration.seconds(workSeconds)

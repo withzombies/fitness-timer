@@ -164,6 +164,12 @@ struct WorkoutPresentationTests {
         #expect(WorkoutDraft(mode: .intervals).configuration.summary(locale: english) == "0:30 / 0:30")
     }
 
+    @Test func captionPutsTheModeNameBeforeTheSummary() {
+        #expect(WorkoutConfiguration.defaults(for: .emom).caption(locale: english) == "EMOM · 10 × 1:00")
+        #expect(WorkoutConfiguration.defaults(for: .amrap).caption(locale: english) == "AMRAP · 10:00")
+        #expect(WorkoutConfiguration.defaults(for: .rest).caption(locale: spanish) == "DESCANSO · 1:30")
+    }
+
     @Test func savedConfigurationsSummarizeTheirActualValues() throws {
         #expect(try WorkoutConfiguration(mode: .emom, workSeconds: 15, rounds: 1).summary(locale: english)
             == "1 × 0:15")

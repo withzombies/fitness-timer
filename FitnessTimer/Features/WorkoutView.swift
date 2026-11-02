@@ -82,7 +82,7 @@ struct WorkoutView: View {
     private func preparation(count: Int, size: CGSize) -> some View {
         let compact = size.height < 650
         return VStack(spacing: compact ? 8 : 24) {
-            caption(sessionCaption)
+            caption(session.configuration.caption())
             Spacer(minLength: compact ? 0 : 16)
             Text(preparationTitle)
                 .font(TimerTheme.body(22, strong: true))
@@ -124,7 +124,7 @@ struct WorkoutView: View {
         let compact = size.height < 650
         return VStack(spacing: compact ? 10 : 20) {
             Spacer(minLength: compact ? 0 : 20)
-            caption(sessionCaption)
+            caption(session.configuration.caption())
             Text(TimerPhase.finished)
                 .textCase(.uppercase)
                 .font(TimerTheme.digits(compact ? 64 : 96, bold: true))
@@ -146,11 +146,6 @@ struct WorkoutView: View {
 
     private var preparationTitle: LocalizedStringResource {
         TimerPhase.preparing.title(isPaused: session.status == .paused)
-    }
-
-    private var sessionCaption: String {
-        let configuration = session.configuration
-        return "\(String(localized: configuration.mode.title)) · \(configuration.summary())"
     }
 
     private func caption(_ text: String) -> some View {

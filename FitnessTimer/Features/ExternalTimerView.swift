@@ -108,9 +108,7 @@ struct ExternalTimerView: View {
     }
 
     private func caption(scale: CGFloat) -> some View {
-        let configuration = session.configuration
-        return Text(verbatim: "\(String(localized: configuration.mode.title)) · \(configuration.summary())"
-            .uppercased())
+        Text(verbatim: session.configuration.caption().uppercased())
             .font(TimerTheme.body(48 * scale, strong: true))
             .tracking(4 * scale)
             .opacity(0.7)

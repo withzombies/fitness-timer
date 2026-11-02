@@ -63,7 +63,7 @@ struct PresetsView: View {
     }
 
     private var footer: Text {
-        Text(verbatim: "\(String(localized: current.mode.title)) · \(current.summary())")
+        Text(verbatim: current.caption())
     }
 
     @ViewBuilder
@@ -194,8 +194,7 @@ private struct PresetRow: View {
         Button(action: load) {
             VStack(alignment: .leading, spacing: 2) {
                 Text(preset.name).font(TimerTheme.body(18, strong: true))
-                Text(verbatim: "\(String(localized: preset.configuration.mode.title)) · "
-                    + preset.configuration.summary())
+                Text(verbatim: preset.configuration.caption())
                     .font(TimerTheme.body(15))
                     .foregroundStyle(TimerTheme.secondary)
             }
