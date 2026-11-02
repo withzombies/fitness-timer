@@ -9,11 +9,14 @@ struct TimerSessionBackgroundTests {
     @Test func startBeginsARunInEveryMode() {
         let timed = SessionFixture()
         timed.session.start(.defaults(for: .intervals))
-        #expect(timed.background.began == [BackgroundRunStatus(mode: .intervals, phase: .preparing, fraction: 0)])
+        // The lead-in has no round yet.
+        let leadIn = BackgroundRunStatus(mode: .intervals, phase: .preparing, round: nil, totalRounds: 5, fraction: 0)
+        #expect(timed.background.began == [leadIn])
 
         let rest = SessionFixture()
         rest.session.start(.defaults(for: .rest))
-        #expect(rest.background.began == [BackgroundRunStatus(mode: .rest, phase: .preparing, fraction: 0)])
+        let restLeadIn = BackgroundRunStatus(mode: .rest, phase: .preparing, round: nil, totalRounds: 1, fraction: 0)
+        #expect(rest.background.began == [restLeadIn])
     }
 
     @Test func restProgressKeepsRisingWithoutAnEnd() {
@@ -58,8 +61,9 @@ struct TimerSessionBackgroundTests {
         #expect(fixture.audio.played.last == .transition)
         #expect(fixture.haptics.events.count == hapticsBefore)
         // 33 of 273 seconds, lead-in included.
-        #expect(fixture.background.updates.last == BackgroundRunStatus(mode: .intervals, phase: .rest,
-                                                                       fraction: 33.0 / 273.0))
+        let firstRest = BackgroundRunStatus(mode: .intervals, phase: .rest, round: 1, totalRounds: 5,
+                                            fraction: 33.0 / 273.0)
+        #expect(fixture.background.updates.last == firstRest)
     }
 
     @Test func withoutARunTheAppStopsWhileAway() {

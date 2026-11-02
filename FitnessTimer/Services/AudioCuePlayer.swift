@@ -51,7 +51,6 @@ private actor SoundPlaybackEngine {
 
 @MainActor
 final class AudioCuePlayer: CuePlaying {
-    private var playbackError: (any Error)?
     private(set) var playbackTask: Task<Void, Never>?
     /// True from the first queued sound until `stop()` queues the release.
     /// `stop()` runs at launch and on each pause or reset; without this it would
@@ -64,10 +63,9 @@ final class AudioCuePlayer: CuePlaying {
         self.audioSession = audioSession
     }
 
+    /// A cue the system refuses is released and skipped; the next cue tries again, because a refusal can be brief,
+    /// for example while the app is in the background.
     func play(_ cue: TimerCue) throws {
-        if let playbackError {
-            throw playbackError
-        }
         let asset = SoundAsset(cue: cue)
         _ = try asset.url
         needsRelease = true
@@ -75,7 +73,7 @@ final class AudioCuePlayer: CuePlaying {
         previous?.cancel()
         let audioSession = audioSession
         let playback = playback
-        playbackTask = Task { [weak self] in
+        playbackTask = Task {
             await previous?.value
             guard !Task.isCancelled else { return }
             do {
@@ -91,7 +89,6 @@ final class AudioCuePlayer: CuePlaying {
                 // The next queued operation releases or reuses the session.
             } catch {
                 guard !Task.isCancelled else { return }
-                self?.playbackError = error
                 await playback.stop()
                 try? await audioSession.setActive(false)
             }

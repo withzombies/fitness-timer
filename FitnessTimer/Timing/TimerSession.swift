@@ -8,7 +8,6 @@ final class TimerSession {
     private(set) var snapshot = TimerSnapshot.ready(configuration: .defaults(for: .emom))
     private(set) var status = SessionStatus.ready
     private(set) var countedRounds = 0
-    private(set) var audioError: LocalizedStringResource?
     var isSoundEnabled: Bool {
         didSet {
             store.isSoundEnabled = isSoundEnabled
@@ -72,7 +71,6 @@ final class TimerSession {
         previousElapsed = nil
         restStartedAt = nil
         countedRounds = 0
-        audioError = nil
         anchor = clock.now
         status = .running
         reconcile(emitCues: isForeground)
@@ -112,7 +110,6 @@ final class TimerSession {
         previousElapsed = nil
         restStartedAt = nil
         countedRounds = 0
-        audioError = nil
         snapshot = .ready(configuration: configuration)
         updateScreenAwake()
         updateActivity()
@@ -182,14 +179,9 @@ final class TimerSession {
                 haptics.prepare()
             }
         }
+        // A cue the system refuses is skipped; the visual timer does not depend on it.
         if emitCues, isSoundEnabled, let cue {
-            do {
-                try cues.play(cue)
-                audioError = nil
-            } catch {
-                audioError = LocalizedStringResource("Sound unavailable. The visual timer is still running.",
-                                                     bundle: .catalog)
-            }
+            try? cues.play(cue)
         }
         if snapshot.phase == .completed {
             status = .completed
@@ -210,7 +202,9 @@ final class TimerSession {
     private var backgroundStatus: BackgroundRunStatus {
         let seconds = elapsed / .seconds(1)
         let total = configuration.totalSeconds.map { Double(3 + $0) } ?? seconds + 600
+        let hasRound = configuration.mode.hasRounds && (snapshot.phase == .work || snapshot.phase == .rest)
         return BackgroundRunStatus(mode: configuration.mode, phase: snapshot.phase,
+                                   round: hasRound ? snapshot.round : nil, totalRounds: configuration.rounds,
                                    fraction: total > 0 ? min(1, seconds / total) : 0)
     }
 

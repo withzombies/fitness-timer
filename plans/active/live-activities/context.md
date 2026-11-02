@@ -53,7 +53,9 @@ Checked with a temporary UI test that started Intervals 30/30 × 5, left the app
 - Intervals, phone locked and on Silent: our Lock Screen card showed "Rest 0:24 · Round 1 of 5 · Time remaining 2:34" in blue, so the app ran in the background and updated the card after the work phase ended. The island showed the blue rest countdown.
 - The system's continued-processing card is a second, translucent Lock Screen card: app icon, our title ("INTERVALS") and subtitle ("Rest"), and a circular progress ring with a stop button. It cannot be styled or hidden.
 - With two activities the Dynamic Island shows both minimal presentations: ours inside the island (the clock), the system's as a detached circle with the app icon. Our compact presentation is not shown while the run lasts.
-- Still to check: a full 20-minute workout with music, cues on Silent, whether REST progress is treated as stalled, the stop button, battery.
+- REST, locked: the card moved from "Rest · Work 0:00 · 0:10" to "Work 0:25" while away, and the system card followed ("REST / Rest", then "REST / Work").
+- After a locked Intervals workout the app showed "Sound unavailable. The visual timer is still running." A cue failed in the background, and `AudioCuePlayer` kept the error, so every later cue failed too. Owner asked to remove the message; failed cues are now skipped one at a time. Probable cause, unconfirmed: the player deactivates the audio session after each cue, and iOS may refuse to reactivate it in the background.
+- Still to check: a full 20-minute workout with music, whether cues sound while locked, whether REST progress is treated as stalled, the stop button, battery.
 
 ## Slice 1 verification
 

@@ -190,7 +190,6 @@ struct TimerSessionTests {
         let fixture = SessionFixture()
         fixture.audio.shouldFail = true
         fixture.session.start(.defaults(for: .rest))
-        #expect(fixture.session.audioError != nil)
         fixture.clock.now = .seconds(3)
         fixture.session.refresh()
         #expect(fixture.session.snapshot.phase == .work)

@@ -48,10 +48,13 @@ protocol WorkoutActivityControlling {
     func remove()
 }
 
-/// What the system's background-run card shows: the mode, the phase and the share of the workout done.
+/// What the system's background-run card shows: the mode, the round (in EMOM and Intervals, after the lead-in), the
+/// phase and the share of the workout done.
 nonisolated struct BackgroundRunStatus: Equatable, Sendable {
     let mode: WorkoutMode
     let phase: TimerPhase
+    let round: Int?
+    let totalRounds: Int
     let fraction: Double
 }
 

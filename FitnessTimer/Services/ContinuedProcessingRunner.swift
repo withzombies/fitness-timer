@@ -58,9 +58,16 @@ final class ContinuedProcessingRunner: BackgroundRunning {
         onEnd?()
     }
 
+    /// Title: the mode. Subtitle: "Round 1 of 5 · Rest" in EMOM and Intervals, otherwise the phase alone.
     private static func display(_ status: BackgroundRunStatus) -> Run.Display {
-        Run.Display(title: String(localized: status.mode.title), subtitle: String(localized: status.phase.title),
-                    fraction: status.fraction)
+        let phase = String(localized: status.phase.title)
+        let subtitle = status.round.map { round in
+            let rounds = String(localized: LocalizedStringResource(
+                "Round \(round) of \(status.totalRounds)", bundle: .catalog,
+                comment: "The current round and the number of rounds"))
+            return rounds + " · " + phase
+        } ?? phase
+        return Run.Display(title: String(localized: status.mode.title), subtitle: subtitle, fraction: status.fraction)
     }
 
     /// Built outside the main actor: the system calls it on a background queue.

@@ -37,6 +37,19 @@ struct AudioCuePlayerTests {
         #expect(await controller.calls == [false])
     }
 
+    /// iOS can refuse a cue, for example while the app is in the background; that must not silence the rest.
+    @Test func aFailedCueDoesNotSilenceTheNextOne() async throws {
+        let controller = RefusingOnceAudioSession()
+        let player = AudioCuePlayer(audioSession: controller)
+        try player.play(.countdown(3))
+        await player.playbackTask?.value
+        try player.play(.countdown(2))
+        await player.playbackTask?.value
+        #expect(await controller.activations == 2)
+        player.stop()
+        await player.playbackTask?.value
+    }
+
     @Test func preparingSoundsPreservesOtherAppsAudio() throws {
         let audioSession = AVAudioSession.sharedInstance()
         let previousCategory = audioSession.category
@@ -49,6 +62,18 @@ struct AudioCuePlayerTests {
         let player = AudioCuePlayer()
         defer { player.stop() }
         #expect(audioSession.category == .soloAmbient)
+    }
+}
+
+private actor RefusingOnceAudioSession: AudioSessionControlling {
+    private(set) var activations = 0
+
+    func setActive(_ active: Bool) async throws {
+        guard active else { return }
+        activations += 1
+        if activations == 1 {
+            throw CocoaError(.featureUnsupported)
+        }
     }
 }
 
