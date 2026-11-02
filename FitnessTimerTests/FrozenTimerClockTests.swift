@@ -4,15 +4,6 @@ import Testing
 
 @MainActor
 struct FrozenTimerClockTests {
-    @Test func parsesTheStoreScreenshotLaunchArgument() {
-        let clock = FrozenTimerClock.fromArguments(["app", "-storeScreenshotElapsedSeconds", "201"])
-        #expect(clock != nil)
-        #expect(FrozenTimerClock.fromArguments(["app"]) == nil)
-        #expect(FrozenTimerClock.fromArguments(["app", "-storeScreenshotElapsedSeconds"]) == nil)
-        #expect(FrozenTimerClock.fromArguments(["app", "-storeScreenshotElapsedSeconds", "soon"]) == nil)
-        #expect(FrozenTimerClock.fromArguments(["app", "-storeScreenshotElapsedSeconds", "-4"]) == nil)
-    }
-
     @Test func holdsStillAtZeroUntilTheFirstTickThenAtTheTarget() async throws {
         let clock = FrozenTimerClock(elapsed: .seconds(201))
         #expect(clock.now == .zero)

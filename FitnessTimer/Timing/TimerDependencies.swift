@@ -76,37 +76,26 @@ struct NoWorkoutActivity: WorkoutActivityControlling {
 
 /// The app's clock: a frozen moment for store screenshots, a faster clock for UI tests, otherwise real time.
 @MainActor
-func makeTimerClock(arguments: [String]) -> any TimerClock {
-    if let frozen = FrozenTimerClock.fromArguments(arguments) {
-        return frozen
+func makeTimerClock(_ options: LaunchOptions) -> any TimerClock {
+    if let elapsed = options.frozenElapsed {
+        return FrozenTimerClock(elapsed: elapsed)
     }
-    if let scaled = ScaledTimerClock.fromArguments(arguments) {
-        return scaled
+    if let scale = options.clockScale {
+        return ScaledTimerClock(scale: scale)
     }
     return ContinuousTimerClock()
 }
 
-/// Runs a base clock several times faster, so UI tests do not wait out real lead-ins and phases. Only the
-/// `-uiTestClockScale` launch argument selects it; a normal launch never does.
+/// Runs a base clock several times faster, so UI tests do not wait out real lead-ins and phases. Only
+/// `LaunchOptions.clockScale` selects it; a normal launch never does.
 @MainActor
 final class ScaledTimerClock: TimerClock {
-    static let launchArgument = "-uiTestClockScale"
-    static let scales = 2 ... 50
-
     let scale: Int
     private let base: any TimerClock
 
     init(base: any TimerClock = ContinuousTimerClock(), scale: Int) {
         self.base = base
         self.scale = scale
-    }
-
-    static func fromArguments(_ arguments: [String]) -> ScaledTimerClock? {
-        guard
-            let index = arguments.firstIndex(of: launchArgument),
-            arguments.indices.contains(index + 1),
-            let scale = Int(arguments[index + 1]), scales.contains(scale) else { return nil }
-        return ScaledTimerClock(scale: scale)
     }
 
     var now: Duration {
@@ -122,21 +111,11 @@ final class ScaledTimerClock: TimerClock {
 /// `now` stays at zero until the first update tick, then jumps to `elapsed` and never moves again.
 @MainActor
 final class FrozenTimerClock: TimerClock {
-    static let launchArgument = "-storeScreenshotElapsedSeconds"
-
     private let target: Duration
     private var ticked = false
 
     init(elapsed: Duration) {
         target = elapsed
-    }
-
-    static func fromArguments(_ arguments: [String]) -> FrozenTimerClock? {
-        guard
-            let index = arguments.firstIndex(of: launchArgument),
-            arguments.indices.contains(index + 1),
-            let seconds = Int(arguments[index + 1]), seconds >= 0 else { return nil }
-        return FrozenTimerClock(elapsed: .seconds(seconds))
     }
 
     var now: Duration {

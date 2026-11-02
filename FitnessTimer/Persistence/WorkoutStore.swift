@@ -89,8 +89,6 @@ final class UserDefaultsWorkoutStore: WorkoutStore {
 /// or change the settings of an earlier run.
 @MainActor
 final class InMemoryWorkoutStore: WorkoutStore {
-    static let launchArgument = "-inMemoryWorkoutStore"
-
     private var values: [WorkoutStoreKey: Data] = [:]
 
     func data(forKey key: WorkoutStoreKey) -> Data? {
@@ -103,6 +101,6 @@ final class InMemoryWorkoutStore: WorkoutStore {
 }
 
 @MainActor
-func makeWorkoutStore(arguments: [String]) -> any WorkoutStore {
-    arguments.contains(InMemoryWorkoutStore.launchArgument) ? InMemoryWorkoutStore() : UserDefaultsWorkoutStore()
+func makeWorkoutStore(_ options: LaunchOptions) -> any WorkoutStore {
+    options.usesInMemoryStore ? InMemoryWorkoutStore() : UserDefaultsWorkoutStore()
 }

@@ -97,19 +97,8 @@ private actor SoundPlaybackEngine {
     }()
 }
 
-/// The app's cue player. UI tests and screenshot runs pass `AudioCuePlayer.muteArgument`, so a test run is silent on
-/// the Mac's speakers while the whole audio path still runs.
-@MainActor
-func makeCuePlayer(arguments: [String]) -> AudioCuePlayer {
-    AudioCuePlayer(isMuted: arguments.contains(AudioCuePlayer.muteArgument))
-}
-
 @MainActor
 final class AudioCuePlayer: CuePlaying {
-    static let muteArgument = "-muteCueAudio"
-
-    /// Plays every cue at volume 0; the session, the players and the timing work as usual.
-    let isMuted: Bool
     private(set) var playbackTask: Task<Void, Never>?
     /// True from the first queued sound until `stop()` queues the release.
     /// `stop()` runs at launch and on each pause or reset; without this it would
@@ -124,10 +113,10 @@ final class AudioCuePlayer: CuePlaying {
     private let notifications: NotificationCenter
     private var observers: [any NSObjectProtocol] = []
 
+    /// `isMuted` plays every cue at volume 0; the session, the players and the timing work as usual.
     init(isMuted: Bool = false, audioSession: any AudioSessionControlling = SystemAudioSessionController(),
          notifications: NotificationCenter = .default)
     {
-        self.isMuted = isMuted
         self.audioSession = audioSession
         self.notifications = notifications
         playback = SoundPlaybackEngine(isMuted: isMuted)

@@ -68,11 +68,6 @@ struct WorkoutStoreTests {
         #expect(!reopened.isSoundEnabled)
         #expect(reopened.presets == presets)
     }
-
-    @Test func launchArgumentSelectsAnEmptyInMemoryStore() {
-        #expect(makeWorkoutStore(arguments: ["app", InMemoryWorkoutStore.launchArgument]) is InMemoryWorkoutStore)
-        #expect(makeWorkoutStore(arguments: ["app"]) is UserDefaultsWorkoutStore)
-    }
 }
 
 @MainActor

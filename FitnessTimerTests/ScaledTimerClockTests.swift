@@ -4,23 +4,6 @@ import Testing
 
 @MainActor
 struct ScaledTimerClockTests {
-    @Test func parsesTheUITestLaunchArgument() {
-        #expect(ScaledTimerClock.fromArguments(["app", "-uiTestClockScale", "10"])?.scale == 10)
-        #expect(ScaledTimerClock.fromArguments(["app"]) == nil)
-        #expect(ScaledTimerClock.fromArguments(["app", "-uiTestClockScale"]) == nil)
-        #expect(ScaledTimerClock.fromArguments(["app", "-uiTestClockScale", "fast"]) == nil)
-        #expect(ScaledTimerClock.fromArguments(["app", "-uiTestClockScale", "1"]) == nil)
-        #expect(ScaledTimerClock.fromArguments(["app", "-uiTestClockScale", "51"]) == nil)
-    }
-
-    @Test func launchArgumentsChooseTheClock() {
-        #expect(makeTimerClock(arguments: ["app"]) is ContinuousTimerClock)
-        #expect(makeTimerClock(arguments: ["app", "-uiTestClockScale", "10"]) is ScaledTimerClock)
-        // A store screenshot holds one designed moment, so the frozen clock wins over the fast one.
-        #expect(makeTimerClock(arguments: ["app", "-uiTestClockScale", "10", "-storeScreenshotElapsedSeconds", "201"])
-            is FrozenTimerClock)
-    }
-
     @Test func runsTheBaseClockFaster() async throws {
         let base = SteppedClock()
         let clock = ScaledTimerClock(base: base, scale: 10)

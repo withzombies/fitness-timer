@@ -7,13 +7,6 @@ import Testing
 /// must not beep through the Mac's speakers.
 @MainActor
 struct AudioCuePlayerTests {
-    /// UI tests and screenshot runs play every cue at volume 0, so a test run is silent on the Mac's speakers while
-    /// the whole audio path still runs.
-    @Test func theMuteArgumentSilencesCuesAndANormalLaunchDoesNot() {
-        #expect(makeCuePlayer(arguments: ["FitnessTimer", AudioCuePlayer.muteArgument]).isMuted)
-        #expect(!makeCuePlayer(arguments: ["FitnessTimer"]).isMuted)
-    }
-
     @Test func stoppingDuringActivationReleasesTheAudioSession() async {
         let controller = SuspendedAudioSession()
         let player = AudioCuePlayer(isMuted: true, audioSession: controller)

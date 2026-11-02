@@ -1,3 +1,4 @@
+import CoreHaptics
 import SwiftUI
 
 @main
@@ -11,18 +12,19 @@ struct FitnessTimerApp: App {
     @Environment(\.scenePhase) private var scenePhase
 
     init() {
-        let arguments = ProcessInfo.processInfo.arguments
-        let store = makeWorkoutStore(arguments: arguments)
-        let cues = makeCuePlayer(arguments: arguments)
+        let options = LaunchOptions(arguments: ProcessInfo.processInfo.arguments)
+        let store = makeWorkoutStore(options)
+        let cues = AudioCuePlayer(isMuted: options.mutesCueAudio)
+        // Simulators report no haptic hardware; UI tests assume it to show the control.
+        let hasHaptics = options.assumesHapticHardware || CHHapticEngine.capabilitiesForHardware().supportsHaptics
+        let access: any BackgroundAccess = options.skipsBackgroundAccessPrompt
+            ? NoBackgroundAccess() : HealthWorkoutAccess()
         _session = State(initialValue: TimerSession(
-            clock: makeTimerClock(arguments: arguments),
-            cues: cues,
-            haptics: HapticFeedbackPlayer(
-                isAvailable: HapticFeedbackPlayer.hardwareSupportsHaptics(arguments: arguments)),
+            clock: makeTimerClock(options), cues: cues, haptics: HapticFeedbackPlayer(isAvailable: hasHaptics),
             screen: ScreenAwakeController(), store: store, activity: LiveActivityController(),
             background: WorkoutKeepAlive(cues: cues)))
         _library = State(initialValue: WorkoutLibrary(store: store))
-        _accessPrompt = State(initialValue: BackgroundAccessPrompt(access: makeBackgroundAccess(arguments: arguments)))
+        _accessPrompt = State(initialValue: BackgroundAccessPrompt(access: access))
     }
 
     var body: some Scene {

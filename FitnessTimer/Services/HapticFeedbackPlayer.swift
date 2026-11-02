@@ -1,4 +1,3 @@
-import CoreHaptics
 import UIKit
 
 /// System haptic patterns: light and heavy impacts and the success notification.
@@ -12,11 +11,6 @@ final class HapticFeedbackPlayer: HapticPlaying {
 
     init(isAvailable: Bool) {
         self.isAvailable = isAvailable
-    }
-
-    /// Simulators report no haptic hardware; UI tests pass `-assumeHapticHardware` to show the control.
-    static func hardwareSupportsHaptics(arguments: [String]) -> Bool {
-        arguments.contains("-assumeHapticHardware") || CHHapticEngine.capabilitiesForHardware().supportsHaptics
     }
 
     func prepare() {
