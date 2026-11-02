@@ -98,6 +98,27 @@ final class WatchCompletionTests: WatchWorkoutTestCase {
     }
 }
 
+final class WatchModeSwitchAfterCompletionTests: WatchWorkoutTestCase {
+    @MainActor func testNextModeOpensOnSetupAfterACompletedSession() {
+        let app = XCUIApplication.withCleanStore()
+        app.launch()
+        app.openMode("emom")
+        for (field, count) in [("work", 3), ("rounds", 9)] {
+            app.buttons["edit.\(field)"].tap()
+            for _ in 0 ..< count {
+                app.buttons["\(field).decrease"].tap()
+            }
+            app.buttons["setup.done"].tap()
+        }
+        app.buttons["timer.start"].tap()
+        app.waitForPhase("Complete", timeout: 25)
+        app.navigationBars.buttons.firstMatch.tap()
+        app.openMode("amrap")
+        XCTAssertTrue(app.buttons["timer.start"].waitForExistence(timeout: 3))
+        XCTAssertFalse(app.buttons["timer.restart"].exists)
+    }
+}
+
 final class WatchAccessibilityEditorTests: WatchWorkoutTestCase {
     @MainActor func testAccessibilityEditorAndPrimaryActionRemainReachable() {
         let app = XCUIApplication.withCleanStore()

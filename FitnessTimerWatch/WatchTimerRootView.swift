@@ -5,10 +5,16 @@ struct WatchTimerRootView: View {
     let library: WorkoutLibrary
     @Environment(\.scenePhase) private var scenePhase
 
-    /// The open mode is stored, so a relaunch returns to its setup screen.
+    /// The open mode is stored, so a relaunch returns to its setup screen. A finished session is cleared on
+    /// navigation, so the next mode opens on its setup instead of the last completion.
     private var path: Binding<[WorkoutMode]> {
         Binding(get: { library.selectedMode.map { [$0] } ?? [] },
-                set: { library.select($0.last) })
+                set: { path in
+                    if !session.isLocked {
+                        session.reset()
+                    }
+                    library.select(path.last)
+                })
     }
 
     var body: some View {
@@ -106,7 +112,7 @@ struct WatchWorkoutView: View {
                     .font(TimerTheme.digits(64, bold: true)).foregroundStyle(TimerTheme.orange)
                     .accessibilityIdentifier("timer.phase")
                     .accessibilityValue(String(localized: TimerPhase.completed.title))
-                if mode == .amrap {
+                if session.configuration.mode == .amrap {
                     Text("\(session.countedRounds) rounds", comment: "A number of workout rounds")
                 } else {
                     let seconds = session.configuration.totalSeconds ?? 0
