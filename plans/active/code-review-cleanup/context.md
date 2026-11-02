@@ -303,3 +303,10 @@ Recorded after the commit (e693832) from the implementer's report; the commit it
 - `git status --short` is empty. The owner's untracked `plans/active/background-live-activity-review/` is not on disk (see the item 65 evidence).
 - Not ticked in `tasks.md`: item 62 (Double Tap device-only test plan), an owner decision; the item 65 owner sub-item, recover the untracked folder from a backup or let it go. Closed 2026-11-02: commit ec2a937 ticks both. Item 62 is done (see the Item 62 evidence), and the owner deleted the folder on purpose, so no recovery is necessary.
 - Manual checks still open from earlier sections: item 15, VoiceOver on a paused Lock Screen card; items 21 and 41, the Duo pose run needs Accessibility access; items 31 and 34, the preview canvases; item 44, a real phone-call interruption; item 57, a real `distribute.py` build. Owner checks from item 64 and the sweep: the README Privacy text against the App Store privacy answers, and the Health sheet on an iPad.
+
+## Item 62 gate
+
+- 2026-11-02, branch `code-review-cleanup` at bd4314c. One run of the default watch plan, as `Scripts/verify.sh` runs it: `xcodebuild -scheme FitnessTimerWatch -testPlan FitnessTimerWatch` on Fitness Timer Watch Verification (07868512-1648-4CC5-B2E1-C8EC242BA565, watchOS 27.2), `CODE_SIGNING_ALLOWED=NO`, one parallel worker. It exited 0 in about 10:00 wall time (18:16:22 to 18:26:22 local). No fix commits were needed.
+- xcresult summary (`.build/Results/item62-watch.xcresult`): result Passed, 214 of 214 tests passed (276 test runs with the parameterized cases), 0 failed, 0 skipped, 0 expected failures. The 4 skipped tests of the Section C gate are gone, because the default plan now excludes `WatchDoubleTapTests`.
+- SwiftFormat lint (0/112 files need formatting), SwiftLint strict (0 violations in 111 files) and the Python script tests (118 tests, OK) passed.
+- This run did not use verify.sh, the iOS scheme or the `FitnessTimerWatchDevice` plan. The device plan still needs a paired physical watch.
