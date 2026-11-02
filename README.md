@@ -3,7 +3,7 @@
 An offline workout timer for iPhone, iPad and Apple Watch. It has four modes (EMOM, AMRAP, Rest and work/rest
 Intervals), big numbers, an audible 3‑2‑1 countdown and haptic cues. It needs no account and collects no data.
 
-**Status:** version 1.0.0 (build 69) is waiting for App Review and is available in TestFlight.
+**Status:** version 1.0.0 is waiting for App Review and is available in TestFlight.
 Support: <https://www.aquilon.dev/fittmr/>
 
 ## Features
@@ -13,6 +13,8 @@ Support: <https://www.aquilon.dev/fittmr/>
   separate switches.
 - **Timing:** a monotonic timer engine, so elapsed time stays correct after pause, rotation, resizing and app
   switches.
+- **Lock Screen:** on iPhone, a running workout keeps going while the phone is locked. The cues still play, and a
+  Live Activity on the Lock Screen and in the Dynamic Island shows the phase, the round and the time remaining.
 - **Presets** on iPhone and iPad. Each device remembers its last setup.
 - **Apple Watch app:** it runs its own workouts, and supports Double Tap on Series 9 / Ultra 2 or later.
 - **TV mode:** on iOS 27 or later, Screen Mirroring shows a full-screen timer while the phone stays the remote.
@@ -49,6 +51,7 @@ committed, so there is nothing to generate.
 | --- | --- |
 | `FitnessTimer/` | iOS app: `App`, `Domain`, `Timing`, `Persistence`, `Services`, `Features`, `Resources` |
 | `FitnessTimerWatch/` | Watch app; it reuses the domain, timing, theme and audio sources |
+| `FitnessTimerWidgets/` | Widget extension that draws the iPhone Live Activity |
 | `FitnessTimerTests/` | Swift Testing unit tests (shared by both platforms and the Swift package harness) |
 | `FitnessTimerUITests/`, `FitnessTimerWatchUITests/` | XCTest UI tests |
 | `UITestSupport/` | Launch and wait helpers shared by both UI-test targets |
@@ -78,8 +81,8 @@ python3 -m unittest discover -s Scripts/tests       # script tests
 `Scripts/verify.sh` checks formatting and strict lint, and runs the Python and portable Swift tests. It then builds
 Release and runs every iOS and watchOS unit and UI test. The two platforms run at the same time, each with its own
 simulator and derived data. iOS test classes run in parallel on clones of the simulator, and xcodebuild chooses
-the number of workers. The watch uses one worker, and it still finishes before iOS. Logs and `.xcresult` bundles
-go to `.build/Results/Verification-*/`.
+the number of workers. The watch uses one worker, so it finishes last and sets the total time. Logs and
+`.xcresult` bundles go to `.build/Results/Verification-*/`.
 
 | Variable | Use |
 | --- | --- |
@@ -98,8 +101,8 @@ App Store screenshots are not part of verification. Make them on demand with `Sc
 
 ## Distribution
 
-FIT TMR is published by Aquilon Security, LLC (team `ZHKQWG3G6W`, bundle ID `dev.aquilon.fitnesstimer` and its
-`.watchkitapp` companion). App Store Connect app ID: `6828951924`.
+FIT TMR is published by Aquilon Security, LLC (team `ZHKQWG3G6W`, bundle ID `dev.aquilon.fitnesstimer`, its
+`.watchkitapp` companion and its `.widgets` extension). App Store Connect app ID: `6828951924`.
 
 ### TestFlight and App Store from this Mac
 
@@ -136,7 +139,7 @@ nothing.
 
 The Cloud workflows (Internal, External TestFlight and App Store Release) are described in
 [docs/xcode-cloud.md](docs/xcode-cloud.md). Before Cloud delivers again, set its **Next Build Number** above the
-highest local upload, which is now at least 70.
+highest local upload. Each upload prints its minimum next value.
 
 ### Store listing
 
@@ -154,7 +157,9 @@ reviewed, idiomatic translation in every language (and plural forms for counts).
 ## Privacy
 
 The app collects no data (App Store: **Data Not Collected**). Settings and presets stay in the app's
-`UserDefaults` on each device. There is no network access, sync or analytics. The privacy manifest is
+`UserDefaults` on each device. On iPhone, the app asks once for Health access, so that a workout session keeps the
+timer running while the phone is locked. It reads nothing from Health and never saves a workout there. If you
+decline, the cues still play. There is no network access, sync or analytics. The privacy manifest is
 `FitnessTimer/Resources/PrivacyInfo.xcprivacy`.
 
 ## Support and feedback

@@ -2,7 +2,7 @@
 
 | Status | Recommendation | Platforms | Effort | Depends on | Product constraint |
 | --- | --- | --- | --- | --- | --- |
-| Built on branch `worktree-duration-picker`, not merged | Do | iPhone, iPad | Small | — | None |
+| Done 2026-11-01, merged to `main` | Do | iPhone, iPad | Small | — | None |
 
 ## Executive summary
 

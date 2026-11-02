@@ -20,7 +20,7 @@ The largest cost is App Review risk. A second cost is battery: a keep-alive runs
 
 This feature is set aside. Do not design a "keep running in background" switch. If the gym problem is reopened, design it through [background cues](background-cues.md) or [AlarmKit](alarmkit.md). The points below say what any background sound design must get right.
 
-- **What the app does today.** Cues play only while FIT TMR is on screen. The README says so. The screen stays awake while a workout runs, so the athlete can leave the phone unlocked on the floor or the bench.
+- **What the app does today.** On iPhone, a running workout keeps going while the phone is locked. An HealthKit workout session that saves nothing keeps the app running, the cues play, and silence fills the gaps between them. The screen stays awake while a workout runs in the foreground.
 - **States to design for any background path.** Before start: tell the athlete that cues stop when the phone locks, or that they continue, in one short line. Running in background: the athlete hears cues or sees a Lock Screen clock. Paused: no background sound. Finished: one clear end signal. Denied: if the athlete refuses notification or alarm permission, say what still works ("Keep FIT TMR open to hear cues").
 - **Copy.** Short, verb first, in the athlete's words: "Keep the screen on to hear every beep." Never promise background sound that the system can suppress. All text goes through the String Catalog in all 11 languages.
 - **Music.** FIT TMR beeps mix with the athlete's music. Any background design must keep that. Do not take the Now Playing slot or stop the athlete's music.

@@ -2,7 +2,7 @@
 
 | Status | Recommendation | Platforms | Effort | Depends on | Product constraint |
 | --- | --- | --- | --- | --- | --- |
-| Not started | Needs product decision | iPhone, iPad | Large | [Live Activities](live-activities.md) | Changes "foreground only" and "no background alerts" |
+| Not started | Needs product decision | iPhone, iPad | Large | [Live Activities](live-activities.md) | Changes "no background alerts" |
 
 ## Executive summary
 

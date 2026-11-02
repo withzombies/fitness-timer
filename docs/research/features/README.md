@@ -4,7 +4,7 @@ This folder holds one document for each iPhone, iPad, Apple Watch or Apple TV fe
 
 ## Executive overview
 
-FIT TMR is an offline workout timer. It works only while it is on the screen. Today it remembers each mode's setup and the cue settings, keeps named presets on iPhone and iPad, taps the wrist and the iPhone with haptics, shows a full-screen timer on a TV (iOS 27 and later), and speaks 11 languages.
+FIT TMR is an offline workout timer. On iPhone a running workout keeps going while the phone is locked; the watch app works only while it is on the screen. Today it remembers each mode's setup and the cue settings, keeps named presets on iPhone and iPad, sets times with minute and second wheels, taps the wrist and the iPhone with haptics, shows the workout in a Live Activity, shows a full-screen timer on a TV (iOS 27 and later), and speaks 11 languages.
 
 **What to build next.** These features make the timer easier to use mid-workout and do not change any product promise:
 
@@ -44,6 +44,7 @@ Status values: **Done** means merged to `main` and verified. **Set aside** means
 | [Localization](localization.md) | 11 languages, with App Store screenshots in each | **Done** 2026-10-31. Native-speaker review open | iPhone, iPad, Apple Watch |
 | [Watch Double Tap](watch-double-tap.md) | Pinch twice to press the main watch button | **Done** 2026-10-31. Device checks open; its UI test skips on the simulator | Apple Watch |
 | [Live Activities and Dynamic Island](live-activities.md) | The workout on the Lock Screen and in the Dynamic Island, with cues, while the phone is locked | **Done** 2026-11-02. Health-declined path, calls and battery checks open | iPhone, iPad |
+| [Duration wheel](duration-picker.md) | Set a time with minute and second wheels instead of typing seconds | **Done** 2026-11-01 | iPhone, iPad |
 
 ### Recommended: do next
 
@@ -55,7 +56,6 @@ Status values: **Done** means merged to `main` and verified. **Set aside** means
 | 4 | [Controls](controls.md) | Start Rest or the last workout from Control Center and the Lock Screen | Do | Large | 3 |
 | 5 | [Watch controls](watch-controls.md) | The same controls in the watch Control Center and Smart Stack | Do | Large | 3, 4 |
 | 6 | [Action button](action-button.md) | One press on iPhone or Apple Watch Ultra starts the timer | Do | Small | 3, 4, 5 |
-| — | [Duration wheel](duration-picker.md) | Set a time with minute and second wheels instead of typing seconds (in progress on branch `worktree-duration-picker`) | Do | Small | — |
 
 ### Do later
 
@@ -69,7 +69,7 @@ Status values: **Done** means merged to `main` and verified. **Set aside** means
 
 | Document | What a person gets | Effort | Constraint it changes |
 | --- | --- | --- | --- |
-| [AlarmKit](alarmkit.md) | A loud system alarm at the end of rest, through Silent mode and Focus | Large | Foreground only; no background alerts |
+| [AlarmKit](alarmkit.md) | A loud system alarm at the end of rest, through Silent mode and Focus | Large | No background alerts |
 | [HealthKit workout session](healthkit-workout-session.md) | Watch workouts recorded in Health; the watch app stays awake | Large | No HealthKit session or extended runtime |
 | [Session history](session-history.md) | A log of finished workouts | Medium | No history |
 | [Preset sync](preset-sync.md) | Presets copied between iPhone and Apple Watch | Large | No phone/watch sync |

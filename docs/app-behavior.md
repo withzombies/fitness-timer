@@ -80,13 +80,13 @@ Full Duo validation needs the matching iOS 27.1+ runtime, including folding and 
 
 ## SwiftUI previews
 
-Open the project, select the FitnessTimer scheme with Debug configuration, and open `FitnessTimer/Features/TimerPreviews.swift`. Show the Xcode canvas and resume previews. The 25 previews cover setup, presets, preparation, all four timer modes, both work/rest phases, interval countdowns, pause, completion, small phone, phone landscape, iPad portrait/landscape, a Duo-sized wide window, accessibility text, and the TV timer at 1920 × 1080.
+Open the project, select the FitnessTimer scheme with Debug configuration, and open `FitnessTimer/Features/TimerPreviews.swift`. Show the Xcode canvas and resume previews. The previews cover setup, presets, preparation, all four timer modes, both work/rest phases, interval countdowns, pause, completion, small phone, phone landscape, iPad portrait/landscape, a Duo-sized wide window, accessibility text, and the TV timer at 1920 × 1080.
 
-The watch target has 12 additional previews in `FitnessTimerWatch/WatchPreviews.swift`. Select the FitnessTimerWatch scheme and an Apple Watch destination to use them.
+The watch target has its own previews in `FitnessTimerWatch/WatchPreviews.swift`. Select the FitnessTimerWatch scheme and an Apple Watch destination to use them.
 
 Previews run the real timer engine and session with silent audio, silent haptics and a screen-awake adapter that performs no device changes. Fixed-window previews exercise layout sizes; use the actual Duo simulator for hinge behavior.
 
-See [AGENTS.md](AGENTS.md), [the approved contract](plans/archive/initialize-fitness-timer/plan.md), and [timer research](docs/research/timers.md) for development requirements and source references.
+See [AGENTS.md](../AGENTS.md), [the approved contract](../plans/archive/initialize-fitness-timer/plan.md), and [timer research](research/timers.md) for development requirements and source references.
 
 ## Apple Watch
 

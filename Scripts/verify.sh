@@ -13,7 +13,7 @@ result_root="$(mktemp -d ".build/Results/Verification-$(date -u +%Y%m%dT%H%M%SZ)
 
 # Each job has its own build database and simulator. Test classes run in parallel on clones of that simulator;
 # xcodebuild picks the iOS worker count; the watch uses one worker, because watch UI taps miss under heavy load
-# and the watch still finishes before iOS. UI_TEST_WORKERS / WATCH_UI_TEST_WORKERS override either count.
+# so the watch finishes last and sets the wall time. UI_TEST_WORKERS / WATCH_UI_TEST_WORKERS override either count.
 # build-for-testing builds Debug, so only Release needs a separate build. Each job first boots its simulator.
 verify_platform() (
     scheme="$1"

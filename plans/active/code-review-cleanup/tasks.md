@@ -77,5 +77,5 @@ Each item is one commit. Details and verification are in plan.md.
 ## D. Docs and plans
 
 - [x] 63. Update the TestFlight notes
-- [ ] 64. Fix stale documentation
+- [x] 64. Fix stale documentation
 - [ ] 65. Archive the finished plans (owner check)

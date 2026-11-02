@@ -251,3 +251,12 @@ Recorded after the commit (e693832) from the implementer's report; the commit it
 - Read `FitnessTimerWidgets/WorkoutLiveActivity.swift` and `FitnessTimer/Domain/WorkoutActivityDisplay.swift`. The notes name only what the card draws: mode, phase with its countdown, time remaining, round, the Rest "next" line, Paused, and "Open FIT TMR to update".
 - The "Fixes in this build" paragraph comes from `git log main..HEAD`: interruption handling, the watch completed-session fix, Health access asked once, and the spoken paused clock. Internal changes (for example the "go again" id) are not listed.
 - `distribute.py` enforces no length limit; the file is 2814 characters, below the 4000-character TestFlight "What to Test" limit.
+
+## Item 64 evidence
+
+- Checked each doc against the current tree: `Configuration/FitnessTimer-Info.plist` (Health read nothing / share workout type, Live Activities, audio mode), `HealthWorkoutAccess.swift` (shares only `workoutType`, reads nothing), `PrivacyInfo.xcprivacy` (no collected data types), `Shared.xcconfig` (one `MARKETING_VERSION` / `CURRENT_PROJECT_VERSION` for every target), and `git log main` (the duration wheel merged on 2026-11-01 in ad9200f..21507cd).
+- Preview counts were stale (30 iOS and 15 watch `#Preview` blocks against "25" and "12"), so the counts are gone.
+- The `app-behavior.md` links now resolve from `docs/`: `../AGENTS.md`, `../plans/archive/initialize-fitness-timer/plan.md`, `research/timers.md`.
+- The watch-finishes-first claim in `Scripts/verify.sh`, its test comment and README is now "the watch finishes last", from the Section B (iOS 7:04, watch 10:01) and Section C (iOS 6:07, watch 10:24) gates.
+- `alarmkit.md` drops "foreground only" from its constraint cell, to match the features README row.
+- Owner check: confirm that the README Privacy text (Health access asked once, nothing read or saved) matches the App Store privacy answers.

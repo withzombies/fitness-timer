@@ -7,10 +7,10 @@
 | Developer team | Aquilon Security, LLC — `ZHKQWG3G6W` |
 | iPhone/iPad app | `dev.aquilon.fitnesstimer` |
 | Embedded watch companion | `dev.aquilon.fitnesstimer.watchkitapp` |
-| Version / initial build | `1.0.0` / `1` |
+| Embedded Live Activity extension | `dev.aquilon.fitnesstimer.widgets` |
 | Signing | Automatic, inherited by every target |
 
-Shared settings are configured in `Configuration/Shared.xcconfig`; target identity overrides live in `FitnessTimer.xcodeproj/project.pbxproj`. Xcode Cloud manages its build numbers. Both app targets inherit the same version and build settings. The app uses no encryption beyond the OS and declares no non-exempt encryption.
+Shared settings are configured in `Configuration/Shared.xcconfig`; target identity overrides live in `FitnessTimer.xcodeproj/project.pbxproj`. Xcode Cloud manages its build numbers. All three targets (the phone app, the watch app and the widgets extension) inherit the same version and build settings. The app uses no encryption beyond the OS and declares no non-exempt encryption.
 
 ## Repository support
 
@@ -37,17 +37,13 @@ Use `main` changes and pull requests targeting `main` as start conditions. Choos
 | --- | --- | --- | --- |
 | Test | `FitnessTimer` | Debug | Available iPhone and iPad simulators; all iOS unit/UI tests |
 | Test | `FitnessTimerWatch` | Debug | Available Apple Watch simulator; shared unit and watch UI tests |
-| Archive | `FitnessTimer` | Release | iOS generic device; signed iPhone/iPad app with embedded watch app |
+| Archive | `FitnessTimer` | Release | iOS generic device; signed iPhone/iPad app with embedded watch app and widgets extension |
 
 If the UI offers one platform/scheme per workflow, create an additional watch Test workflow with the same start conditions and `FitnessTimerWatch` scheme. Do not omit its tests or replace them with a build-only action. Select actual cloud destinations; local simulator UUIDs have no meaning there.
 
 No YAML file in this repository purports to create a native Xcode Cloud workflow. Initial workflows and source authorization are created in Xcode; after onboarding, Xcode/App Store Connect manages them. No signing keys or credentials belong in the repository.
 
 ## Verification and distribution
-
-The native migration and Swift-settings changes passed local Debug/Release builds, formatting and strict lint, 43 portable tests, 45 native unit tests per platform, 11 iOS UI tests and eight watch UI tests. Small-phone and iPhone 16 rotation/accessibility checks passed. Both screenshot plans produced 11 valid outputs in temporary storage without changing marketing assets. Evidence lives in `plans/active/native-xcode-project/`.
-
-On native-project commit `193600f`, internal TestFlight version **1.0.0 (12)** is processed and available to the Internal Testers group. Exact build tester notes were saved and verified. The watch Default Build 11 passed all 52 tests. Phone Default Build 13 and Internal Build 12 each reported one `XCUIApplication.launch()` background-assertion error on a different iOS destination; their other tests passed. Those Cloud failures remain recorded and are being investigated; local success and successful upload do not prove the Cloud iOS test gate passed.
 
 The two Default workflows retain required native build/test verification; the iOS Default also archives with no distribution post-action. All workflows use pinned Xcode 27.2 RC (27B48) and matching macOS RC.
 
@@ -65,11 +61,11 @@ Encrypted GitHub repository secrets `APPSTORE_CONNECT_API_KEY_ID`, `APPSTORE_CON
 
 Internal Testers contains the existing account holder. Its automatic distribution setting is enabled for Xcode/local uploads. Cloud Internal and External workflows explicitly target this group in their saved TestFlight post-actions; External also targets External Testers. The former manual group is retained as “Internal Testers (Previous Manual)” for history, with its tester and existing builds preserved. Group automatic distribution does not replace Cloud post-actions. Open TestFlight on a personal phone using the invited App Store Connect Apple ID to install FIT TMR. External Testers has no members and its public link is disabled; add intended testers before expecting external delivery. Beta review contact, no-sign-in instructions, description and feedback address are configured. Committed `TestFlight/WhatToTest.en-US.txt` supplies notes for future Cloud uploads and remains outside target resources.
 
-The store draft matches version 1.0.0 with twelve localized listings, live support/privacy URLs, age questionnaire, supplied review contact, 121 uploaded screenshots in eleven languages, and Free/worldwide availability. All132 locale-specific placements are ACTIVE and verified in order. Data Not Collected is published. Eligible local build1.0.0(42) remains selected on the draft. Newer local build1.0.0(50) is available internally and waiting for external TestFlight review;42’s pending beta submission was withdrawn without expiring the build; owner EU DSA verification remains. See `Marketing/AppStore/release-preparation.md` for current evidence and blockers. The helper fails on missing metadata. App icons, screenshots and listing copy remain under `Marketing/AppStore/`.
+The store version 1.0.0 has twelve localized listings, live support/privacy URLs, the age questionnaire, the review contact, screenshots in eleven languages, and Free/worldwide availability. Data Not Collected is published. See `Marketing/AppStore/release-preparation.md` for the selected build, current evidence and blockers. The helper fails on missing metadata. App icons, screenshots and listing copy remain under `Marketing/AppStore/`.
 
 ## Local distribution fallback
 
-When Cloud compute is exhausted, use [local distribution](local-distribution.md) to verify, sign, upload to Internal TestFlight and explicitly promote that exact build. Cloud tag automation remains unchanged. Synchronize its next build number before returning to Cloud delivery: after local build50 it must be at least51. Next Build Number51 was saved and reloaded successfully. Local test evidence is recorded separately from Cloud run results.
+When Cloud compute is exhausted, use [local distribution](local-distribution.md) to verify, sign, upload to Internal TestFlight and explicitly promote that exact build. Cloud tag automation remains unchanged. Before Cloud delivers again, set its Next Build Number above the highest local upload. Each local upload prints its minimum next value. Local test evidence is recorded separately from Cloud run results.
 
 ## Local equivalent
 

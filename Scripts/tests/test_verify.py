@@ -113,7 +113,7 @@ class VerificationOrchestrationTests(unittest.TestCase):
             for call in calls[1:]:
                 self.assertEqual(call[call.index("-testPlan") + 1], scheme)
             # Parallel workers run test classes on simulator clones. xcodebuild picks the iOS count; watch UI taps
-            # miss under heavy load, so the watch defaults to one worker (it still finishes before iOS).
+            # miss under heavy load, so the watch defaults to one worker (it finishes last).
             self.assertEqual(calls[-1][calls[-1].index("-parallel-testing-enabled") + 1], "YES")
             if scheme == "FitnessTimer":
                 self.assertNotIn("-parallel-testing-worker-count", calls[-1])
