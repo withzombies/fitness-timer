@@ -11,7 +11,8 @@ struct FitnessTimerWatchApp: App {
         let store = makeWorkoutStore(arguments: arguments)
         _session = State(initialValue: TimerSession(
             clock: makeTimerClock(arguments: arguments),
-            cues: AudioCuePlayer(), haptics: WatchHapticPlayer(), screen: WatchScreenController(), store: store))
+            cues: makeCuePlayer(arguments: arguments), haptics: WatchHapticPlayer(),
+            screen: WatchScreenController(), store: store))
         _library = State(initialValue: WorkoutLibrary(store: store))
     }
 

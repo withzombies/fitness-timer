@@ -18,9 +18,10 @@ extension XCUIApplication {
     }
 
     /// An app with a fixed language and region, so text assertions do not depend on the simulator settings.
+    /// Cues play at volume 0 (`AudioCuePlayer.muteArgument`), so test runs are silent on the Mac's speakers.
     static func localized(language: String = "en", locale: String = "en_US") -> XCUIApplication {
         let app = XCUIApplication()
-        app.launchArguments += ["-AppleLanguages", "(\(language))", "-AppleLocale", locale]
+        app.launchArguments += ["-AppleLanguages", "(\(language))", "-AppleLocale", locale, "-muteCueAudio"]
         return app
     }
 }

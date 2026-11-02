@@ -13,7 +13,7 @@ struct FitnessTimerApp: App {
     init() {
         let arguments = ProcessInfo.processInfo.arguments
         let store = makeWorkoutStore(arguments: arguments)
-        let cues = AudioCuePlayer()
+        let cues = makeCuePlayer(arguments: arguments)
         _session = State(initialValue: TimerSession(
             clock: makeTimerClock(arguments: arguments),
             cues: cues,

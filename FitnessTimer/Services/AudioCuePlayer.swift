@@ -29,6 +29,12 @@ actor SystemAudioSessionController: AudioSessionControlling {
 /// Player preparation/playback can activate hardware internally; keep those calls off MainActor too.
 private actor SoundPlaybackEngine {
     private var players: [SoundAsset: AVAudioPlayer] = [:]
+    /// 0 for UI tests and screenshot runs, so they make no sound; 1 otherwise.
+    private let volume: Float
+
+    init(isMuted: Bool) {
+        volume = isMuted ? 0 : 1
+    }
 
     func play(_ asset: SoundAsset) throws -> Duration {
         let player: AVAudioPlayer
@@ -36,6 +42,7 @@ private actor SoundPlaybackEngine {
             player = cached
         } else {
             player = try AVAudioPlayer(contentsOf: asset.url)
+            player.volume = volume
             players[asset] = player
         }
         player.currentTime = 0
@@ -90,8 +97,19 @@ private actor SoundPlaybackEngine {
     }()
 }
 
+/// The app's cue player. UI tests and screenshot runs pass `AudioCuePlayer.muteArgument`, so a test run is silent on
+/// the Mac's speakers while the whole audio path still runs.
+@MainActor
+func makeCuePlayer(arguments: [String]) -> AudioCuePlayer {
+    AudioCuePlayer(isMuted: arguments.contains(AudioCuePlayer.muteArgument))
+}
+
 @MainActor
 final class AudioCuePlayer: CuePlaying {
+    static let muteArgument = "-muteCueAudio"
+
+    /// Plays every cue at volume 0; the session, the players and the timing work as usual.
+    let isMuted: Bool
     private(set) var playbackTask: Task<Void, Never>?
     /// True from the first queued sound until `stop()` queues the release.
     /// `stop()` runs at launch and on each pause or reset; without this it would
@@ -102,10 +120,12 @@ final class AudioCuePlayer: CuePlaying {
     /// Only a pending cue may be cancelled; cancelling a hold or a release could leave the session in the wrong state.
     private var lastIsCue = false
     private let audioSession: any AudioSessionControlling
-    private let playback = SoundPlaybackEngine()
+    private let playback: SoundPlaybackEngine
 
-    init(audioSession: any AudioSessionControlling = SystemAudioSessionController()) {
+    init(isMuted: Bool = false, audioSession: any AudioSessionControlling = SystemAudioSessionController()) {
+        self.isMuted = isMuted
         self.audioSession = audioSession
+        playback = SoundPlaybackEngine(isMuted: isMuted)
     }
 
     /// A cue the system refuses is released and skipped; the next cue tries again, because a refusal can be brief,
