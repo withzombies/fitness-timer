@@ -150,8 +150,12 @@ class AppStoreAPI:
                     return {}
                 result = json.load(response)
         except urllib.error.HTTPError as error:
-            details = json.loads(error.read()).get("errors", [])
-            message = "; ".join(e.get("detail", e.get("title", "API request failed")) for e in details)
+            try:
+                details = json.loads(error.read()).get("errors", [])
+                message = "; ".join(e.get("detail", e.get("title", "API request failed")) for e in details)
+            except ValueError:
+                # Gateways answer with HTML; keep the status so callers such as get_or_none still work.
+                message = error.reason
             raise AppStoreAPIError(error.code, message) from None
         next_page = result.get("links", {}).get("next")
         if method == "GET" and next_page:

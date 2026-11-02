@@ -70,7 +70,7 @@ Each item is one commit. Details and verification are in plan.md.
 - [x] 57. Check the embedded widget extension in distribution
 - [x] 58. Test tester_notes and the successful upload path
 - [x] 59. Read the App Store Connect credentials once
-- [ ] 60. Keep the HTTP status when the error body is not JSON
+- [x] 60. Keep the HTTP status when the error body is not JSON
 - [ ] 61. Add guard tests for the generated assets
 - [ ] 62. Add a Double Tap device-only test plan (owner decision)
 

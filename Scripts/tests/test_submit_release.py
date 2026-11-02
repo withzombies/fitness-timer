@@ -1,8 +1,10 @@
 """Protect release selection and review submission from unrelated Cloud builds."""
+import io
 import os
 from pathlib import Path
 import sys
 import unittest
+import urllib.error
 from unittest.mock import MagicMock, patch
 
 sys.path.insert(0, str(Path(__file__).parents[1]))
@@ -85,6 +87,16 @@ class ReleaseSelectionTests(unittest.TestCase):
         claims, key = jwt.encode.call_args.args
         self.assertEqual((claims["iss"], key, jwt.encode.call_args.kwargs["headers"]), ("issuer", "private key", {"kid": "key"}))
 
+
+    def test_non_json_error_body_keeps_the_http_status(self):
+        error = urllib.error.HTTPError(release.API_ROOT + "/v1/apps", 502, "Bad Gateway", {},
+                                       io.BytesIO(b"<html>Bad Gateway</html>"))
+        jwt = MagicMock(encode=MagicMock(return_value="token"))
+        with patch.dict(sys.modules, {"jwt": jwt}), patch("urllib.request.urlopen", side_effect=error):
+            with self.assertRaises(release.AppStoreAPIError) as raised:
+                release.AppStoreAPI("issuer", "key", "private key")("/v1/apps")
+        self.assertEqual(raised.exception.status, 502)
+        self.assertEqual(str(raised.exception), "App Store Connect HTTP 502: Bad Gateway")
 
 class CloudBuildTests(unittest.TestCase):
     def api(self, path):
