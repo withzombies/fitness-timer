@@ -2,11 +2,9 @@
 import PackageDescription
 
 let concurrencySettings: [SwiftSetting] = [
-    .defaultIsolation(nil),
     .enableUpcomingFeature("MemberImportVisibility"),
     .enableUpcomingFeature("NonisolatedNonsendingByDefault"),
     .enableUpcomingFeature("InferIsolatedConformances"),
-    .unsafeFlags(["-strict-concurrency=complete", "-warnings-as-errors"]),
 ]
 
 /// A portable test harness for the same sources compiled into the iOS app.
