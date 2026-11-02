@@ -1,6 +1,5 @@
 """Local distribution must preserve verified artifact provenance and exact build selection."""
 import hashlib
-import importlib.util
 import json
 import os
 from pathlib import Path
@@ -8,13 +7,10 @@ import tarfile
 import sys
 import tempfile
 import unittest
-from unittest.mock import patch, MagicMock
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).parents[1]))
-PATH = Path(__file__).parents[1] / "distribute.py"
-spec = importlib.util.spec_from_file_location("distribute", PATH)
-distribute = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(distribute)
+import distribute  # noqa: E402
 
 
 def build(identifier="exact", number="42", version="1.0.0", app="6828951924", state="VALID",
@@ -267,19 +263,6 @@ class LocalDistributionTests(unittest.TestCase):
         path.write_bytes(b"changed during verification")
         with self.assertRaises(ValueError):
             distribute.check_snapshot(source, archive)
-
-
-class AppleResponseTests(unittest.TestCase):
-    def test_successful_empty_group_response_is_supported(self):
-        from submit_release import AppStoreAPI
-        response = MagicMock()
-        response.status = 204
-        response.__enter__.return_value = response
-        response.read.return_value = b""
-        with patch.dict(os.environ, {"APPSTORE_CONNECT_ISSUER_ID": "issuer", "APPSTORE_CONNECT_API_KEY_ID": "key"}), \
-                patch.dict(sys.modules, {"jwt": MagicMock(encode=MagicMock(return_value="token"))}), \
-                patch("urllib.request.urlopen", return_value=response):
-            self.assertEqual(AppStoreAPI(private_key="key")("/v1/betaGroups/group/relationships/builds", "POST", {"data": []}), {})
 
     def test_external_promotion_handles_missing_review_and_verifies_group(self):
         from submit_release import AppStoreAPIError

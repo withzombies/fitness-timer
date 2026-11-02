@@ -2,9 +2,11 @@
 
 from pathlib import Path
 import struct
-import sys
 import re
+import sys
 import unittest
+
+from test_string_catalog import translated_languages
 
 sys.path.insert(0, str(Path(__file__).parents[1]))
 import store_assets  # noqa: E402
@@ -15,13 +17,6 @@ REPO = Path(__file__).parents[2]
 def png_bytes(width, height, color_type):
     header = struct.pack(">IIBBBBB", width, height, 8, color_type, 0, 0, 0)
     return b"\x89PNG\r\n\x1a\n" + struct.pack(">I", 13) + b"IHDR" + header + b"\0\0\0\0"
-
-
-def known_languages():
-    """The project's languages other than English, from knownRegions."""
-    project = (REPO / "FitnessTimer.xcodeproj" / "project.pbxproj").read_text()
-    block = re.search(r"knownRegions = \((.*?)\);", project, re.S).group(1)
-    return {region.strip().strip('"') for region in block.split(",") if region.strip()} - {"Base", "en"}
 
 
 class AttachmentSelectionTests(unittest.TestCase):
@@ -100,7 +95,7 @@ class CompositionTests(unittest.TestCase):
 
     def test_every_app_language_has_captions_for_every_shot(self):
         self.assertEqual(store_assets.languages()[0], "en")
-        self.assertEqual(set(store_assets.languages()), known_languages() | {"en"})
+        self.assertEqual(set(store_assets.languages()), {*translated_languages(), "en"})
         for language in store_assets.languages():
             for key in store_assets.SHOTS:
                 with self.subTest(language=language, shot=key):
@@ -254,7 +249,7 @@ class CompositionTests(unittest.TestCase):
         self.assertIn("no se recopila ningún dato", description)
 
     def test_every_supported_language_has_a_listing_within_store_limits(self):
-        self.assertEqual(set(store_assets.LISTINGS), known_languages() | {"en"})
+        self.assertEqual(set(store_assets.LISTINGS), {*translated_languages(), "en"})
         self.assertEqual(store_assets.listing_file("en"), "listing.md")
         self.assertEqual(store_assets.listing_file("pt-BR"), "listing-pt-BR.md")
         for language, listing in store_assets.LISTINGS.items():

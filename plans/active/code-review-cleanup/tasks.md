@@ -45,7 +45,7 @@ Each item is one commit. Details and verification are in plan.md.
 - [x] 35. Share one source-checks script
 - [x] 36. Simplify the release scripts
 - [x] 37. Simplify the store scripts
-- [ ] 38. Remove duplication from the Python test modules
+- [x] 38. Remove duplication from the Python test modules
 - [ ] 39. Share one UI-test support folder
 - [ ] 40. Use the shared UI-test helpers everywhere
 - [ ] 41. Make the UI-test helpers easier to use

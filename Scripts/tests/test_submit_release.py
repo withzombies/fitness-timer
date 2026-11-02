@@ -1,13 +1,12 @@
 """Protect release selection and review submission from unrelated Cloud builds."""
-import importlib.util
+import os
 from pathlib import Path
+import sys
 import unittest
-from unittest.mock import patch
+from unittest.mock import MagicMock, patch
 
-SPEC = importlib.util.spec_from_file_location(
-    "submit_release", Path(__file__).parents[1] / "submit_release.py")
-release = importlib.util.module_from_spec(SPEC)
-SPEC.loader.exec_module(release)
+sys.path.insert(0, str(Path(__file__).parents[1]))
+import submit_release as release  # noqa: E402
 
 
 def run(identifier, sha="a" * 40, progress="COMPLETE", status="SUCCEEDED", number=1):
@@ -72,6 +71,17 @@ class ReleaseSelectionTests(unittest.TestCase):
         with self.assertRaises(release.AppStoreAPIError) as error:
             release.get_or_none(api(403), "/v1/builds/x")
         self.assertEqual(error.exception.status, 403)
+
+    def test_successful_empty_response_is_supported(self):
+        response = MagicMock()
+        response.status = 204
+        response.__enter__.return_value = response
+        response.read.return_value = b""
+        with patch.dict(os.environ, {"APPSTORE_CONNECT_ISSUER_ID": "issuer", "APPSTORE_CONNECT_API_KEY_ID": "key"}), \
+                patch.dict(sys.modules, {"jwt": MagicMock(encode=MagicMock(return_value="token"))}), \
+                patch("urllib.request.urlopen", return_value=response):
+            api = release.AppStoreAPI(private_key="key")
+            self.assertEqual(api("/v1/betaGroups/group/relationships/builds", "POST", {"data": []}), {})
 
 
 class CloudBuildTests(unittest.TestCase):
