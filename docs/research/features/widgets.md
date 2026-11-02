@@ -103,7 +103,7 @@ The largest cost is a new extension and a change to where the app stores presets
 
 ### Steps
 
-1. RED: `FitnessTimerTests/WorkoutLaunchURLTests.swift` (new). Assert that encoding an Intervals configuration and parsing it back gives an equal `WorkoutConfiguration`, and that `work=0` for EMOM throws `ConfigurationError.invalidDuration`. GREEN: implement the encoder and parser. REFACTOR: none.
+1. RED: `FitnessTimerTests/WorkoutLaunchURLTests.swift` (new). Assert that encoding an Intervals configuration and parsing it back gives an equal `WorkoutConfiguration`, and that `work=0` for EMOM throws `ConfigurationError.outOfRange`. GREEN: implement the encoder and parser. REFACTOR: none.
 2. RED: a test that a start from a URL is ignored while `isLocked` is true. `TimerSession.start(_:)` already guards this, so write the test against the app-level handler in `FitnessTimerTests/LaunchURLHandlerTests.swift` (new) with a session from `FitnessTimerTests/SessionFixture.swift`.
 3. Move the store to the App Group (see [stored settings](stored-settings.md)); its tests cover the data.
 4. Add the extension target and `WidgetBundle` in `FitnessTimer.xcodeproj/project.pbxproj`. Bootstrap needs no tests.

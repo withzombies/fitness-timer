@@ -53,13 +53,10 @@ nonisolated enum WorkoutMode: String, CaseIterable, Codable, Identifiable, Senda
     }
 }
 
-/// Why a configuration cannot exist. The editors cannot produce one, so these reject only bad stored data and
-/// callers that build a configuration directly.
+/// A value lies outside its field's limits for the mode. The editors cannot produce one, so this rejects only bad
+/// stored data and callers that build a configuration directly.
 nonisolated enum ConfigurationError: Error, Sendable {
-    case invalidDuration
-    case invalidRounds
-    case durationOverflow
-    case outOfRange(WorkoutField, WorkoutMode)
+    case outOfRange
 }
 
 nonisolated struct WorkoutConfiguration: Equatable, Sendable {
@@ -70,25 +67,13 @@ nonisolated struct WorkoutConfiguration: Equatable, Sendable {
     let totalSeconds: Int?
 
     init(mode: WorkoutMode, workSeconds: Int, restSeconds: Int = 0, rounds: Int = 1) throws(ConfigurationError) {
-        guard
-            mode == .rest || workSeconds > 0, restSeconds >= 0,
-            mode != .rest || restSeconds > 0, mode != .intervals || restSeconds > 0
-        else {
-            throw ConfigurationError.invalidDuration
-        }
-        guard rounds > 0 else { throw ConfigurationError.invalidRounds }
-        let effectiveWork = WorkoutField.work.used(workSeconds, for: mode)
-        let effectiveRest = WorkoutField.rest.used(restSeconds, for: mode)
-        let effectiveRounds = WorkoutField.rounds.used(rounds, for: mode)
-        let work = effectiveWork.multipliedReportingOverflow(by: effectiveRounds)
-        let rest = effectiveRest.multipliedReportingOverflow(by: effectiveRounds - 1)
-        let total = work.partialValue.addingReportingOverflow(rest.partialValue)
-        let cycle = effectiveWork.addingReportingOverflow(effectiveRest)
-        guard
-            !work.overflow, !rest.overflow, !total.overflow, !cycle.overflow,
-            total.partialValue <= Int.max - 3
-        else {
-            throw ConfigurationError.durationOverflow
+        for field in mode.fields {
+            let value = switch field {
+            case .work: workSeconds
+            case .rest: restSeconds
+            case .rounds: rounds
+            }
+            guard field.range(for: mode).contains(value) else { throw ConfigurationError.outOfRange }
         }
         self.init(inRangeMode: mode, work: workSeconds, rest: restSeconds, rounds: rounds)
     }
@@ -136,10 +121,6 @@ nonisolated extension WorkoutConfiguration: Codable {
         let work = try container.decode(Int.self, forKey: .workSeconds)
         let rest = try container.decode(Int.self, forKey: .restSeconds)
         let rounds = try container.decode(Int.self, forKey: .rounds)
-        let values: [WorkoutField: Int] = [.work: work, .rest: rest, .rounds: rounds]
-        for field in mode.fields where !field.range(for: mode).contains(values[field] ?? 0) {
-            throw ConfigurationError.outOfRange(field, mode)
-        }
         try self.init(mode: mode, workSeconds: work, restSeconds: rest, rounds: rounds)
     }
 

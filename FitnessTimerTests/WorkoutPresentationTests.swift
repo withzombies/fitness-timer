@@ -23,13 +23,13 @@ struct WorkoutPresentationTests {
         }
     }
 
-    @Test func draftKeepsEverySecondButClampsToTheLimits() throws {
-        // The wheels edit to the second, so a 0:20 EMOM stays 0:20; only values outside the limits change.
-        let typed = try WorkoutConfiguration(mode: .emom, workSeconds: 20, rounds: 100)
+    @Test func draftKeepsEverySecond() throws {
+        // The wheels edit to the second, so a 0:20 EMOM stays 0:20.
+        let typed = try WorkoutConfiguration(mode: .emom, workSeconds: 20, rounds: 99)
         let draft = WorkoutDraft(configuration: typed)
         #expect(draft.value(for: .work) == 20)
         #expect(draft.value(for: .rounds) == 99)
-        #expect(try draft.configuration == WorkoutConfiguration(mode: .emom, workSeconds: 20, rounds: 99))
+        #expect(draft.configuration == typed)
     }
 
     @Test func clockTextHandlesSecondsMinutesAndHours() {

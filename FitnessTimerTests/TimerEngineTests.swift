@@ -23,14 +23,15 @@ struct TimerEngineTests {
     }
 
     @Test func workRestHasCorrectRoundsAndNoFinalRest() throws {
-        let configuration = try WorkoutConfiguration(mode: .intervals, workSeconds: 5, restSeconds: 4, rounds: 2)
+        let configuration = try WorkoutConfiguration(mode: .intervals, workSeconds: 5, restSeconds: 5, rounds: 2)
         let engine = TimerEngine(configuration: configuration)
         #expect(engine.snapshot(at: .seconds(7)).phase == .work)
         #expect(engine.snapshot(at: .seconds(8)).phase == .rest)
-        #expect(engine.snapshot(at: .seconds(8)).remainingSeconds == 4)
-        #expect(engine.snapshot(at: .seconds(12)).phase == .work)
-        #expect(engine.snapshot(at: .seconds(12)).round == 2)
-        #expect(engine.snapshot(at: .seconds(17)).phase == .completed)
+        #expect(engine.snapshot(at: .seconds(8)).remainingSeconds == 5)
+        #expect(engine.snapshot(at: .seconds(13)).phase == .work)
+        #expect(engine.snapshot(at: .seconds(13)).round == 2)
+        #expect(engine.snapshot(at: .seconds(17)).phase == .work)
+        #expect(engine.snapshot(at: .seconds(18)).phase == .completed)
     }
 
     @Test func amrapFinishesAtZero() throws {
@@ -63,14 +64,6 @@ struct TimerEngineTests {
         #expect(engine.cue(from: .zero, to: .seconds(190)) == nil)
         #expect(engine.snapshot(at: .seconds(190)).round == 4)
         #expect(engine.snapshot(at: .seconds(190)).remainingSeconds == 53)
-    }
-
-    @Test func shortIntervalsOnlyCountAvailableSeconds() throws {
-        let engine = try TimerEngine(configuration: WorkoutConfiguration(mode: .emom, workSeconds: 2, rounds: 2))
-        #expect(engine.snapshot(at: .seconds(3)).countdown == 2)
-        #expect(engine.snapshot(at: .seconds(4)).countdown == 1)
-        #expect(engine.snapshot(at: .seconds(5)).round == 2)
-        #expect(engine.snapshot(at: .seconds(7)).phase == .completed)
     }
 
     @Test func negativeElapsedTimeIsClamped() {

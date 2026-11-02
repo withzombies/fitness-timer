@@ -13,7 +13,7 @@ struct WorkoutConfigurationTests {
         #expect(WorkoutConfiguration.defaults(for: .intervals).totalSeconds == 270)
     }
 
-    @Test func rejectsInvalidAndOverflowingConfigurations() {
+    @Test func rejectsZeroAndHugeValues() {
         #expect(throws: ConfigurationError.self) {
             try WorkoutConfiguration(mode: .emom, workSeconds: 0, rounds: 1)
         }
@@ -25,6 +25,15 @@ struct WorkoutConfigurationTests {
         }
         #expect(throws: ConfigurationError.self) {
             try WorkoutConfiguration(mode: .emom, workSeconds: Int.max, rounds: 2)
+        }
+    }
+
+    @Test func rejectsValuesOutsideTheFieldLimits() {
+        #expect(throws: ConfigurationError.outOfRange) {
+            try WorkoutConfiguration(mode: .emom, workSeconds: 60, rounds: 100)
+        }
+        #expect(throws: ConfigurationError.outOfRange) {
+            try WorkoutConfiguration(mode: .emom, workSeconds: 4, rounds: 10)
         }
     }
 
