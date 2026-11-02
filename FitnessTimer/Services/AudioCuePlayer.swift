@@ -47,6 +47,46 @@ private actor SoundPlaybackEngine {
             player.stop()
         }
     }
+
+    private var silence: AVAudioPlayer?
+
+    /// Loops silence so iOS keeps the app running between cues while the phone is locked.
+    func startSilence() throws {
+        if silence == nil {
+            let player = try AVAudioPlayer(data: Self.silentWAV)
+            player.numberOfLoops = -1
+            silence = player
+        }
+        guard silence?.play() == true else { throw CocoaError(.featureUnsupported) }
+    }
+
+    func stopSilence() {
+        silence?.stop()
+    }
+
+    /// One second of 8 kHz, 16-bit mono PCM zeros in a WAV container, built in memory.
+    private static let silentWAV: Data = {
+        let sampleRate: UInt32 = 8000
+        let dataSize = sampleRate * 2
+        var wav = Data()
+        func append(_ value: some FixedWidthInteger) {
+            withUnsafeBytes(of: value.littleEndian) { wav.append(contentsOf: $0) }
+        }
+        wav.append(contentsOf: Array("RIFF".utf8))
+        append(UInt32(36) + dataSize)
+        wav.append(contentsOf: Array("WAVEfmt ".utf8))
+        append(UInt32(16))
+        append(UInt16(1)) // PCM
+        append(UInt16(1)) // mono
+        append(sampleRate)
+        append(sampleRate * 2) // bytes per second
+        append(UInt16(2)) // bytes per frame
+        append(UInt16(16)) // bits per sample
+        wav.append(contentsOf: Array("data".utf8))
+        append(dataSize)
+        wav.append(Data(count: Int(dataSize)))
+        return wav
+    }()
 }
 
 @MainActor
@@ -56,6 +96,10 @@ final class AudioCuePlayer: CuePlaying {
     /// `stop()` runs at launch and on each pause or reset; without this it would
     /// deactivate a session the app never activated and start the audio hardware for nothing.
     private var needsRelease = false
+    /// Held for a workout that runs in the background: the session stays on and silence loops between cues.
+    private var isHeld = false
+    /// Only a pending cue may be cancelled; cancelling a hold or a release could leave the session in the wrong state.
+    private var lastIsCue = false
     private let audioSession: any AudioSessionControlling
     private let playback = SoundPlaybackEngine()
 
@@ -70,7 +114,12 @@ final class AudioCuePlayer: CuePlaying {
         _ = try asset.url
         needsRelease = true
         let previous = playbackTask
-        previous?.cancel()
+        if lastIsCue {
+            previous?.cancel()
+        }
+        lastIsCue = true
+        // A held session is already on; switching it in the background is what iOS refuses.
+        let switchesSession = !isHeld
         let audioSession = audioSession
         let playback = playback
         playbackTask = Task {
@@ -78,34 +127,78 @@ final class AudioCuePlayer: CuePlaying {
             guard !Task.isCancelled else { return }
             do {
                 await playback.stop()
-                try await audioSession.setActive(true)
+                if switchesSession {
+                    try await audioSession.setActive(true)
+                }
                 guard !Task.isCancelled else { return }
                 let duration = try await playback.play(asset)
                 try await Task.sleep(for: duration)
                 guard !Task.isCancelled else { return }
                 await playback.stop()
-                try await audioSession.setActive(false)
+                if switchesSession {
+                    try await audioSession.setActive(false)
+                }
             } catch is CancellationError {
                 // The next queued operation releases or reuses the session.
             } catch {
                 guard !Task.isCancelled else { return }
                 await playback.stop()
-                try? await audioSession.setActive(false)
+                if switchesSession {
+                    try? await audioSession.setActive(false)
+                }
             }
         }
     }
 
     func stop() {
         guard needsRelease else { return }
-        needsRelease = false
         let previous = playbackTask
-        previous?.cancel()
-        let audioSession = audioSession
+        if lastIsCue {
+            previous?.cancel()
+        }
+        lastIsCue = false
         let playback = playback
+        guard !isHeld else {
+            // A held session stays on; only the cue stops.
+            playbackTask = Task {
+                await previous?.value
+                await playback.stop()
+            }
+            return
+        }
+        needsRelease = false
+        let audioSession = audioSession
         playbackTask = Task {
             await previous?.value
             await playback.stop()
             try? await audioSession.setActive(false)
+        }
+    }
+
+    /// Keeps the audio session on, with silence looping between cues, while `held` is true. iOS then keeps the app
+    /// running while the phone is locked, and every cue plays without switching the session on in the background.
+    func hold(_ held: Bool) {
+        guard held != isHeld else { return }
+        isHeld = held
+        lastIsCue = false
+        let previous = playbackTask
+        let audioSession = audioSession
+        let playback = playback
+        if held {
+            needsRelease = true
+            playbackTask = Task {
+                await previous?.value
+                try? await audioSession.setActive(true)
+                try? await playback.startSilence()
+            }
+        } else {
+            needsRelease = false
+            playbackTask = Task {
+                await previous?.value
+                await playback.stopSilence()
+                await playback.stop()
+                try? await audioSession.setActive(false)
+            }
         }
     }
 }

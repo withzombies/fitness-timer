@@ -48,23 +48,13 @@ protocol WorkoutActivityControlling {
     func remove()
 }
 
-/// What the system's background-run card shows: the mode, the round (in EMOM and Intervals, after the lead-in), the
-/// phase and the share of the workout done.
-nonisolated struct BackgroundRunStatus: Equatable, Sendable {
-    let mode: WorkoutMode
-    let phase: TimerPhase
-    let round: Int?
-    let totalRounds: Int
-    let fraction: Double
-}
-
-/// Experiment: lets a timed workout keep running while the app is away (iOS continued processing). The system can
-/// refuse or end the run at any time; `onEnd` reports that, and `isRunning` says whether the app may work now.
+/// Keeps a running workout going while the app is away, so the Live Activity and the cues follow each phase. An
+/// interruption, such as a phone call, can end it; `onEnd` reports that, and `isRunning` says whether the app may
+/// keep working now.
 @MainActor
 protocol BackgroundRunning {
     var isRunning: Bool { get }
-    func begin(_ status: BackgroundRunStatus, onEnd: @escaping @MainActor () -> Void)
-    func update(_ status: BackgroundRunStatus)
+    func begin(onEnd: @escaping @MainActor () -> Void)
     func end()
 }
 
@@ -74,8 +64,7 @@ struct NoBackgroundRunning: BackgroundRunning {
         false
     }
 
-    func begin(_: BackgroundRunStatus, onEnd _: @escaping @MainActor () -> Void) {}
-    func update(_: BackgroundRunStatus) {}
+    func begin(onEnd _: @escaping @MainActor () -> Void) {}
     func end() {}
 }
 

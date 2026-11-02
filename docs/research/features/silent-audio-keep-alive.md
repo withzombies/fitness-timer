@@ -2,7 +2,7 @@
 
 | Status | Recommendation | Platforms | Effort | Depends on | Product constraint |
 | --- | --- | --- | --- | --- | --- |
-| Set aside | Do not do | iPhone, iPad | Small | — | Changes "foreground only" and "no background alerts" |
+| In progress on `live-activities-display` (owner chose it on 2026-11-01 over HealthKit, push and continued processing, accepting the App Review risk below) | Do not do | iPhone, iPad | Small | — | Changes "foreground only" and "no background alerts" |
 
 ## Executive summary
 

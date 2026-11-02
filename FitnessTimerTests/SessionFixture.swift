@@ -22,19 +22,14 @@ struct SessionFixture {
 final class RecordingBackgroundRunner: BackgroundRunning {
     var grants = false
     private(set) var isRunning = false
-    private(set) var began: [BackgroundRunStatus] = []
-    private(set) var updates: [BackgroundRunStatus] = []
+    private(set) var beginCount = 0
     private(set) var endCount = 0
     private var onEnd: (@MainActor () -> Void)?
 
-    func begin(_ status: BackgroundRunStatus, onEnd: @escaping @MainActor () -> Void) {
-        began.append(status)
+    func begin(onEnd: @escaping @MainActor () -> Void) {
+        beginCount += 1
         isRunning = grants
         self.onEnd = onEnd
-    }
-
-    func update(_ status: BackgroundRunStatus) {
-        updates.append(status)
     }
 
     func end() {
@@ -43,7 +38,7 @@ final class RecordingBackgroundRunner: BackgroundRunning {
         onEnd = nil
     }
 
-    /// The system or the person stopped the run.
+    /// An audio interruption, such as a phone call, ended the keep-alive.
     func expire() {
         isRunning = false
         onEnd?()

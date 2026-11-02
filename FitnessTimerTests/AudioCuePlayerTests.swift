@@ -50,6 +50,36 @@ struct AudioCuePlayerTests {
         await player.playbackTask?.value
     }
 
+    /// While held for a background workout, the session stays on: iOS refuses to turn it on again in the background,
+    /// which silenced every locked cue on the device.
+    @Test func aHeldSessionStaysOnAcrossCuesAndStops() async throws {
+        let controller = RecordingAudioSession()
+        let player = AudioCuePlayer(audioSession: controller)
+        player.hold(true)
+        try player.play(.countdown(3))
+        await player.playbackTask?.value
+        player.stop()
+        try player.play(.transition)
+        await player.playbackTask?.value
+        #expect(await controller.calls == [true])
+        player.hold(false)
+        await player.playbackTask?.value
+        #expect(await controller.calls == [true, false])
+    }
+
+    @Test func holdingTwiceOrReleasingWithoutAHoldDoesNothing() async {
+        let controller = RecordingAudioSession()
+        let player = AudioCuePlayer(audioSession: controller)
+        player.hold(false)
+        player.hold(true)
+        player.hold(true)
+        await player.playbackTask?.value
+        player.hold(false)
+        player.hold(false)
+        await player.playbackTask?.value
+        #expect(await controller.calls == [true, false])
+    }
+
     @Test func preparingSoundsPreservesOtherAppsAudio() throws {
         let audioSession = AVAudioSession.sharedInstance()
         let previousCategory = audioSession.category

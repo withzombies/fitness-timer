@@ -12,13 +12,14 @@ struct FitnessTimerApp: App {
     init() {
         let arguments = ProcessInfo.processInfo.arguments
         let store = makeWorkoutStore(arguments: arguments)
+        let cues = AudioCuePlayer()
         _session = State(initialValue: TimerSession(
             clock: makeTimerClock(arguments: arguments),
-            cues: AudioCuePlayer(),
+            cues: cues,
             haptics: HapticFeedbackPlayer(
                 isAvailable: HapticFeedbackPlayer.hardwareSupportsHaptics(arguments: arguments)),
             screen: ScreenAwakeController(), store: store, activity: LiveActivityController(),
-            background: ContinuedProcessingRunner()))
+            background: AudioKeepAlive(cues: cues)))
         _library = State(initialValue: WorkoutLibrary(store: store))
     }
 

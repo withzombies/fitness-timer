@@ -1,7 +1,8 @@
 # Now
 - Slice 1 review: check the presentations on a physical iPhone (StandBy, Always-On, Watch Smart Stack) when one is available.
 - Merge condition (owner, 2026-11-01): background runtime must ship before `live-activities-display` merges to `main`. Until then the island's interval countdown and Intervals colour stop at the first boundary after the app is suspended.
-- Experiment (owner chose continued processing over HealthKit and push, 2026-11-01): `ContinuedProcessingRunner` (iOS 26 `BGContinuedProcessingTask`) keeps every mode running while the app is away. REST has no total, so its progress is elapsed ÷ (elapsed + 10 minutes); check whether the system treats that as stalled. Internal TestFlight only. Check on the iPhone: the system card's place and look beside ours, its cancel control, whether the run lasts a 20-minute workout locked and with music, cue timing, battery. The simulator does not run these tasks. App Review fit (Apple presents the API for exports) is unknown.
+- Background runtime (owner decision, 2026-11-01): silent audio keep-alive plus a short `beginBackgroundTask` bridge (`AudioKeepAlive`), because continued processing added a system card with a stop button, split the Dynamic Island, and no cue played while locked (build 94). The simulator confirmed phases and colours change while away. Check on the iPhone: cues while locked and on Silent, a 20-minute workout with music, a phone call mid-workout, battery. App Review risk (2.5.4) accepted; review notes need a screen recording of cues playing while locked.
+- Removed: continued processing (`ContinuedProcessingRunner`, its `Info.plist` key and the system-card status).
 
 # Next
 - Slice 2: running-session persistence and restore.
