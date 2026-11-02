@@ -3,7 +3,7 @@ import XCTest
 
 /// Captures the real screens that Scripts/store_screenshots.sh composes into App Store screenshots.
 /// Each test freezes the workout at the moment shown on the design canvas and asserts the digits,
-/// so a capture is also a regression test for the running layout. Run via the FitnessTimerStore scheme,
+/// so a capture is also a regression test for the running layout. Run via the FitnessTimerStore test plan,
 /// once per App Store language (see `StoreLanguage`).
 final class StoreScreenshotTests: XCTestCase {
     private var language = StoreLanguage.all[0]

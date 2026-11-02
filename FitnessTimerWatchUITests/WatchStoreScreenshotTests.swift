@@ -1,7 +1,7 @@
 import XCTest
 
 /// Captures the Apple Watch screens for the App Store, frozen at the moments on the design canvas.
-/// Run via the FitnessTimerWatchStore scheme from Scripts/store_screenshots.sh, once per App Store language
+/// Run via the FitnessTimerWatchStore test plan from Scripts/store_screenshots.sh, once per App Store language
 /// (see `StoreLanguage`).
 final class WatchStoreScreenshotTests: XCTestCase {
     private var language = StoreLanguage.all[0]

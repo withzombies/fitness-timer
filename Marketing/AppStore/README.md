@@ -87,7 +87,7 @@ about as short as the English ones, and check every language's frames after a ca
 `StoreScreenshotTests` and `WatchStoreScreenshotTests` launch the app with `-storeScreenshotElapsedSeconds N`.
 A `FrozenTimerClock` then moves the running workout to `N` seconds (including the 3-second lead-in) and holds
 it there, so the digits match the design canvas and the tests can assert them. The tests live in the normal UI
-test targets but only run through the `FitnessTimerStore` and `FitnessTimerWatchStore` schemes.
+test targets but only run through the non-default `FitnessTimerStore` and `FitnessTimerWatchStore` test plans.
 
 ## Regenerating
 

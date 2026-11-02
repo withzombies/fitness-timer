@@ -30,7 +30,7 @@ destination() { # platform udid
     printf '%s' "platform=$1 Simulator,id=$2"
 }
 build() { # scheme platform udid
-    xcodebuild -project FitnessTimer.xcodeproj -scheme "$1" -testPlan "$1" -destination "$(destination "$2" "$3")" \
+    xcodebuild -project FitnessTimer.xcodeproj -scheme "$1" -testPlan "$1Store" -destination "$(destination "$2" "$3")" \
         -derivedDataPath .build/DerivedData -configuration Debug CODE_SIGNING_ALLOWED=NO build-for-testing
 }
 open_duo() { # udid
@@ -42,7 +42,7 @@ open_duo() { # udid
     sleep 5
 }
 capture() { # label scheme platform udid
-    local common=(-project FitnessTimer.xcodeproj -scheme "$2" -testPlan "$2" -destination "$(destination "$3" "$4")"
+    local common=(-project FitnessTimer.xcodeproj -scheme "$2" -testPlan "$2Store" -destination "$(destination "$3" "$4")"
         -derivedDataPath .build/DerivedData -configuration Debug CODE_SIGNING_ALLOWED=NO)
     xcrun simctl bootstatus "$4" -b
     if [ "$3" = iOS ]; then
@@ -62,9 +62,9 @@ capture() { # label scheme platform udid
         xcrun simctl status_bar "$4" clear
     fi
 }
-# Build each scheme once, then capture the devices at the same time; each has its own simulator.
-if wants iphone || wants ipad || wants duo; then build FitnessTimerStore iOS "${phone:-${ipad:-$duo}}"; fi
-if wants watch; then build FitnessTimerWatchStore watchOS "$watch"; fi
+# Build each scheme with its Store test plan once, then capture the devices at the same time on their own simulators.
+if wants iphone || wants ipad || wants duo; then build FitnessTimer iOS "${phone:-${ipad:-$duo}}"; fi
+if wants watch; then build FitnessTimerWatch watchOS "$watch"; fi
 if wants duo; then open_duo "$duo"; fi
 jobs_started=()
 logs=()
@@ -73,10 +73,10 @@ start() { # label scheme platform udid [store device]
     jobs_started+=("$!")
     logs+=("$work/$1.log")
 }
-if wants iphone; then start iphone FitnessTimerStore iOS "$phone"; fi
-if wants ipad; then start ipad FitnessTimerStore iOS "$ipad"; fi
-if wants duo; then start duo FitnessTimerStore iOS "$duo" duo; fi
-if wants watch; then start watch FitnessTimerWatchStore watchOS "$watch"; fi
+if wants iphone; then start iphone FitnessTimer iOS "$phone"; fi
+if wants ipad; then start ipad FitnessTimer iOS "$ipad"; fi
+if wants duo; then start duo FitnessTimer iOS "$duo" duo; fi
+if wants watch; then start watch FitnessTimerWatch watchOS "$watch"; fi
 failed=0
 for job in "${jobs_started[@]}"; do
     wait "$job" || failed=1
