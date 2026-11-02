@@ -108,14 +108,16 @@ final class ScaledTimerClock: TimerClock {
 }
 
 /// Holds a running workout at one designed moment so App Store screenshots show exact digits.
-/// `now` stays at zero until the first update tick, then jumps to `elapsed` and never moves again.
+/// `now` stays at zero until the first update tick of the base clock, then jumps to `elapsed` and never moves again.
 @MainActor
 final class FrozenTimerClock: TimerClock {
     private let target: Duration
+    private let base: any TimerClock
     private var ticked = false
 
-    init(elapsed: Duration) {
+    init(elapsed: Duration, base: any TimerClock = ContinuousTimerClock()) {
         target = elapsed
+        self.base = base
     }
 
     var now: Duration {
@@ -123,7 +125,7 @@ final class FrozenTimerClock: TimerClock {
     }
 
     func waitForNextUpdate() async throws {
-        try await ContinuousClock().sleep(for: .milliseconds(50))
+        try await base.waitForNextUpdate()
         ticked = true
     }
 }

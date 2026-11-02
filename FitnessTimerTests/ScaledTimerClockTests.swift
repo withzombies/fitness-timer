@@ -28,17 +28,3 @@ struct ScaledTimerClockTests {
         session.reset()
     }
 }
-
-@MainActor
-private final class SteppedClock: TimerClock {
-    var elapsed = Duration.zero
-    private(set) var updates = 0
-
-    var now: Duration {
-        elapsed
-    }
-
-    func waitForNextUpdate() async throws {
-        updates += 1
-    }
-}

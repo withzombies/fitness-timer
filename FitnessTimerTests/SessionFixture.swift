@@ -45,6 +45,22 @@ final class ManualTimerClock: TimerClock {
     }
 }
 
+/// A base clock that tests move by hand. Each update only yields, so a session's update loop never blocks.
+@MainActor
+final class SteppedClock: TimerClock {
+    var elapsed = Duration.zero
+    private(set) var updates = 0
+
+    var now: Duration {
+        elapsed
+    }
+
+    func waitForNextUpdate() async throws {
+        updates += 1
+        await Task.yield()
+    }
+}
+
 @MainActor
 final class RecordingCuePlayer: CuePlaying {
     var played: [TimerCue] = []
