@@ -2,13 +2,13 @@
 
 | Status | Recommendation | Platforms | Effort | Depends on | Product constraint |
 | --- | --- | --- | --- | --- | --- |
-| Set aside: silence alone kept the app running on the iPhone, but iOS refused Live Activity updates ("only playing background media"). Silence now fills only the gaps between cues during the HealthKit workout session (see [Live Activities](live-activities.md)) | Do not do alone | iPhone, iPad | Small | — | Changes "foreground only" and "no background alerts" |
+| Set aside: silence alone kept the app running on the iPhone, but iOS refused Live Activity updates ("only playing background media"). Silence now fills only the gaps between cues during the HealthKit workout session (see [Live Activities](live-activities.md)) | Do not do alone | iPhone, iPad | Small | — | Changes "no background alerts" |
 
 ## Executive summary
 
 The idea: FIT TMR plays a silent sound when the phone locks, so iOS keeps the app running. The 3-2-1 beeps and phase tones then keep playing with the phone in a pocket or on the floor.
 
-The problem is real. A lifter locks the phone between sets, or a CrossFit athlete switches to the music app mid-EMOM. Today FIT TMR stops all cues when it leaves the screen. The clock is correct on return, but every beep in between is lost.
+The problem is real. A lifter locks the phone between sets, or a CrossFit athlete switches to the music app mid-EMOM. Before the HealthKit workout session, FIT TMR stopped all cues when it left the screen. Today a running iPhone workout keeps its cues while locked.
 
 The recommendation is **do not do, at any time**. Apple allows the background audio mode only for audio that a person can hear. Developers report App Review rejections when the reviewer cannot hear background audio. A silent track is the exact pattern that the rule targets. The work is small, but the risk is a rejected update, and the fix would be to remove the feature again.
 

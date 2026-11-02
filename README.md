@@ -157,8 +157,8 @@ reviewed, idiomatic translation in every language (and plural forms for counts).
 ## Privacy
 
 The app collects no data (App Store: **Data Not Collected**). Settings and presets stay in the app's
-`UserDefaults` on each device. On iPhone, the app asks once for Health access, so that a workout session keeps the
-timer running while the phone is locked. It reads nothing from Health and never saves a workout there. If you
+`UserDefaults` on each device. On iPhone and iPad, the app asks once for Health access, so that a workout session keeps
+the timer running while the device is locked. It reads nothing from Health and never saves a workout there. If you
 decline, the cues still play. There is no network access, sync or analytics. The privacy manifest is
 `FitnessTimer/Resources/PrivacyInfo.xcprivacy`.
 

@@ -10,7 +10,7 @@ When a rest ends or a workout finishes, the phone rings like the Clock app's tim
 
 A lifter starts a 3-minute rest between heavy sets, locks the phone and puts it on the floor. The phone is on Silent. Today FIT TMR plays nothing once it leaves the screen. Even the planned [background cues](background-cues.md) stay muted by the Silent switch. The rest ends and nobody hears it. Lifters in Rest mode have this problem most. Every athlete who wants a loud end-of-workout signal also has it.
 
-AlarmKit is Apple's system for app alarms and countdowns, new in iOS 26. We recommend it for two moments only: the end of each rest in Rest mode, and the end of an EMOM, AMRAP or Intervals workout. An alarm for every EMOM minute or every interval is not recommended until an experiment shows that it is usable, because each alarm takes over the screen and needs a tap to stop. It needs a product decision because FIT TMR now promises "foreground only" and "no background alerts". Effort is large: AlarmKit's countdown needs the same widget extension as [Live Activities](live-activities.md).
+AlarmKit is Apple's system for app alarms and countdowns, new in iOS 26. We recommend it for two moments only: the end of each rest in Rest mode, and the end of an EMOM, AMRAP or Intervals workout. An alarm for every EMOM minute or every interval is not recommended until an experiment shows that it is usable, because each alarm takes over the screen and needs a tap to stop. It needs a product decision because FIT TMR now promises "no background alerts". Effort is large: AlarmKit's countdown needs the same widget extension as [Live Activities](live-activities.md).
 
 The largest risk is that the alarm is loud and takes over the whole screen. That is right for a rest that ends while the phone is face down, and wrong when the athlete is looking at the timer. The app must make sure the athlete never hears both the in-app tone and the alarm. Developers also report late alarms when many are booked close together on a locked phone.
 
@@ -80,7 +80,7 @@ The largest risk is that the alarm is loud and takes over the whole screen. That
 
 ### Why we might not
 
-- It breaks "foreground only" and "no background alerts". The product owner must accept that.
+- It breaks "no background alerts". The product owner must accept that.
 - iOS, iPadOS and Mac Catalyst 26 only. Not on watchOS. The watch app stays foreground only.
 - A countdown presentation needs a widget extension. Without it, "the system may unexpectedly dismiss alarms and fail to alert". This depends on the target planned in [Live Activities](live-activities.md).
 - An alarm is loud and full-screen. One alarm per EMOM minute means a full-screen alert, a Stop tap and a system sound every 60 s. That experience is not tested. Apple positions AlarmKit for cooking timers and wake-up alarms.
