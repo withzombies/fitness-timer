@@ -3,7 +3,6 @@ import SwiftUI
 struct WatchTimerRootView: View {
     let session: TimerSession
     let library: WorkoutLibrary
-    @Environment(\.scenePhase) private var scenePhase
 
     /// The open mode is stored, so a relaunch returns to its setup screen. A finished session is cleared on
     /// navigation, so the next mode opens on its setup instead of the last completion.
@@ -41,9 +40,6 @@ struct WatchTimerRootView: View {
             }
         }
         .tint(TimerTheme.orange)
-        .onChange(of: scenePhase, initial: true) { _, phase in
-            session.setForeground(phase == .active)
-        }
     }
 }
 

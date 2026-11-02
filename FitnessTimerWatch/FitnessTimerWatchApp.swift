@@ -5,6 +5,7 @@ import SwiftUI
 struct FitnessTimerWatchApp: App {
     @State private var session: TimerSession
     @State private var library: WorkoutLibrary
+    @Environment(\.scenePhase) private var scenePhase
 
     init() {
         let options = LaunchOptions(arguments: ProcessInfo.processInfo.arguments)
@@ -19,6 +20,9 @@ struct FitnessTimerWatchApp: App {
     var body: some Scene {
         WindowGroup {
             WatchTimerRootView(session: session, library: library)
+        }
+        .onChange(of: scenePhase, initial: true) { _, phase in
+            session.setForeground(phase == .active)
         }
     }
 }

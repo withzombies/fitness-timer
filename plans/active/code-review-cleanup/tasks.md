@@ -57,7 +57,7 @@ Each item is one commit. Details and verification are in plan.md.
 - [x] 44. Make AudioCuePlayer handle audio interruptions
 - [x] 45. Parse launch arguments once
 - [x] 46. Inject a base clock into FrozenTimerClock
-- [ ] 47. Fix the watch: a completed session shows on the next mode
+- [x] 47. Fix the watch: a completed session shows on the next mode
 - [ ] 48. Fix TimerSession tests that cannot fail
 - [ ] 49. Move the engine checks out of the readout tests and pin the locale
 - [ ] 50. Close the persistence test gaps
