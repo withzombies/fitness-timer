@@ -18,7 +18,7 @@ final class WatchDoubleTapTests: XCTestCase {
         let app = launch(mode: "emom")
         doubleTap()
         XCTAssertTrue(app.buttons["timer.pause"].waitForExistence(timeout: 3), "Start")
-        waitForPhase("Work", in: app)
+        app.waitForPhase("Work", timeout: 8)
         doubleTap()
         XCTAssertTrue(app.buttons["timer.resume"].waitForExistence(timeout: 3), "Pause")
         doubleTap()
@@ -28,7 +28,7 @@ final class WatchDoubleTapTests: XCTestCase {
     @MainActor func testDoubleTapCountsAmrapRounds() {
         let app = launch(mode: "amrap")
         app.buttons["timer.start"].tap()
-        waitForPhase("Work", in: app)
+        app.waitForPhase("Work", timeout: 8)
         doubleTap()
         expectation(for: NSPredicate(format: "value == %@", "1"), evaluatedWith: app.buttons["round.add"])
         waitForExpectations(timeout: 3)
@@ -37,9 +37,9 @@ final class WatchDoubleTapTests: XCTestCase {
     @MainActor func testDoubleTapStartsRestBetweenSets() {
         let app = launch(mode: "rest")
         app.buttons["timer.start"].tap()
-        waitForPhase("Work", in: app)
+        app.waitForPhase("Work", timeout: 8)
         doubleTap()
-        waitForPhase("Rest", in: app)
+        app.waitForPhase("Rest", timeout: 8)
         doubleTap()
         XCTAssertTrue(app.buttons["timer.resume"].waitForExistence(timeout: 3), "Pause during rest")
     }
@@ -47,7 +47,7 @@ final class WatchDoubleTapTests: XCTestCase {
     @MainActor func testDoubleTapReturnsFromTheFinishToSetup() {
         let app = launch(mode: "emom", elapsed: 605)
         app.buttons["timer.start"].tap()
-        waitForPhase("Complete", in: app)
+        app.waitForPhase("Complete", timeout: 8)
         doubleTap()
         XCTAssertTrue(app.buttons["timer.start"].waitForExistence(timeout: 3), "Edit workout")
     }
@@ -62,9 +62,5 @@ final class WatchDoubleTapTests: XCTestCase {
 
     @MainActor private func doubleTap() {
         XCUIDevice.shared.perform(handGesture: .doubleTap)
-    }
-
-    @MainActor private func waitForPhase(_ phase: String, in app: XCUIApplication) {
-        app.waitForPhase(phase, timeout: 8)
     }
 }
