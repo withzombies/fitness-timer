@@ -14,7 +14,7 @@
 
 - The review only read files. It did not run `Scripts/verify.sh` or xcodebuild.
 - The research step of AGENTS.md (three comparable implementations) was not done in the review. Do it for each item that adds behavior (items 44-47, 54, 57), and record the sources here.
-- Items 62 and 65 and the untracked `plans/active/background-live-activity-review/` folder need an owner decision.
+- Items 62 and 65 and the untracked `plans/active/background-live-activity-review/` folder need an owner decision. Closed 2026-11-02: item 62 is done (see the Item 62 evidence), and the owner deleted the folder on purpose (see the item 65 sub-item in `tasks.md`).
 
 ## Studied implementations
 
@@ -301,5 +301,5 @@ Recorded after the commit (e693832) from the implementer's report; the commit it
 - 2026-11-02, branch `code-review-cleanup` at 253e9ab. Section D items are done: 63 (TestFlight notes), 64 (stale documentation, with the f07f363 review) and 65 (eight plans archived in 4960285). The completeness sweep (07f3854) fixed the stale names in the duration-picker and store-assets plans. It found no removed identifier, launch argument or plan path that the current tree still names.
 - Final checks, read and run only: SwiftFormat lint (0/112 files need formatting), SwiftLint strict (0 violations in 111 files), the Python script tests (118 tests, OK, with the TestFlight notes and string checks) and `swift test -Xswiftc -warnings-as-errors` (207 tests in 29 suites, passed). No fix was needed. This pass ran no verify.sh or xcodebuild; the last full native run is the Section C gate.
 - `git status --short` is empty. The owner's untracked `plans/active/background-live-activity-review/` is not on disk (see the item 65 evidence).
-- Not ticked in `tasks.md`: item 62 (Double Tap device-only test plan), an owner decision; the item 65 owner sub-item, recover the untracked folder from a backup or let it go.
+- Not ticked in `tasks.md`: item 62 (Double Tap device-only test plan), an owner decision; the item 65 owner sub-item, recover the untracked folder from a backup or let it go. Closed 2026-11-02: commit ec2a937 ticks both. Item 62 is done (see the Item 62 evidence), and the owner deleted the folder on purpose, so no recovery is necessary.
 - Manual checks still open from earlier sections: item 15, VoiceOver on a paused Lock Screen card; items 21 and 41, the Duo pose run needs Accessibility access; items 31 and 34, the preview canvases; item 44, a real phone-call interruption; item 57, a real `distribute.py` build. Owner checks from item 64 and the sweep: the README Privacy text against the App Store privacy answers, and the Health sheet on an iPad.
