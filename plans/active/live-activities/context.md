@@ -57,6 +57,17 @@ Checked with a temporary UI test that started Intervals 30/30 × 5, left the app
 - After a locked Intervals workout the app showed "Sound unavailable. The visual timer is still running." A cue failed in the background, and `AudioCuePlayer` kept the error, so every later cue failed too. Owner asked to remove the message; failed cues are now skipped one at a time. Probable cause, unconfirmed: the player deactivates the audio session after each cue, and iOS may refuse to reactivate it in the background.
 - Still to check: a full 20-minute workout with music, whether cues sound while locked, whether REST progress is treated as stalled, the stop button, battery.
 
+## Audio keep-alive on the iPhone (device log, 2026-11-02)
+
+From `log collect --device` of a run started from Xcode (process 34915, Intervals 10 s / 30 s):
+
+- 10:03:34 start; audiomxd held a playing, mixable media session with a RunningBoard assertion. 10:03:39 background. The app stayed `running-active` (not suspended) until the owner returned at 10:04:21, so the silent audio kept the process alive past the 30 s background task.
+- 10:03:47 work-to-rest update: accepted (`liveactivitiesd` published it; SpringBoard "Activity did update"). The background task was still open.
+- 10:04:17 rest-to-work update: the app sent it on time, and `liveactivitiesd` refused it: "Process is only playing background media so is forbidden to update activity", "Client is not permitted to update activity". 10:04:27 (foreground again): "Foreground process is permitted to update activity".
+- Conclusion: iOS forbids Live Activity updates from an app whose only background reason is media playback. The audio keep-alive can keep cues playing, but it cannot keep the card current. The continued-processing run (build 94) did update the card while locked.
+- `Logger.info` lines are not stored on the device, so `log collect` lacked the app's own diagnostics; use `.notice`.
+- Swiping the app away left its Live Activity on the Lock Screen; it is ended only at the next launch.
+
 ## Slice 1 verification
 
 - `swiftformat --lint .`, `swiftlint lint --strict`, 159 Swift package tests and 96 script tests pass.
