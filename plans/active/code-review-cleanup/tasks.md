@@ -67,7 +67,7 @@ Each item is one commit. Details and verification are in plan.md.
 - [x] 54. Inject WorkoutKeepAlive's dependencies and test it
 - [x] 55. Fix the string scanner
 - [x] 56. Test the verify.sh simulator-name path and fix the simulator error message
-- [ ] 57. Check the embedded widget extension in distribution
+- [x] 57. Check the embedded widget extension in distribution
 - [ ] 58. Test tester_notes and the successful upload path
 - [ ] 59. Read the App Store Connect credentials once
 - [ ] 60. Keep the HTTP status when the error body is not JSON

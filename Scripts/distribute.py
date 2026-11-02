@@ -120,23 +120,32 @@ def checked_build(result, manifest):
     return b if build_ready(b) else None
 
 
-def check_bundle_metadata(phone, watch, version, number):
-    for info, bundle in [(phone, BUNDLE), (watch, BUNDLE + ".watchkitapp")]:
+def check_bundle_metadata(bundles, version, number):
+    for info, bundle in bundles:
         if (info.get("CFBundleIdentifier") != bundle or info.get("CFBundleVersion") != number
                 or info.get("CFBundleShortVersionString") != version):
-            raise ValueError("Phone/watch bundle identity or versions do not match")
+            raise ValueError("Embedded bundle identity or versions do not match the phone app")
+    watch = next(info for info, bundle in bundles if bundle == BUNDLE + ".watchkitapp")
     if watch.get("WKCompanionAppBundleIdentifier") != BUNDLE:
         raise ValueError("Embedded watch companion is unrelated to the phone app")
 
 
-def inspect_app(app, version, number):
+def embedded_bundles(app):
     watches = list((app / "Watch").glob("*.app"))
     if len(watches) != 1:
         raise ValueError("Expected exactly one embedded watch app")
-    watch = watches[0]
-    check_bundle_metadata(plistlib.loads((app / "Info.plist").read_bytes()),
-                          plistlib.loads((watch / "Info.plist").read_bytes()), version, number)
-    for bundle in [app, watch]:
+    extensions = list((app / "PlugIns").glob("*.appex"))
+    if len(extensions) != 1:
+        raise ValueError("Expected exactly one embedded widget extension")
+    return watches[0], extensions[0]
+
+
+def inspect_app(app, version, number):
+    watch, widgets = embedded_bundles(app)
+    check_bundle_metadata([(plistlib.loads((bundle / "Info.plist").read_bytes()), identifier) for bundle, identifier in
+                           [(app, BUNDLE), (watch, BUNDLE + ".watchkitapp"), (widgets, BUNDLE + ".widgets")]],
+                          version, number)
+    for bundle in [app, watch, widgets]:
         run(["codesign", "--verify", "--deep", "--strict", str(bundle)])
         profile = plistlib.loads(subprocess.check_output(["security", "cms", "-D", "-i", str(bundle / "embedded.mobileprovision")]))
         entitlements = plistlib.loads(subprocess.check_output(["codesign", "-d", "--entitlements", ":-", str(bundle)], stderr=subprocess.DEVNULL))
@@ -146,6 +155,7 @@ def inspect_app(app, version, number):
             raise ValueError("Export is development signed")
         if entitlements.get("application-identifier") != TEAM + "." + plistlib.loads((bundle / "Info.plist").read_bytes())["CFBundleIdentifier"]:
             raise ValueError("Unexpected signed application identity")
+    for bundle in [app, watch]:
         for resource in ["Assets.car", "PrivacyInfo.xcprivacy"]:
             if not (bundle / resource).is_file():
                 raise ValueError("Missing resource: " + str(bundle / resource))

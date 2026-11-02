@@ -135,16 +135,37 @@ class LocalDistributionTests(unittest.TestCase):
         pending["data"]["relationships"]["preReleaseVersion"]["data"] = None
         self.assertIsNone(distribute.checked_build(pending, self.manifest))
 
-    def test_bundle_versions_and_watch_identity_must_match(self):
+    def test_bundle_versions_and_embedded_identities_must_match(self):
         phone = {"CFBundleIdentifier": "dev.aquilon.fitnesstimer", "CFBundleVersion": "42",
                  "CFBundleShortVersionString": "1.0.0"}
         watch = dict(phone, CFBundleIdentifier="dev.aquilon.fitnesstimer.watchkitapp",
                      WKCompanionAppBundleIdentifier="dev.aquilon.fitnesstimer")
-        distribute.check_bundle_metadata(phone, watch, "1.0.0", "42")
-        for changes in [{"CFBundleVersion": "41"}, {"CFBundleShortVersionString": "2.0.0"},
-                        {"WKCompanionAppBundleIdentifier": "wrong"}]:
-            with self.subTest(changes=changes), self.assertRaises(ValueError):
-                distribute.check_bundle_metadata(phone, dict(watch, **changes), "1.0.0", "42")
+        widget = dict(phone, CFBundleIdentifier="dev.aquilon.fitnesstimer.widgets")
+        def bundles(watch_changes=None, widget_changes=None):
+            return [(phone, "dev.aquilon.fitnesstimer"),
+                    (dict(watch, **(watch_changes or {})), "dev.aquilon.fitnesstimer.watchkitapp"),
+                    (dict(widget, **(widget_changes or {})), "dev.aquilon.fitnesstimer.widgets")]
+        distribute.check_bundle_metadata(bundles(), "1.0.0", "42")
+        mismatches = [{"CFBundleVersion": "41"}, {"CFBundleShortVersionString": "2.0.0"}]
+        for changes in [*mismatches, {"WKCompanionAppBundleIdentifier": "wrong"}]:
+            with self.subTest(watch=changes), self.assertRaises(ValueError):
+                distribute.check_bundle_metadata(bundles(watch_changes=changes), "1.0.0", "42")
+        for changes in [*mismatches, {"CFBundleIdentifier": "dev.aquilon.fitnesstimer.other"}]:
+            with self.subTest(widget=changes), self.assertRaises(ValueError):
+                distribute.check_bundle_metadata(bundles(widget_changes=changes), "1.0.0", "42")
+
+    def test_app_must_embed_exactly_one_watch_app_and_one_extension(self):
+        app = self.root / "FitnessTimer.app"
+        (app / "Watch" / "FitnessTimerWatch.app").mkdir(parents=True)
+        (app / "PlugIns").mkdir()
+        with self.assertRaisesRegex(ValueError, "extension"):
+            distribute.embedded_bundles(app)
+        (app / "PlugIns" / "FitnessTimerWidgets.appex").mkdir()
+        self.assertEqual(distribute.embedded_bundles(app), (app / "Watch" / "FitnessTimerWatch.app",
+                                                            app / "PlugIns" / "FitnessTimerWidgets.appex"))
+        (app / "PlugIns" / "Other.appex").mkdir()
+        with self.assertRaisesRegex(ValueError, "extension"):
+            distribute.embedded_bundles(app)
 
     def test_export_is_eligible_and_does_not_rewrite_number(self):
         options = distribute.export_options()
