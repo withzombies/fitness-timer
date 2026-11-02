@@ -144,22 +144,10 @@ struct WorkoutPresentationTests {
         #expect(WorkoutField.work.stepped(600, direction: 1, for: .intervals) == 600)
     }
 
-    @Test func plusAndMinusLeaveAnOffStepDraftOnTheStepGrid() {
-        var draft = WorkoutDraft(mode: .intervals)
-        draft.set(23, for: .work)
-        draft.adjust(.work, direction: 1)
-        #expect(draft.value(for: .work) == 25)
-        draft.set(23, for: .work)
-        draft.adjust(.work, direction: -1)
-        #expect(draft.value(for: .work) == 20)
-    }
-
     @Test func summariesAndCompactClockMatchDesign() {
         #expect(WorkoutDraft(mode: .emom).summary(locale: english) == "10 × 1:00")
         #expect(WorkoutDraft(mode: .amrap).summary(locale: english) == "10:00")
         #expect(WorkoutDraft(mode: .intervals).summary(locale: english) == "0:30 / 0:30")
-        #expect(ClockText.compact(seconds: 42, locale: english) == "0:42")
-        #expect(ClockText.compact(seconds: 3600, locale: english) == "1:00:00")
     }
 
     @Test func savedConfigurationsSummarizeTheirActualValues() throws {

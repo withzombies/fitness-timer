@@ -45,12 +45,12 @@ nonisolated struct TimerReadout: Sendable {
         }
     }
 
-    private static let nextRound = LocalizedStringResource("Next round in", bundle: .catalog,
-                                                           comment: "Shown above a 3-2-1 countdown")
-    private static let finishing = LocalizedStringResource("Finishing in", bundle: .catalog,
-                                                           comment: "Shown above a 3-2-1 countdown")
-    private static let workStarts = LocalizedStringResource("Work starts in", bundle: .catalog,
-                                                            comment: "Shown above a 3-2-1 countdown")
-    private static let restStarts = LocalizedStringResource("Rest starts in", bundle: .catalog,
-                                                            comment: "Shown above a 3-2-1 countdown")
+    static let nextRound = LocalizedStringResource("Next round in", bundle: .catalog,
+                                                   comment: "Shown above a 3-2-1 countdown")
+    static let finishing = LocalizedStringResource("Finishing in", bundle: .catalog,
+                                                   comment: "Shown above a 3-2-1 countdown")
+    static let workStarts = LocalizedStringResource("Work starts in", bundle: .catalog,
+                                                    comment: "Shown above a 3-2-1 countdown")
+    static let restStarts = LocalizedStringResource("Rest starts in", bundle: .catalog,
+                                                    comment: "Shown above a 3-2-1 countdown")
 }

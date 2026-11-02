@@ -33,9 +33,8 @@ struct TimerEngineTests {
         #expect(engine.snapshot(at: .seconds(17)).phase == .completed)
     }
 
-    @Test(arguments: [WorkoutMode.amrap])
-    func singleCountdownFinishesAtZero(mode: WorkoutMode) throws {
-        let engine = try TimerEngine(configuration: WorkoutConfiguration(mode: mode, workSeconds: 5))
+    @Test func amrapFinishesAtZero() throws {
+        let engine = try TimerEngine(configuration: WorkoutConfiguration(mode: .amrap, workSeconds: 5))
         #expect(engine.snapshot(at: .seconds(7)).remainingSeconds == 1)
         #expect(engine.snapshot(at: .seconds(8)).phase == .completed)
         #expect(engine.snapshot(at: .seconds(100)).remainingSeconds == 0)

@@ -19,8 +19,4 @@ struct FeedbackEmailTests {
         #expect(!query.contains("+"))
         #expect(query.components(separatedBy: "&").count == 2)
     }
-
-    @Test func versionLineCombinesVersionAndBuild() {
-        #expect(FeedbackEmail.versionLine(version: "1.2", build: "34") == "1.2 (34)")
-    }
 }

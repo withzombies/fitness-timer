@@ -13,19 +13,13 @@ struct LocalizationTests {
         #expect(WorkoutMode.amrap.subtitle.resolved(spanish) == "Tantas rondas como sea posible")
     }
 
-    @Test(arguments: WorkoutMode.allCases)
-    func everyModeSubtitleAndFieldHasSpanishText(mode: WorkoutMode) {
-        #expect(mode.subtitle.resolved(spanish) != mode.subtitle.resolved(english))
-        for field in mode.fields {
-            #expect(field.title(for: mode).resolved(spanish) != field.title(for: mode).resolved(english))
-        }
-    }
-
     @Test(arguments: translatedLocales)
     func everyLanguageTranslatesModesFieldsPhasesAndPrompts(locale: Locale) {
         var resources: [LocalizedStringResource] = [TimerPhase.preparing.title, TimerPhase.work.title,
                                                     TimerPhase.rest.title, TimerPhase.completed.title,
-                                                    WorkoutMode.rest.title, WorkoutMode.intervals.title]
+                                                    WorkoutMode.rest.title, WorkoutMode.intervals.title,
+                                                    TimerReadout.nextRound, TimerReadout.finishing,
+                                                    TimerReadout.workStarts, TimerReadout.restStarts]
         for mode in WorkoutMode.allCases {
             resources.append(mode.subtitle)
             resources += mode.fields.map { $0.title(for: mode) }
