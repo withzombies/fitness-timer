@@ -27,3 +27,10 @@
 - Built Info.plists: identical before and after for all three bundles.
 - The Release build, and build-for-testing for both schemes, finish with 0 warnings.
 - Not done here: the signed archive before the next release (the plan's archive check for signing).
+
+## Item 18 evidence
+
+- Shared schemes are now `FitnessTimer` and `FitnessTimerWatch`. `xcodebuild -list` also shows `FitnessTimerWidgets`, which Xcode makes automatically and which is not committed.
+- `xcodebuild -showTestPlans`: `FitnessTimer` has `FitnessTimer` (default) and `FitnessTimerStore`. `FitnessTimerWatch` has `FitnessTimerWatch` (default) and `FitnessTimerWatchStore`. The default plans did not change, so Cloud Test actions that use the default plan do not change. A Cloud run was not done for this item.
+- `PYT` passes. `build-for-testing -scheme FitnessTimer -testPlan FitnessTimerStore` on the iOS 27.2 verification simulator has 0 warnings.
+- Store captures went to `STORE_OUTPUT_DIR=/tmp/store18/out`, so the committed PNGs did not change. On iPhone 17 Pro Max (iOS 26.5), 4 `StoreScreenshotTests` failed with "not hittable". This is the known iOS 26.5 problem, not the scheme change. The iPhone run passed on the iOS 27.2 verification simulator (`STORE_IPHONE_ID`). The watch run passed with `STORE_DEVICES=watch STORE_SLOTS=watch-46mm`.
