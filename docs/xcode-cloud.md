@@ -14,7 +14,7 @@ Shared settings are configured in `Configuration/Shared.xcconfig`; target identi
 
 ## Repository support
 
-`ci_scripts/ci_post_clone.sh` installs missing SwiftFormat/SwiftLint tools, logs their versions, checks formatting and strict lint, runs simulator-selection tests, and runs the portable Swift tests. It stops on the first failure. Native iOS/watch unit and UI tests run through the workflow's Test actions, not through nested `xcodebuild` calls in a hook.
+`ci_scripts/ci_post_clone.sh` installs missing SwiftFormat/SwiftLint tools, logs their versions, and runs `Scripts/check_sources.sh`: the same formatting, strict lint, Python script tests and portable Swift tests that start `Scripts/verify.sh`. It stops on the first failure. Native iOS/watch unit and UI tests run through the workflow's Test actions, not through nested `xcodebuild` calls in a hook.
 
 The native project, shared schemes, four test plans, and app Info.plist inputs are committed and ready at checkout. `FitnessTimer` tests the iOS app; `FitnessTimerWatch` tests the independent-running companion using the same domain/session test files. Both schemes archive Release builds. The iOS archive embeds the watch app for distribution together.
 

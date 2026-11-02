@@ -61,8 +61,8 @@ class VerificationOrchestrationTests(unittest.TestCase):
         scripts = self.root / "Scripts"
         scripts.mkdir()
         original = Path(__file__).parents[1]
-        for name in ["verify.sh", "run_xcode_tests.py"]:
-            shutil.copyfile(original / name, scripts / name)
+        for name in ["verify.sh", "check_sources.sh", "run_xcode_tests.py"]:
+            shutil.copy(original / name, scripts / name)
         commands = self.root / "commands"
         commands.mkdir()
         for name in ["swiftformat", "swiftlint", "swift", "python3", "xcodebuild", "xcrun"]:

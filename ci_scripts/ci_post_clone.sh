@@ -14,7 +14,4 @@ done
 
 swiftformat --version
 swiftlint version
-swiftformat --lint .
-swiftlint lint --strict
-python3 -m unittest discover -s Scripts/tests
-swift test -Xswiftc -warnings-as-errors
+Scripts/check_sources.sh

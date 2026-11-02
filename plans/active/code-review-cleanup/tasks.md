@@ -42,7 +42,7 @@ Each item is one commit. Details and verification are in plan.md.
 - [x] 32. Make WorkoutProgress carry a TimerEngine
 - [x] 33. Split the AudioCuePlayer hold API and share one queue helper
 - [x] 34. Share the preview adapters
-- [ ] 35. Share one source-checks script
+- [x] 35. Share one source-checks script
 - [ ] 36. Simplify the release scripts
 - [ ] 37. Simplify the store scripts
 - [ ] 38. Remove duplication from the Python test modules

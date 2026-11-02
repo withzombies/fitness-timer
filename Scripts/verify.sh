@@ -1,10 +1,7 @@
 #!/bin/bash
 set -euo pipefail
 cd "$(dirname "$0")/.."
-swiftformat --lint . --config .swiftformat --unexclude .
-swiftlint lint --strict
-python3 -m unittest discover -s Scripts/tests
-swift test -Xswiftc -warnings-as-errors
+Scripts/check_sources.sh
 simulator_id="${SIMULATOR_ID:-$(xcrun simctl list devices available --json | python3 Scripts/select_simulator.py "${SIMULATOR_NAME:-iPhone 17 Pro}")}"
 watch_simulator_id="${WATCH_SIMULATOR_ID:-$(xcrun simctl list devices available --json | python3 Scripts/select_simulator.py "${WATCH_SIMULATOR_NAME:-Apple Watch Series 12 (42mm)}" watchOS)}"
 mkdir -p .build/Results
