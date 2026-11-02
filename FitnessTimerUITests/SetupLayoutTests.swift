@@ -3,8 +3,6 @@ import XCTest
 /// The setup screen keeps START at the full content width, puts presets, haptics and sound in a row above the mode
 /// picker, and fills the window height on every phone, including the 375-point iPhone 13 mini.
 final class SetupLayoutTests: XCTestCase {
-    private let modes = ["emom", "amrap", "rest", "intervals"]
-
     override func setUp() {
         continueAfterFailure = false
     }
@@ -14,7 +12,7 @@ final class SetupLayoutTests: XCTestCase {
         app.launch()
         let start = app.buttons["timer.start"]
         XCTAssertTrue(start.waitForExistence(timeout: 5))
-        for mode in modes {
+        for mode in timerModes {
             app.buttons["mode.\(mode)"].tap()
             let first = app.buttons["mode.emom"].frame
             let last = app.buttons["mode.intervals"].frame
@@ -34,7 +32,7 @@ final class SetupLayoutTests: XCTestCase {
         let start = app.buttons["timer.start"]
         XCTAssertTrue(start.waitForExistence(timeout: 5))
         let viewport = app.scrollViews.firstMatch.frame
-        for mode in modes {
+        for mode in timerModes {
             app.buttons["mode.\(mode)"].tap()
             // The scroll view spans the safe areas: allow the home indicator or status bar plus 16 points of padding.
             XCTAssertLessThanOrEqual(viewport.maxY - start.frame.maxY, 60,

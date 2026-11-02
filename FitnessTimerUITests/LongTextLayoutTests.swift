@@ -5,15 +5,13 @@ import XCTest
 /// so these checks cover languages that are longer than Spanish.
 /// Shared helpers; each test is its own class so parallel workers can run them at the same time.
 class LongTextLayoutTestCase: XCTestCase {
-    fileprivate let modes = ["rest", "emom", "amrap", "intervals"]
-
     override func setUp() {
         continueAfterFailure = false
     }
 
     @MainActor fileprivate func exerciseScreens(_ app: XCUIApplication, presetName: String) {
         app.launch()
-        for mode in modes {
+        for mode in timerModes {
             app.buttons["mode.\(mode)"].tap()
             let controls = ["mode.\(mode)", "presets.open", "help.open", "sound.toggle", "haptics.toggle",
                             "timer.start"]

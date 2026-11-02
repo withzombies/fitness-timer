@@ -5,33 +5,24 @@ import XCTest
 /// list, the setup and the running actions must stay on screen, hittable and clear of the timer.
 /// Shared helpers; each test is its own class so parallel workers can run them at the same time.
 class WatchLanguageLayoutTestCase: XCTestCase {
-    fileprivate struct Language {
-        let code: String
-        let locale: String
-        let rest: String
-        let work: String
-    }
-
     override func setUp() {
         continueAfterFailure = false
     }
 
-    @MainActor fileprivate func exercise(_ language: Language) {
+    /// `restTitle` is the Rest row's title in the language, which the list shows in capitals.
+    @MainActor fileprivate func exercise(_ language: StoreLanguage, restTitle: String) {
         for mode in ["amrap", "rest", "intervals"] {
             let app = XCUIApplication.withCleanStore(language: language.code, locale: language.locale)
             app.launch()
             let modeButton = app.buttons["mode.\(mode)"]
-            // The list can exist while the launch animation still covers the screen; taps then do nothing.
-            let ready = NSPredicate(format: "isHittable == true")
-            expectation(for: ready, evaluatedWith: app.buttons["mode.emom"])
-            waitForExpectations(timeout: 10)
+            app.waitForModeList()
             // A watch list creates rows only near the screen, so scroll before looking for a lower row.
             for _ in 0 ..< 3 where !modeButton.exists {
                 app.swipeUp()
             }
             XCTAssertTrue(modeButton.waitForExistence(timeout: 2), "\(mode) row not found")
             if mode == "amrap" {
-                XCTAssertTrue(app.buttons["mode.rest"].label.contains(language.rest), app.buttons["mode.rest"].label)
+                XCTAssertTrue(app.buttons["mode.rest"].label.contains(restTitle), app.buttons["mode.rest"].label)
             }
             scrollIntoView(modeButton, in: app)
             assertInsideWindow(modeButton, in: app)
@@ -77,18 +68,18 @@ class WatchLanguageLayoutTestCase: XCTestCase {
 
 final class WatchGermanLayoutTests: WatchLanguageLayoutTestCase {
     @MainActor func testGermanFitsTheWatch() {
-        exercise(Language(code: "de", locale: "de_DE", rest: "ERHOLUNG", work: "Belastung"))
+        exercise(.named("de"), restTitle: "ERHOLUNG")
     }
 }
 
 final class WatchRussianLayoutTests: WatchLanguageLayoutTestCase {
     @MainActor func testRussianFitsTheWatch() {
-        exercise(Language(code: "ru", locale: "ru_RU", rest: "ОТДЫХ", work: "Нагрузка"))
+        exercise(.named("ru"), restTitle: "ОТДЫХ")
     }
 }
 
 final class WatchJapaneseLayoutTests: WatchLanguageLayoutTestCase {
     @MainActor func testJapaneseFitsTheWatch() {
-        exercise(Language(code: "ja", locale: "ja_JP", rest: "休憩", work: "運動"))
+        exercise(.named("ja"), restTitle: "休憩")
     }
 }

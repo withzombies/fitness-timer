@@ -6,34 +6,21 @@ import XCTest
 /// Every control must stay on screen and hittable, and the big button titles must stay on one line.
 /// Shared helpers; each test is its own class so parallel workers can run them at the same time.
 class LanguageLayoutTestCase: XCTestCase {
-    fileprivate struct Language {
-        let code: String
-        let locale: String
-        let start: String
-        let work: String
-    }
-
-    fileprivate let german = Language(code: "de", locale: "de_DE", start: "START", work: "Belastung")
-    fileprivate let spanish = Language(code: "es", locale: "es_ES", start: "EMPEZAR", work: "Trabajo")
-    fileprivate let russian = Language(code: "ru", locale: "ru_RU", start: "СТАРТ", work: "Нагрузка")
-    fileprivate let japanese = Language(code: "ja", locale: "ja_JP", start: "スタート", work: "運動")
-    fileprivate let french = Language(code: "fr", locale: "fr_FR", start: "DÉMARRER", work: "Effort")
-    fileprivate let modes = ["rest", "emom", "amrap", "intervals"]
-
     override func setUp() {
         continueAfterFailure = false
     }
 
-    @MainActor fileprivate func exerciseModes(_ language: Language) {
+    /// `start` is the START button's title in the language.
+    @MainActor fileprivate func exerciseModes(_ language: StoreLanguage, start: String) {
         // Lay out the haptics control that real iPhones show.
         let app = XCUIApplication.withCleanStore(language: language.code, locale: language.locale, fastClock: false,
                                                  hapticHardware: true)
         app.launch()
         XCTAssertTrue(app.buttons["timer.start"].waitForExistence(timeout: 5))
-        XCTAssertEqual(app.buttons["timer.start"].label, language.start)
-        for mode in modes {
+        XCTAssertEqual(app.buttons["timer.start"].label, start)
+        for mode in timerModes {
             app.buttons["mode.\(mode)"].tap()
-            let controls = modes.map { "mode.\($0)" }
+            let controls = timerModes.map { "mode.\($0)" }
                 + ["presets.open", "help.open", "haptics.toggle", "sound.toggle", "timer.start"]
             for id in controls {
                 assertVisible(app.buttons[id], in: app)
@@ -65,7 +52,7 @@ class LanguageLayoutTestCase: XCTestCase {
 
     /// Equal segments shrank "INTERVALLES" and "ИНТЕРВАЛЫ" to fit the width of "EMOM", while EMOM had space to spare.
     /// A segment must be at least as wide as its label needs, so the longest label gets the widest segment.
-    @MainActor fileprivate func exerciseModeLabelWidths(_ language: Language) {
+    @MainActor fileprivate func exerciseModeLabelWidths(_ language: StoreLanguage) {
         let app = XCUIApplication.withCleanStore(language: language.code, locale: language.locale,
                                                  hapticHardware: true)
         app.launch()
@@ -74,19 +61,19 @@ class LanguageLayoutTestCase: XCTestCase {
         XCTAssertTrue(intervals.waitForExistence(timeout: 5))
         XCTAssertGreaterThan(intervals.frame.width, emom.frame.width + 8,
                              "\(intervals.label) has no more room than \(emom.label)")
-        let controls = modes.map { "mode.\($0)" }
+        let controls = timerModes.map { "mode.\($0)" }
             + ["presets.open", "help.open", "haptics.toggle", "sound.toggle", "timer.start"]
         for id in controls {
             assertVisible(app.buttons[id], in: app)
         }
     }
 
-    @MainActor fileprivate func exerciseAccessibilitySizes(_ language: Language) {
+    @MainActor fileprivate func exerciseAccessibilitySizes(_ language: StoreLanguage) {
         let app = XCUIApplication.withCleanStore(language: language.code, locale: language.locale,
                                                  hapticHardware: true)
         app.launchArguments += ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"]
         app.launch()
-        for mode in modes {
+        for mode in timerModes {
             reach(app.buttons["mode.\(mode)"], in: app).tap()
             let subtitle = reach(app.staticTexts["setup.subtitle"], in: app)
             assertInsideWindow(subtitle, in: app)
@@ -108,71 +95,64 @@ class LanguageLayoutTestCase: XCTestCase {
         XCTAssertEqual(button.frame.height, reference.frame.height, accuracy: 1,
                        "\(button.identifier) \"\(button.label)\" wraps", file: file, line: line)
     }
-
-    /// Long words must wrap, not run past the side of the window.
-    @MainActor fileprivate func assertInsideWindow(_ element: XCUIElement, in app: XCUIApplication) {
-        let window = app.windows.firstMatch.frame
-        XCTAssertGreaterThanOrEqual(element.frame.minX, window.minX - 0.5, element.identifier)
-        XCTAssertLessThanOrEqual(element.frame.maxX, window.maxX + 0.5, element.identifier)
-    }
 }
 
 final class GermanModeLayoutTests: LanguageLayoutTestCase {
     @MainActor func testGermanKeepsEveryModeOnScreen() {
-        exerciseModes(german)
+        exerciseModes(.named("de"), start: "START")
     }
 }
 
 final class SpanishModeLayoutTests: LanguageLayoutTestCase {
     @MainActor func testSpanishKeepsEveryModeOnScreen() {
-        exerciseModes(spanish)
+        exerciseModes(.named("es"), start: "EMPEZAR")
     }
 }
 
 final class RussianModeLayoutTests: LanguageLayoutTestCase {
     @MainActor func testRussianKeepsEveryModeOnScreen() {
-        exerciseModes(russian)
+        exerciseModes(.named("ru"), start: "СТАРТ")
     }
 }
 
 final class JapaneseModeLayoutTests: LanguageLayoutTestCase {
     @MainActor func testJapaneseKeepsEveryModeOnScreen() {
-        exerciseModes(japanese)
+        exerciseModes(.named("ja"), start: "スタート")
     }
 }
 
 final class FrenchModeLabelWidthTests: LanguageLayoutTestCase {
     @MainActor func testFrenchIntervalsLabelGetsTheRoomItNeeds() {
-        exerciseModeLabelWidths(french)
+        exerciseModeLabelWidths(.named("fr"))
     }
 }
 
 final class RussianModeLabelWidthTests: LanguageLayoutTestCase {
     @MainActor func testRussianIntervalsLabelGetsTheRoomItNeeds() {
-        exerciseModeLabelWidths(russian)
+        exerciseModeLabelWidths(.named("ru"))
     }
 }
 
 final class GermanAccessibilityLayoutTests: LanguageLayoutTestCase {
     @MainActor func testGermanStaysReachableAtAccessibilityTextSizes() {
-        exerciseAccessibilitySizes(german)
+        exerciseAccessibilitySizes(.named("de"))
     }
 }
 
 final class SpanishAccessibilityLayoutTests: LanguageLayoutTestCase {
     @MainActor func testSpanishStaysReachableAtAccessibilityTextSizes() {
-        exerciseAccessibilitySizes(spanish)
+        exerciseAccessibilitySizes(.named("es"))
     }
 }
 
 final class RussianAccessibilityLayoutTests: LanguageLayoutTestCase {
     @MainActor func testRussianStaysReachableAtAccessibilityTextSizes() {
-        exerciseAccessibilitySizes(russian)
+        exerciseAccessibilitySizes(.named("ru"))
     }
 }
 
 final class JapaneseAccessibilityLayoutTests: LanguageLayoutTestCase {
     @MainActor func testJapaneseStaysReachableAtAccessibilityTextSizes() {
-        exerciseAccessibilitySizes(japanese)
+        exerciseAccessibilitySizes(.named("ja"))
     }
 }

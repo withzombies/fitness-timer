@@ -11,10 +11,9 @@ final class WatchSpanishLocalizationTests: XCTestCase {
         // Freezes the workout 201 seconds after the start: round 4 of 10 with 42 seconds left.
         let app = XCUIApplication.withCleanStore(language: "es", locale: "es_ES", elapsed: 201)
         app.launch()
-        let emom = app.buttons["mode.emom"]
-        XCTAssertTrue(emom.waitForExistence(timeout: 5))
+        app.waitForModeList()
         XCTAssertTrue(app.buttons["mode.rest"].label.contains("DESCANSO"), app.buttons["mode.rest"].label)
-        emom.tap()
+        app.openMode("emom")
         let work = app.buttons["edit.work"]
         XCTAssertTrue(work.waitForExistence(timeout: 3))
         XCTAssertTrue(work.label.contains("Cada"), work.label)

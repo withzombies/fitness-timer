@@ -45,7 +45,7 @@ final class PausedRotationTests: XCTestCase {
         // Lay out the haptics control that real iPhones show.
         let app = XCUIApplication.withCleanStore(hapticHardware: true)
         app.launch()
-        for mode in ["rest", "emom", "amrap", "intervals"] {
+        for mode in timerModes {
             app.buttons["mode.\(mode)"].tap()
             app.buttons["timer.start"].tap()
             app.waitForPhase("Work", timeout: 8)

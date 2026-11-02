@@ -55,10 +55,7 @@ final class WatchDoubleTapTests: XCTestCase {
     @MainActor private func launch(mode: String, elapsed: Int? = nil) -> XCUIApplication {
         let app = XCUIApplication.withCleanStore(elapsed: elapsed)
         app.launch()
-        // The list can exist while the launch animation still covers the screen; taps then do nothing.
-        expectation(for: NSPredicate(format: "isHittable == true"), evaluatedWith: app.buttons["mode.emom"])
-        waitForExpectations(timeout: 10)
-        app.reveal(app.buttons["mode.\(mode)"], swipes: 3).tap()
+        app.openMode(mode)
         XCTAssertTrue(app.buttons["timer.start"].waitForExistence(timeout: 3))
         return app
     }

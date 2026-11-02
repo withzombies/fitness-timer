@@ -9,7 +9,7 @@ final class PhaseAccessibilityTests: XCTestCase {
         continueAfterFailure = false
         let app = XCUIApplication.withCleanStore(language: language, locale: locale)
         app.launch()
-        for mode in ["intervals", "rest", "emom", "amrap"] {
+        for mode in timerModes {
             app.buttons["mode.\(mode)"].tap()
             app.buttons["timer.start"].tap()
             let phase = app.staticTexts["timer.phase"]

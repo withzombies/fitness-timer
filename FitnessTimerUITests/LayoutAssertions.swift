@@ -7,6 +7,18 @@ import XCTest
     return UIDevice.current.userInterfaceIdiom == .pad ? rotations + [.portraitUpsideDown] : rotations
 }
 
+/// The four timer modes, in the order the layout tests visit them.
+let timerModes = ["rest", "emom", "amrap", "intervals"]
+
+@MainActor
+extension XCUIApplication {
+    /// The scroll view that holds the element. A fold region shows two scroll views, so the first one can be the
+    /// wrong viewport.
+    func scrollView(containing element: XCUIElement) -> XCUIElement {
+        scrollViews.containing(.any, identifier: element.identifier).firstMatch
+    }
+}
+
 extension XCTestCase {
     /// Accessibility frames can differ by fractions of a point after layout settles.
     /// Check every component so scrolling and resizing still fail the assertion.
@@ -17,15 +29,24 @@ extension XCTestCase {
         XCTAssertEqual(frame.height, old.height, accuracy: 0.5, "Height changed", file: file, line: line)
     }
 
-    /// The element is on screen, can be tapped and lies fully inside the scroll view, so no scrolling is needed.
+    /// The element is on screen, can be tapped and lies fully inside its scroll view, so no scrolling is needed.
     @MainActor func assertVisible(_ element: XCUIElement, in app: XCUIApplication,
                                   file: StaticString = #filePath, line: UInt = #line)
     {
         XCTAssertTrue(element.exists, "\(element.identifier) missing", file: file, line: line)
         XCTAssertTrue(element.isHittable, "\(element.identifier) not hittable", file: file, line: line)
-        let viewport = app.scrollViews.firstMatch.frame
+        let viewport = app.scrollView(containing: element).frame
         XCTAssertTrue(viewport.contains(element.frame), "\(element.identifier): \(element.frame) outside \(viewport)",
                       file: file, line: line)
+    }
+
+    /// Long words must wrap, not run past the side of the window.
+    @MainActor func assertInsideWindow(_ element: XCUIElement, in app: XCUIApplication,
+                                       file: StaticString = #filePath, line: UInt = #line)
+    {
+        let window = app.windows.firstMatch.frame
+        XCTAssertGreaterThanOrEqual(element.frame.minX, window.minX - 0.5, element.identifier, file: file, line: line)
+        XCTAssertLessThanOrEqual(element.frame.maxX, window.maxX + 0.5, element.identifier, file: file, line: line)
     }
 
     /// Scrolls until the element can be tapped. It first waits for the element to have a real frame, because asking

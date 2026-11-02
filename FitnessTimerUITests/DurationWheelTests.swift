@@ -20,8 +20,8 @@ final class DurationWheelTests: XCTestCase {
         app.buttons["edit.rest"].tap()
         let minutes = app.wheel("setup.rest.minutes")
         XCTAssertTrue(minutes.waitForExistence(timeout: 3))
-        XCTAssertTrue(XCUIApplication.turn(minutes, to: "0"))
-        XCTAssertEqual(XCUIApplication.restingValue(of: app.wheel("setup.rest.seconds")), "05")
+        XCTAssertTrue(minutes.turn(to: "0"))
+        XCTAssertEqual(app.wheel("setup.rest.seconds").restingValue, "05")
         app.buttons["setup.done"].tap()
         XCTAssertEqual(app.buttons["edit.rest"].value as? String, "5 seconds")
         XCTAssertFalse(app.buttons["rest.decrease"].isEnabled)
@@ -54,22 +54,32 @@ extension XCUIApplication {
         buttons["edit.\(field)"].tap()
         let minuteWheel = wheel("setup.\(field).minutes")
         XCTAssertTrue(minuteWheel.waitForExistence(timeout: 3))
-        XCTAssertTrue(Self.turn(minuteWheel, to: String(minutes)), "minute wheel did not reach \(minutes)")
+        XCTAssertTrue(minuteWheel.turn(to: String(minutes)), "minute wheel did not reach \(minutes)")
         // A new minute rebuilds the second wheel with that minute's valid seconds; under parallel load XCUITest then
         // fails to read its values. Wait until the second wheel is ready. It offers only seconds inside the limits.
         let secondWheel = wheel("setup.\(field).seconds")
-        XCTAssertTrue(Self.becomes(secondWheel, "exists == true AND hittable == true", timeout: 5))
+        let ready = XCTNSPredicateExpectation(predicate: NSPredicate(format: "exists == true AND hittable == true"),
+                                              object: secondWheel)
+        XCTAssertEqual(XCTWaiter.wait(for: [ready], timeout: 5), .completed, "second wheel not ready")
         let target = String(format: "%02d", seconds)
-        XCTAssertTrue(Self.turn(secondWheel, to: target), "second wheel did not reach \(target)")
+        XCTAssertTrue(secondWheel.turn(to: target), "second wheel did not reach \(target)")
         buttons["setup.done"].tap()
     }
 
+    /// SwiftUI puts the identifier on the picker; the adjustable wheel is its child.
+    func wheel(_ identifier: String) -> XCUIElement {
+        pickers[identifier].pickerWheels.firstMatch
+    }
+}
+
+@MainActor
+private extension XCUIElement {
     /// Under load XCUITest can leave a 60-row wheel coasting past the target and stop a row or two away, so it
     /// trusts only a resting value and tries again.
-    fileprivate static func turn(_ wheel: XCUIElement, to target: String) -> Bool {
+    func turn(to target: String) -> Bool {
         for _ in 0 ..< 3 {
-            wheel.adjust(toPickerWheelValue: target)
-            if restingValue(of: wheel) == target {
+            adjust(toPickerWheelValue: target)
+            if restingValue == target {
                 return true
             }
         }
@@ -77,28 +87,15 @@ extension XCUIApplication {
     }
 
     /// The wheel's value once two reads in a row agree, so a wheel still moving past the target does not count.
-    fileprivate static func restingValue(of wheel: XCUIElement) -> String? {
+    var restingValue: String? {
         var previous: String?
         let predicate = NSPredicate { object, _ in
             let value = (object as? XCUIElement)?.value as? String
             defer { previous = value }
             return value != nil && value == previous
         }
-        let expectation = XCTNSPredicateExpectation(predicate: predicate, object: wheel)
+        let expectation = XCTNSPredicateExpectation(predicate: predicate, object: self)
         guard XCTWaiter.wait(for: [expectation], timeout: 5) == .completed else { return nil }
-        return wheel.value as? String
-    }
-
-    private static func becomes(_ element: XCUIElement, _ format: String, _ arguments: any CVarArg...,
-                                timeout: TimeInterval) -> Bool
-    {
-        let predicate = NSPredicate(format: format, argumentArray: arguments)
-        let expectation = XCTNSPredicateExpectation(predicate: predicate, object: element)
-        return XCTWaiter.wait(for: [expectation], timeout: timeout) == .completed
-    }
-
-    /// SwiftUI puts the identifier on the picker; the adjustable wheel is its child.
-    func wheel(_ identifier: String) -> XCUIElement {
-        pickers[identifier].pickerWheels.firstMatch
+        return value as? String
     }
 }

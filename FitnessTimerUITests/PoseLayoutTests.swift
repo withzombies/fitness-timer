@@ -22,13 +22,13 @@ final class PoseLayoutTests: XCTestCase {
     }
 
     @MainActor private func exerciseModes(in app: XCUIApplication) {
-        for mode in ["intervals", "rest", "emom", "amrap"] {
+        for mode in timerModes {
             app.buttons["mode.\(mode)"].tap()
             let fields = mode == "intervals" ? ["work", "rest", "rounds"]
                 : mode == "rest" ? ["rest"] : mode == "emom" ? ["work", "rounds"] : ["work"]
             for field in fields {
                 for direction in ["decrease", "increase"] {
-                    visible(app.buttons["\(field).\(direction)"], in: app, anchor: "timer.start")
+                    assertVisible(app.buttons["\(field).\(direction)"], in: app)
                 }
                 let value = app.buttons["edit.\(field)"].value as? String
                 app.buttons["\(field).increase"].tap()
@@ -36,44 +36,33 @@ final class PoseLayoutTests: XCTestCase {
                 app.buttons["\(field).decrease"].tap()
                 XCTAssertEqual(app.buttons["edit.\(field)"].value as? String, value)
             }
-            visible(app.buttons["timer.start"], in: app, anchor: "timer.start")
+            assertVisible(app.buttons["timer.start"], in: app)
             let position = app.buttons["timer.start"].frame
-            primary(in: app, anchor: "timer.start").swipeUp()
+            app.scrollView(containing: app.buttons["timer.start"]).swipeUp()
             assertSameFrame(app.buttons["timer.start"].frame, position)
             app.buttons["timer.start"].tap()
-            visible(app.buttons["timer.pause"], in: app, anchor: "timer.pause")
+            assertVisible(app.buttons["timer.pause"], in: app)
             app.waitForPhase("Work", timeout: 8)
-            visible(app.staticTexts["timer.remaining"], in: app, anchor: "timer.pause")
-            visible(app.buttons["timer.pause"], in: app, anchor: "timer.pause")
+            assertVisible(app.staticTexts["timer.remaining"], in: app)
+            assertVisible(app.buttons["timer.pause"], in: app)
             if mode == "rest" {
-                visible(app.buttons["timer.startRest"], in: app, anchor: "timer.pause")
+                assertVisible(app.buttons["timer.startRest"], in: app)
             }
             if mode == "amrap" {
-                visible(app.buttons["round.add"], in: app, anchor: "timer.pause")
+                assertVisible(app.buttons["round.add"], in: app)
                 app.buttons["round.add"].tap()
                 XCTAssertEqual(app.buttons["round.add"].value as? String, "1")
             }
             app.buttons["timer.pause"].tap()
             let time = app.staticTexts["timer.remaining"].value as? String
             let pausedPosition = app.buttons["timer.resume"].frame
-            primary(in: app, anchor: "timer.resume").swipeUp()
-            visible(app.buttons["timer.resume"], in: app, anchor: "timer.resume")
+            app.scrollView(containing: app.buttons["timer.resume"]).swipeUp()
+            assertVisible(app.buttons["timer.resume"], in: app)
             assertSameFrame(app.buttons["timer.resume"].frame, pausedPosition)
             XCTAssertEqual(app.staticTexts["timer.remaining"].value as? String, time)
             app.buttons["timer.resume"].tap()
             XCTAssertTrue(app.buttons["timer.pause"].isHittable)
             app.buttons["timer.reset"].tap()
         }
-    }
-
-    @MainActor private func primary(in app: XCUIApplication, anchor: String) -> XCUIElement {
-        app.scrollViews.containing(.button, identifier: anchor).firstMatch
-    }
-
-    @MainActor private func visible(_ element: XCUIElement, in app: XCUIApplication, anchor: String) {
-        XCTAssertTrue(element.exists, element.identifier)
-        XCTAssertTrue(element.isHittable, element.identifier)
-        let viewport = primary(in: app, anchor: anchor).frame
-        XCTAssertTrue(viewport.contains(element.frame), "\(element.identifier): \(element.frame) outside \(viewport)")
     }
 }

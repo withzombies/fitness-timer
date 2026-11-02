@@ -13,7 +13,7 @@ final class WatchStoreScreenshotTests: XCTestCase {
 
     @MainActor func testSetup() {
         let app = launch(elapsed: nil)
-        app.buttons["mode.emom"].tap()
+        app.openMode("emom")
         XCTAssertTrue(app.buttons["timer.start"].waitForExistence(timeout: 3))
         capture(app, "store-watch-setup")
     }
@@ -52,7 +52,7 @@ final class WatchStoreScreenshotTests: XCTestCase {
     }
 
     @MainActor private func start(_ app: XCUIApplication, mode: String, phase: String) {
-        app.reveal(app.buttons["mode.\(mode)"]).tap()
+        app.openMode(mode)
         app.reveal(app.buttons["timer.start"]).tap()
         app.waitForPhase(phase, timeout: 8)
     }
