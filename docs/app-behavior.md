@@ -15,7 +15,7 @@ On iPhone, each cue also plays a haptic: a light tap for each countdown second, 
 
 On iOS 27 and later the timer can fill a TV. Open Control Center, choose Screen Mirroring and pick an Apple TV or AirPlay TV, or connect a display by cable: the TV shows a full-screen timer with no controls, and the phone stays the remote. The cue sounds should play on the TV; this is not yet confirmed on a device. Keep the phone unlocked during the workout; the screen stays awake while a workout runs.
 
-The display stays awake only while a workout runs in the foreground. Switching apps or locking the screen suppresses cues, but elapsed time remains correct when you return. This version has no background alerts, account, or workout history.
+The display stays awake only while a workout runs in the foreground. On iPhone a running workout keeps going when you lock the phone or switch apps: the cues still play, and the Lock Screen, StandBy and Dynamic Island show the mode, the phase with its own countdown in orange or blue, the round and the workout's time remaining. To keep running, FIT TMR starts a HealthKit workout session; it asks for Health access once, on a launch sheet before the first workout, and never collects or saves workout data in Health. If access is declined, the cues still play, and the card keeps only the clocks the system draws (time remaining, and REST's recovery-to-work handover); the phase words wait for the app. Pausing, resetting, finishing or swiping the app away ends the session and its card. This version has no account or workout history.
 
 ## Saved settings and presets
 

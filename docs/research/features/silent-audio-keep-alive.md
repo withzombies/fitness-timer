@@ -2,7 +2,7 @@
 
 | Status | Recommendation | Platforms | Effort | Depends on | Product constraint |
 | --- | --- | --- | --- | --- | --- |
-| In progress on `live-activities-display` (owner chose it on 2026-11-01 over HealthKit, push and continued processing, accepting the App Review risk below) | Do not do | iPhone, iPad | Small | — | Changes "foreground only" and "no background alerts" |
+| Set aside: silence alone kept the app running on the iPhone, but iOS refused Live Activity updates ("only playing background media"). Silence now fills only the gaps between cues during the HealthKit workout session (see [Live Activities](live-activities.md)) | Do not do alone | iPhone, iPad | Small | — | Changes "foreground only" and "no background alerts" |
 
 ## Executive summary
 

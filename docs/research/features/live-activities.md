@@ -2,7 +2,9 @@
 
 | Status | Recommendation | Platforms | Effort | Depends on | Product constraint |
 | --- | --- | --- | --- | --- | --- |
-| Display done; buttons and background runtime planned in [plans/active/live-activities](../../../plans/active/live-activities/plan.md) | Do | iPhone (also shown on iPad Lock Screen, Mac menu bar, Apple Watch Smart Stack, CarPlay) | Large | [App Intents](app-intents-siri.md), [Stored settings](stored-settings.md) (done) | Changes "foreground only" |
+| Done 2026-11-02: display, background runtime through an HealthKit workout session that saves nothing, launch Health sheet; see [the plan](../../../plans/active/live-activities/plan.md) | Done | iPhone (also shown on iPad Lock Screen, Mac menu bar, Apple Watch Smart Stack, CarPlay) | Large | [App Intents](app-intents-siri.md), [Stored settings](stored-settings.md) (done) | Changes "foreground only" |
+
+**What shipped differs from this research.** The app keeps running while the phone is locked, so the card changes phase and the cues play; it is not silent outside the app. The large clock is the workout's time remaining; the phase name has its own countdown, and the compact island shows the interval in orange or blue. There is no Pause/Resume button yet. The research below predates the device tests; [the plan](../../../plans/active/live-activities/plan.md) records the design and its evidence.
 
 ## Executive summary
 
