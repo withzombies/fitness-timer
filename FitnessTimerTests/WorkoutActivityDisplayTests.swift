@@ -8,9 +8,8 @@ struct WorkoutActivityDisplayTests {
     private func display(_ mode: WorkoutMode, elapsed: Int, restStartedAt: Int? = nil, isPaused: Bool = false,
                          isStale: Bool = false) -> WorkoutActivityDisplay
     {
-        let progress = WorkoutProgress(configuration: .defaults(for: mode), restStartedAt: restStartedAt.map {
-            .seconds($0)
-        }, elapsed: .seconds(elapsed), isPaused: isPaused)
+        let engine = TimerEngine(configuration: .defaults(for: mode), restStartedAt: restStartedAt.map { .seconds($0) })
+        let progress = WorkoutProgress(engine: engine, elapsed: .seconds(elapsed), isPaused: isPaused)
         return WorkoutActivityDisplay(state: WorkoutActivityState(progress: progress, now: now), isStale: isStale)
     }
 

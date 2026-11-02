@@ -8,8 +8,8 @@ struct WorkoutActivityStateTests {
     private func state(_ configuration: WorkoutConfiguration, elapsed: Int, restStartedAt: Int? = nil,
                        isPaused: Bool = false) -> WorkoutActivityState
     {
-        let progress = WorkoutProgress(configuration: configuration, restStartedAt: restStartedAt.map { .seconds($0) },
-                                       elapsed: .seconds(elapsed), isPaused: isPaused)
+        let engine = TimerEngine(configuration: configuration, restStartedAt: restStartedAt.map { .seconds($0) })
+        let progress = WorkoutProgress(engine: engine, elapsed: .seconds(elapsed), isPaused: isPaused)
         return WorkoutActivityState(progress: progress, now: now)
     }
 

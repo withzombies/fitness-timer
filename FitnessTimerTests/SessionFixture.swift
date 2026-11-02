@@ -108,8 +108,7 @@ final class RecordingWorkoutActivity: WorkoutActivityControlling {
     private(set) var events: [Event] = []
 
     func show(_ progress: WorkoutProgress) {
-        let engine = TimerEngine(configuration: progress.configuration, restStartedAt: progress.restStartedAt)
-        events.append(.show(phase: engine.snapshot(at: progress.elapsed).phase, elapsed: progress.elapsed,
+        events.append(.show(phase: progress.engine.snapshot(at: progress.elapsed).phase, elapsed: progress.elapsed,
                             isPaused: progress.isPaused))
     }
 

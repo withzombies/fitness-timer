@@ -4,7 +4,7 @@ import Observation
 @MainActor
 @Observable
 final class TimerSession {
-    private(set) var configuration = WorkoutConfiguration.defaults(for: .emom)
+    private(set) var engine = TimerEngine(configuration: .defaults(for: .emom))
     private(set) var snapshot = TimerSnapshot.ready(configuration: .defaults(for: .emom))
     private(set) var status = SessionStatus.ready
     private(set) var countedRounds = 0
@@ -35,9 +35,12 @@ final class TimerSession {
     private var anchor: Duration?
     private var accumulated: Duration = .zero
     private var reconciledSnapshot: TimerSnapshot?
-    private var restStartedAt: Duration?
     /// What the Live Activity last showed, so a display refresh inside one phase does not update it.
     private var shownActivity: ShownActivity?
+
+    var configuration: WorkoutConfiguration {
+        engine.configuration
+    }
 
     var isLocked: Bool {
         status == .running || status == .paused
@@ -66,7 +69,7 @@ final class TimerSession {
     func start(_ configuration: WorkoutConfiguration) {
         guard !isLocked else { return }
         cancelUpdates()
-        self.configuration = configuration
+        engine = TimerEngine(configuration: configuration)
         clearProgress()
         anchor = clock.now
         status = .running
@@ -146,7 +149,7 @@ final class TimerSession {
         guard configuration.mode == .rest, status == .running else { return }
         reconcile(emitCues: isForeground)
         guard snapshot.phase == .work else { return }
-        restStartedAt = elapsed
+        engine.restStartedAt = elapsed
         reconcile(emitCues: isForeground)
     }
 
@@ -165,13 +168,12 @@ final class TimerSession {
     private func clearProgress() {
         accumulated = .zero
         reconciledSnapshot = nil
-        restStartedAt = nil
+        engine.restStartedAt = nil
         countedRounds = 0
     }
 
     private func reconcile(emitCues: Bool) {
         let currentElapsed = elapsed
-        let engine = TimerEngine(configuration: configuration, restStartedAt: restStartedAt)
         let next = engine.snapshot(at: currentElapsed)
         let previous = reconciledSnapshot
         let cue = engine.cue(from: previous, to: next)
@@ -228,8 +230,7 @@ final class TimerSession {
     }
 
     private func updateActivity() {
-        let progress = WorkoutProgress(configuration: configuration, restStartedAt: restStartedAt, elapsed: elapsed,
-                                       isPaused: status == .paused)
+        let progress = WorkoutProgress(engine: engine, elapsed: elapsed, isPaused: status == .paused)
         switch status {
         case .ready:
             guard let shown = shownActivity else { return }

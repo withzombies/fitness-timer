@@ -3,8 +3,7 @@ import Foundation
 /// What a Live Activity needs from a session, without wall-clock dates. The session measures `elapsed` on its
 /// monotonic clock; the Live Activity adapter turns it into dates at the moment it updates the card.
 nonisolated struct WorkoutProgress: Equatable, Sendable {
-    let configuration: WorkoutConfiguration
-    let restStartedAt: Duration?
+    let engine: TimerEngine
     let elapsed: Duration
     let isPaused: Bool
 }
@@ -29,9 +28,8 @@ nonisolated struct WorkoutActivityState: Codable, Hashable, Sendable {
     let endsWorkout: Bool
 
     init(progress: WorkoutProgress, now: Date) {
-        let configuration = progress.configuration
-        let snapshot = TimerEngine(configuration: configuration, restStartedAt: progress.restStartedAt)
-            .snapshot(at: progress.elapsed)
+        let configuration = progress.engine.configuration
+        let snapshot = progress.engine.snapshot(at: progress.elapsed)
         mode = configuration.mode
         phase = snapshot.phase
         round = snapshot.round

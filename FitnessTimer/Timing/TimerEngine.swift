@@ -62,7 +62,7 @@ nonisolated struct TimerSnapshot: Equatable, Sendable {
     }
 }
 
-nonisolated struct TimerEngine: Sendable {
+nonisolated struct TimerEngine: Equatable, Sendable {
     static let leadInSeconds = 3
     static let leadIn = Duration.seconds(leadInSeconds)
 
