@@ -18,9 +18,12 @@ extension XCUIApplication {
     }
 
     /// An app with a fixed language and region, so text assertions do not depend on the simulator settings.
+    /// It skips the launch sheet and system prompt for Health access (`HealthWorkoutAccess.skipArgument`), which
+    /// would otherwise cover the screen on a fresh simulator.
     static func localized(language: String = "en", locale: String = "en_US") -> XCUIApplication {
         let app = XCUIApplication()
-        app.launchArguments += ["-AppleLanguages", "(\(language))", "-AppleLocale", locale]
+        app.launchArguments += ["-AppleLanguages", "(\(language))", "-AppleLocale", locale,
+                                "-skipBackgroundAccessPrompt"]
         return app
     }
 }

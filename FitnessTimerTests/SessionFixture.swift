@@ -7,10 +7,32 @@ struct SessionFixture {
     let audio = RecordingCuePlayer()
     let haptics = RecordingHapticPlayer()
     let screen = RecordingScreenController()
+    let activity = RecordingWorkoutActivity()
+    let background = RecordingBackgroundRunner()
     let session: TimerSession
 
     init(store: any WorkoutStore = InMemoryWorkoutStore()) {
-        session = TimerSession(clock: clock, cues: audio, haptics: haptics, screen: screen, store: store)
+        session = TimerSession(clock: clock, cues: audio, haptics: haptics, screen: screen, store: store,
+                               activity: activity, background: background)
+    }
+}
+
+/// Grants background running only when a test sets `grants`, so other tests see today's foreground-only session.
+@MainActor
+final class RecordingBackgroundRunner: BackgroundRunning {
+    var grants = false
+    private(set) var isRunning = false
+    private(set) var beginCount = 0
+    private(set) var endCount = 0
+
+    func begin() {
+        beginCount += 1
+        isRunning = grants
+    }
+
+    func end() {
+        endCount += 1
+        isRunning = false
     }
 }
 
@@ -76,5 +98,30 @@ final class RecordingHapticPlayer: HapticPlaying {
 
     func play(_ feedback: HapticFeedback) {
         events.append(.play(feedback))
+    }
+}
+
+@MainActor
+final class RecordingWorkoutActivity: WorkoutActivityControlling {
+    enum Event: Equatable {
+        case show(phase: TimerPhase, elapsed: Duration, isPaused: Bool)
+        case finish(elapsed: Duration)
+        case remove
+    }
+
+    private(set) var events: [Event] = []
+
+    func show(_ progress: WorkoutProgress) {
+        let engine = TimerEngine(configuration: progress.configuration, restStartedAt: progress.restStartedAt)
+        events.append(.show(phase: engine.snapshot(at: progress.elapsed).phase, elapsed: progress.elapsed,
+                            isPaused: progress.isPaused))
+    }
+
+    func finish(_ progress: WorkoutProgress) {
+        events.append(.finish(elapsed: progress.elapsed))
+    }
+
+    func remove() {
+        events.append(.remove)
     }
 }

@@ -4,6 +4,7 @@ import SwiftUI
 struct TimerRootView: View {
     @Bindable var session: TimerSession
     let library: WorkoutLibrary
+    @Bindable var accessPrompt: BackgroundAccessPrompt
 
     private var selectedMode: WorkoutMode {
         library.selectedMode ?? .emom
@@ -23,6 +24,9 @@ struct TimerRootView: View {
         .modifier(ExternalDisplayAccessory(session: session))
         .onReceive(NotificationCenter.default.publisher(for: AVAudioSession.interruptionNotification)) { _ in
             session.stopAudio()
+        }
+        .sheet(isPresented: $accessPrompt.isPresented) {
+            BackgroundAccessSheet(prompt: accessPrompt)
         }
     }
 }

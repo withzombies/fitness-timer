@@ -1,13 +1,6 @@
 import Foundation
 import Observation
 
-nonisolated enum SessionStatus: Sendable {
-    case ready
-    case running
-    case paused
-    case completed
-}
-
 @MainActor
 @Observable
 final class TimerSession {
@@ -15,7 +8,6 @@ final class TimerSession {
     private(set) var snapshot = TimerSnapshot.ready(configuration: .defaults(for: .emom))
     private(set) var status = SessionStatus.ready
     private(set) var countedRounds = 0
-    private(set) var audioError: LocalizedStringResource?
     var isSoundEnabled: Bool {
         didSet {
             store.isSoundEnabled = isSoundEnabled
@@ -36,12 +28,16 @@ final class TimerSession {
     @ObservationIgnored private let haptics: any HapticPlaying
     @ObservationIgnored private let screen: any ScreenAwakeControlling
     @ObservationIgnored private let store: any WorkoutStore
+    @ObservationIgnored private let activity: any WorkoutActivityControlling
+    @ObservationIgnored private let background: any BackgroundRunning
     @ObservationIgnored private var updateTask: Task<Void, Never>?
     private var isForeground = true
     private var anchor: Duration?
     private var accumulated: Duration = .zero
     private var previousElapsed: Duration?
     private var restStartedAt: Duration?
+    /// What the Live Activity last showed, so a display refresh inside one phase does not update it.
+    private var shownActivity: ShownActivity?
 
     var isLocked: Bool {
         status == .running || status == .paused
@@ -52,13 +48,17 @@ final class TimerSession {
     }
 
     init(clock: any TimerClock, cues: any CuePlaying, haptics: any HapticPlaying,
-         screen: any ScreenAwakeControlling, store: any WorkoutStore)
+         screen: any ScreenAwakeControlling, store: any WorkoutStore,
+         activity: any WorkoutActivityControlling = NoWorkoutActivity(),
+         background: any BackgroundRunning = NoBackgroundRunning())
     {
         self.clock = clock
         self.cues = cues
         self.haptics = haptics
         self.screen = screen
         self.store = store
+        self.activity = activity
+        self.background = background
         isSoundEnabled = store.isSoundEnabled
         isHapticsEnabled = store.isHapticsEnabled
     }
@@ -71,10 +71,10 @@ final class TimerSession {
         previousElapsed = nil
         restStartedAt = nil
         countedRounds = 0
-        audioError = nil
         anchor = clock.now
         status = .running
         reconcile(emitCues: isForeground)
+        beginBackgroundRun()
         beginUpdates()
     }
 
@@ -86,7 +86,9 @@ final class TimerSession {
         anchor = nil
         status = .paused
         cancelUpdates()
+        background.end()
         updateScreenAwake()
+        updateActivity()
     }
 
     func resume() {
@@ -94,29 +96,37 @@ final class TimerSession {
         anchor = clock.now
         status = .running
         updateScreenAwake()
+        updateActivity()
+        beginBackgroundRun()
         beginUpdates()
     }
 
     func reset() {
         cancelUpdates()
+        background.end()
         status = .ready
         anchor = nil
         accumulated = .zero
         previousElapsed = nil
         restStartedAt = nil
         countedRounds = 0
-        audioError = nil
         snapshot = .ready(configuration: configuration)
         updateScreenAwake()
+        updateActivity()
     }
 
     func refresh() {
-        guard status == .running, isForeground else { return }
+        guard status == .running, isForeground || background.isRunning else { return }
         reconcile(emitCues: true)
     }
 
     func setForeground(_ foreground: Bool) {
         isForeground = foreground
+        if !foreground, status == .running, background.isRunning {
+            // The background run keeps the update loop, the Live Activity and the sound going.
+            updateScreenAwake()
+            return
+        }
         cancelUpdates()
         if foreground, status == .running {
             reconcile(emitCues: false)
@@ -161,33 +171,37 @@ final class TimerSession {
         let cue = engine.cue(from: previous, to: next)
         snapshot = next
         previousElapsed = currentElapsed
-        if emitCues, isHapticsEnabled {
+        // Haptic hardware works only in the foreground.
+        if emitCues, isForeground, isHapticsEnabled {
             if let cue {
                 haptics.play(HapticFeedback(cue: cue))
             } else if next.remainingSeconds == 4, previous?.remainingSeconds != 4 {
                 haptics.prepare()
             }
         }
+        // A cue the system refuses is skipped; the visual timer does not depend on it.
         if emitCues, isSoundEnabled, let cue {
-            do {
-                try cues.play(cue)
-                audioError = nil
-            } catch {
-                audioError = LocalizedStringResource("Sound unavailable. The visual timer is still running.",
-                                                     bundle: .catalog)
-            }
+            try? cues.play(cue)
         }
         if snapshot.phase == .completed {
             status = .completed
+            accumulated = currentElapsed
             anchor = nil
             updateTask?.cancel()
             updateTask = nil
+            background.end()
         }
         updateScreenAwake()
+        updateActivity()
+    }
+
+    /// Every running workout keeps going while the app is away.
+    private func beginBackgroundRun() {
+        background.begin()
     }
 
     private func beginUpdates() {
-        guard status == .running, isForeground else { return }
+        guard status == .running, isForeground || background.isRunning else { return }
         let clock = clock
         updateTask = Task { [weak self] in
             while !Task.isCancelled {
@@ -211,4 +225,32 @@ final class TimerSession {
     private func updateScreenAwake() {
         screen.setKeepAwake(isForeground && status == .running)
     }
+
+    private func updateActivity() {
+        let progress = WorkoutProgress(configuration: configuration, restStartedAt: restStartedAt, elapsed: elapsed,
+                                       isPaused: status == .paused)
+        switch status {
+        case .ready:
+            guard let shown = shownActivity else { return }
+            if shown != .finished {
+                activity.remove()
+            }
+            shownActivity = nil
+        case .completed:
+            guard shownActivity != .finished else { return }
+            activity.finish(progress)
+            shownActivity = .finished
+        case .running, .paused:
+            let shown = ShownActivity.phase(snapshot.phaseIndex, snapshot.phase, isPaused: status == .paused,
+                                            restStartedAt: restStartedAt)
+            guard shown != shownActivity else { return }
+            activity.show(progress)
+            shownActivity = shown
+        }
+    }
+}
+
+private nonisolated enum ShownActivity: Equatable {
+    case phase(Int, TimerPhase, isPaused: Bool, restStartedAt: Duration?)
+    case finished
 }

@@ -15,13 +15,12 @@ FIT TMR is an offline workout timer. It works only while it is on the screen. To
 5. **Watch controls** (large): the same controls on Apple Watch.
 6. **Action button** (small after 4 and 5): one press on iPhone or Apple Watch Ultra starts the timer.
 
-**The largest open decision is the background.** The app is silent when the phone locks. Three features fix this in different ways: [Background cues](background-cues.md) (notification sounds at each phase change), [Live Activities](live-activities.md) (a countdown on the Lock Screen and in the Dynamic Island) and [AlarmKit](alarmkit.md) (a loud system alarm at the end of rest). All three break the "foreground only" promise, so the product owner must decide first. The watch has the same problem; its answer is a [HealthKit workout session](healthkit-workout-session.md), which also records workouts in Apple Health.
+**The iPhone background is decided.** A running workout keeps going while the phone is locked: an HealthKit workout session that saves nothing to Health keeps the app running, the cues play, and the [Live Activity](live-activities.md) follows every phase. iOS refuses Live Activity updates from an app that only plays background audio, which is why audio alone is not enough. [AlarmKit](alarmkit.md) remains an option for a loud alarm at the end of rest. The watch is still foreground only; its answer is a [HealthKit workout session](healthkit-workout-session.md) that records workouts in Apple Health.
 
 ## Decisions needed
 
 | Decision | Documents | Notes |
 | --- | --- | --- |
-| Allow cues and a countdown when the phone is locked? | [Background cues](background-cues.md), [Live Activities](live-activities.md), [AlarmKit](alarmkit.md) | Changes "foreground only" and "no background alerts". |
 | Record watch workouts in Apple Health and keep the watch app awake? | [HealthKit workout session](healthkit-workout-session.md) | Changes "no HealthKit session or extended runtime". Adds a privacy surface. |
 | Keep a workout log? | [Session history](session-history.md) | Changes "no history". Open: the rule for Rest mode, the maximum number of entries. |
 | Copy presets or a running workout between phone and watch? | [Preset sync](preset-sync.md), [Live session sync](live-session-sync.md) | Changes "no phone/watch sync". Open: opt-in or not. |
@@ -44,6 +43,7 @@ Status values: **Done** means merged to `main` and verified. **Set aside** means
 | [External display](external-display.md) | A full-screen timer on a TV through AirPlay or a cable; the phone is the remote | **Done** 2026-10-31 (iOS 27+). Apple TV device checks open | iPhone, iPad |
 | [Localization](localization.md) | 11 languages, with App Store screenshots in each | **Done** 2026-10-31. Native-speaker review open | iPhone, iPad, Apple Watch |
 | [Watch Double Tap](watch-double-tap.md) | Pinch twice to press the main watch button | **Done** 2026-10-31. Device checks open; its UI test skips on the simulator | Apple Watch |
+| [Live Activities and Dynamic Island](live-activities.md) | The workout on the Lock Screen and in the Dynamic Island, with cues, while the phone is locked | **Done** 2026-11-02. Health-declined path, calls and battery checks open | iPhone, iPad |
 
 ### Recommended: do next
 
@@ -69,8 +69,6 @@ Status values: **Done** means merged to `main` and verified. **Set aside** means
 
 | Document | What a person gets | Effort | Constraint it changes |
 | --- | --- | --- | --- |
-| [Background cues](background-cues.md) | Phase-change sounds while the phone is locked | Medium | Foreground only; no background alerts |
-| [Live Activities and Dynamic Island](live-activities.md) | The running countdown on the Lock Screen and in the Dynamic Island | Large | Foreground only |
 | [AlarmKit](alarmkit.md) | A loud system alarm at the end of rest, through Silent mode and Focus | Large | Foreground only; no background alerts |
 | [HealthKit workout session](healthkit-workout-session.md) | Watch workouts recorded in Health; the watch app stays awake | Large | No HealthKit session or extended runtime |
 | [Session history](session-history.md) | A log of finished workouts | Medium | No history |
@@ -92,14 +90,15 @@ Status values: **Done** means merged to `main` and verified. **Set aside** means
 | [tvOS app](tvos-app.md) | A native Apple TV app | The phone already drives a TV timer on iOS 27+ |
 | [Apple Vision Pro and Mac](vision-pro-and-mac.md) | Native or "Designed for iPad" apps | No demand; one availability decision is open before release |
 | [Now Playing](now-playing.md) | Pause with a headphone press | Takes the media controls from the athlete's music |
-| [Silent audio keep-alive](silent-audio-keep-alive.md) | Play silence to keep the app running | App Review rejects it; drains the battery. Never |
+| [Background cues](background-cues.md) | Phase-change sounds while the phone is locked | Cues already play while locked during the workout session |
+| [Silent audio keep-alive](silent-audio-keep-alive.md) | Play silence to keep the app running | iOS refuses Live Activity updates from an app that only plays background audio; silence now only fills the gaps between cues during a workout session |
 | [Watch extended runtime](watch-extended-runtime.md) | Keep the watch app awake without a workout session | Apple reserves it for non-workout uses |
 | [App Clips](app-clips.md) | Open a timer from a gym QR code | No URL route yet and no gym channel |
 | [Picture in Picture](picture-in-picture.md) | A floating timer over other apps | Approved case by case; needs background audio |
 
 ## Product constraints that some features change
 
-- README and AGENTS.md state: foreground only, no background alerts, no history, no phone/watch sync, and the watch requests no HealthKit session or extended runtime. Stored settings and presets already exist.
+- README and AGENTS.md state: no history, no phone/watch sync, and the watch is foreground only and requests no HealthKit session or extended runtime. The iPhone keeps a running workout going in the background with an HealthKit workout session that saves nothing. Stored settings, presets and the Live Activity already exist.
 - Each document names the constraint it changes in its status table. Update README and AGENTS.md in the same commit that changes the behavior.
 
 ## Shared infrastructure
@@ -107,7 +106,7 @@ Status values: **Done** means merged to `main` and verified. **Set aside** means
 Several features need the same three additions. Add each one once, with the first feature that needs it.
 
 - An App Group, `group.dev.aquilon.fitnesstimer` (new), for data shared with extensions. The store uses `UserDefaults.standard` until the first extension needs shared data.
-- A widget extension target (new) in `FitnessTimer.xcodeproj/project.pbxproj` for controls, Live Activities and widgets, and a matching watch extension for watch controls and complications.
+- The `FitnessTimerWidgets` extension target (exists, with the Live Activity) for controls and widgets too, and a matching watch extension (new) for watch controls and complications.
 - App Intents in the app target. This also means removing `LM_SKIP_METADATA_EXTRACTION = YES` from `Configuration/Shared.xcconfig`.
 
 ## Document format

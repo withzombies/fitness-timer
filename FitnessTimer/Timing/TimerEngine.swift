@@ -1,6 +1,6 @@
 import Foundation
 
-nonisolated enum TimerPhase: String, Sendable {
+nonisolated enum TimerPhase: String, Codable, Sendable {
     case ready
     case preparing
     case work

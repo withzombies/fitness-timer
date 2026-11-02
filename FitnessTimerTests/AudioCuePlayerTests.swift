@@ -37,6 +37,81 @@ struct AudioCuePlayerTests {
         #expect(await controller.calls == [false])
     }
 
+    /// iOS can refuse a cue, for example while the app is in the background; that must not silence the rest.
+    @Test func aFailedCueDoesNotSilenceTheNextOne() async throws {
+        let controller = RefusingOnceAudioSession()
+        let player = AudioCuePlayer(audioSession: controller)
+        try player.play(.countdown(3))
+        await player.playbackTask?.value
+        try player.play(.countdown(2))
+        await player.playbackTask?.value
+        #expect(await controller.activations == 2)
+        player.stop()
+        await player.playbackTask?.value
+    }
+
+    /// While held for a background workout, the session stays on: iOS refuses to turn it on again in the background,
+    /// which silenced every locked cue on the device.
+    @Test func aHeldSessionStaysOnAcrossCuesAndStops() async throws {
+        let controller = RecordingAudioSession()
+        let player = AudioCuePlayer(audioSession: controller)
+        player.hold(true)
+        try player.play(.countdown(3))
+        await player.playbackTask?.value
+        player.stop()
+        try player.play(.transition)
+        await player.playbackTask?.value
+        #expect(await controller.calls == [true])
+        player.hold(false)
+        await player.playbackTask?.value
+        #expect(await controller.calls == [true, false])
+    }
+
+    /// After a call or Siri, iOS leaves the session off; a held workout must switch it on again.
+    @Test func aResumedHoldSwitchesTheSessionOnAgainOnlyWhileHeld() async {
+        let controller = RecordingAudioSession()
+        let player = AudioCuePlayer(audioSession: controller)
+        player.resumeHold()
+        player.hold(true)
+        player.resumeHold()
+        await player.playbackTask?.value
+        player.hold(false)
+        await player.playbackTask?.value
+        #expect(await controller.calls == [true, true, false])
+    }
+
+    /// The keep-alive ends its short background task once the silence plays; it keeps it only if the hold fails.
+    @Test func holdReportsWhetherTheSessionIsOn() async {
+        let working = AudioCuePlayer(audioSession: RecordingAudioSession())
+        var heldWorking: Bool?
+        working.hold(true) { heldWorking = $0 }
+        await working.playbackTask?.value
+        #expect(heldWorking == true)
+        working.hold(false)
+        await working.playbackTask?.value
+
+        let refusing = AudioCuePlayer(audioSession: RefusingOnceAudioSession())
+        var heldRefusing: Bool?
+        refusing.hold(true) { heldRefusing = $0 }
+        await refusing.playbackTask?.value
+        #expect(heldRefusing == false)
+        refusing.hold(false)
+        await refusing.playbackTask?.value
+    }
+
+    @Test func holdingTwiceOrReleasingWithoutAHoldDoesNothing() async {
+        let controller = RecordingAudioSession()
+        let player = AudioCuePlayer(audioSession: controller)
+        player.hold(false)
+        player.hold(true)
+        player.hold(true)
+        await player.playbackTask?.value
+        player.hold(false)
+        player.hold(false)
+        await player.playbackTask?.value
+        #expect(await controller.calls == [true, false])
+    }
+
     @Test func preparingSoundsPreservesOtherAppsAudio() throws {
         let audioSession = AVAudioSession.sharedInstance()
         let previousCategory = audioSession.category
@@ -49,6 +124,18 @@ struct AudioCuePlayerTests {
         let player = AudioCuePlayer()
         defer { player.stop() }
         #expect(audioSession.category == .soloAmbient)
+    }
+}
+
+private actor RefusingOnceAudioSession: AudioSessionControlling {
+    private(set) var activations = 0
+
+    func setActive(_ active: Bool) async throws {
+        guard active else { return }
+        activations += 1
+        if activations == 1 {
+            throw CocoaError(.featureUnsupported)
+        }
     }
 }
 

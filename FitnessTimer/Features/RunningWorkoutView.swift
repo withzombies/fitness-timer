@@ -43,8 +43,8 @@ struct RunningWorkoutView: View {
         let rounds: CGFloat = !wide && mode == .amrap ? (compact ? 100 : 164) : 0
         let rail: CGFloat = !wide && mode == .emom && configuration.rounds <= 20 ? (compact ? 12 : 28) : 0
         let gaps: CGFloat = 4 + (rounds > 0 ? 1 : 0) + (rail > 0 ? 1 : 0)
-            + (session.isSoundEnabled ? 0 : 1) + (session.audioError == nil ? 0 : 1)
-        let extras: CGFloat = (session.isSoundEnabled ? 0 : 36) + (session.audioError == nil ? 0 : 42)
+            + (session.isSoundEnabled ? 0 : 1)
+        let extras: CGFloat = session.isSoundEnabled ? 0 : 36
         return max(56, availableSize.height - headerHeight - controls - rounds - rail
             - gaps * spacing - (compact ? 0 : 24) - extras)
     }
@@ -69,7 +69,6 @@ struct RunningWorkoutView: View {
                         roundControls(large: false)
                     }
                     controls(width: availableSize.width)
-                    audioError
                 }
             }
         }
@@ -90,7 +89,6 @@ struct RunningWorkoutView: View {
                 if mode == .amrap {
                     controls(width: availableSize.width * 0.64)
                 }
-                audioError
             }
             .frame(maxWidth: .infinity, minHeight: availableSize.height)
             VStack(spacing: spacing) {
@@ -251,14 +249,6 @@ struct RunningWorkoutView: View {
         .opacity(session.countedRounds == 0 ? 0.4 : 1)
         .accessibilityLabel("Remove a round")
         .accessibilityIdentifier("round.remove")
-    }
-
-    @ViewBuilder private var audioError: some View {
-        if let error = session.audioError {
-            Label { Text(error) } icon: { Image(systemName: "speaker.slash") }
-                .font(TimerTheme.body(14))
-                .accessibilityIdentifier("sound.error")
-        }
     }
 }
 

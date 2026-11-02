@@ -2,7 +2,7 @@
 
 | Status | Recommendation | Platforms | Effort | Depends on | Product constraint |
 | --- | --- | --- | --- | --- | --- |
-| Set aside | Do not do | iPhone, iPad | Small | — | Changes "foreground only" and "no background alerts" |
+| Set aside: silence alone kept the app running on the iPhone, but iOS refused Live Activity updates ("only playing background media"). Silence now fills only the gaps between cues during the HealthKit workout session (see [Live Activities](live-activities.md)) | Do not do alone | iPhone, iPad | Small | — | Changes "foreground only" and "no background alerts" |
 
 ## Executive summary
 

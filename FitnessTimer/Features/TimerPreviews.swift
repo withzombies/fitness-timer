@@ -40,7 +40,8 @@ private struct TimerPreviewScene: View {
         if external {
             ExternalTimerView(session: session)
         } else {
-            TimerRootView(session: session, library: library)
+            TimerRootView(session: session, library: library,
+                          accessPrompt: BackgroundAccessPrompt(access: NoBackgroundAccess()))
         }
     }
 }

@@ -2,7 +2,7 @@
 
 | Status | Recommendation | Platforms | Effort | Depends on | Product constraint |
 | --- | --- | --- | --- | --- | --- |
-| Not started | Needs product decision | iPhone, iPad | Medium | None | Changes "foreground only" and "no background alerts" |
+| Set aside: cues play while locked during the HealthKit workout session that keeps a running workout going (see [Live Activities](live-activities.md)) | Not needed now | iPhone, iPad | Medium | None | Changes "foreground only" and "no background alerts" |
 
 ## Executive summary
 

@@ -39,6 +39,57 @@ protocol ScreenAwakeControlling {
     func setKeepAwake(_ enabled: Bool)
 }
 
+/// The workout's Live Activity. `show` starts or updates it, `finish` ends it with a short summary after the
+/// workout completes, and `remove` takes it away at once after a reset.
+@MainActor
+protocol WorkoutActivityControlling {
+    func show(_ progress: WorkoutProgress)
+    func finish(_ progress: WorkoutProgress)
+    func remove()
+}
+
+/// Keeps a running workout going while the app is away, so the Live Activity and the cues follow each phase.
+/// `isRunning` says whether the session should keep updating away from the screen.
+@MainActor
+protocol BackgroundRunning {
+    var isRunning: Bool { get }
+    func begin()
+    func end()
+}
+
+/// The system permission behind the background run (Health access for a workout session on iPhone).
+@MainActor
+protocol BackgroundAccess {
+    var isUndecided: Bool { get }
+    func request() async
+}
+
+/// UI tests, screenshots, previews and the watch never ask.
+struct NoBackgroundAccess: BackgroundAccess {
+    var isUndecided: Bool {
+        false
+    }
+
+    func request() async {}
+}
+
+/// The watch and previews never run in the background.
+struct NoBackgroundRunning: BackgroundRunning {
+    var isRunning: Bool {
+        false
+    }
+
+    func begin() {}
+    func end() {}
+}
+
+/// The watch and previews have no Live Activity.
+struct NoWorkoutActivity: WorkoutActivityControlling {
+    func show(_: WorkoutProgress) {}
+    func finish(_: WorkoutProgress) {}
+    func remove() {}
+}
+
 /// The app's clock: a frozen moment for store screenshots, a faster clock for UI tests, otherwise real time.
 @MainActor
 func makeTimerClock(arguments: [String]) -> any TimerClock {

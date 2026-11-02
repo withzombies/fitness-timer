@@ -141,9 +141,6 @@ struct WorkoutView: View {
             CompletionSummary(session: session)
                 .font(TimerTheme.body(20, strong: true))
                 .accessibilityIdentifier("timer.summary")
-            if let error = session.audioError {
-                Text(error).accessibilityIdentifier("sound.error")
-            }
             Spacer(minLength: compact ? 0 : 20)
             Button("GO AGAIN") { session.start(session.configuration) }
                 .buttonStyle(WorkoutButtonStyle(fill: TimerTheme.orange, compact: compact))

@@ -28,9 +28,6 @@ struct WatchControlsView: View {
             }
             Button("Reset", action: session.reset)
                 .accessibilityIdentifier("timer.reset")
-            if let error = session.audioError {
-                Text(error).accessibilityIdentifier("sound.error")
-            }
         }
         .accessibilityIdentifier("page.controls")
     }

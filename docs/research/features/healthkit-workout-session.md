@@ -2,7 +2,7 @@
 
 | Status | Recommendation | Platforms | Effort | Depends on | Product constraint |
 | --- | --- | --- | --- | --- | --- |
-| Not started | Needs product decision | Apple Watch (iPhone optional) | Large | — | Changes "no HealthKit session or extended runtime" and "foreground only" |
+| Watch: not started. iPhone: a workout session with no workout builder keeps a running workout going and saves nothing (see [Live Activities](live-activities.md)) | Needs product decision for watch recording | Apple Watch (iPhone optional) | Large | — | Changes "no HealthKit session or extended runtime" and "foreground only" |
 
 ## Executive summary
 

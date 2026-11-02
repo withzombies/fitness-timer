@@ -1,0 +1,160 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "CFBundleDisplayName" : {
+      "comment" : "Bundle display name",
+      "extractionState" : "extracted_with_value",
+      "shouldTranslate" : false
+    },
+    "CFBundleName" : {
+      "comment" : "Bundle name",
+      "extractionState" : "extracted_with_value",
+      "shouldTranslate" : false
+    },
+    "NSHealthShareUsageDescription" : {
+      "comment" : "Health read permission text; FIT TMR reads nothing",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FIT TMR liest nichts aus Health."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FIT TMR reads nothing from Health."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FIT TMR no lee nada de Salud."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FIT TMR ne lit rien dans Santé."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FIT TMR non legge nulla da Salute."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FIT TMRはヘルスケアから何も読み取りません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FIT TMR은 건강 앱에서 아무것도 읽지 않습니다."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O FIT TMR não lê nada do Saúde."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FIT TMR ничего не читает из «Здоровья»."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FIT TMR 不会从“健康”读取任何数据。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FIT TMR 不會從「健康」讀取任何資料。"
+          }
+        }
+      }
+    },
+    "NSHealthUpdateUsageDescription" : {
+      "comment" : "Health write permission text; the session keeps the timer running",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FIT TMR startet eine Trainingssitzung, damit Timer, Signale und Sperrbildschirm weiterlaufen, während dein iPhone gesperrt ist. Es sichert nie ein Training in Health."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FIT TMR runs a workout session so the timer, its cues and the Lock Screen keep going while your iPhone is locked. It never saves a workout to Health."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FIT TMR inicia una sesión de entrenamiento para que el temporizador, sus avisos y la pantalla bloqueada sigan funcionando con el iPhone bloqueado. Nunca guarda entrenamientos en Salud."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FIT TMR lance une séance d’entraînement pour que le minuteur, ses signaux et l’écran verrouillé continuent pendant que votre iPhone est verrouillé. Il n’enregistre jamais de séance dans Santé."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FIT TMR avvia una sessione di allenamento perché timer, segnali e schermata di blocco continuino mentre l’iPhone è bloccato. Non salva mai allenamenti in Salute."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iPhoneがロックされていても、タイマー、合図、ロック画面が動き続けるように、FIT TMRはワークアウトセッションを実行します。ヘルスケアにワークアウトを保存することはありません。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iPhone이 잠겨 있어도 타이머, 신호, 잠금 화면이 계속 작동하도록 FIT TMR이 운동 세션을 실행합니다. 건강 앱에 운동을 저장하지 않습니다."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O FIT TMR inicia uma sessão de treino para que o timer, os sinais e a Tela Bloqueada continuem com o iPhone bloqueado. Ele nunca salva treinos no Saúde."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FIT TMR запускает тренировочную сессию, чтобы таймер, сигналы и экран блокировки работали, пока iPhone заблокирован. Тренировки никогда не сохраняются в «Здоровье»."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FIT TMR 会运行体能训练会话，让计时器、提示音和锁定屏幕在 iPhone 锁定时继续工作。它从不将体能训练存储到“健康”。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FIT TMR 會執行體能訓練工作階段，讓計時器、提示音和鎖定畫面在 iPhone 鎖定時繼續運作。它絕不會將體能訓練儲存到「健康」。"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

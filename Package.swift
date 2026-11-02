@@ -19,7 +19,10 @@ let package = Package(
         .target(
             name: "FitnessTimer",
             path: "FitnessTimer",
-            exclude: ["App", "Assets.xcassets", "Features", "Services", "Resources/Fonts", "Resources/PrivacyInfo.xcprivacy"],
+            exclude: [
+                "App", "Assets.xcassets", "Features", "LiveActivity", "Services", "Resources/Fonts",
+                "Resources/PrivacyInfo.xcprivacy",
+            ],
             sources: ["Domain", "Persistence", "Timing"],
             resources: [.process("Resources/Sounds"), .process("Resources/Localizable.xcstrings")],
             swiftSettings: concurrencySettings),
