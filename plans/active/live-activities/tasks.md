@@ -1,5 +1,6 @@
 # Now
 - Slice 1 review: check the presentations on a physical iPhone (StandBy, Always-On, Watch Smart Stack) when one is available.
+- Merge condition (owner, 2026-11-01): background runtime must ship before `live-activities-display` merges to `main`. Until then the island's interval countdown and Intervals colour stop at the first boundary after the app is suspended.
 
 # Next
 - Slice 2: running-session persistence and restore.
