@@ -33,7 +33,9 @@ struct WorkoutStoreTests {
 
     @Test func corruptValuesFallBackToDefaults() {
         let store = InMemoryWorkoutStore()
-        for key in WorkoutStoreKey.allCases {
+        let keys: [WorkoutStoreKey] = [.selectedMode, .soundEnabled, .hapticsEnabled, .presets]
+            + WorkoutMode.allCases.map(WorkoutStoreKey.configuration)
+        for key in keys {
             store.set(Data("not json".utf8), forKey: key)
         }
         store.set(Data(#"{"mode":"emom","workSeconds":1,"restSeconds":0,"rounds":10}"#.utf8),
@@ -90,7 +92,8 @@ struct WorkoutLibraryTests {
     @Test func presetChangesArePersisted() throws {
         let store = InMemoryWorkoutStore()
         let library = WorkoutLibrary(store: store)
-        let tabata = try library.savePreset("Tabata", .defaults(for: .intervals))
+        try library.savePreset("Tabata", .defaults(for: .intervals))
+        let tabata = try #require(library.presets.all.first { $0.name == "Tabata" })
         try library.savePreset("Rest", .defaults(for: .rest))
         #expect(throws: PresetNameError.duplicate) {
             try library.savePreset("tabata", .defaults(for: .emom))

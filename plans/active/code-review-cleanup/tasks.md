@@ -11,7 +11,7 @@ Each item is one commit. Details and verification are in plan.md.
 - [x] 4. Remove dead state from TimerSession
 - [x] 5. Reduce `ShownActivity.phase` to the phase index and the pause flag
 - [x] 6. Remove dead mode branches and the `seconds(_:)` helper from TimerEngine
-- [ ] 7. Remove small unused API in the domain and persistence code
+- [x] 7. Remove small unused API in the domain and persistence code
 - [ ] 8. Delete the unused `PrimaryAction` cases
 - [ ] 9. Remove `throws` from `CuePlaying.play`
 - [ ] 10. Delete the second Health authorization request from WorkoutKeepAlive

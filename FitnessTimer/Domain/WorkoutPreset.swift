@@ -27,14 +27,14 @@ nonisolated struct WorkoutPreset: Identifiable, Equatable, Codable, Sendable {
     let configuration: WorkoutConfiguration
 
     /// Trims the name and checks its length. Uniqueness is a property of the collection.
-    static func validatedName(_ name: String) throws(PresetNameError) -> String {
+    fileprivate static func validatedName(_ name: String) throws(PresetNameError) -> String {
         let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else { throw .empty }
         guard trimmed.count <= maximumNameLength else { throw .tooLong }
         return trimmed
     }
 
-    private init(id: UUID, validName: String, configuration: WorkoutConfiguration) {
+    fileprivate init(id: UUID, validName: String, configuration: WorkoutConfiguration) {
         self.id = id
         name = validName
         self.configuration = configuration
@@ -49,10 +49,6 @@ nonisolated struct WorkoutPreset: Identifiable, Equatable, Codable, Sendable {
         try self.init(id: container.decode(UUID.self, forKey: .id),
                       validName: Self.validatedName(container.decode(String.self, forKey: .name)),
                       configuration: container.decode(WorkoutConfiguration.self, forKey: .configuration))
-    }
-
-    fileprivate static func make(id: UUID, name: String, configuration: WorkoutConfiguration) -> Self {
-        Self(id: id, validName: name, configuration: configuration)
     }
 }
 
@@ -83,7 +79,7 @@ nonisolated struct WorkoutPresets: Equatable, Codable, Sendable {
         try all.encode(to: encoder)
     }
 
-    func availableName(_ name: String, excluding id: UUID? = nil) throws(PresetNameError) -> String {
+    fileprivate func availableName(_ name: String, excluding id: UUID? = nil) throws(PresetNameError) -> String {
         let valid = try WorkoutPreset.validatedName(name)
         guard !all.contains(where: { $0.id != id && $0.name.caseInsensitiveCompare(valid) == .orderedSame }) else {
             throw .duplicate
@@ -103,7 +99,7 @@ nonisolated struct WorkoutPresets: Equatable, Codable, Sendable {
 
     @discardableResult
     mutating func add(name: String, configuration: WorkoutConfiguration) throws(PresetNameError) -> WorkoutPreset {
-        let preset = try WorkoutPreset.make(id: UUID(), name: availableName(name), configuration: configuration)
+        let preset = try WorkoutPreset(id: UUID(), validName: availableName(name), configuration: configuration)
         insert(preset)
         return preset
     }
@@ -112,7 +108,7 @@ nonisolated struct WorkoutPresets: Equatable, Codable, Sendable {
         let valid = try availableName(name, excluding: id)
         guard let preset = all.first(where: { $0.id == id }) else { return }
         delete(id: id)
-        insert(.make(id: id, name: valid, configuration: preset.configuration))
+        insert(WorkoutPreset(id: id, validName: valid, configuration: preset.configuration))
     }
 
     mutating func delete(id: UUID) {

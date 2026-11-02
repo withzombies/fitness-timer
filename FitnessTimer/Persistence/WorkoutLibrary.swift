@@ -28,11 +28,9 @@ final class WorkoutLibrary {
         store.save(configuration)
     }
 
-    @discardableResult
-    func savePreset(_ name: String, _ configuration: WorkoutConfiguration) throws(PresetNameError) -> WorkoutPreset {
-        let preset = try presets.add(name: name, configuration: configuration)
+    func savePreset(_ name: String, _ configuration: WorkoutConfiguration) throws(PresetNameError) {
+        try presets.add(name: name, configuration: configuration)
         store.presets = presets
-        return preset
     }
 
     func renamePreset(_ id: UUID, to name: String) throws(PresetNameError) {

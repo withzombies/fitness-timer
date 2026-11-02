@@ -77,7 +77,7 @@ struct PresetsView: View {
                            problem: { library.presets.problem(naming: $0) },
                            save: { name in
                                if let current {
-                                   _ = try? library.savePreset(name, current)
+                                   try? library.savePreset(name, current)
                                }
                            })
         case let .rename(id, name):

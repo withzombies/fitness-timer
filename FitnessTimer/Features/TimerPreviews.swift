@@ -178,8 +178,8 @@ private final class PreviewServices: CuePlaying, HapticPlaying, ScreenAwakeContr
 
 #Preview("Presets") {
     let library = WorkoutLibrary(store: InMemoryWorkoutStore())
-    _ = try? library.savePreset("Tabata", .defaults(for: .intervals))
-    _ = try? library.savePreset("Heavy rest", .defaults(for: .rest))
+    try? library.savePreset("Tabata", .defaults(for: .intervals))
+    try? library.savePreset("Heavy rest", .defaults(for: .rest))
     return PresetsView(library: library, current: .defaults(for: .emom), load: { _ in }, start: { _ in })
         .preferredColorScheme(.dark)
 }

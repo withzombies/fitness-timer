@@ -8,10 +8,6 @@ enum WorkoutStoreKey: Hashable, Sendable {
     case configuration(WorkoutMode)
     case presets
 
-    static var allCases: [Self] {
-        [.selectedMode, .soundEnabled, .hapticsEnabled, .presets] + WorkoutMode.allCases.map(configuration)
-    }
-
     var name: String {
         switch self {
         case .selectedMode: "workout.selectedMode"
