@@ -10,7 +10,7 @@ The iPhone workout appears on the Lock Screen, in StandBy, in the Dynamic Island
 
 - Large clock: the workout's time remaining (REST: the phase clock). The phase name sits beside its own countdown in orange (work) or blue (rest), with the round below.
 - Compact and minimal Dynamic Island: the mode symbol (a dumbbell in REST; a pause symbol while paused) and the interval countdown in its phase colour.
-- REST hands over by itself: the large clock counts down to the end of the recovery and then up, and a Work line starts at the same moment.
+- REST hands over by itself: the large clock counts the recovery down to 0:00, and a Work line counts up from the same moment. Both are interval timers (`Text(timerInterval:)`), which keep their seconds on the Always-On display; a date timer (`style: .timer`) there reads "<1 minute" over two lines.
 - Paused clocks are plain text. Every system timer has a bounded width.
 - Completion keeps a "Complete" card for 5 minutes; reset removes it at once; swiping the app away during a workout removes it.
 - If the system redraws the card after its stale date, the card drops the phase line and keeps the workout clock.

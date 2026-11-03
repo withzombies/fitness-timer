@@ -108,7 +108,7 @@ struct WorkoutActivityDisplayTests {
         #expect(display(.amrap, elapsed: 63).compactTint == .work)
         #expect(display(.amrap, elapsed: 63).compactClock == .countdown(now - 63 ... now + 540))
         #expect(display(.rest, elapsed: 50, restStartedAt: 20).compactTint == .neutral)
-        #expect(display(.rest, elapsed: 50, restStartedAt: 20).compactClock == .downThenUp(now + 60))
+        #expect(display(.rest, elapsed: 50, restStartedAt: 20).compactClock == .countdown(now - 30 ... now + 60))
         #expect(display(.intervals, elapsed: 1).compactTint == .neutral)
         #expect(display(.intervals, elapsed: 35, isStale: true).compactTint == .neutral)
         #expect(display(.intervals, elapsed: 35, isStale: true).compactClock == .countdown(now - 35 ... now + 238))
@@ -116,12 +116,12 @@ struct WorkoutActivityDisplayTests {
 
     @Test func restModeRecoveryHandsOverToWorkWithoutTheApp() {
         // The system does not redraw the card at a boundary, even on the Always-On display, so each clock must
-        // stay true by itself: the large clock counts down to the end of the recovery and then up from it, and
-        // the work line starts counting at the same moment. The recovery line has no clock of its own: the
-        // system rounds a countdown up and this large clock down, so the two would differ by a second.
+        // stay true by itself: the large clock counts the recovery down to 0:00, and the work line counts up from
+        // the same moment. Both are interval timers, which keep their seconds on the Always-On display; a date
+        // timer there reads "<1 minute". The recovery line has no clock of its own, as it would repeat the large one.
         let display = display(.rest, elapsed: 50, restStartedAt: 20)
         #expect(display.headline.key == "Rest")
-        #expect(display.clock == .downThenUp(now + 60))
+        #expect(display.clock == .countdown(now - 30 ... now + 60))
         #expect(display.phaseClock == nil)
         #expect(display.nextHeadline?.key == "Work")
         #expect(display.nextClock == .countUp(from: now + 60))
@@ -137,20 +137,13 @@ struct WorkoutActivityDisplayTests {
     @Test func restModeLeadInHandsOverToWorkTheSameWay() {
         let display = display(.rest, elapsed: 1)
         #expect(display.headline.key == "Get ready")
-        #expect(display.clock == .downThenUp(now + 2))
+        #expect(display.clock == .countdown(now - 1 ... now + 2))
         #expect(display.nextClock == .countUp(from: now + 2))
     }
 
     @Test func onlyRestModeShowsTheNextPhase() {
         #expect(display(.intervals, elapsed: 35).nextClock == nil)
         #expect(display(.rest, elapsed: 10).nextClock == nil)
-    }
-
-    @Test func downThenUpClockCountsBothWays() {
-        let clock = WorkoutActivityDisplay.Clock.downThenUp(now + 10)
-        #expect(clock.seconds(at: now + 0.4) == 10)
-        #expect(clock.seconds(at: now + 10) == 0)
-        #expect(clock.seconds(at: now + 13.6) == 3)
     }
 
     @Test func staleRestModeRecoveryBecomesWorkFromItsEnd() {

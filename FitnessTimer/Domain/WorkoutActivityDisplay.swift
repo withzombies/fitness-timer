@@ -8,8 +8,6 @@ nonisolated struct WorkoutActivityDisplay: Sendable {
     nonisolated enum Clock: Equatable, Sendable {
         case countdown(ClosedRange<Date>)
         case countUp(from: Date)
-        /// Counts down to the date, then up from it: the time left in a phase, then the time in the next one.
-        case downThenUp(Date)
 
         /// The whole seconds the clock shows at `date`: a countdown rounds up, as the app's clock does.
         func seconds(at date: Date) -> Int {
@@ -18,12 +16,6 @@ nonisolated struct WorkoutActivityDisplay: Sendable {
                 max(0, Int(range.upperBound.timeIntervalSince(date).rounded(.up)))
             case let .countUp(start):
                 max(0, Int(date.timeIntervalSince(start).rounded(.down)))
-            case let .downThenUp(moment):
-                if date < moment {
-                    Clock.countdown(date ... moment).seconds(at: date)
-                } else {
-                    Clock.countUp(from: moment).seconds(at: date)
-                }
             }
         }
     }
@@ -80,9 +72,9 @@ nonisolated struct WorkoutActivityDisplay: Sendable {
             phaseClock = workout == nil || state.endsWorkout ? nil : phase
             if state.mode == .rest, let end = state.phaseEnd {
                 // Work always follows the lead-in or a recovery and has no end, so the card can show the
-                // handover itself, with no app update at the boundary.
-                // The large clock is the phase countdown here; a second one would round the other way.
-                clock = .downThenUp(end)
+                // handover itself, with no app update at the boundary: the large clock counts the phase down to
+                // 0:00 and the work line counts up from that moment. Both are interval timers, which keep their
+                // seconds on the Always-On display.
                 phaseClock = nil
                 nextHeadline = TimerPhase.work.title
                 nextClock = .countUp(from: end)

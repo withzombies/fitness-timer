@@ -4,6 +4,7 @@
 - Check that Health and Fitness show no FIT TMR workout, and whether Journal or Siri suggest one (iOS logs a workout event in Biome).
 - Checks moved from the archived code-review-cleanup plan (they need a device, a paired watch or the Xcode window):
   - VoiceOver speaks the time on a paused Lock Screen card.
+  - REST on the Always-On display: the large clock and the Work line keep their seconds (no "<1 minute").
   - A phone call mid-cue: the cue stops, and the next cues play after the call (AudioCuePlayer interruption handling).
   - The Health sheet shows at first launch on a real iPad (the iPad simulator shows it).
   - Run `TestPlans/FitnessTimerWatchDevice.xctestplan` (Double Tap) on a paired Apple Watch.

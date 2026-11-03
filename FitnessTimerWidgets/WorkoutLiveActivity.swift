@@ -199,8 +199,6 @@ private struct ActivityClock: View {
                 Text(timerInterval: range, countsDown: true)
             case let .countUp(start):
                 Text(timerInterval: start ... .distantFuture, countsDown: false)
-            case let .downThenUp(moment):
-                Text(moment, style: .timer)
             }
         }
     }
