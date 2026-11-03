@@ -183,7 +183,8 @@ private struct ModeMark: View {
 }
 
 /// A clock the system moves by itself. A paused clock is plain text, because the system timer does not stop at
-/// its pause time on the card. The callers' digit font is already monospaced.
+/// its pause time on the card. The callers' digit font is already monospaced. Every running clock is an interval
+/// timer: a date timer (`style: .timer`) reads "<1 minute" on the Always-On display.
 private struct ActivityClock: View {
     let clock: WorkoutActivityDisplay.Clock
     let pausedAt: Date?

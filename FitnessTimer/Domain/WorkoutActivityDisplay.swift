@@ -71,11 +71,8 @@ nonisolated struct WorkoutActivityDisplay: Sendable {
             clockIsWorkoutTime = workout != nil
             phaseClock = workout == nil || state.endsWorkout ? nil : phase
             if state.mode == .rest, let end = state.phaseEnd {
-                // Work always follows the lead-in or a recovery and has no end, so the card can show the
-                // handover itself, with no app update at the boundary: the large clock counts the phase down to
-                // 0:00 and the work line counts up from that moment. Both are interval timers, which keep their
-                // seconds on the Always-On display.
-                phaseClock = nil
+                // Work always follows the lead-in or a recovery and has no end, so the work line counts up from
+                // this phase's end, with no app update at the boundary.
                 nextHeadline = TimerPhase.work.title
                 nextClock = .countUp(from: end)
             }
