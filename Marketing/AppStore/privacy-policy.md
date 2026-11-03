@@ -1,6 +1,6 @@
 # FIT TMR privacy policy
 
-Effective date: 2026-10-31. Publisher: Aquilon Security, LLC.
+Effective date: 2026-11-03. Publisher: Aquilon Security, LLC.
 
 FIT TMR does not collect, sell or share personal data.
 
@@ -14,6 +14,14 @@ The app stores these values on your device only, in the app's own storage:
 - on iPhone and iPad, the presets you save and their names.
 
 The iPhone or iPad app and the Apple Watch app each keep their own values. The app does not copy them between devices.
+
+## Apple Health
+
+On iPhone and iPad, the app asks once for permission to write workouts to Apple Health. It uses this permission only
+to run a workout session, so the timer, its cues and the Lock Screen keep going while the device is locked. The app
+never saves a workout to Health and reads nothing from Health. If you decline, the cues still play. You can change
+this permission at any time in Settings > Health > Data Access & Devices. The Apple Watch app does not ask for Health
+access.
 
 ## What the app does not do
 
