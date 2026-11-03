@@ -18,10 +18,8 @@ The iPhone or iPad app and the Apple Watch app each keep their own values. The a
 ## Apple Health
 
 On iPhone and iPad, the app asks once for permission to write workouts to Apple Health. It uses this permission only
-to run a workout session, so the timer, its cues and the Lock Screen keep going while the device is locked. The app
-never saves a workout to Health and reads nothing from Health. If you decline, the cues still play. You can change
-this permission at any time in Settings > Health > Data Access & Devices. The Apple Watch app does not ask for Health
-access.
+to keep the timer and its cues running while the device is locked. The app never saves a workout to Health and reads
+nothing from Health. If you decline, the timer still works.
 
 ## What the app does not do
 
