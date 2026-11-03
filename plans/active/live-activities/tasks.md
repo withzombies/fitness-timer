@@ -6,7 +6,6 @@
   - VoiceOver speaks the time on a paused Lock Screen card.
   - A phone call mid-cue: the cue stops, and the next cues play after the call (AudioCuePlayer interruption handling).
   - The Health sheet shows at first launch on a real iPad (the iPad simulator shows it).
-  - The Health sheet icon is `lock.iphone` on iPad too (the text no longer names a device).
   - Run `TestPlans/FitnessTimerWatchDevice.xctestplan` (Double Tap) on a paired Apple Watch.
   - Give the terminal Accessibility access, then run the Duo store pose (`Scripts/duo_pose.applescript`) and PoseLayoutTests on the Duo simulator.
   - Run one real `Scripts/distribute.py build`, which now checks the embedded widgets extension.

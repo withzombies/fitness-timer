@@ -1,13 +1,19 @@
 import SwiftUI
+import UIKit
 
 /// Shown once at launch while Health access is undecided: why FIT TMR needs it, then the system prompt.
 struct BackgroundAccessSheet: View {
     let prompt: BackgroundAccessPrompt
 
+    /// The sheet shows on iPhone and iPad, so the icon shows the device the user holds.
+    static func lockSymbol(for idiom: UIUserInterfaceIdiom) -> String {
+        idiom == .pad ? "lock.ipad" : "lock.iphone"
+    }
+
     var body: some View {
         ScrollView {
             VStack(spacing: 24) {
-                Image(systemName: "lock.iphone")
+                Image(systemName: Self.lockSymbol(for: UIDevice.current.userInterfaceIdiom))
                     .font(.system(size: 48, weight: .semibold))
                     .foregroundStyle(TimerTheme.orange)
                     .accessibilityHidden(true)
