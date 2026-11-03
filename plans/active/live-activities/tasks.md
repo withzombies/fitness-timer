@@ -9,11 +9,11 @@
   - Run `TestPlans/FitnessTimerWatchDevice.xctestplan` (Double Tap) on a paired Apple Watch.
   - Give the terminal Accessibility access, then run the Duo store pose (`Scripts/duo_pose.applescript`) and PoseLayoutTests on the Duo simulator.
   - Run one real `Scripts/distribute.py build`, which now checks the embedded widgets extension.
-  - Deploy the updated `Marketing/AppStore/privacy-policy.md` (Apple Health section) to https://www.aquilon.dev/fittmr/privacy/.
 
 # Next
 - Pause/Resume button on the card (App Intents).
 - App Review notes and screen recording for guidelines 2.5.1 and 2.5.4.
 
 # Done
+- 2026-11-03: the privacy policy with the Apple Health section is live at https://www.aquilon.dev/fittmr/privacy/ (checked: effective date 2026-11-03, short Health section).
 - 2026-11-02: Live Activity and Dynamic Island display, background runtime through an HealthKit workout session that saves nothing, held audio for cues, launch Health sheet, card removed on swipe-away. Device evidence in context.md.
