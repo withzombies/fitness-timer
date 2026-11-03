@@ -374,6 +374,14 @@ def promote(path, api, destination, timeout):
         print("App Review submission: " + submit_for_review(api, APP_ID, m["version"], b["id"]))
 
 
+def timeout_seconds(text):
+    """Refuse an out-of-range wait while parsing, before any credentials are read."""
+    value = int(text)
+    if not 1 <= value <= 7200:
+        raise argparse.ArgumentTypeError("Timeout must be between 1 and 7200 seconds")
+    return value
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
@@ -382,19 +390,16 @@ def main():
     for command in ["upload", "external", "app-store"]:
         p = sub.add_parser(command)
         p.add_argument("--manifest", type=Path, required=True)
-        p.add_argument("--timeout-seconds", type=int, default=3600)
+        p.add_argument("--timeout-seconds", type=timeout_seconds, default=3600)
     args = parser.parse_args()
     credentials = read_credentials()
     api = AppStoreAPI(credentials.issuer, credentials.key_id, credentials.key.read_text())
     if args.command == "build":
         build_local(api, credentials, args.build_number)
+    elif args.command == "upload":
+        upload(args.manifest, api, credentials, args.timeout_seconds)
     else:
-        if not 1 <= args.timeout_seconds <= 7200:
-            parser.error("Timeout must be between 1 and 7200 seconds")
-        if args.command == "upload":
-            upload(args.manifest, api, credentials, args.timeout_seconds)
-        else:
-            promote(args.manifest, api, args.command, args.timeout_seconds)
+        promote(args.manifest, api, args.command, args.timeout_seconds)
 
 
 if __name__ == "__main__":
