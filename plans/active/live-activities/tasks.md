@@ -5,7 +5,8 @@
 - Checks moved from the archived code-review-cleanup plan (they need a device, a paired watch or the Xcode window):
   - VoiceOver speaks the time on a paused Lock Screen card.
   - A phone call mid-cue: the cue stops, and the next cues play after the call (AudioCuePlayer interruption handling).
-  - The Health sheet shows at first launch on a real iPad.
+  - The Health sheet shows at first launch on a real iPad (the iPad simulator shows it).
+  - The Health sheet text and `NSHealthUpdateUsageDescription` say "your iPhone" on iPad too. Choose a device-neutral text and get a reviewed translation for every language.
   - Run `TestPlans/FitnessTimerWatchDevice.xctestplan` (Double Tap) on a paired Apple Watch.
   - Give the terminal Accessibility access, then run the Duo store pose (`Scripts/duo_pose.applescript`) and PoseLayoutTests on the Duo simulator.
   - Open the iPhone and watch preview canvases (`PreviewSupport.swift`) and check the Intervals lead-in colors.

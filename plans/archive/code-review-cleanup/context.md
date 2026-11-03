@@ -315,3 +315,9 @@ Recorded after the commit (e693832) from the implementer's report; the commit it
 
 - The owner chose to squash the item 45 pair before the merge. `87dfb8e` (it deleted only one test file) and `59dc99e` are now one commit, `8bbe91f`. The tree at the branch tip did not change (`git diff` against the old tip is empty).
 - Every later commit got a new SHA. The SHAs cited in this log and in `plans/archive/parallel-verification/tasks.md` now name the new commits. A backup branch `backup/code-review-cleanup-presquash` keeps the old history until the merge is accepted.
+
+## Final checks on main (2026-11-03)
+
+- Full gate on main (`b547f6d`, then doc-only commits): `SIMULATOR_ID=2CA18573-… WATCH_SIMULATOR_ID=07868512-… Scripts/verify.sh` exited 0. iPhone: 274 passed, 0 failed, 0 skipped. Watch: 214 passed, 0 failed, 0 skipped. Results: `.build/Results/Verification-20261103T124441Z-BfhiNp/`.
+- Privacy: the README text agrees with the published App Privacy answer "Data Not Collected" (nothing leaves the device; nothing is read from Health). The privacy policy had no Health section, so `c7fa5cc` adds one. The live page must be deployed again.
+- iPad: on a new iPad Pro 11-inch (M5) simulator with iOS 27.2, the Debug app shows the Health launch sheet at first launch. Follow-up: the sheet text and `NSHealthUpdateUsageDescription` say "while your iPhone is locked" on iPad too.
