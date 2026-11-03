@@ -41,7 +41,7 @@
 
 **Working rules for every item.**
 - Follow AGENTS.md.
-- For each item that adds behavior, first study three comparable implementations. Record the sources in `plans/active/code-review-cleanup/context.md` (new).
+- For each item that adds behavior, first study three comparable implementations. Record the sources in `plans/archive/code-review-cleanup/context.md` (new).
 - Write the RED test, run it, and confirm the failure.
 - Every commit must compile, pass all tests and have zero warnings.
 - Run `swiftformat --lint .` and `swiftlint lint --strict` before each commit.
