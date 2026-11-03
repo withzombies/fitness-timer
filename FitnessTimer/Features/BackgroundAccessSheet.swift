@@ -11,12 +11,12 @@ struct BackgroundAccessSheet: View {
                     .font(.system(size: 48, weight: .semibold))
                     .foregroundStyle(TimerTheme.orange)
                     .accessibilityHidden(true)
-                Text("Keep the timer running when locked",
+                Text("Keep the timer running while locked",
                      comment: "Launch sheet title before the Health permission prompt")
                     .font(TimerTheme.digits(34, bold: true))
                 Text("""
-                FIT TMR runs a workout session so the timer, its cues and the Lock Screen keep going while your \
-                iPhone is locked. It never saves a workout to Health.
+                FIT TMR runs a workout session so the timer and its cues keep going after you lock the screen, \
+                and your workout shows on the Lock Screen. It never saves workouts to Health.
                 """, comment: "Launch sheet text: why FIT TMR asks for Health access, and that it saves nothing")
                     .font(TimerTheme.body(17))
                     .foregroundStyle(TimerTheme.secondary)

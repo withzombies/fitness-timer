@@ -11,6 +11,8 @@ import unittest
 
 ROOT = Path(__file__).parents[2]
 CATALOG = ROOT / "FitnessTimer" / "Resources" / "Localizable.xcstrings"
+INFO_PLIST_CATALOG = ROOT / "FitnessTimer" / "Resources" / "InfoPlist.xcstrings"
+PHONE_INFO_PLIST = ROOT / "Configuration" / "FitnessTimer-Info.plist"
 PROJECT = ROOT / "FitnessTimer.xcodeproj" / "project.pbxproj"
 STORE_LANGUAGES = ROOT / "UITestSupport" / "StoreLanguage.swift"
 STORE_LANGUAGE = re.compile(r'StoreLanguage\(code: "([^"]+)", locale: "[^"]+", work: "([^"]+)", rest: "([^"]+)"\)')
@@ -67,6 +69,45 @@ def translation(catalog, key, language):
     if language == "en":
         return key
     return catalog["strings"][key]["localizations"][language]["stringUnit"]["value"]
+
+
+def launch_sheet_texts(catalog):
+    """Every language's text for each string on the Health launch sheet, keyed by (key, language)."""
+    texts = {}
+    for key, entry in catalog["strings"].items():
+        if entry.get("comment", "").startswith("Launch sheet"):
+            texts[(key, "en")] = key
+            for language, localization in entry.get("localizations", {}).items():
+                texts[(key, language)] = localization["stringUnit"]["value"]
+    return texts
+
+
+class HealthAccessTextTests(unittest.TestCase):
+    """The Health launch sheet and the system Health prompt show on iPhone and iPad, so they name no device."""
+
+    def setUp(self):
+        self.sheet = launch_sheet_texts(json.loads(CATALOG.read_text()))
+        self.usage = json.loads(INFO_PLIST_CATALOG.read_text())["strings"]["NSHealthUpdateUsageDescription"]
+
+    def test_the_launch_sheet_names_no_device(self):
+        self.assertTrue(self.sheet)
+        for (key, language), text in self.sheet.items():
+            with self.subTest(key=key[:40], language=language):
+                self.assertNotRegex(text, "iPhone|iPad")
+
+    def test_the_health_prompt_names_no_device(self):
+        plist = PHONE_INFO_PLIST.read_text()
+        self.assertNotRegex(re.search(r"<key>NSHealthUpdateUsageDescription</key>\s*<string>(.*?)</string>",
+                                      plist, re.S).group(1), "iPhone|iPad")
+        for language, localization in self.usage["localizations"].items():
+            with self.subTest(language=language):
+                self.assertNotRegex(localization["stringUnit"]["value"], "iPhone|iPad")
+
+    def test_the_health_prompt_repeats_the_launch_sheet_reason(self):
+        body = next(key for key, language in self.sheet if language == "en" and "workout session" in key)
+        for language, localization in self.usage["localizations"].items():
+            with self.subTest(language=language):
+                self.assertEqual(localization["stringUnit"]["value"], self.sheet[(body, language)])
 
 
 class StringCatalogTests(unittest.TestCase):
