@@ -321,3 +321,11 @@ Recorded after the commit (e693832) from the implementer's report; the commit it
 - Full gate on main (`b547f6d`, then doc-only commits): `SIMULATOR_ID=2CA18573-… WATCH_SIMULATOR_ID=07868512-… Scripts/verify.sh` exited 0. iPhone: 274 passed, 0 failed, 0 skipped. Watch: 214 passed, 0 failed, 0 skipped. Results: `.build/Results/Verification-20261103T124441Z-BfhiNp/`.
 - Privacy: the README text agrees with the published App Privacy answer "Data Not Collected" (nothing leaves the device; nothing is read from Health). The privacy policy had no Health section, so `c7fa5cc` adds one. The live page must be deployed again.
 - iPad: on a new iPad Pro 11-inch (M5) simulator with iOS 27.2, the Debug app shows the Health launch sheet at first launch. Follow-up: the sheet text and `NSHealthUpdateUsageDescription` say "while your iPhone is locked" on iPad too.
+
+## Preview canvases (2026-11-03)
+
+- Rendered every preview through Xcode's MCP bridge (`xcrun mcpbridge`, tool `RenderPreview`) with Xcode 27.2 and the project open: 30 iPhone previews (`TimerPreviews.swift`, iPhone 18 Pro, iOS 27.2) and 15 watch previews (`WatchPreviews.swift`, watchOS 27.2). All rendered with no errors.
+- iPhone: setup, lead-in, EMOM, AMRAP, Rest, Intervals work and recovery, Paused, Complete, the TV views, the window sizes, Presets, Help and Privacy (English and Japanese), accessibility text and the duration wheels look as designed. The AMRAP counter matches `Marketing/AppStore/iphone-6.9/03-amrap.png`. The TV lead-in is light text on black (the item 31 change); no preview shows the Intervals lead-in on the TV.
+- Watch: each preview shows the expected state, including the 3-second lead-in (for example "Work" at 10 s shows 0:23 and "EMOM" at 201 s shows Round 4/10 with 0:42).
+- Tool limit: in batch runs, `RenderPreview` sometimes returned the snapshot of an earlier preview and a lagging `displayName`. Single renders, and an interactive render on the 46mm watch for "Edit intervals", gave the correct images.
+- The shared preview adapters (`PreviewSupport.swift`) are no-ops for cues, haptics and the idle timer.
