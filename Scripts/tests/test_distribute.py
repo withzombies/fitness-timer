@@ -453,5 +453,17 @@ class LocalDistributionTests(unittest.TestCase):
         self.assertEqual(calls, [("GET", "/v1/apps/6828951924/betaGroups?limit=200")])
 
 
+class CommandLineTests(unittest.TestCase):
+    def test_an_out_of_range_timeout_names_the_allowed_range(self):
+        credentials = distribute.Credentials("key", "issuer", Path("AuthKey_key.p8"))
+        argv = ["distribute.py", "upload", "--manifest", "manifest.json", "--timeout-seconds", "0"]
+        with patch.object(sys, "argv", argv), patch.object(distribute, "read_credentials", return_value=credentials), \
+                patch.object(Path, "read_text", return_value="key"), patch.object(distribute, "AppStoreAPI"), \
+                patch("sys.stderr") as stderr, self.assertRaises(SystemExit):
+            distribute.main()
+        written = "".join(call.args[0] for call in stderr.write.call_args_list)
+        self.assertIn("Timeout must be between 1 and 7200 seconds", written)
+
+
 if __name__ == "__main__":
     unittest.main()

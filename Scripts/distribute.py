@@ -390,7 +390,7 @@ def main():
         build_local(api, credentials, args.build_number)
     else:
         if not 1 <= args.timeout_seconds <= 7200:
-            parser.error("Timeout must be between1 and7200 seconds")
+            parser.error("Timeout must be between 1 and 7200 seconds")
         if args.command == "upload":
             upload(args.manifest, api, credentials, args.timeout_seconds)
         else:
