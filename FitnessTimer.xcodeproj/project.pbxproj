@@ -184,17 +184,17 @@
 			path = FitnessTimerWatchUITests;
 			sourceTree = "<group>";
 		};
-		5C1E2A7B9D3F4E6A8B0C1D2E /* UITestSupport */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			path = UITestSupport;
-			sourceTree = "<group>";
-		};
 		49BDDDD5387FF27C57BA00C9 /* FitnessTimerTests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
 				FDF856E71F9CDE09DC630A57 /* Exceptions for "FitnessTimerTests" folder in "FitnessTimerWatchTests" target */,
 			);
 			path = FitnessTimerTests;
+			sourceTree = "<group>";
+		};
+		5C1E2A7B9D3F4E6A8B0C1D2E /* UITestSupport */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = UITestSupport;
 			sourceTree = "<group>";
 		};
 		66BC1CC4378242419A4ECF8B /* FitnessTimerWidgets */ = {
