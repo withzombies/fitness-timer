@@ -202,12 +202,17 @@ struct RunningWorkoutView: View {
                 Text(ClockText.count(session.countedRounds))
                     .font(TimerTheme.digits(fontSize, bold: true))
                     .lineLimit(1).minimumScaleFactor(0.5)
-                Text(large ? "+" : "ROUNDS +")
-                    .font(TimerTheme.body(14, strong: true))
-                    .tracking(large ? 0 : 1)
-                    .foregroundStyle(large ? TimerTheme.background : TimerTheme.secondary)
-                    .padding(large ? 12 : 0)
-                    .background(large ? TimerTheme.orange : .clear, in: Capsule())
+                if large {
+                    Image(systemName: "plus")
+                        .font(.system(size: 28, weight: .bold))
+                        .foregroundStyle(TimerTheme.orange)
+                        .accessibilityHidden(true)
+                } else {
+                    Text("ROUNDS +")
+                        .font(TimerTheme.body(14, strong: true))
+                        .tracking(1)
+                        .foregroundStyle(TimerTheme.secondary)
+                }
             }
             .padding(compact ? 12 : 20)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
