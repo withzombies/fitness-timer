@@ -5,6 +5,7 @@ import struct
 import re
 import sys
 import unittest
+import zlib
 
 from test_string_catalog import translated_languages
 
@@ -54,6 +55,29 @@ class GeometryTests(unittest.TestCase):
         self.assertEqual(store_assets.png_color_type(data), 2)
         with self.assertRaises(ValueError):
             store_assets.png_size(b"not a png")
+
+
+class IconTests(unittest.TestCase):
+    def test_watch_icon_background_stands_out_against_the_black_launcher(self):
+        icon = REPO / "FitnessTimerWatch/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png"
+        data = icon.read_bytes()
+        self.assertEqual(store_assets.png_size(data), (1024, 1024))
+        self.assertEqual(store_assets.png_color_type(data), 2)  # Opaque RGB, never a premasked circle.
+        self.assertEqual(data[24], 8)  # Eight bits per channel.
+        self.assertEqual(data[28], 0)  # Noninterlaced.
+        compressed = bytearray()
+        offset = 8
+        while offset < len(data):
+            length = struct.unpack(">I", data[offset:offset + 4])[0]
+            if data[offset + 4:offset + 8] == b"IDAT":
+                compressed.extend(data[offset + 8:offset + 8 + length])
+            offset += length + 12
+        # The full-bleed background reaches the upper-left pixel. On the first row, every PNG
+        # filter leaves that pixel unchanged because its left and upper neighbors are zero.
+        background = zlib.decompress(compressed)[1:4]
+        self.assertEqual(len(background), 3)
+        for channel in background:
+            self.assertGreater(channel, 128, "Watch icon needs a light background to reveal its circular edge")
 
 
 class CompositionTests(unittest.TestCase):
