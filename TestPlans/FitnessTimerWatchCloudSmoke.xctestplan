@@ -1,0 +1,56 @@
+{
+  "configurations": [
+    {
+      "id": "EAAC1F6B-A3F3-418A-A28F-C5162CC8D354",
+      "name": "Cloud Smoke",
+      "options": {}
+    }
+  ],
+  "defaultOptions": {
+    "codeCoverage": false,
+    "testTimeoutsEnabled": true,
+    "defaultTestExecutionTimeAllowance": 120,
+    "maximumTestExecutionTimeAllowance": 120
+  },
+  "testTargets": [
+    {
+      "target": {
+        "containerPath": "container:FitnessTimer.xcodeproj",
+        "identifier": "61B4BE791A11C73754611D2C",
+        "name": "FitnessTimerWatchTests"
+      },
+      "parallelizable": false,
+      "selectedTests": {
+        "suites": [
+          {
+            "name": "TimerEngineTests",
+            "testFunctions": [
+              "preparationIsSeparateFromWorkoutTime()",
+              "emomTransitionsOnScheduleWithoutExtraPreparation()",
+              "workRestHasCorrectRoundsAndNoFinalRest()",
+              "amrapFinishesAtZero()"
+            ]
+          },
+          {
+            "name": "TimerSessionTests",
+            "testFunctions": [
+              "pauseFreezesTimeAndResumeDoesNotAddPreparation()"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "target": {
+        "containerPath": "container:FitnessTimer.xcodeproj",
+        "identifier": "CC35EB7193ACC32CFDE6669C",
+        "name": "FitnessTimerWatchUITests"
+      },
+      "parallelizable": false,
+      "selectedTests": [
+        "WatchPinnedActionsTests/testTimerDoesNotOverlapPinnedActions()"
+      ]
+    }
+  ],
+  "version": 1
+}

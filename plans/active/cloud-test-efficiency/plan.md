@@ -16,3 +16,7 @@ Reduce repeated Cloud execution while retaining meaningful iPhone, iPad and Watc
 ## November 20 steering
 
 The user no longer wants standalone Internal TestFlight builds: disable both phone/watch Internal workflows, make External TestFlight automatic for every branch push and tag, and make Default workflows manual-only to remove repeated automatic verification. Preserve the external workflow's native required tests, existing tester post-actions, and the existing explicit release-tag App Store workflow.
+
+## Later steering: drastic Cloud reduction
+
+User explicitly requests drastically fewer Cloud tests. Automatic delivery should use dedicated Cloud schemes/plans with20selected smoke tests total:14ononeiPhone,6ononeWatch. Remove automatic iPad testing and exhaustive UI matrices. Preserve normal full schemes/plans and complete local verification; manual Default workflows retain full diagnostics. New Cloud plans limit each test to120seconds. Live settings must be saved/read back; files alone do not change Cloud.

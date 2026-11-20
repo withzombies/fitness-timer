@@ -112,7 +112,7 @@ Additional final-report symptoms include a toolbar-position assertion, missing w
 
 ## Build 127
 
-Revision `1ce9a29`; External TestFlight run `370ed630-05f8-4059-acb6-732b9425cc8e`. Archive and Watch tests succeeded. iOS reported the following failures; its action was still uploading artifacts at the last inspection, so this is not a final workflow completion claim. Evidence is retained in `.build/cloud-127/`.
+Revision `1ce9a29`; External TestFlight run `370ed630-05f8-4059-acb6-732b9425cc8e`. Archive and Watch tests succeeded. Final workflow status ERRORED, finished2026-11-20 at18:29:41UTC. iOS reported the following failures; its detailed SE bundle was never published at the inspected endpoint. Evidence is retained in `.build/cloud-127/`.
 
 | Destination | Test | Reported failure | Investigation |
 | --- | --- | --- | --- |
@@ -120,3 +120,12 @@ Revision `1ce9a29`; External TestFlight run `370ed630-05f8-4059-acb6-732b9425cc8
 | iPhone SE (3rd generation) | `EmomRotationTests.testEmomFitsEveryRotationWithoutScrolling` | Pause hittability wait timed out | Detailed result bundle pending |
 | iPhone SE (3rd generation) | `GermanModeLayoutTests.testGermanKeepsEveryModeOnScreen` | Matching snapshots query timed out | Detailed result bundle pending |
 | iPad Air 11-inch (M3) | `IntervalsLifecycleTests.testIntervalsCanBeConfiguredStartedPausedAndReset` | Minute wheel did not reach 1 | Recording shows 1 selected; two required accessibility reads exceed the five-second settling budget. Increased only that budget to 15 seconds; five focused native tests pass. |
+
+## Build 128
+
+Revision cb062b3; run4d7f8592-0a11-4129-9420-32133884865f. Three failing functions/four device runs: Intervals lifecycle SE, Spanish accessibility SE, Russian accessibility SE and iPad. Archive and Watch passed. Exact recordings and spindumps are now available in `.build/cloud-128/`.
+
+- Intervals: MainActor blocked for60seconds in synchronous HealthKit authorizationStatus(for:) IPC during WorkoutKeepAlive.begin. Async actor startup/cleanup plus deterministic lifecycle regressions address the production cause.
+- Accessibility: Pause initially hittable while layout changes, then below viewport; two separate scan loops emit8downswipes and0upswipes after START. Workouts are still active (AMRAP for Spanish SE/Russian iPad, Intervals for Russian SE). Fixed-time per-workout layout checks, Work-phase synchronization and adaptive scroll direction address the test assumptions. All original assertions remain.
+
+Local validation is in progress; no Cloud success claim follows from source edits alone.

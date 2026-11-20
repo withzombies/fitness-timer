@@ -27,3 +27,21 @@
 - [ ] Commit/push the verified follow-up and check the next exact Cloud revision.
 - [ ] Retrieve missing Cloud SE recordings and identify causes before changing layout tests.
 - [ ] Consider test session cleanup to avoid leaving Live Activities on reused local simulator bases; retain production activity behavior.
+
+## Build 128 — local reproduction and fixes
+
+- [x] Inspect exact Cloud artifacts and local failure recordings; reproduce pending-start cleanup regression and paused-rotation expiry.
+- [x] Add deterministic lifecycle regressions and fix UI synchronization/clocks without removing assertions.
+- [x] Pass full279iOS/213Watch, actual14+6smoke,18targetedSE/iPad,3pausedrotation repetitions and130Python/206portableSwift.
+- [x] Record verification evidence, simulator/authorization limits and source-controlled Cloud behavior.
+
+## Drastic Cloud reduction
+
+- [x] Add dedicated Cloud schemes and smoke plans selecting20existing tests; keep normal full schemes/plans unchanged.
+- [x] Verify native execution exactly14phone+6Watch, zero failures/skips; fix framework-specific selector format.
+- [x] Source-control delivery smoke selection in the clone hook, preserving manual/local full selections;127Python tests pass.
+- [x] Compile both Cloud schemes; generated native runner selects exactly14phone+6Watch and serial targets.
+- [x] Complete smoke/fullnative gates after userauthorization clearedlaunchblocking.
+- [ ] Commit/push verifiedchanges; inspect exactCloudrevisionselection logs.
+- [ ] RemoveextraautomaticiPad destination afterApple2FA; liveactionsettingsotherwiseunchanged.
+- [x] Retain manual/local full-suite selections; document34current/20preferred automatic executions and delivery limits.
