@@ -42,10 +42,11 @@ final class PausedRotationTests: XCTestCase {
     @MainActor func testRotatingPausedWorkoutsPreservesTimeAndRounds() {
         continueAfterFailure = false
         defer { XCUIDevice.shared.orientation = .portrait }
-        // Lay out the haptics control that real iPhones show.
-        let app = XCUIApplication.withCleanStore(hapticHardware: true)
-        app.launch()
         for mode in timerModes {
+            // Keep the same workout running through every rotation without letting slow UI queries finish it.
+            // A fresh process gives each mode the frozen clock's initial transition into Work.
+            let app = XCUIApplication.withCleanStore(hapticHardware: true, elapsed: 4)
+            app.launch()
             app.buttons["mode.\(mode)"].tap()
             app.buttons["timer.start"].tap()
             app.waitForPhase("Work", timeout: 8)

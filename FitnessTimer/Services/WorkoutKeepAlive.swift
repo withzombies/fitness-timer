@@ -14,8 +14,10 @@ import UIKit
 @MainActor
 final class WorkoutKeepAlive: BackgroundRunning {
     private let cues: any AudioHolding
-    private let startWorkoutSession: @MainActor () -> (@MainActor () -> Void)?
-    private var endWorkoutSession: (@MainActor () -> Void)?
+    private let startWorkoutSession: @MainActor () async -> (@Sendable () async -> Void)?
+    private var endWorkoutSession: (@Sendable () async -> Void)?
+    private var sessionTask: Task<Void, Never>?
+    private var generation = UUID()
     private var bridge = UIBackgroundTaskIdentifier.invalid
     private(set) var isRunning = false
 
@@ -24,7 +26,9 @@ final class WorkoutKeepAlive: BackgroundRunning {
     /// `startWorkoutSession` starts the background workout session and returns the handler that ends it, or nil
     /// when there is no session.
     init(cues: any AudioHolding, notifications: NotificationCenter = .default,
-         startWorkoutSession: @escaping @MainActor () -> (@MainActor () -> Void)? = HealthWorkoutSession().start)
+         startWorkoutSession: @escaping @MainActor () async -> (@Sendable () async -> Void)? = {
+             await HealthWorkoutSession().start()
+         })
     {
         self.cues = cues
         self.startWorkoutSession = startWorkoutSession
@@ -43,19 +47,38 @@ final class WorkoutKeepAlive: BackgroundRunning {
             self?.endBridge()
         }
         cues.hold()
-        endWorkoutSession = startWorkoutSession()
-        if endWorkoutSession != nil {
-            // The session now keeps the app running; an open background task past 30 s risks termination.
-            endBridge()
+        let generation = generation
+        // A reset must release a late session before a subsequent workout starts another one.
+        let previous = sessionTask
+        sessionTask = Task { [weak self] in
+            await previous?.value
+            guard let self, isRunning, self.generation == generation else { return }
+            let endSession = await startWorkoutSession()
+            guard isRunning, self.generation == generation else {
+                await endSession?()
+                return
+            }
+            endWorkoutSession = endSession
+            if endSession != nil {
+                // The session now keeps the app running; an open background task past 30 s risks termination.
+                endBridge()
+            }
         }
     }
 
     func end() {
         guard isRunning else { return }
         isRunning = false
+        generation = UUID()
         cues.release()
-        endWorkoutSession?()
-        endWorkoutSession = nil
+        if let endSession = endWorkoutSession {
+            let previous = sessionTask
+            sessionTask = Task {
+                await previous?.value
+                await endSession()
+            }
+            endWorkoutSession = nil
+        }
         endBridge()
         backgroundLog.notice("Keep-alive ended")
     }

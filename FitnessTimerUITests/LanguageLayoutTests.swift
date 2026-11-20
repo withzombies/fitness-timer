@@ -69,11 +69,12 @@ class LanguageLayoutTestCase: XCTestCase {
     }
 
     @MainActor fileprivate func exerciseAccessibilitySizes(_ language: StoreLanguage) {
-        let app = XCUIApplication.withCleanStore(language: language.code, locale: language.locale,
-                                                 hapticHardware: true)
-        app.launchArguments += ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"]
-        app.launch()
         for mode in timerModes {
+            // Layout checks must not race the workout clock. Each workout needs its own frozen clock.
+            let app = XCUIApplication.withCleanStore(language: language.code, locale: language.locale,
+                                                     hapticHardware: true, elapsed: 4)
+            app.launchArguments += ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"]
+            app.launch()
             reach(app.buttons["mode.\(mode)"], in: app).tap()
             let subtitle = reach(app.staticTexts["setup.subtitle"], in: app)
             assertInsideWindow(subtitle, in: app)
@@ -81,6 +82,8 @@ class LanguageLayoutTestCase: XCTestCase {
             let start = reach(app.buttons["timer.start"], in: app)
             assertInsideWindow(start, in: app)
             start.tap()
+            // Preparation also has Pause. Wait for the active layout before scrolling to its controls.
+            app.waitForPhase(language.work, timeout: 8)
             let pause = reach(app.buttons["timer.pause"], in: app)
             assertInsideWindow(pause, in: app)
             pause.tap()

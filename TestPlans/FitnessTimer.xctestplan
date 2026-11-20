@@ -10,7 +10,21 @@
     "codeCoverage": false,
     "testTimeoutsEnabled": true,
     "defaultTestExecutionTimeAllowance": 600,
-    "maximumTestExecutionTimeAllowance": 600
+    "maximumTestExecutionTimeAllowance": 600,
+    "commandLineArgumentEntries": [
+      {
+        "argument": "-skipBackgroundAccessPrompt",
+        "enabled": true
+      },
+      {
+        "argument": "-inMemoryWorkoutStore",
+        "enabled": true
+      },
+      {
+        "argument": "-muteCueAudio",
+        "enabled": true
+      }
+    ]
   },
   "testTargets": [
     {

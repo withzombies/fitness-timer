@@ -58,17 +58,24 @@ extension XCTestCase {
         let canBeTapped = {
             element.exists && !element.frame.isEmpty && element.isHittable
         }
-        for _ in 0 ..< 4 {
-            if canBeTapped() {
-                break
+        for attempt in 0 ..< 12 {
+            let frame = element.exists ? element.frame : .zero
+            // Layout can move a control between reads. Choose again instead of continuing a one-way scan.
+            if !frame.isEmpty {
+                if element.isHittable {
+                    break
+                }
+                if frame.midY > app.windows.firstMatch.frame.midY {
+                    app.swipeUp()
+                } else {
+                    app.swipeDown()
+                }
+            } else if attempt < 4 {
+                // A lazy row has no position yet; scan both ways until it materializes.
+                app.swipeUp()
+            } else {
+                app.swipeDown()
             }
-            app.swipeUp()
-        }
-        for _ in 0 ..< 8 {
-            if canBeTapped() {
-                break
-            }
-            app.swipeDown()
         }
         let settled = NSPredicate { object, _ in
             guard let element = object as? XCUIElement, element.exists else { return false }
