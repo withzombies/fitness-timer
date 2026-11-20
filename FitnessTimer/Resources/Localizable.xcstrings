@@ -820,9 +820,6 @@
         }
       }
     },
-    "+" : {
-      "shouldTranslate" : false
-    },
     "A preset with this name already exists." : {
       "comment" : "Preset name problem",
       "localizations" : {
