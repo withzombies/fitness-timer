@@ -7,7 +7,8 @@ extension XCUIApplication {
     /// (`ScaledTimerClock`), so tests do not wait out real lead-ins and phases; pass `fastClock: false` for a test
     /// that inspects the three-second lead-in itself. `hapticHardware` makes the phone app show its haptics
     /// control on a simulator, which has no haptic engine. `elapsed` freezes the running clock at that many
-    /// seconds for a still capture.
+    /// seconds for a still capture or single-workout control/layout checks that must not finish while querying UI.
+    /// Tests that exercise timed transitions keep the advancing clock.
     static func withCleanStore(language: String = "en", locale: String = "en_US", fastClock: Bool = true,
                                hapticHardware: Bool = false, elapsed: Int? = nil) -> XCUIApplication
     {

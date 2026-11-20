@@ -26,7 +26,8 @@ final class LaunchTests: XCTestCase {
     }
 
     @MainActor func testAmrapRoundControls() {
-        let app = XCUIApplication.withCleanStore()
+        // Counting rounds does not depend on elapsed time; keep the workout running during slow UI queries.
+        let app = XCUIApplication.withCleanStore(elapsed: 4)
         app.launch()
         app.buttons["mode.amrap"].tap()
         app.buttons["timer.start"].tap()
@@ -66,7 +67,8 @@ final class IntervalsLifecycleTests: XCTestCase {
 private extension XCTestCase {
     /// Edit the main duration, start, pause, resume and reset one mode; Rest also completes a recovery.
     func assertModeLifecycle(_ mode: String) {
-        let app = XCUIApplication.withCleanStore()
+        // Only Rest checks a timed transition. Other modes inspect controls at a stable running moment.
+        let app = XCUIApplication.withCleanStore(elapsed: mode == "rest" ? nil : 4)
         app.launch()
         app.buttons["mode.\(mode)"].tap()
         if mode == "rest" {

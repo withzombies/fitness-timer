@@ -122,6 +122,8 @@ struct WorkoutSetupView: View {
                         .frame(minWidth: 44, maxWidth: .infinity, minHeight: 48)
                         .background(draft.mode == mode ? TimerTheme.chalk : .clear,
                                     in: RoundedRectangle(cornerRadius: 12))
+                        // Clear, unselected segments still need the full button hit target.
+                        .contentShape(Rectangle())
                         .foregroundStyle(draft.mode == mode ? TimerTheme.background : TimerTheme.secondary)
                 }
                 .buttonStyle(.plain)

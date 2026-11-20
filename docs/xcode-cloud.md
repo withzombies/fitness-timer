@@ -22,38 +22,41 @@ The tested local tools are SwiftFormat 0.64.0 and SwiftLint 0.64.1. Homebrew sup
 
 ## Workflow operation
 
-Cloud access is active for [withzombies/fitness-timer](https://github.com/withzombies/fitness-timer). The Account Holder accepted the updated agreement. The iOS product's Default workflow now contains required Test actions for FitnessTimer (recommended iPhones and iPads) and FitnessTimerWatch (recommended Apple Watches), using scheme settings. Default also archives FitnessTimer with Distribution Preparation set to None and no distribution post-action. It runs for main changes and pull requests targeting main. A build-only run does not prove either Test action passed. The watch product’s separate Default workflow also requires a watchOS Test action using `FitnessTimerWatch` and recommended Apple Watches; it must not duplicate the iOS scheme.
+Cloud access is active for [withzombies/fitness-timer](https://github.com/withzombies/fitness-timer). The Account Holder accepted the updated agreement. **External TestFlight is the automatic delivery workflow for every pushed branch and every tag.** It runs required iPhone, iPad and watchOS test actions and archives the phone app with its embedded watch companion and widgets extension. Newer pushes on the same branch cancel older branch-triggered builds.
+
+The phone and watch products' standalone **Internal TestFlight Build workflows are disabled**. Both Default workflows are manual-only diagnostic workflows, preventing duplicate test matrices on each push. The phone Default keeps required iOS/watch tests and an archive with no distribution post-action; the watch Default keeps required watch tests. The redundant standalone Build actions were removed because testing builds its test products, and the phone archive builds the device app.
 
 1. Push validated commits, including shared schemes and the post-clone hook.
-2. Start Default on the intended branch for required iOS/iPad/watch tests.
-3. Inspect Default’s Archive action for the signed iOS archive containing the watch companion. This workflow has no distribution post-action.
-4. Inspect results for both Test actions and Archive; retain the commit SHA and build links. Do not infer test success from a build-only action.
+2. Inspect External TestFlight's required phone/tablet/watch test results and its signed archive.
+3. Confirm the exact build's processing and External Testers group delivery. External distribution remains subject to Beta App Review and actual tester membership.
+4. Use the manual Default workflows for diagnosis without delivery. Do not infer test success from a build-only action.
 
 ## Workflow configuration
 
-Use `main` changes and pull requests targeting `main` as start conditions. Choose the Xcode 27.2 image and matching simulator runtimes from the cloud UI.
+Use all branch changes and all tags for External TestFlight. Its test destinations are explicit simulator models, rather than the expanding Recommended device aliases. Current Cloud uses Latest Release: Xcode 27.2 (27B52), macOS 27.2.1 (26B131), and matching 27.2 runtimes. Local verification currently uses Xcode 27.2 RC (27B48); local results do not prove the final Cloud image passed.
 
 | Action | Scheme | Configuration | Destination / purpose |
 | --- | --- | --- | --- |
-| Test | `FitnessTimer` | Debug | Available iPhone and iPad simulators; all iOS unit/UI tests |
-| Test | `FitnessTimerWatch` | Debug | Available Apple Watch simulator; shared unit and watch UI tests |
+| Test | `FitnessTimer` | Debug | iPhone SE (3rd generation) and iPad Air 11-inch (M3), iOS 27.2; all iOS unit/UI tests |
+| Test | `FitnessTimerWatch` | Debug | Apple Watch Series 12 (42mm), watchOS 27.2; shared unit and watch UI tests |
 | Archive | `FitnessTimer` | Release | iOS generic device; signed iPhone/iPad app with embedded watch app and widgets extension |
 
-If the UI offers one platform/scheme per workflow, create an additional watch Test workflow with the same start conditions and `FitnessTimerWatch` scheme. Do not omit its tests or replace them with a build-only action. Select actual cloud destinations; local simulator UUIDs have no meaning there.
+The phone workflows already include both native test actions. Keep them required to pass. Do not add a duplicate automatically triggered watch workflow. Select actual Cloud destinations; local simulator UUIDs have no meaning there. The full local test plans remain unchanged, with no failures skipped or disabled. Reducing iOS destinations from eight to two removes 75% of repeated device/test executions; it does not promise a 75% reduction in wall time.
 
 No YAML file in this repository purports to create a native Xcode Cloud workflow. Initial workflows and source authorization are created in Xcode; after onboarding, Xcode/App Store Connect manages them. No signing keys or credentials belong in the repository.
 
 ## Verification and distribution
 
-The two Default workflows retain required native build/test verification; the iOS Default also archives with no distribution post-action. All workflows use pinned Xcode 27.2 RC (27B48) and matching macOS RC.
+The two Default workflows retain required native verification for manual diagnosis. Their former RC environment references on the watch product were invalid after the final Xcode release; they now use the supported Latest Release environment. The phone Default also archives with no distribution post-action.
 
 | Workflow | Automatic start | Delivery |
 | --- | --- | --- |
-| Internal TestFlight Build | Every pushed branch change; auto-cancel off | Clean phone archive with embedded watch app, required iPhone/iPad/watch tests, Internal Testers group delivery |
-| External TestFlight | Every tag | Clean App Store eligible archive, same required tests, Internal Testers and External Testers group delivery, subject to Beta App Review |
+| Internal TestFlight Build (phone and watch) | Disabled | Retained for history; no new internal-only delivery |
+| Default (phone and watch) | Manual only | Diagnostic tests; phone archive has no delivery post-action |
+| External TestFlight | Every pushed branch change and every tag | Clean App Store eligible archive, same required tests, Internal Testers and External Testers group delivery, subject to Beta App Review |
 | App Store Release | `release-*` tags | Clean eligible archive and required tests; GitHub submits its exact successful build for review and releases after Apple approval |
 
-Cloud tag matching supports all tags or exact/prefix rules. A `release-*` tag starts both external TestFlight and App Store workflows. The watch product's older Internal TestFlight Build remains manual-only; automatic phone distribution includes its embedded watch companion. Cloud upload, group availability, action status and complete test results are verified separately: the first internal build became available while the public API still reported its tests running and post-action pending. At that time the internal group used manual distribution; no strict availability-after-tests guarantee is inferred from that observation.
+Cloud tag matching supports all tags or exact/prefix rules. A `release-*` tag starts both external TestFlight and App Store workflows. Both standalone Internal TestFlight Build workflows are disabled; automatic external phone distribution includes its embedded watch companion. The existing Internal Testers post-action within External TestFlight remains, so the owner can still access the same externally eligible build; it does not create an internal-only build. Cloud upload, group availability, action status and complete test results are verified separately: the first internal build became available while the public API still reported its tests running and post-action pending. At that time the internal group used manual distribution; no strict availability-after-tests guarantee is inferred from that observation.
 
 Use a `release-<marketing version>` tag, such as `release-1.0.0`, after preparing that App Store version's metadata and setting the tagged code's marketing version. [The GitHub job](../.github/workflows/app-store-release.yml) waits for the App Store Release workflow's exact commit to succeed, then selects only its linked processed, eligible iOS build. [The submission helper](../Scripts/submit_release.py) attaches that build, sets `AFTER_APPROVAL` and submits through the modern review API. It hydrates exact linked build IDs because Cloud's related-build endpoint can retain empty upload placeholders. It never selects the app's latest unrelated build. A `workflow_dispatch` retry accepts an existing release tag. The job is bounded to 120 minutes; its Cloud/build wait defaults to 90 minutes.
 
@@ -87,4 +90,4 @@ The watch app can run without launching the phone app; it does not synchronize w
 
 References: [Apple's first-workflow guide](https://developer.apple.com/documentation/xcode/configuring-your-first-xcode-cloud-workflow), [custom build hooks](https://developer.apple.com/documentation/xcode/writing-custom-build-scripts), [adding a watch target](https://developer.apple.com/documentation/watchos-apps/setting-up-a-watchos-project).
 
-Current Cloud run IDs and verified outcomes are recorded in `plans/active/cloud-distribution/context.md`.
+Historical Cloud run IDs are recorded in `plans/active/cloud-distribution/context.md`. The November20 failure inventory and current workflow changes are recorded in `plans/active/cloud-test-efficiency/`.

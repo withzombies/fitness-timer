@@ -49,25 +49,34 @@ extension XCTestCase {
         XCTAssertLessThanOrEqual(element.frame.maxX, window.maxX + 0.5, element.identifier, file: file, line: line)
     }
 
-    /// Scrolls until the element can be tapped. It first waits for the element to have a real frame, because asking
-    /// for hittability while a screen is still appearing fails with "Activation point invalid".
+    /// Scrolls until the element can be tapped. Lazy List rows may not exist until scrolling reveals them, so do
+    /// not wait for their frame before scrolling or ask for hittability before they have a real frame.
     @MainActor @discardableResult
     func reach(_ element: XCUIElement, in app: XCUIApplication,
                file: StaticString = #filePath, line: UInt = #line) -> XCUIElement
     {
+        let canBeTapped = {
+            element.exists && !element.frame.isEmpty && element.isHittable
+        }
+        for _ in 0 ..< 4 {
+            if canBeTapped() {
+                break
+            }
+            app.swipeUp()
+        }
+        for _ in 0 ..< 8 {
+            if canBeTapped() {
+                break
+            }
+            app.swipeDown()
+        }
         let settled = NSPredicate { object, _ in
             guard let element = object as? XCUIElement, element.exists else { return false }
             return !element.frame.isEmpty
         }
         expectation(for: settled, evaluatedWith: element)
         waitForExpectations(timeout: 15)
-        for _ in 0 ..< 4 where !element.isHittable {
-            app.swipeUp()
-        }
-        for _ in 0 ..< 8 where !element.isHittable {
-            app.swipeDown()
-        }
-        XCTAssertTrue(element.isHittable, "\(element.identifier) not reachable", file: file, line: line)
+        XCTAssertTrue(canBeTapped(), "\(element.identifier) not reachable", file: file, line: line)
         return element
     }
 

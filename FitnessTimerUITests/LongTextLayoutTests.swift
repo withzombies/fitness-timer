@@ -61,7 +61,7 @@ class LongTextLayoutTestCase: XCTestCase {
 
 final class DoubleLengthTextLayoutTests: LongTextLayoutTestCase {
     @MainActor func testDoubleLengthStringsKeepEveryControlOnScreen() {
-        let app = XCUIApplication.withCleanStore(hapticHardware: true)
+        let app = XCUIApplication.withCleanStore(hapticHardware: true, elapsed: 4)
         app.launchArguments += ["-NSDoubleLocalizedStrings", "YES"]
         exerciseScreens(app, presetName: "Leg day")
     }
@@ -69,7 +69,7 @@ final class DoubleLengthTextLayoutTests: LongTextLayoutTestCase {
 
 final class SpanishLongPresetNameTests: LongTextLayoutTestCase {
     @MainActor func testSpanishWithTheLongestPresetNameKeepsEveryControlOnScreen() {
-        let app = XCUIApplication.withCleanStore(language: "es", locale: "es_ES", hapticHardware: true)
+        let app = XCUIApplication.withCleanStore(language: "es", locale: "es_ES", hapticHardware: true, elapsed: 4)
         // Thirty characters is the longest name a preset accepts.
         exerciseScreens(app, presetName: "Intervalos de piernas pesadas")
     }
@@ -77,7 +77,7 @@ final class SpanishLongPresetNameTests: LongTextLayoutTestCase {
 
 final class GermanLongPresetNameTests: LongTextLayoutTestCase {
     @MainActor func testGermanWithTheLongestPresetNameKeepsEveryControlOnScreen() {
-        let app = XCUIApplication.withCleanStore(language: "de", locale: "de_DE", hapticHardware: true)
+        let app = XCUIApplication.withCleanStore(language: "de", locale: "de_DE", hapticHardware: true, elapsed: 4)
         exerciseScreens(app, presetName: "Oberschenkel-Intervalltraining")
     }
 }
@@ -85,7 +85,7 @@ final class GermanLongPresetNameTests: LongTextLayoutTestCase {
 final class RussianLongPresetNameTests: LongTextLayoutTestCase {
     /// Cyrillic text has no Barlow glyphs and uses the system fallback font.
     @MainActor func testRussianWithTheLongestPresetNameKeepsEveryControlOnScreen() {
-        let app = XCUIApplication.withCleanStore(language: "ru", locale: "ru_RU", hapticHardware: true)
+        let app = XCUIApplication.withCleanStore(language: "ru", locale: "ru_RU", hapticHardware: true, elapsed: 4)
         exerciseScreens(app, presetName: "Тяжёлые интервалы для ног, 2-й")
     }
 }
@@ -93,7 +93,7 @@ final class RussianLongPresetNameTests: LongTextLayoutTestCase {
 final class JapaneseLongPresetNameTests: LongTextLayoutTestCase {
     /// Thirty full-width characters are about twice as wide as thirty Latin letters.
     @MainActor func testJapaneseWithTheLongestPresetNameKeepsEveryControlOnScreen() {
-        let app = XCUIApplication.withCleanStore(language: "ja", locale: "ja_JP", hapticHardware: true)
+        let app = XCUIApplication.withCleanStore(language: "ja", locale: "ja_JP", hapticHardware: true, elapsed: 4)
         exerciseScreens(app, presetName: "脚の日・高重量スクワットとデッドリフトのインターバル練習中級")
     }
 }
