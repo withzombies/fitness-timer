@@ -87,6 +87,7 @@ private extension XCUIElement {
     }
 
     /// The wheel's value once two reads in a row agree, so a wheel still moving past the target does not count.
+    /// Cloud accessibility snapshots can take about four seconds each; allow both observations to finish.
     var restingValue: String? {
         var previous: String?
         let predicate = NSPredicate { object, _ in
@@ -95,7 +96,7 @@ private extension XCUIElement {
             return value != nil && value == previous
         }
         let expectation = XCTNSPredicateExpectation(predicate: predicate, object: self)
-        guard XCTWaiter.wait(for: [expectation], timeout: 5) == .completed else { return nil }
+        guard XCTWaiter.wait(for: [expectation], timeout: 15) == .completed else { return nil }
         return value as? String
     }
 }

@@ -109,3 +109,14 @@ Additional final-report symptoms include a toolbar-position assertion, missing w
 | 50 | `FitnessTimerUITests/LanguageLayoutTests.swift:18` | Failed to get background assertion for target app with pid 3522: No failure details provided |
 | 51 | `FitnessTimerUITests/DurationWheelTests.swift:57` | XCTAssertTrue failed - minute wheel did not reach 1 |
 | 52 | `FitnessTimerUITests/PersistenceTests.swift:39` | Failed to get matching snapshots: Timed out while evaluating UI query. |
+
+## Build 127
+
+Revision `1ce9a29`; External TestFlight run `370ed630-05f8-4059-acb6-732b9425cc8e`. Archive and Watch tests succeeded. iOS reported the following failures; its action was still uploading artifacts at the last inspection, so this is not a final workflow completion claim. Evidence is retained in `.build/cloud-127/`.
+
+| Destination | Test | Reported failure | Investigation |
+| --- | --- | --- | --- |
+| iPhone SE (3rd generation) | `PoseLayoutTests.testEveryModeFitsCurrentPose` | `timer.pause not hittable` | Detailed result bundle pending |
+| iPhone SE (3rd generation) | `EmomRotationTests.testEmomFitsEveryRotationWithoutScrolling` | Pause hittability wait timed out | Detailed result bundle pending |
+| iPhone SE (3rd generation) | `GermanModeLayoutTests.testGermanKeepsEveryModeOnScreen` | Matching snapshots query timed out | Detailed result bundle pending |
+| iPad Air 11-inch (M3) | `IntervalsLifecycleTests.testIntervalsCanBeConfiguredStartedPausedAndReset` | Minute wheel did not reach 1 | Recording shows 1 selected; two required accessibility reads exceed the five-second settling budget. Increased only that budget to 15 seconds; five focused native tests pass. |

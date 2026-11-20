@@ -70,3 +70,34 @@ After resuming the task, build 126 had finished at 16:10:08 UTC with ERRORED sta
 The resumed complete iOS run exited 0: 276 tests (346 parameter-expanded runs), no failures or skips. Evidence: `.build/cloud-test-audit/FinalPhoneResumed.xcresult` and `.build/cloud-final-ios-resumed.log`. It includes the scrolling-helper change. The existing AudioCuePlayerTests runtime warning is present, as on Watch; no compiler/linter warnings. Together with the completed Watch run (213 tests), Debug/Release builds, fresh source checks, targeted iPad label tests and SE Help tests, the scoped changes satisfy the local verification gates. The interrupted run remains excluded from pass evidence.
 
 The source and documentation are ready to integrate. The task remains active for the next Cloud run and unresolved simulator-specific failures. Live workflow configuration has already been saved and read back; delivery and test success must be verified on the exact pushed revision. Subsequent operational API responses are retained in ignored `.build/cloud-test-audit/` to avoid a documentation-only push triggering a duplicate delivery build.
+
+## Build 127 follow-up
+
+Automatic External TestFlight build 127 (`370ed630-05f8-4059-acb6-732b9425cc8e`) uses pushed commit `1ce9a29`. Archive and Watch tests succeeded; delivery post-actions were skipped while iOS reported failures. Initial results: EMOM rotation (158.9 s), pose layout (149.0 s), and German mode layout (236.7 s) on SE 3; Intervals lifecycle minute-wheel helper failure (55.1 s) on iPad Air M3. Evidence in `.build/cloud-127/`. The iPad artifact shows the minute wheel already at the requested 1; the 5-second two-sample settlement check appears unable to obtain two expensive snapshots within its deadline. Investigating exact activity/recording evidence before the fix. Remaining layout failures require SE artifacts before assuming the same cause.
+
+### Build 127 confirmed wheel fix
+
+All three Cloud failure snapshots show minute 1 correctly selected. The recording header shows 1:28 while the second wheel is still coasting toward 00. Each accessibility query takes about four seconds, so the five-second read-only settling check often obtains only one sample and falsely rejects the correct minute value. Changed only that budget to 15 seconds; retained two consecutive matching reads, exact target assertions and the existing three-adjustment limit. No production picker change. Studied Apple's adjust(toPickerWheelValue:), Picker and wheel-style references before editing.
+
+Targeted iPad validation: all four DurationWheelTests plus IntervalsLifecycleTests passed (five tests, zero failures/skips/runtime/compiler/linter diagnostics), `.build/Cloud127WheelResults.xcresult` and `.build/cloud-127-wheel.log`. Fresh shared source gates also passed; the full unchanged iOS suite is now running on SE 3 with two workers in `.build/cloud-127/FullSE.xcresult`, log `.build/cloud-127-full-se.log`. No concurrent native jobs.
+
+SE artifact handling: Cloud has reported all 276 SE results (273 pass, three fail), but its detailed result bundle is still uploading. An investigator polls at most once per minute for at most 15 minutes. SE logs became available and confirm the test names, but lack the per-step cause. No speculative layout fix has been made; German already uses a real clock, and a one-shot frozen clock would break repeated workouts if reused blindly.
+
+### Local SE simulator-state diagnosis
+
+The first full SE run completed with 51 UI passes, one Preset accessibility failure and a unit-host connection failure, so it is not a passing verification. All three Cloud SE failures passed unchanged locally. Diagnostics show both local failures share a stale Live Activity copied from the reused base simulator: liveactivitiesd background-launches the app to end that activity during reinstall, just before XCTest requests its configured launch. Both launches reuse the same process. The unit process lacks test injection; the preset process lacks requested launch arguments. Evidence: `.build/cloud-127/full-se-unit-launch-system.log` and `full-se-preset-launch-system.log`. No app or test-helper parser change is justified.
+
+Stopped the not-yet-started unit-only retry (exit75, excluded from verification), then created fresh disposable SE `23C82E93-DE0D-404C-8035-1D744CD63319` without inherited app/Live Activity data. Full unchanged suite rerunning with two workers: `.build/cloud-127/CleanSE.xcresult`, `.build/cloud-127-clean-se.log`.
+
+Study references for the wheel settlement change (Apple primary documentation, reviewed before editing):
+- https://developer.apple.com/documentation/xcuiautomation/xcuielement/adjust(topickerwheelvalue:)
+- https://developer.apple.com/documentation/swiftui/picker
+- https://developer.apple.com/documentation/swiftui/pickerstyle/wheel
+
+The bounded 15-minute SE artifact watch ended with no detailed SE bundle. Apple listings intermittently omit the already-downloaded SE log, and alternate supported page limits return the same incomplete listing. Browser fallback is unavailable: CUA reports `cgWindowNotFound` for Safari and the browser host unavailable. Cloud cause remains unresolved, rather than inferred from long durations alone.
+
+### Follow-up verification ready to integrate
+
+Fresh clean-SE full suite exited0: 276 tests /346 expanded runs, zero failures/skips/runtime warnings. Artifact `.build/cloud-127/CleanSE.xcresult`; log `.build/cloud-127-clean-se.log`. The unchanged three Cloud SE failures all passed. Alongside five targeted iPad passes, fresh format/strict-lint/Python/portable-Swift checks and the successful Debug test build, this verifies the sole test-helper change. Existing complete Watch and Release evidence from the parent commit remains applicable because no production or Watch source changed. No compiler/linter warnings were reported.
+
+Commit only DurationWheelTests.swift and this task's documentation, preserving both pre-existing resource-catalog edits and unrelated untracked files. Push this focused correction to trigger External TestFlight. The three Cloud SE failure causes remain unresolved pending Apple's detailed bundle; neither local success nor the picker fix proves them resolved.

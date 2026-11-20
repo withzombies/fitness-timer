@@ -14,8 +14,16 @@
 
 - [x] Finish the complete iOS suite after the scrolling change; retain Watch/Debug/Release/source-check evidence.
 - [x] Review the scoped changes and local verification evidence.
-- Integration: commit and push the verified source; retain the exact revision and subsequent Cloud run in the ignored audit artifacts.
+- [x] Commit/push the original verified source (`1ce9a29`); retain exact Cloud evidence in ignored audit artifacts.
 
 ## Follow-up
 
 - [ ] Inspect Cloud results for the corrected commit and reduced matrix. Local success does not prove Cloud success; remaining process/query failures require fresh Cloud evidence.
+
+## Build 127 — Now
+
+- [x] Inspect exact iPad wheel evidence; record all three SE failures. Detailed SE artifact remains unavailable after a bounded 15-minute watch.
+- [x] Correct the confirmed wheel settlement budget; five focused iPad tests and full clean-SE suite pass. No assertions/test cases removed.
+- [ ] Commit/push the verified follow-up and check the next exact Cloud revision.
+- [ ] Retrieve missing Cloud SE recordings and identify causes before changing layout tests.
+- [ ] Consider test session cleanup to avoid leaving Live Activities on reused local simulator bases; retain production activity behavior.
