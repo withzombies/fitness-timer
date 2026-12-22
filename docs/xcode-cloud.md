@@ -18,6 +18,12 @@ Shared settings are configured in `Configuration/Shared.xcconfig`; target identi
 
 Native tests run through workflow Test actions, not nested `xcodebuild` calls in a hook.
 
+For delivery archives, the post-clone hook also runs [the versioning script](../Scripts/configure_cloud_version.py).
+It reads the US App Store listing for app 6828951924, checks its identity, and sets the next major version
+in the shared configuration of the temporary checkout. All embedded targets inherit it. Xcode Cloud
+assigns the build number. A missing or invalid lookup stops the archive. The public listing can lag a
+recent approval, so check the version it reports if Apple rejects an upload just after a release.
+
 The native project, shared schemes, seven test plans, and app Info.plist inputs are committed and ready at checkout. `FitnessTimer` tests the iOS app; `FitnessTimerWatch` tests the independent-running companion using the same domain/session test files. Dedicated `FitnessTimerCloud` and `FitnessTimerWatchCloud` schemes select the two small Cloud smoke plans. The normal schemes keep their full plans. All schemes archive Release builds. The iOS archive embeds the watch app for distribution together.
 
 The tested local tools are SwiftFormat 0.64.0 and SwiftLint 0.64.1. Homebrew supplies missing cloud tools; their versions appear in each hook log. If tool updates change formatting, update the tools/source together and re-run all gates. Select Xcode 27.2 to match local verification; if unavailable, record the blocker rather than selecting another image. The deployment minimum remains iOS/watchOS 26.0.
@@ -64,7 +70,9 @@ The two Default workflows retain required native verification for manual diagnos
 
 Cloud tag matching supports all tags or exact/prefix rules. A `release-*` tag starts both external TestFlight and App Store workflows. Both standalone Internal TestFlight Build workflows are disabled; automatic external phone distribution includes its embedded watch companion. The existing Internal Testers post-action within External TestFlight remains, so the owner can still access the same externally eligible build; it does not create an internal-only build. Verify Cloud upload, group availability, and test results separately.
 
-Use a `release-<marketing version>` tag, such as `release-1.0.0`, after preparing that App Store version's metadata and setting the tagged code's marketing version. [The GitHub job](../.github/workflows/app-store-release.yml) waits for the App Store Release workflow's exact commit to succeed, then selects only its linked processed, eligible iOS build. [The submission helper](../Scripts/submit_release.py) attaches that build, sets `AFTER_APPROVAL` and submits through the modern review API. It hydrates exact linked build IDs because Cloud's related-build endpoint can retain empty upload placeholders. It never selects the app's latest unrelated build. A `workflow_dispatch` retry accepts an existing release tag. The job is bounded to 120 minutes; its Cloud/build wait defaults to 90 minutes.
+Prepare the next major App Store Connect version before pushing its `release-<marketing version>` tag,
+such as `release-2.0.0`. Both delivery workflows validate the release tag against the next major version
+before archiving. [The GitHub job](../.github/workflows/app-store-release.yml) waits for the App Store Release workflow's exact commit to succeed, then selects only its linked processed, eligible iOS build. [The submission helper](../Scripts/submit_release.py) attaches that build, sets `AFTER_APPROVAL` and submits through the modern review API. It hydrates exact linked build IDs because Cloud's related-build endpoint can retain empty upload placeholders. It never selects the app's latest unrelated build. A `workflow_dispatch` retry accepts an existing release tag. The job is bounded to 120 minutes; its Cloud/build wait defaults to 90 minutes.
 
 Encrypted GitHub repository secrets `APPSTORE_CONNECT_API_KEY_ID`, `APPSTORE_CONNECT_ISSUER_ID` and `APPSTORE_CONNECT_API_KEY` supply authentication. Apple approval remains necessary.
 

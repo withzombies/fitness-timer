@@ -16,3 +16,4 @@ swiftformat --version
 swiftlint version
 Scripts/check_sources.sh
 python3 Scripts/configure_cloud_tests.py
+python3 -m Scripts.configure_cloud_version

@@ -129,10 +129,16 @@ and troubleshooting are in [docs/local-distribution.md](docs/local-distribution.
 
 ### Tags
 
-After a release, tag the exact commit in the build manifest: `release-<version>` (for example `release-1.0.0`) and
-`build-<number>`. **Pushing a tag starts automation:** every tag starts the Xcode Cloud External TestFlight
-workflow, and `release-*` also starts the Cloud App Store Release workflow and
-`.github/workflows/app-store-release.yml`.
+Xcode Cloud reads the current US App Store version for each delivery archive and uses the next major
+version for the app, watch companion, and widget. While `1.0.0` is live, TestFlight builds use `2.0.0` with
+different build numbers. For an App Store release, use that next major version in both App Store Connect
+and the release tag, for example `release-2.0.0`. For local distribution, set the matching
+`MARKETING_VERSION` in [Configuration/Shared.xcconfig](Configuration/Shared.xcconfig) before archiving.
+
+After preparing the matching App Store Connect version, tag the exact commit for release. Branch pushes and
+all tags start the Xcode Cloud External TestFlight workflow. A `release-*` tag also starts the Cloud App Store
+Release workflow and `.github/workflows/app-store-release.yml`. Use `build-<number>` to record the exact commit
+in a completed build's manifest.
 
 ### Xcode Cloud
 
