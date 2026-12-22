@@ -50,4 +50,4 @@ References: [Apple distribution](https://developer.apple.com/documentation/xcode
 
 ## Delivery records
 
-Each kept `.build/distribution/<commit>-<build>/` folder is the record of its delivery. The current release status and the App Store draft are in [release preparation](../Marketing/AppStore/release-preparation.md).
+Each kept `.build/distribution/<commit>-<build>/` folder is the record of its delivery.

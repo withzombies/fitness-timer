@@ -3,8 +3,7 @@
 An offline workout timer for iPhone, iPad and Apple Watch. It has four modes (EMOM, AMRAP, Rest and work/rest
 Intervals), big numbers, an audible 3‑2‑1 countdown and haptic cues. It needs no account and collects no data.
 
-**Status:** version 1.0.0 is waiting for App Review and is available in TestFlight.
-Support: <https://www.aquilon.dev/fittmr/>
+**[Download FIT TMR 1.0.0 on the App Store](https://apps.apple.com/us/app/fit-tmr/id6828951924)**.
 
 ## Features
 
@@ -133,8 +132,7 @@ and troubleshooting are in [docs/local-distribution.md](docs/local-distribution.
 After a release, tag the exact commit in the build manifest: `release-<version>` (for example `release-1.0.0`) and
 `build-<number>`. **Pushing a tag starts automation:** every tag starts the Xcode Cloud External TestFlight
 workflow, and `release-*` also starts the Cloud App Store Release workflow and
-`.github/workflows/app-store-release.yml`. While Cloud has no credits, these runs cancel themselves and submit
-nothing.
+`.github/workflows/app-store-release.yml`.
 
 ### Xcode Cloud
 
@@ -144,8 +142,7 @@ highest local upload. Each upload prints its minimum next value.
 
 ### Store listing
 
-Listing copy, screenshots, the privacy policy and terms, and the release checklist are in `Marketing/AppStore/`
-(see `release-preparation.md`).
+Listing copy, screenshots, the privacy policy, and terms are in [Marketing/AppStore](Marketing/AppStore/).
 
 ## Localization
 
@@ -172,6 +169,9 @@ decline, the cues still play. There is no network access, sync or analytics. The
 
 ## License
 
-Copyright © 2026 Aquilon Security, LLC. All rights reserved.
+Copyright © 2026 Aquilon Security, LLC.
 
-The bundled Barlow fonts are under the SIL Open Font License; see `FitnessTimer/Resources/Fonts/OFL-*.txt`.
+Fitness Timer is licensed under the [Apache License, Version 2.0](LICENSE).
+
+The Barlow fonts are licensed under the SIL Open Font License, Version 1.1. See the notices
+in [FitnessTimer/Resources/Fonts](FitnessTimer/Resources/Fonts/) and [Design/Fonts](Design/Fonts/).

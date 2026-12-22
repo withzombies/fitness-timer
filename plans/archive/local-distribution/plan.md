@@ -1,5 +1,0 @@
-# Local build and distribution
-
-Implement the approved local fallback with `Scripts/distribute.py`: build verifies a clean committed revision and exports a signed eligible IPA; upload sends that exact artifact to Internal Testers; external and app-store explicitly promote that same verified build. Preserve Cloud/tag behavior and use Xcode27.2, Aquilon signing and the embedded watch companion. Keep artifacts, secrets and operational responses outside tracked state.
-
-Acceptance: RED–GREEN policy/regression tests; full existing verification; signed archive and IPA inspected; real local upload processed, eligible and assigned to Internal Testers. User later explicitly authorized external TestFlight review and delivery of the current eligible build; submit Beta App Review and verify External Testers assignment. Public App Store review/release remains outside this request. Record the required Cloud build-counter handoff. No skipped tests, new framework, Fastlane, billing change, release tag or deployment increase.

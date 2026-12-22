@@ -103,26 +103,3 @@ only some of them, `STORE_DEVICES` (any of `iphone ipad duo watch`) to use only 
 (for example `iphone-duo`) to compose only those folders.
 
 App icons are rendered separately by `python3 Scripts/store_assets.py icons` from `Design/Icons/*.svg`.
-
-## Submission checklist
-
-App Store Connect does not accept a submission without a Privacy Policy URL and a Support URL. The repository
-holds the page text; the pages are hosted under `https://www.aquilon.dev/fittmr/`. Support email: ryan@aquilon.dev.
-
-1. The pages are live (verified 2026-10-31): `support.md` at `https://www.aquilon.dev/fittmr/`, `privacy-policy.md` at
-   `https://www.aquilon.dev/fittmr/privacy/` and `terms-of-use.md` at `https://www.aquilon.dev/fittmr/terms/`.
-2. Support and Privacy Policy URLs are saved in every localized App Store listing. Keep them current when the deployed pages change. Keep Apple's standard license
-   agreement, and link the terms of use at the end of the App Store description if you want them visible.
-3. App Privacy: "Data Not Collected" is published (verified in App Store Connect on 2026-10-31). Stored settings and presets stay on the device, which Apple does not
-   count as collection. Both apps declare their UserDefaults use in `FitnessTimer/Resources/PrivacyInfo.xcprivacy`.
-4. Update the privacy policy and terms when the app starts to use a new kind of data (for example HealthKit).
-5. Have a lawyer review the terms of use before release; they are a plain-language starting point.
-6. All per-language screenshot sets are uploaded and verified on their matching localized listings (2026-10-31).
-   Both Spanish listings share the Spanish set. Have native speakers review the captions in `Scripts/store_captions.py`
-   with the listing copy.
-
-## Current first-release preparation
-
-See [release-preparation.md](release-preparation.md) for the uploaded screenshots, worldwide Free configuration, verification evidence and remaining release blockers. Screenshots use the current App Asset Library and placements API. All 121 images across eleven languages are processed; 132 ACTIVE placements across twelve localized listings match the committed files and expected order.
-
-The complete set and all twelve localized marketing records were refreshed from reviewed source `aebc91b` on2026-10-31:121 fresh image uploads,132 ordered ACTIVE placements, with every current hash and copy field verified. Older image assets are retained in the library, but no listing placement reuses them.

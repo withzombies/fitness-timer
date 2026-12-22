@@ -78,7 +78,6 @@ These are the reasons the native apps were set aside, and the reasons the compat
 - `FitnessTimer/Services/AudioCuePlayer.swift` sets a playback audio session that mixes with other audio.
 - `FitnessTimer/Services/HapticFeedbackPlayer.swift` hides haptics when the hardware reports no haptics support. What Vision Pro reports is not verified.
 - `FitnessTimer/Features/TimerRootView.swift` adds the TV timer on iOS 27 and later.
-- `Marketing/AppStore/release-preparation.md` holds the release checklist. It does not mention Vision Pro or Mac availability.
 
 ## Technical plan
 
@@ -87,7 +86,7 @@ The one-time decision, before the first App Store release:
 1. Vision Pro: in Xcode, select the "Designed for iPad" Apple Vision destination for the FitnessTimer scheme and run the app in the visionOS simulator. Check: launch, setup in each mode, start an EMOM, the 3-2-1 sounds, pause and resume, reset, resize the window, VoiceOver labels. Check that the haptics button is hidden or works. Note what happens when you look away from the window.
 2. Mac: on an Apple silicon Mac, run the Mac "Designed for iPad" destination (exact Xcode name not checked). Make the same checks. Leave a workout running past the screen saver delay and record if the display sleeps.
 3. Decide per platform. If the checks pass and the gaps are acceptable, keep availability on, and on Mac use "Verify Compatibility" in App Store Connect. If not, deselect "Make this app available on Apple Vision Pro" or the Apple silicon Mac "Make this app available" checkbox.
-4. Record the decision, the date and the evidence in `Marketing/AppStore/release-preparation.md`. Simulator checks do not prove device behaviour; say so.
+4. Record the decision, date, and verification evidence with the release records. Simulator checks do not prove device behaviour; say so.
 
 No code change is needed for the decision. If a check shows a crash or a broken layout, fix it with a failing UI test first (RED), the minimum fix (GREEN), then refactor.
 
